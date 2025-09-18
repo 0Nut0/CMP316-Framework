@@ -2,6 +2,10 @@
 
 #include "SDL3/SDL_main.h"
 #include <iostream>
+
+#include "HeaderFiles/Engine.h"
+
+
 void HandleWindowEvents(bool* _quit)
 {
 	SDL_Event event;
@@ -24,6 +28,7 @@ void update(float _dt)
 	//std::cout << "DeltaTime in tick : " << SDL_GetTicks() << "| " << _dt <<" ms" << std::endl;
 }
 
+
 int main(int argc, char* argv[]) 
 {
 	SDL_Window* window; //pointer to window handle
@@ -36,6 +41,9 @@ int main(int argc, char* argv[])
 	window = SDL_CreateWindow("Engine", 1920, 1080, 0);
 
 
+	
+
+
 	while (!quit)
 	{
 		prevTime = currentTime;
@@ -45,7 +53,6 @@ int main(int argc, char* argv[])
 		deltaTime = (double)currentTime - (double)prevTime;
 		prevTime = currentTime;
 
-		update(deltaTime);
 
 
 		//MAY USE THIS INSTEAD LATER AS ITS SLIGHTLY MORE PRECISE
