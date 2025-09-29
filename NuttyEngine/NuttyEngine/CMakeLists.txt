@@ -10,7 +10,7 @@ FetchContent_Declare(SDL3 GIT_REPOSITORY https://github.com/libsdl-org/SDL.git G
 FetchContent_MakeAvailable(SDL3)
 
 # Add source to this project's executable.
-add_executable (NuttyEngine "SourceFiles/NuttyEngine.cpp" "HeaderFiles/NuttyEngine.h" "HeaderFiles/Game.h")
+add_executable (NuttyEngine "SourceFiles/NuttyEngine.cpp" "HeaderFiles/NuttyEngine.h" "HeaderFiles/Game.h" "HeaderFiles/SceneManager.h" "SourceFiles/SceneManager.cpp")
 
 
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/HeaderFiles")

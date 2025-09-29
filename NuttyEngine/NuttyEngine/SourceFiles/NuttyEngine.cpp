@@ -3,7 +3,7 @@
 #include "SDL3/SDL_main.h"
 #include <iostream>
 
-
+//Window event function. this will pass on the triggered event onto the input class
 void HandleWindowEvents(bool* _quit)
 {
 	SDL_Event event;
@@ -14,6 +14,7 @@ void HandleWindowEvents(bool* _quit)
 		case::SDL_EVENT_QUIT:
 			*_quit = true;
 			break;
+
 		}
 	}
 }
@@ -39,17 +40,15 @@ int main(int argc, char* argv[])
 	window = SDL_CreateWindow("Engine", 1920, 1080, 0);
 
 
-
-
-
 	while (!quit)
 	{
 		prevTime = currentTime;
 		currentTime = SDL_GetTicksNS();
-		HandleWindowEvents(&quit);
+		//HandleWindowEvents(&quit);
 
 		deltaTime = (double)currentTime - (double)prevTime;
 		prevTime = currentTime;
+
 
 
 
