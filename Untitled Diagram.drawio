@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:143.0) Gecko/20100101 Firefox/143.0" version="28.2.3">
+  <diagram name="Page-1" id="e1MttYSiy1lzd0iz3zBD">
+    <mxGraphModel dx="1151" dy="655" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="q9agXiPe7vFfc5gH71Qu-1" target="q9agXiPe7vFfc5gH71Qu-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="q9agXiPe7vFfc5gH71Qu-1" target="q9agXiPe7vFfc5gH71Qu-10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-1" value="&lt;div&gt;EntryPoint&lt;/div&gt;&lt;div&gt;(SDL)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="20" y="10" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-3" value="Main loop" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" parent="1" vertex="1">
+          <mxGeometry x="50" y="100" width="60" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.995;exitY=0.49;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="q9agXiPe7vFfc5gH71Qu-10" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425" y="39.75" as="targetPoint" />
+            <mxPoint x="325" y="39.75" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="q9agXiPe7vFfc5gH71Qu-10" target="q9agXiPe7vFfc5gH71Qu-26" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="q9agXiPe7vFfc5gH71Qu-10" target="q9agXiPe7vFfc5gH71Qu-27" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="372" y="20" />
+              <mxPoint x="372" y="185" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-10" value="&lt;div&gt;EngineAppInit&lt;/div&gt;&lt;div&gt;(c++)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="200" y="10" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="q9agXiPe7vFfc5gH71Qu-3" target="q9agXiPe7vFfc5gH71Qu-21" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-16" value="&lt;div&gt;WindowEvents&lt;/div&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="q9agXiPe7vFfc5gH71Qu-12" vertex="1" connectable="0">
+          <mxGeometry x="-0.7849" y="1" relative="1" as="geometry">
+            <mxPoint x="28" y="-44" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" parent="1" source="q9agXiPe7vFfc5gH71Qu-21" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="260" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-21" value="&lt;div&gt;EngineAppUpdate&lt;/div&gt;&lt;div&gt;(c++)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="200" y="120" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-25" value="InitPhysics" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="10" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-26" value="InitEventSystem" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="80" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-27" value="&lt;div&gt;InitRenderer&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="155" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="q9agXiPe7vFfc5gH71Qu-31" value="CurrentScene" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="200" y="320" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="kz1q_sGk4Kc1OFWy2sUT-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="kz1q_sGk4Kc1OFWy2sUT-1" target="kz1q_sGk4Kc1OFWy2sUT-7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="480" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="160" y="250" />
+              <mxPoint x="160" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kz1q_sGk4Kc1OFWy2sUT-1" value="Current Game.dll" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="220" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="kz1q_sGk4Kc1OFWy2sUT-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="kz1q_sGk4Kc1OFWy2sUT-1" target="q9agXiPe7vFfc5gH71Qu-31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kz1q_sGk4Kc1OFWy2sUT-3" value="&lt;div&gt;HandleInput()&lt;/div&gt;&lt;div&gt;Update()&lt;/div&gt;&lt;div&gt;Render()&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="240" width="120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="kz1q_sGk4Kc1OFWy2sUT-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.023;entryY=0.498;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="q9agXiPe7vFfc5gH71Qu-31" target="kz1q_sGk4Kc1OFWy2sUT-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kz1q_sGk4Kc1OFWy2sUT-7" value="&lt;div&gt;Basic Level Editor&lt;/div&gt;using Json lib" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="200" y="440" width="120" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

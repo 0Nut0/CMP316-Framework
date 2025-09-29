@@ -1,45 +1,34 @@
 ﻿#include "SDL3/SDL.h"
 
-#include "SDL3/SDL_main.h"
 #include <iostream>
+#include "NuttyEngine.h"
 
-//Window event function. this will pass on the triggered event onto the input class
-void HandleWindowEvents(bool* _quit)
+
+
+Nutty::EngineApp::EngineApp()
 {
-	SDL_Event event;
-	while (SDL_PollEvent(&event))
-	{
-		switch (event.type)
-		{
-		case::SDL_EVENT_QUIT:
-			*_quit = true;
-			break;
-
-		}
-	}
+	Init();
 }
 
-
-
-
-void update(float _dt)
+void Nutty::EngineApp::Init()
 {
-	//std::cout << "DeltaTime in tick : " << SDL_GetTicks() << "| " << _dt <<" ms" << std::endl;
+	pRenderer = Singleton<D3D11Renderer>::GetInstance();
+	pRenderer->init();
+
 }
 
-
-int main(int argc, char* argv[])
+void Nutty::EngineApp::ShutDown()
 {
-	SDL_Window* window; //pointer to window handle
-	bool quit = false;
+
+
+}
+
+void Nutty::EngineApp::Run(SDL_Window* wHnd)
+{
 	double deltaTime = 0.f;
 	Uint64 currentTime = 0.f;
 	Uint64 prevTime = 0.f;
-	SDL_Init(SDL_INIT_VIDEO);
-
-	window = SDL_CreateWindow("Engine", 1920, 1080, 0);
-
-
+	bool quit = false;
 	while (!quit)
 	{
 		prevTime = currentTime;
@@ -58,15 +47,28 @@ int main(int argc, char* argv[])
 	}
 
 
-
-	if (!window)
+	if (!wHnd)
 	{
-
 		SDL_LogError(SDL_LOG_CATEGORY_ERROR, "COULDNT CREATE WINDOW %s\n", SDL_GetError());
-
-		return -1;
 	}
+
+
+
+	//runs the sdl main loop
 
 }
 
+void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
+{
+	SDL_Event event;
+	while (SDL_PollEvent(&event))
+	{
+		switch (event.type)
+		{
+		case::SDL_EVENT_QUIT:
+			*_quit = true;
+			break;
 
+		}
+	}
+}
