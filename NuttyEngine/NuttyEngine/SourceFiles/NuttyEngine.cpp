@@ -13,7 +13,8 @@ Nutty::EngineApp::EngineApp()
 void Nutty::EngineApp::Init()
 {
 	pRenderer = Singleton<D3D11Renderer>::GetInstance();
-	pRenderer->init();
+	
+	pRenderer->getRealInstance()->func();
 
 }
 

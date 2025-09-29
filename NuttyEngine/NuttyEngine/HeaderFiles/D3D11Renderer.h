@@ -7,7 +7,11 @@ namespace Nutty
 	{
 	public:
 		
-		static void init();
+		D3D11Renderer();
+		~D3D11Renderer();
+
+		void func();
+
 
 
 	private:

@@ -18,7 +18,7 @@ namespace Nutty
 		void HandleWindowEvents(bool* _quit);
 
 	private:
-		Nutty::D3D11Renderer* pRenderer;
+		Nutty::Singleton<D3D11Renderer>* pRenderer;
 	};
 }
 

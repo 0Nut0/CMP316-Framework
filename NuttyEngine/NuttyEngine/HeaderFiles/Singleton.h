@@ -8,32 +8,38 @@ namespace Nutty
 	protected:
 		
 	public:
+		Singleton() {}
 		Singleton<SingletonType>(Singleton<SingletonType>& other) = delete; //delete the copy constructor of the singleton 
 
 		void operator=(const Singleton<SingletonType>&) = delete;//singletons shouldnt be assignable
 
-		static SingletonType* GetInstance();//function to get a pointer to the singleton class
+		inline static Singleton<SingletonType>* GetInstance()
+		{
+			if (pointer == nullptr)
+			{
+				pointer = new Singleton<SingletonType>();
+				obj = new SingletonType();//provide a single real instance of an object
+				return pointer;
+			}
+			return pointer;
+		};
+		inline static SingletonType* getRealInstance()
+		{
+			return obj;
+		};
+
 	private:
-		static SingletonType* pointer;
+		static Singleton<SingletonType>* pointer;
+		static SingletonType* obj;//the real object instance
 
 	};
 	//static decleration must be done outside of the class
 	template<typename SingletonType>
-	SingletonType* Singleton<SingletonType>::pointer = nullptr;
+	Singleton<SingletonType>* Singleton<SingletonType>::pointer = nullptr;
 	//aswell as static functions
-	template<typename SingletonType>
-	inline SingletonType* Singleton<SingletonType>::GetInstance()
-	{
-		if (pointer == nullptr)
-		{
-			return pointer = new SingletonType();
-		}
-		else
-		{
-			return pointer;
-		}
-	}
 
+	template<typename SingletonType>
+	SingletonType* Singleton<SingletonType>::obj = nullptr;
 	
 
 };
