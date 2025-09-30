@@ -9,9 +9,9 @@ int main(int argc, char* argv[])
 
 	window = SDL_CreateWindow("Engine", 1920, 1080, 0);
 
-	Nutty::EngineApp* App = new Nutty::EngineApp();
-
-	App->Run(window);
+	Nutty::EngineApp* App = new Nutty::EngineApp(window);
+	App->Init();
+	App->Run();
 
 	return 0;
 }

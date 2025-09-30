@@ -17,7 +17,7 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Head
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/SourceFiles")
 
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
-
+target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler)
 
 
 

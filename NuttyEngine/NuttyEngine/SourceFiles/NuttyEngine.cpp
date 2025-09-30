@@ -5,14 +5,14 @@
 
 
 
-Nutty::EngineApp::EngineApp()
+Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
-	Init();
+
 }
 
 void Nutty::EngineApp::Init()
 {
-	pRenderer = Singleton<D3D11Renderer>::GetInstance();
+	pRenderer = Singleton<D3D11Renderer>::GetInstance(window);
 	
 	pRenderer->func();
 
@@ -25,12 +25,14 @@ void Nutty::EngineApp::ShutDown()
 
 }
 
-void Nutty::EngineApp::Run(SDL_Window* wHnd)
+void Nutty::EngineApp::Run()
 {
 	double deltaTime = 0.f;
 	Uint64 currentTime = 0.f;
 	Uint64 prevTime = 0.f;
 	bool quit = false;
+
+
 	while (!quit)
 	{
 		prevTime = currentTime;
@@ -49,7 +51,7 @@ void Nutty::EngineApp::Run(SDL_Window* wHnd)
 	}
 
 
-	if (!wHnd)
+	if (!window)
 	{
 		SDL_LogError(SDL_LOG_CATEGORY_ERROR, "COULDNT CREATE WINDOW %s\n", SDL_GetError());
 	}

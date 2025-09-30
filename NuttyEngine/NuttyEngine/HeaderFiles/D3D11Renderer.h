@@ -1,4 +1,9 @@
 
+#include "d3d11.h"
+#include "dxgi.h"
+#include "DirectXMath.h"
+#include "SDL3/SDL.h"
+
 
 namespace Nutty
 {
@@ -7,7 +12,7 @@ namespace Nutty
 	{
 	public:
 		
-		D3D11Renderer();
+		D3D11Renderer(SDL_Window* wHnd);
 		~D3D11Renderer();
 
 		void func();

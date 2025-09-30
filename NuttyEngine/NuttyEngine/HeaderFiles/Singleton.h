@@ -1,5 +1,5 @@
 
-
+#include <utility>
 namespace Nutty 
 {
 	//generic singleton class for use for subsystems in engine
@@ -13,11 +13,12 @@ namespace Nutty
 
 		void operator=(const Singleton<SingletonType>&) = delete;//singletons shouldnt be assignable
 
-		inline static SingletonType* GetInstance()
+		template <typename ...Args> 
+		inline static SingletonType* GetInstance(Args&&... args)
 		{
 			if (instance == nullptr)
 			{
-				instance = new SingletonType();
+				instance = new SingletonType(std::forward<Args>(args)...);
 			}
 			return instance;
 		};
