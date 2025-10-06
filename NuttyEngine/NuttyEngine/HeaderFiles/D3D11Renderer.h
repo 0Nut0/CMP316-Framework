@@ -3,7 +3,7 @@
 #include "dxgi.h"
 #include "DirectXMath.h"
 #include "SDL3/SDL.h"
-
+#include "dxgi1_2.h"
 
 namespace Nutty
 {
@@ -20,6 +20,13 @@ namespace Nutty
 
 
 	private:
+		IDXGISwapChain* swapChain;
+		ID3D11Device* device;
+		ID3D11DeviceContext* context;
+		IDXGIFactory2* factory;
+		ID3D11RenderTargetView* target;
+
+		ID3D11Resource* res;
 	};
 
 };
