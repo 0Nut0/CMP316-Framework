@@ -1,6 +1,6 @@
 #include "vector"
 
-namespace Nuttty
+namespace Nutty
 {
 	enum CurrentScene
 	{
