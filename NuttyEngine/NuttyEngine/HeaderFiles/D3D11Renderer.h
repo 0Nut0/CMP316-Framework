@@ -15,7 +15,8 @@ namespace Nutty
 		D3D11Renderer(SDL_Window* wHnd);
 		~D3D11Renderer();
 
-		void func();
+		void beginScene();
+		void endScene();
 
 
 
@@ -25,8 +26,24 @@ namespace Nutty
 		ID3D11DeviceContext* context;
 		IDXGIFactory2* factory;
 		ID3D11RenderTargetView* target;
+		ID3D11Texture2D* depthStencilBuffer;
+		ID3D11DepthStencilState* depthStencilState;
+		ID3D11DepthStencilView* depthStencilView;
+		ID3D11RasterizerState* rasterState;
+		ID3D11RasterizerState* rasterStateWF;
+		D3D11_VIEWPORT viewport;
 
-		ID3D11Resource* res;
+		float fieldOfView = 90.f;
+		float screenAspect;
+		float nearPlane = 1.f;
+		float farPlane =100.f;
+
+		DirectX::XMMATRIX projectionMatrix;
+		DirectX::XMMATRIX worldMatrix;
+		DirectX::XMMATRIX orthoMatrix;
+
+
+
 	};
 
 };
