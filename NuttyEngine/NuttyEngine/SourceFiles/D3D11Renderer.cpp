@@ -5,17 +5,127 @@
 namespace Nutty 
 {
 
-	Nutty::D3D11Renderer::D3D11Renderer(SDL_Window* wHnd)
+	D3D11Renderer::D3D11Renderer(SDL_Window* wHnd)
+	{
+		windowHandle = wHnd;
+		
+		createFactory();
+		createDevice();
+		createSwapChain();
+		createRenderTargetView();
+		createDepthBuffer();
+		createDepthStencil();
+		createDepthStencilView();
+		createRasterStates();
+
+		int w;
+		int h;
+
+		SDL_GetWindowSize(wHnd, &w, &h);
+
+		//create the viewport and create the matrices
+		viewport.Width = (float)w;
+		viewport.Height = (float)h;
+		viewport.MinDepth = 0.0f;
+		viewport.MaxDepth = 1.0f;
+		viewport.TopLeftX = 0.0f;
+		viewport.TopLeftY = 0.0f;
+
+		context->RSSetViewports(1, &viewport);
+
+		float fieldOfView = (float)DirectX::XM_PI / 4.0f;
+		float screenAspect = (float)w / (float)h;
+
+		projectionMatrix = DirectX::XMMatrixPerspectiveFovLH(fieldOfView, screenAspect, nearPlane, farPlane);
+
+		worldMatrix = DirectX::XMMatrixIdentity();
+
+		orthoMatrix = DirectX::XMMatrixOrthographicLH((float)w, (float)h, nearPlane, farPlane);
+	}
+
+
+
+	D3D11Renderer::~D3D11Renderer()
+	{
+	
+
+	}
+
+	void D3D11Renderer::beginScene()
+	{
+		//clears the window with a chosen colour and also clears the depth stencil
+		float colour[4];
+		//0, 1, 0.925
+		colour[0] = 0.f;
+		colour[1] = 1.f;
+		colour[2] = 0.925f;
+		colour[3] = 1.f;
+
+		
+
+		context->ClearRenderTargetView(*target.GetAddressOf(), colour);
+		context->ClearDepthStencilView(*depthStencilView.GetAddressOf(), D3D11_CLEAR_DEPTH, 1.0f, 0);
+
+
+	}
+
+	void D3D11Renderer::endScene()
+	{
+		//ending presents the final frame to the front buffer (the window)
+		swapChain->Present(0, 0);
+	}
+
+	void D3D11Renderer::SetWindowDimensions(float x, float y)
+	{
+		//takes in the new dimesions when the window is resized
+		
+		viewport.Width = x;
+		viewport.Height = y;
+
+		context->RSSetViewports(1, &viewport);
+	
+		//resize the swap chains buffer to match new client size of the window (just the renderable part of the window)
+	
+		swapChain->ResizeBuffers(0, x, y, DXGI_FORMAT_UNKNOWN, 0);
+
+		createRenderTargetView();
+
+		std::cout << "WINDOW NEW X : " << x << " | WINDOW NEW Y : " << y << std::endl;
+
+	}
+
+	void D3D11Renderer::createDevice()
+	{
+		//prefferef feature level
+		D3D_FEATURE_LEVEL featureLevel = D3D_FEATURE_LEVEL_11_0;
+
+		HRESULT hr = S_OK;
+		//feature levels we want to check for support of by our hardware
+		const D3D_FEATURE_LEVEL featureLevels[] =
+		{
+			D3D_FEATURE_LEVEL_11_1,
+			D3D_FEATURE_LEVEL_11_0,
+			D3D_FEATURE_LEVEL_10_1,
+			D3D_FEATURE_LEVEL_10_0,
+		};
+
+		//API call to create the device and if fails we print to console
+		hr = D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, 0, featureLevels, ARRAYSIZE(featureLevels), D3D11_SDK_VERSION, device.GetAddressOf(), nullptr, context.GetAddressOf());
+
+		if (FAILED(hr))
+		{
+			std::cout << "FAILED TO CREATE DIRECTX DEVICE" << std::endl;
+		}
+
+
+	}
+
+	void D3D11Renderer::createSwapChain()
 	{
 
-	
-		std::cout << "I am Alive" << std::endl;
+		hwnd = (HWND)SDL_GetPointerProperty(SDL_GetWindowProperties(windowHandle), SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr);
 
-		//gets the native win32 window handle using the SDL version of it
-		HWND hwnd = (HWND)SDL_GetPointerProperty(SDL_GetWindowProperties(wHnd), SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr);
-
-
-		DXGI_SWAP_CHAIN_DESC desc; 
+		DXGI_SWAP_CHAIN_DESC desc;
 		ZeroMemory(&desc, sizeof(desc));
 		desc.BufferCount = 1;
 		desc.BufferDesc.Width = 640;
@@ -29,52 +139,37 @@ namespace Nutty
 		desc.SampleDesc.Quality = 0;
 		desc.Windowed = TRUE;
 
+		HRESULT	hr = factory->CreateSwapChain(*device.GetAddressOf(), &desc, swapChain.GetAddressOf());
 
-		D3D_FEATURE_LEVEL featureLevel = D3D_FEATURE_LEVEL_11_0;
-
-
-		HRESULT hr = S_OK;
-		const D3D_FEATURE_LEVEL featureLevels[] = 
-		{
-			D3D_FEATURE_LEVEL_11_1,
-			D3D_FEATURE_LEVEL_11_0,
-			D3D_FEATURE_LEVEL_10_1,
-			D3D_FEATURE_LEVEL_10_0,
-		};
-	
-		hr = D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, 0, featureLevels, ARRAYSIZE(featureLevels), D3D11_SDK_VERSION, &device, nullptr, &context);
-
-		if (FAILED(hr)) 
-		{
-			std::cout << "FAILED TO CREATE DIRECTX DEVICE" << std::endl;
-		}
-
-
-
-		hr = CreateDXGIFactory(__uuidof(IDXGIFactory), (void**)&factory);
-		
-		if (FAILED(hr)) 
-		{
-			std::cout << "FAILED TO CREATE IDXGI FACTORY" << std::endl;
-		}
-
-
-		hr = factory->CreateSwapChain(device, &desc, &swapChain);
-
-
-		if (FAILED(hr)) 
+		if (FAILED(hr))
 		{
 			std::cout << "FAILED TO CREATE SWAP CHAIN" << std::endl;
 		}
 
+	}
 
+	void D3D11Renderer::createFactory()
+	{
+		HRESULT hr = CreateDXGIFactory(__uuidof(IDXGIFactory), (void**)factory.GetAddressOf());
+
+		if (FAILED(hr))
+		{
+			std::cout << "FAILED TO CREATE IDXGI FACTORY" << std::endl;
+		}
+	}
+
+	void D3D11Renderer::createRenderTargetView()
+	{
 		ID3D11Texture2D* backBuffer;
 		swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (LPVOID*)&backBuffer);
-		device->CreateRenderTargetView(backBuffer, NULL, &target);
+		device->CreateRenderTargetView(backBuffer, NULL, target.GetAddressOf());
 		backBuffer->Release();
-		backBuffer = 0;
+
+	}
 
 
+	void D3D11Renderer::createDepthBuffer()
+	{
 		D3D11_TEXTURE2D_DESC depthDesc;
 		ZeroMemory(&depthDesc, sizeof(depthDesc));
 		depthDesc.Width = 1920.f;
@@ -89,10 +184,12 @@ namespace Nutty
 		depthDesc.CPUAccessFlags = 0;
 		depthDesc.MiscFlags = 0;
 
-		device->CreateTexture2D(&depthDesc, NULL, &depthStencilBuffer);
+		device->CreateTexture2D(&depthDesc, NULL, depthStencilBuffer.GetAddressOf());
+	}
 
+	void D3D11Renderer::createDepthStencil()
+	{
 		D3D11_DEPTH_STENCIL_DESC depthStencilDesc;
-		// Initialize the description of the stencil state.
 		ZeroMemory(&depthStencilDesc, sizeof(depthStencilDesc));
 		depthStencilDesc.DepthEnable = true;
 		depthStencilDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
@@ -108,26 +205,30 @@ namespace Nutty
 		depthStencilDesc.BackFace.StencilDepthFailOp = D3D11_STENCIL_OP_DECR;
 		depthStencilDesc.BackFace.StencilPassOp = D3D11_STENCIL_OP_KEEP;
 		depthStencilDesc.BackFace.StencilFunc = D3D11_COMPARISON_ALWAYS;
-		
 
-		device->CreateDepthStencilState(&depthStencilDesc, &depthStencilState);
-		context->OMSetDepthStencilState(depthStencilState, 1);
 
-		// Initialise the depth stencil view.
+		device->CreateDepthStencilState(&depthStencilDesc, depthStencilState.GetAddressOf());
+		context->OMSetDepthStencilState(*depthStencilState.GetAddressOf(), 1);
+
+	}
+
+	void D3D11Renderer::createDepthStencilView()
+	{
 		D3D11_DEPTH_STENCIL_VIEW_DESC depthStencilViewDesc;
 		ZeroMemory(&depthStencilViewDesc, sizeof(depthStencilViewDesc));
 		depthStencilViewDesc.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;
 		depthStencilViewDesc.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
 		depthStencilViewDesc.Texture2D.MipSlice = 0;
 
-		// Create the depth stencil view.
-		device->CreateDepthStencilView(depthStencilBuffer, &depthStencilViewDesc, &depthStencilView);
-		context->OMSetRenderTargets(1, &target, depthStencilView);
+		device->CreateDepthStencilView(*depthStencilBuffer.GetAddressOf(), &depthStencilViewDesc, depthStencilView.GetAddressOf());
+		context->OMSetRenderTargets(1, target.GetAddressOf(), *depthStencilView.GetAddressOf());
 
 
+	}
 
+	void D3D11Renderer::createRasterStates()
+	{
 		D3D11_RASTERIZER_DESC rasterDesc;
-		// Setup the raster description which will determine how and what polygons will be drawn.
 		rasterDesc.AntialiasedLineEnable = false;
 		rasterDesc.CullMode = D3D11_CULL_BACK;
 		rasterDesc.DepthBias = 0;
@@ -139,77 +240,11 @@ namespace Nutty
 		rasterDesc.ScissorEnable = false;
 		rasterDesc.SlopeScaledDepthBias = 0.0f;
 
-		// Create the rasterizer state from the description we just filled out.
-		device->CreateRasterizerState(&rasterDesc, &rasterState);
-		context->RSSetState(rasterState);
+		device->CreateRasterizerState(&rasterDesc, rasterState.GetAddressOf());
+		context->RSSetState(*rasterState.GetAddressOf());
 
-		//create raster state with wireframe enabled
 		rasterDesc.FillMode = D3D11_FILL_WIREFRAME;
-		device->CreateRasterizerState(&rasterDesc, &rasterStateWF);
-
-		// Setup the viewport for rendering.
-		viewport.Width = (float)1920;
-		viewport.Height = (float)1080;
-		viewport.MinDepth = 0.0f;
-		viewport.MaxDepth = 1.0f;
-		viewport.TopLeftX = 0.0f;
-		viewport.TopLeftY = 0.0f;
-
-		// Create the viewport.
-		context->RSSetViewports(1, &viewport);
-
-		// Setup the projection matrix.
-		float fieldOfView = (float)DirectX::XM_PI / 4.0f;
-		float screenAspect = (float)1920 / (float)1080;
-
-		// Create the projection matrix for 3D rendering.
-		projectionMatrix = DirectX::XMMatrixPerspectiveFovLH(fieldOfView, screenAspect, nearPlane, farPlane);
-
-		// Initialize the world matrix to the identity matrix.
-		worldMatrix = DirectX::XMMatrixIdentity();
-
-		// Create an orthographic projection matrix for 2D rendering.
-		orthoMatrix = DirectX::XMMatrixOrthographicLH((float)1920, (float)1920, nearPlane, farPlane);
-
-
-
-
-
-
-
-
-
-
-	
-
-	}
-
-
-
-	Nutty::D3D11Renderer::~D3D11Renderer()
-	{
-	
-
-	}
-
-	void Nutty::D3D11Renderer::beginScene()
-	{
-		float colour[4];
-		//0, 1, 0.925
-		colour[0] = 0.f;
-		colour[1] = 1.f;
-		colour[2] = 0.925f;
-		colour[3] = 1.f;
-
-		context->ClearRenderTargetView(target, colour);
-		context->ClearDepthStencilView(depthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
-
-
-	}
-
-	void Nutty::D3D11Renderer::endScene()
-	{
-		swapChain->Present(0, 0);
+		device->CreateRasterizerState(&rasterDesc, rasterStateWF.GetAddressOf());
 	}
 
 

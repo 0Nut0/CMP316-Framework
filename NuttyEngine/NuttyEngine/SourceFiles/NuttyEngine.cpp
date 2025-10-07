@@ -5,8 +5,8 @@
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
-	renderer = new D3D11Renderer(wHnd);
-	rInterface = renderer;
+	rInterface = new D3D11Renderer(wHnd);
+
 }
 
 void Nutty::EngineApp::Init()
@@ -31,6 +31,7 @@ void Nutty::EngineApp::Run()
 
 	HMODULE gameDLL = LoadLibraryA("Game.dll");
 
+	//create a Nutty::Game pointer Function pointer with param of renderer interface and cast to the address of the extern function in the dll
 	auto createGameFunc = (Nutty::Game * (*)(ID3D11Renderer*))GetProcAddress(gameDLL, "createGame");
 	auto destroyGameFunc = (void(*)(Nutty::Game*))GetProcAddress(gameDLL, "destroyGame");
 
@@ -40,11 +41,11 @@ void Nutty::EngineApp::Run()
 	{
 		prevTime = currentTime;
 		currentTime = SDL_GetTicksNS();
-		//HandleWindowEvents(&quit);
 
 		deltaTime = (double)currentTime - (double)prevTime;
 		prevTime = currentTime;
 
+		HandleWindowEvents(&quit);
 		game->update(deltaTime);
 
 		//MAY USE THIS INSTEAD LATER AS ITS SLIGHTLY MORE PRECISE
@@ -77,6 +78,16 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 		{
 		case::SDL_EVENT_QUIT:
 			*_quit = true;
+			break;
+
+		case::SDL_EVENT_WINDOW_RESIZED:
+
+			//tell renderer new dimensions of the window and other dependant classes
+			int w = event.window.data1;
+			int h = event.window.data2;
+			SDL_SetWindowSize(window, w, h);
+			rInterface->SetWindowDimensions(w, h);
+
 			break;
 
 		}

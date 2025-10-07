@@ -7,7 +7,10 @@ int main(int argc, char* argv[])
 
 	SDL_Init(SDL_INIT_VIDEO);
 
-	window = SDL_CreateWindow("Engine", 1920, 1080, 0);
+
+	window = SDL_CreateWindow("Engine", 1920, 1080, SDL_WINDOW_RESIZABLE);
+
+
 
 	Nutty::EngineApp* App = new Nutty::EngineApp(window);
 	App->Init();

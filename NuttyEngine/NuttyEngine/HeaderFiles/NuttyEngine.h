@@ -24,8 +24,7 @@ namespace Nutty
 		
 		SDL_Window* window;
 		ID3D11Renderer* rInterface;
-		IGame* GameInterface;
-		D3D11Renderer* renderer;
+		//D3D11Renderer* renderer;
 		
 	};
 }
