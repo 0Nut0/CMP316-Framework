@@ -3,17 +3,15 @@
 #include <iostream>
 #include "NuttyEngine.h"
 
-
-
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
-
+	renderer = new D3D11Renderer(wHnd);
+	rInterface = renderer;
 }
 
 void Nutty::EngineApp::Init()
 {
-	pRenderer = Singleton<D3D11Renderer>::GetInstance(window);
-	
+	//pRenderer = Singleton<D3D11Renderer>::GetInstance(window);
 
 
 }
@@ -31,6 +29,12 @@ void Nutty::EngineApp::Run()
 	Uint64 prevTime = 0.f;
 	bool quit = false;
 
+	HMODULE gameDLL = LoadLibraryA("Game.dll");
+
+	auto createGameFunc = (Nutty::Game * (*)(ID3D11Renderer*))GetProcAddress(gameDLL, "createGame");
+	auto destroyGameFunc = (void(*)(Nutty::Game*))GetProcAddress(gameDLL, "destroyGame");
+
+	Nutty::Game* game = createGameFunc(rInterface);
 
 	while (!quit)
 	{
@@ -41,8 +45,7 @@ void Nutty::EngineApp::Run()
 		deltaTime = (double)currentTime - (double)prevTime;
 		prevTime = currentTime;
 
-
-
+		game->update(deltaTime);
 
 		//MAY USE THIS INSTEAD LATER AS ITS SLIGHTLY MORE PRECISE
 		//currentTime = SDL_GetPerformanceCounter();
@@ -50,11 +53,15 @@ void Nutty::EngineApp::Run()
 	}
 
 
+
+
 	if (!window)
 	{
 		SDL_LogError(SDL_LOG_CATEGORY_ERROR, "COULDNT CREATE WINDOW %s\n", SDL_GetError());
 	}
 
+	destroyGameFunc(game);
+	FreeLibrary(gameDLL);
 
 
 	//runs the sdl main loop

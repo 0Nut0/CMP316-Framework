@@ -1,6 +1,8 @@
 ﻿#pragma once
-#include "Singleton.h"
+//#include "Singleton.h"
 #include "D3D11Renderer.h"
+#include "Game.h"
+
 //Engine entry point class. Responsible for initialiseing core systems that do a lot off allocation and dealocation of memory. can also contain instances of error handlers and loggers
 namespace Nutty 
 {
@@ -18,9 +20,13 @@ namespace Nutty
 		void HandleWindowEvents(bool* _quit);
 
 	private:
-		Nutty::D3D11Renderer* pRenderer;
+		//Nutty::D3D11Renderer* pRenderer;
 		
 		SDL_Window* window;
+		ID3D11Renderer* rInterface;
+		IGame* GameInterface;
+		D3D11Renderer* renderer;
+		
 	};
 }
 

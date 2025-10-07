@@ -1,9 +1,14 @@
 
 #include <utility>
+
+
+
+
 namespace Nutty 
 {
 	//generic singleton class for use for subsystems in engine
-	template<typename SingletonType> class Singleton
+	template<typename SingletonType> 
+	class Singleton
 	{
 	protected:
 		

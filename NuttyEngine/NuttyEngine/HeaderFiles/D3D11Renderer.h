@@ -4,19 +4,19 @@
 #include "DirectXMath.h"
 #include "SDL3/SDL.h"
 #include "dxgi1_2.h"
-
+#include "ID3D11Renderer.h"
 namespace Nutty
 {
 	//class for 3D Renderer using DirectX11
-	class D3D11Renderer 
+	class D3D11Renderer : public ID3D11Renderer
 	{
 	public:
 		
 		D3D11Renderer(SDL_Window* wHnd);
 		~D3D11Renderer();
 
-		void beginScene();
-		void endScene();
+		void beginScene() override;
+		void endScene() override;
 
 
 
