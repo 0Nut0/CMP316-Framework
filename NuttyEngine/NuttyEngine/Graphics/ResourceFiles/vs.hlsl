@@ -11,7 +11,7 @@ cbuffer MatBuffer : register(b0)
 struct Input
 {
     float4 position : POSITION;
-    float2 texture : TEXCOORD0;
+    float2 tex : TEXCOORD0;
     float3 normal : NORMAL;
 };
 
@@ -19,7 +19,7 @@ struct Input
 struct Output
 {
     float4 position : SV_POSITION;
-    float2 texture : TEXCOORD0;
+    float2 tex : TEXCOORD0;
     float3 normal : NORMAL;
     float3 worldPos : TEXCOORD1;
     
@@ -34,7 +34,7 @@ Output main(Input input)
     output.position = mul(output.position, viewMat);
     output.position = mul(output.position, projectionMat);
     
-    output.texture = input.texture;
+    output.tex = input.tex;
     output.normal = normalize(mul(input.normal, (float3x3) worldMat));
     
     output.worldPos = mul(input.position, worldMat).xyz;

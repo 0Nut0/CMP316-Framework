@@ -15,7 +15,7 @@ cbuffer LightBuffer
 struct Input
 {
     float4 position : POSITION;
-    float2 texture : TEXCOORD0;
+    float2 tex : TEXCOORD0;
     float3 normal : NORMAL;
     float3 worldPos : TEXCOORD1;
     
@@ -31,7 +31,7 @@ float4 calculateLighting(float3 lightDirection, float3 normal, float4 ldiffuse)
 float4 main(Input input) : SV_TARGET
 {
 	// Sample the texture. Calculate light intensity and colour, return light*texture for final pixel colour.
-    float4 textureColour = texture0.Sample(sampler0, input.texture);
+    float4 textureColour = texture0.Sample(sampler0, input.tex);
     float3 lightVector = normalize(position - input.worldPos);
     float4 lightColour = ambient + calculateLighting(lightVector, input.normal, diffuse);
 	
