@@ -7,12 +7,16 @@ namespace Nutty
 	{
 	public:
 		DefaultShader(ComPtr<ID3D11Device>& device, ComPtr<ID3D11DeviceContext>& context);
-		void Init(ComPtr<ID3D10Device>& device, std::wstring shaderPath) override;
+		void Init(std::wstring _vShader, std::wstring _pShader) override;
 		void SetShaderParams();
 		void render();
+
+
 
 	private:
 		ComPtr<ID3D11Device> device;
 		ComPtr<ID3D11DeviceContext> context;
+		ComPtr<ID3D11InputLayout> inputLayout;
+
 	};
 }

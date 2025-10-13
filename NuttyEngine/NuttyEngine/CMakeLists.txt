@@ -10,7 +10,7 @@ FetchContent_Declare(SDL3 GIT_REPOSITORY https://github.com/libsdl-org/SDL.git G
 FetchContent_MakeAvailable(SDL3)
 
 # Add source to this project's executable.
-add_executable (NuttyEngine "SourceFiles/NuttyEngine.cpp" "HeaderFiles/NuttyEngine.h" "HeaderFiles/Game.h" "HeaderFiles/Singleton.h" "SourceFiles/Singleton.cpp" "Graphics/D3D11Renderer.h" "Graphics/D3D11Renderer.cpp" "SourceFiles/main.cpp" "Graphics/ID3D11Renderer.h" "HeaderFiles/IGame.h" "BaseClasses/BaseShader.h" "Graphics/MatrixBuffer.h" "Graphics/ShaderClasses/DefaultShader.h" "Graphics/ShaderClasses/DefaultShader.cpp" "Graphics/ResourceFiles/vs.hlsl" "Graphics/ResourceFiles/ps.hlsl")
+add_executable (NuttyEngine "SourceFiles/NuttyEngine.cpp" "HeaderFiles/NuttyEngine.h" "HeaderFiles/Game.h" "HeaderFiles/Singleton.h" "SourceFiles/Singleton.cpp" "Graphics/D3D11Renderer.h" "Graphics/D3D11Renderer.cpp" "SourceFiles/main.cpp" "Graphics/ID3D11Renderer.h" "HeaderFiles/IGame.h" "BaseClasses/BaseShader.h" "BaseClasses/BaseShader.cpp" "Graphics/MatrixBuffer.h" "Graphics/ShaderClasses/DefaultShader.h" "Graphics/ShaderClasses/DefaultShader.cpp" "Graphics/ResourceFiles/Default_vs.hlsl" "Graphics/ResourceFiles/Default_ps.hlsl" "Graphics/Vertex.h")
 
 
 
@@ -23,11 +23,11 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Base
 #https://stackoverflow.com/questions/71299716/how-to-compile-hlsl-shaders-during-build-with-cmake
 
 
-set(HLSL_FILES "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/vs.hlsl" "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/ps.hlsl")
+set(HLSL_FILES "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_vs.hlsl" "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_ps.hlsl")
 
 
-set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/vs.hlsl" PROPERTIES ShaderType "vs")
-set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/ps.hlsl" PROPERTIES ShaderType "ps")
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_vs.hlsl" PROPERTIES ShaderType "vs")
+set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_ps.hlsl" PROPERTIES ShaderType "ps")
 set_source_files_properties(${HLSL_FILES} PROPERTIES ShaderModel "5_0")
 
 foreach(FILE ${HLSL_FILES})

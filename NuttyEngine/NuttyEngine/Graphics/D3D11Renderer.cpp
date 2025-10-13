@@ -42,7 +42,9 @@ namespace Nutty
 
 		orthoMatrix = DirectX::XMMatrixOrthographicLH((float)w, (float)h, nearPlane, farPlane);
 
-		InitShaders();
+		defaultShader = std::make_unique<DefaultShader>(device,context);
+
+		defaultShader->Init(L"Shaders/Default_vs.cso", L"Shaders/Default_ps.cso");
 
 
 	}
@@ -250,27 +252,6 @@ namespace Nutty
 
 		rasterDesc.FillMode = D3D11_FILL_WIREFRAME;
 		device->CreateRasterizerState(&rasterDesc, rasterStateWF.GetAddressOf());
-	}
-
-	void D3D11Renderer::InitShaders()
-	{
-		//create layout so the shader is aware of "what" we are passign in and in what order
-		https://learn.microsoft.com/en-us/windows/win32/api/dxgiformat/ne-dxgiformat-dxgi_format?devlangs=cpp&f1url=%3FappId%3DDev17IDEF1%26l%3DEN-US%26k%3Dk(DXGIFORMAT%2FDXGI_FORMAT)%3Bk(DXGI_FORMAT)%3Bk(DevLang-C%2B%2B)%3Bk(TargetOS-Windows)%26rd%3Dtrue
-		D3D11_INPUT_ELEMENT_DESC layout[] =
-		{
-			//RGBA used as "Position" is a float4
-			{"POSITION",0,DXGI_FORMAT::DXGI_FORMAT_R32G32B32A32_FLOAT,0,0,D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA,0}
-
-		};
-
-		HRESULT hr = device->CreateInputLayout(layout, ARRAYSIZE(layout), vertexShaderBuffer->GetBufferPointer(), vertexShaderBuffer->GetBufferSize(), inputLayout.GetAddressOf());
-		
-		if (FAILED(hr)) 
-		{
-			std::cout << "Failed to initialise vertex shader" << std::endl;
-		}
-
-
 	}
 
 

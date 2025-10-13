@@ -1,32 +1,33 @@
 #include "BaseShader.h"
-
+#include <iostream>
 namespace Nutty 
 {
-	
-	ID3D10Blob BaseShader::GetBuffer()
+	ID3D11VertexShader* BaseShader::GetVS()
 	{
-		return buffer.GetAddressOf();
+		return *vShader.GetAddressOf();
 	}
-
-	void BaseShader::LoadAndCompileShader(ComPtr<ID3D10Device>& device, std::wstring shaderPath)
+	ID3D11PixelShader* BaseShader::GetPS()
 	{
+		return *pShader.GetAddressOf();
+	}
+	ID3DBlob* BaseShader::LoadAndCompileShader(ComPtr<ID3D11Device>& device, std::wstring shaderName)
+	{	
 		//function to compile HLSL file
-		ComPtr<ID3DBlob> errorBlob = nullptr;
-		HRESULT hr = D3DCompileFromFile(shaderPath.c_str(), nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE, "main", "vs_5_0", D3DCOMPILE_DEBUG, 0, buffer.GetAddressOf(), errorBlob.GetAddressOf());
+		ID3DBlob* shaderBlob = nullptr;
+		ID3DBlob* errorBlob = nullptr;
+
+		HRESULT hr = D3DReadFileToBlob(shaderName.c_str(), &shaderBlob);
 
 		if (FAILED(hr))
 		{
 			std::cout << "Failed to Compile Shader" << std::endl << std::endl;
-			if (errorBlob)
-			{
-				std::string errorMessage = (char*)errorBlob->GetBufferPointer();
-				OutputDebugString(errorMessage.c_str());
-
-			}
+		
 		}
 
-
+		return shaderBlob;
 	}
+
+
 
 
 }

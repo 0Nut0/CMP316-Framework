@@ -1,11 +1,9 @@
 
-#include "d3d11.h"
-#include "dxgi.h"
 #include "DirectXMath.h"
 #include "SDL3/SDL.h"
-#include "dxgi1_2.h"
 #include "ID3D11Renderer.h"
-#include "wrl.h"
+#include "ShaderClasses/DefaultShader.h"
+#include <memory>
 using namespace Microsoft::WRL;
 namespace Nutty
 {
@@ -34,7 +32,7 @@ namespace Nutty
 		void createDepthStencil();
 		void createDepthStencilView();
 		void createRasterStates();
-		void InitShaders();
+
 
 	private:
 		//using Microsoft::wrl::ComPtr as D3d objects are all interfaces and they auto release when out of scope
@@ -51,8 +49,10 @@ namespace Nutty
 		ComPtr<ID3D11RasterizerState> rasterState;
 		ComPtr<ID3D11RasterizerState> rasterStateWF;
 
-		ComPtr<ID3D11InputLayout> inputLayout;
-		ComPtr<ID3D10Blob> vertexShaderBuffer;
+
+		std::unique_ptr<DefaultShader> defaultShader;
+
+
 
 
 		D3D11_VIEWPORT viewport;
