@@ -1,5 +1,6 @@
 #include "Game.h"
 #include "ID3D11Renderer.h"
+
 Nutty::Game::Game(ID3D11Renderer* _rInterface)
 {
 	rInterface = _rInterface;

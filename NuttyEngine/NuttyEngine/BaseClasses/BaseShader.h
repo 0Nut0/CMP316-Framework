@@ -13,10 +13,12 @@ namespace Nutty
 	public:
 		virtual void Init(ComPtr<ID3D10Device>& device, std::wstring shaderPath) = 0;
 		ID3D10Blob* GetBuffer();
+		void LoadAndCompileShader(ComPtr<ID3D10Device>& device, std::wstring shaderPath);
+
 
 		virtual ~BaseShader() = default;
 
-	private:
+	protected:
 	
 		ComPtr<ID3D10Blob> buffer;
 
