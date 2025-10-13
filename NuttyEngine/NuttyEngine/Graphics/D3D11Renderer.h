@@ -34,7 +34,7 @@ namespace Nutty
 		void createDepthStencil();
 		void createDepthStencilView();
 		void createRasterStates();
-		
+		void InitShaders();
 
 	private:
 		//using Microsoft::wrl::ComPtr as D3d objects are all interfaces and they auto release when out of scope
@@ -43,12 +43,21 @@ namespace Nutty
 		ComPtr<ID3D11DeviceContext> context;
 		ComPtr<IDXGIFactory2> factory;
 		ComPtr<ID3D11RenderTargetView> target;
+
+
 		ComPtr<ID3D11Texture2D> depthStencilBuffer;
 		ComPtr<ID3D11DepthStencilState> depthStencilState;
 		ComPtr<ID3D11DepthStencilView> depthStencilView;
 		ComPtr<ID3D11RasterizerState> rasterState;
 		ComPtr<ID3D11RasterizerState> rasterStateWF;
+
+		ComPtr<ID3D11InputLayout> inputLayout;
+		ComPtr<ID3D10Blob> vertexShaderBuffer;
+
+
 		D3D11_VIEWPORT viewport;
+
+
 
 
 		SDL_Window* windowHandle;
@@ -63,6 +72,8 @@ namespace Nutty
 
 		//win32 api window handle
 		HWND hwnd;
+
+
 
 
 	};

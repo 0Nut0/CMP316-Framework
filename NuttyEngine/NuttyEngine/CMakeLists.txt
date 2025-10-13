@@ -10,11 +10,38 @@ FetchContent_Declare(SDL3 GIT_REPOSITORY https://github.com/libsdl-org/SDL.git G
 FetchContent_MakeAvailable(SDL3)
 
 # Add source to this project's executable.
-add_executable (NuttyEngine "SourceFiles/NuttyEngine.cpp" "HeaderFiles/NuttyEngine.h" "HeaderFiles/Game.h" "HeaderFiles/Singleton.h" "SourceFiles/Singleton.cpp" "HeaderFiles/D3D11Renderer.h" "SourceFiles/D3D11Renderer.cpp" "SourceFiles/main.cpp" "HeaderFiles/ID3D11Renderer.h" "HeaderFiles/IGame.h")
+add_executable (NuttyEngine "SourceFiles/NuttyEngine.cpp" "HeaderFiles/NuttyEngine.h" "HeaderFiles/Game.h" "HeaderFiles/Singleton.h" "SourceFiles/Singleton.cpp" "Graphics/D3D11Renderer.h" "Graphics/D3D11Renderer.cpp" "SourceFiles/main.cpp" "Graphics/ID3D11Renderer.h" "HeaderFiles/IGame.h" "BaseClasses/BaseShader.h" "Graphics/MatrixBuffer.h" "Graphics/ShaderClasses/DefaultShader.h" "Graphics/ShaderClasses/DefaultShader.cpp")
+
 
 
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/HeaderFiles")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/SourceFiles")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Graphics")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/BaseClasses")
+
+
+#https://stackoverflow.com/questions/71299716/how-to-compile-hlsl-shaders-during-build-with-cmake
+set(SHADERS vs.hlsl ps.hlsl)
+set_source_files_properties(vs PROPERTIES ShaderType "vs")
+set_source_files_properties(ps PROPERTIES ShaderType "ps")
+set_source_files_properties(${SHADERS} PROPERTIES ShaderModel "4_0")
+
+foreach(FILE ${SHADERS})
+  get_filename_component(FILE_WE ${FILE} NAME_WE)
+  list(APPEND CSO_SHADER_FILES ${CMAKE_BINARY_DIR}/${FILE_WE}.cso)
+  get_source_file_property(shadertype ${FILE} ShaderType)
+  get_source_file_property(shadermodel ${FILE} ShaderModel)
+  add_custom_command(TARGET ${PROJECT_NAME} PRE_LINK
+                     COMMAND fxc.exe /nologo /Emain /T${shadertype}_${shadermodel} $<IF:$<CONFIG:DEBUG>,/Od,/O1> /Zi /Fo ${CMAKE_BINARY_DIR}/${FILE_WE}.cso /Fd ${CMAKE_BINARY_DIR}/${FILE_WE}.pdb ${FILE}
+                     COMMENT "HLSL ${FILE}"
+                     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+                     VERBATIM)
+endforeach(FILE)
+
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+                  COMMAND ${CMAKE_COMMAND} -E copy ${CSO_SHADER_FILES} $<TARGET_FILE_DIR:${PROJECT_NAME}>
+                  COMMAND_EXPAND_LISTS)
+
 
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
 target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler)
