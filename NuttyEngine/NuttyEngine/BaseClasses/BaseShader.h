@@ -7,10 +7,18 @@
 #include "dxgi1_2.h"
 #include "d3dcompiler.h"
 #include <string>
-
+#include "DirectXMath.h"
 using namespace Microsoft::WRL;
 namespace Nutty 
 {
+	struct MatrixBuffer 
+	{
+		DirectX::XMMATRIX world;
+		DirectX::XMMATRIX view;
+		DirectX::XMMATRIX projection;
+	};
+
+
 	class BaseShader 
 	{
 	public:

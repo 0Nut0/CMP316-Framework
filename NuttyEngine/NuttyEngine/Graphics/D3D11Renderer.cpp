@@ -100,6 +100,20 @@ namespace Nutty
 
 	}
 
+	void D3D11Renderer::render()
+	{
+		//sends data to the current shader
+		//sets the shader params
+		//calls to render on the current shader
+
+		defaultShader->SetShaderParams();
+
+
+		
+
+
+	}
+
 	void D3D11Renderer::createDevice()
 	{
 		//prefferef feature level

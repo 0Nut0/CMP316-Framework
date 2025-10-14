@@ -18,5 +18,9 @@ namespace Nutty
 		ComPtr<ID3D11DeviceContext> context;
 		ComPtr<ID3D11InputLayout> inputLayout;
 
+		ComPtr<ID3D11Buffer> matrixBuffer;
+		ComPtr<ID3D11Buffer> lightBuffer;
+		ComPtr<ID3D11SamplerState> samplerState;
+
 	};
 }

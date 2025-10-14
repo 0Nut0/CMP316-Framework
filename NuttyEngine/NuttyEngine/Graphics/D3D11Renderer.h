@@ -21,7 +21,7 @@ namespace Nutty
 		
 		void SetWindowDimensions(float x , float y) override;
 
-
+		void render() override;
 
 		//set up functions
 		void createFactory();
