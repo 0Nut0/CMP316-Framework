@@ -42,9 +42,9 @@ namespace Nutty
 
 		orthoMatrix = DirectX::XMMatrixOrthographicLH((float)w, (float)h, nearPlane, farPlane);
 
-		defaultShader = std::make_unique<DefaultShader>(device,context);
+		defaultShader = std::make_unique<DefaultShader>(device,context, L"Shaders/Default_vs.cso", L"Shaders/Default_ps.cso");
 
-		defaultShader->Init(L"Shaders/Default_vs.cso", L"Shaders/Default_ps.cso");
+		defaultShader->Init();
 
 
 	}
@@ -100,14 +100,19 @@ namespace Nutty
 
 	}
 
-	void D3D11Renderer::render()
+	D3D11_VIEWPORT D3D11Renderer::GetViewport()
+	{
+		return viewport;
+	}
+
+	void D3D11Renderer::render(InstanceData* _data)
 	{
 		//sends data to the current shader
 		//sets the shader params
 		//calls to render on the current shader
-
+		defaultShader->sendMeshData(_data);
 		defaultShader->SetShaderParams();
-
+		defaultShader->render();
 
 		
 

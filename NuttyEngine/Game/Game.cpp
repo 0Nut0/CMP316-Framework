@@ -11,21 +11,31 @@ Nutty::Game::~Game()
 {
 	
 }
+void Nutty::Game::init() 
+{
+	cam = std::make_unique<Camera>();
+	D3D11_VIEWPORT vp = rInterface->GetViewport();
+
+
+	cam->Init(0, 100, 120, (vp.Width / vp.Height));
+}
+
+
 
 void Nutty::Game::update(float dt) 
 {
 	//calls the run function for the current scene of the game	
-	rInterface->beginScene();
+	
+	cam->Update(dt);
 
+
+	rInterface->beginScene();
+	rInterface->render();
 	rInterface->endScene();
 
 
 }
 
-void Nutty::Game::init() 
-{
-
-}
 
 
 

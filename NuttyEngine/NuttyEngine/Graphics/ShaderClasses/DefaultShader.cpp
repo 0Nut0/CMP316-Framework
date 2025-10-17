@@ -2,14 +2,11 @@
 #include <iostream>
 namespace Nutty 
 {
-	DefaultShader::DefaultShader(ComPtr<ID3D11Device>& _device, ComPtr<ID3D11DeviceContext>& _context)
+	DefaultShader::DefaultShader(ComPtr<ID3D11Device>& _device, ComPtr<ID3D11DeviceContext>& _context, std::wstring _vShader, std::wstring _pShader)
 	{
 		device = _device;
 		context = _context;
-	}
 
-	void DefaultShader::Init(std::wstring _vShader, std::wstring _pShader)
-	{
 		//out\build\x64-debug\NuttyEngine\Shaders
 		ComPtr<ID3DBlob> vsShaderBuffer = LoadAndCompileShader(device, _vShader);
 		ComPtr<ID3DBlob> psShaderBuffer = LoadAndCompileShader(device, _pShader);
@@ -35,10 +32,14 @@ namespace Nutty
 			std::cout << "Failed to create input layout" << std::endl;
 		}
 
+
+	}
+	
+	void DefaultShader::Init()
+	{
+
 		//initialise buffers that will be used and create a sampler state for the texture sampler
-		https://learn.microsoft.com/en-us/windows/win32/api/d3d11/ns-d3d11-d3d11_buffer_desc?devlangs=cpp&f1url=%3FappId%3DDev17IDEF1%26l%3DEN-US%26k%3Dk(D3D11%2FD3D11_BUFFER_DESC)%3Bk(D3D11_BUFFER_DESC)%3Bk(DevLang-C%2B%2B)%3Bk(TargetOS-Windows)%26rd%3Dtrue
-		https://learn.microsoft.com/en-us/windows/win32/api/d3d11/ns-d3d11-d3d11_sampler_desc?devlangs=cpp&f1url=%3FappId%3DDev17IDEF1%26l%3DEN-US%26k%3Dk(D3D11%2FD3D11_SAMPLER_DESC)%3Bk(D3D11_SAMPLER_DESC)%3Bk(DevLang-C%2B%2B)%3Bk(TargetOS-Windows)%26rd%3Dtrue
-		D3D11_SAMPLER_DESC samplerDesc;
+		//https://learn.microsoft.com/en-us/windows/win32/api/d3d11/ns-d3d11-d3d11_sampler_desc?devlangs=cpp&f1url=%3FappId%3DDev17IDEF1%26l%3DEN-US%26k%3Dk(D3D11%2FD3D11_SAMPLER_DESC)%3Bk(D3D11_SAMPLER_DESC)%3Bk(DevLang-C%2B%2B)%3Bk(TargetOS-Windows)%26rd%3Dtrue
 
 		
 
@@ -53,6 +54,18 @@ namespace Nutty
 		matBufferDesc.StructureByteStride = 0;
 
 		device->CreateBuffer(&matBufferDesc, NULL, matrixBuffer.GetAddressOf());
+		D3D11_SAMPLER_DESC samplerDesc;
+		samplerDesc.Filter = D3D11_FILTER_ANISOTROPIC;
+		samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
+		samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
+		samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+		samplerDesc.MipLODBias = 0.0f;
+		samplerDesc.MaxAnisotropy = 1;
+		samplerDesc.ComparisonFunc = D3D11_COMPARISON_ALWAYS;
+		samplerDesc.MinLOD = 0;
+		samplerDesc.MaxLOD = D3D11_FLOAT32_MAX;
+		device->CreateSamplerState(&samplerDesc, samplerState.GetAddressOf());
+
 
 		//light buffer
 		D3D11_BUFFER_DESC lightBufferDesc;
@@ -69,7 +82,27 @@ namespace Nutty
 
 	void DefaultShader::SetShaderParams()
 	{
-		//set params to pass to the shaders 
+		D3D11_MAPPED_SUBRESOURCE mappedResource;
+		MatrixBuffer* matPtr;
+
+		context->Map(*matrixBuffer.GetAddressOf(), 0, D3D11_MAP_WRITE_DISCARD, 9, &mappedResource);
+		matPtr = (MatrixBuffer*)mappedResource.pData;
+
+		//matPtr->projection;
+		//set params to pass to the shaders
+		// 
+
+
+	}
+
+	void DefaultShader::sendMeshData(InstanceData* _data)
+	{
+		unsigned int stride = sizeof(Vertex);
+		unsigned int offset = 0;
+
+		context->IASetVertexBuffers(0, 1, _data->vertexBuffer.GetAddressOf(), &stride, &offset);
+		context->IASetIndexBuffer(*_data->indexBuffer.GetAddressOf(), DXGI_FORMAT_R32_UINT, 0);
+		context->IASetPrimitiveTopology(_data->top);
 
 	}
 

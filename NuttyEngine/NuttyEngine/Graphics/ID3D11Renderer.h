@@ -1,13 +1,17 @@
 
 
 //interface class to be used by dll file
+#pragma once
+#include "d3d11.h"
+#include "InstanceData.h"
 class ID3D11Renderer 
 {
 public:
 	virtual void beginScene() = 0;
 	virtual void endScene() = 0;
 	virtual void SetWindowDimensions(float x, float y) = 0;
-	virtual void render() = 0;
+	virtual D3D11_VIEWPORT GetViewport() = 0;
+	virtual void render(InstanceData* _data) = 0;
 	virtual ~ID3D11Renderer() = default;
 
 

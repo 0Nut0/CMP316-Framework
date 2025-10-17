@@ -1,5 +1,7 @@
 #include "vector"
 #include "IGame.h"
+#include "DefaultCam.h"
+#include <memory>
 
 class ID3D11Renderer;
 namespace Nutty
@@ -27,5 +29,6 @@ namespace Nutty
 	private:
 		//make container of scene objects and it can be indexed by the current scene
 		ID3D11Renderer* rInterface;
+		std::unique_ptr<Camera> cam;
 	};
 };

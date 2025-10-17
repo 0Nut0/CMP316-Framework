@@ -4,9 +4,10 @@
 
 struct Vertex
 {
-	Vertex(float x, float y, float z) : position(x, y, z) 
-	{};
 
 	DirectX::XMFLOAT3 position;
+	DirectX::XMFLOAT3 normal;
+	DirectX::XMFLOAT2 texCoord;
 
 };
+

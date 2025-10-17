@@ -3,10 +3,12 @@
 #include "SDL3/SDL.h"
 #include "ID3D11Renderer.h"
 #include "ShaderClasses/DefaultShader.h"
+#include "DefaultCam.h"
 #include <memory>
 using namespace Microsoft::WRL;
 namespace Nutty
 {
+	
 	//class for 3D Renderer using DirectX11
 	class D3D11Renderer : public ID3D11Renderer
 	{
@@ -21,7 +23,9 @@ namespace Nutty
 		
 		void SetWindowDimensions(float x , float y) override;
 
-		void render() override;
+		D3D11_VIEWPORT GetViewport() override;
+
+		void render(InstanceData* _data) override;
 
 		//set up functions
 		void createFactory();
@@ -59,7 +63,7 @@ namespace Nutty
 
 
 
-
+		
 		SDL_Window* windowHandle;
 		float fieldOfView = 90.f;
 		float screenAspect;

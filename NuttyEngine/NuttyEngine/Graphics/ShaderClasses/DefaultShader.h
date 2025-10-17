@@ -1,16 +1,16 @@
 #include "BaseShader.h"
-
+#include "InstanceData.h"
 
 namespace Nutty 
 {
 	class DefaultShader : public BaseShader
 	{
 	public:
-		DefaultShader(ComPtr<ID3D11Device>& device, ComPtr<ID3D11DeviceContext>& context);
-		void Init(std::wstring _vShader, std::wstring _pShader) override;
+		DefaultShader(ComPtr<ID3D11Device>& device, ComPtr<ID3D11DeviceContext>& context, std::wstring _vShader, std::wstring _pShader);
+		void Init() override;
 		void SetShaderParams();
+		void sendMeshData(InstanceData* _data);
 		void render();
-
 
 
 	private:

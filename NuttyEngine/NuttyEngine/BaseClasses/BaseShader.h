@@ -15,14 +15,23 @@ namespace Nutty
 	{
 		DirectX::XMMATRIX world;
 		DirectX::XMMATRIX view;
-		DirectX::XMMATRIX projection;
+		DirectX::XMMATRIX projection; 
 	};
 
+	struct Light 
+	{
+	
+	};
+	
+	struct LightBuffer 
+	{
+		
+	};
 
 	class BaseShader 
 	{
 	public:
-		virtual void Init(std::wstring _vShader, std::wstring _pShader) = 0;
+		virtual void Init() = 0;
 		ID3D11VertexShader* GetVS();
 		ID3D11PixelShader* GetPS();
 		ID3DBlob* LoadAndCompileShader(ComPtr<ID3D11Device>& device, std::wstring shaderName);
@@ -34,6 +43,9 @@ namespace Nutty
 		
 		ComPtr<ID3D11VertexShader> vShader;
 		ComPtr<ID3D11PixelShader> pShader;
+
+		ComPtr<ID3D10Buffer> matrixBuffer;
+
 
 
 	};
