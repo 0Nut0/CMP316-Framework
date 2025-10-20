@@ -8,16 +8,6 @@ namespace Nutty
 	D3D11Renderer::D3D11Renderer(SDL_Window* wHnd)
 	{
 		windowHandle = wHnd;
-		
-		createFactory();
-		createDevice();
-		createSwapChain();
-		createRenderTargetView();
-		createDepthBuffer();
-		createDepthStencil();
-		createDepthStencilView();
-		createRasterStates();
-
 		int w;
 		int h;
 
@@ -31,6 +21,18 @@ namespace Nutty
 		viewport.TopLeftX = 0.0f;
 		viewport.TopLeftY = 0.0f;
 
+		createFactory();
+		createDevice();
+		createSwapChain();
+		createRenderTargetView();
+		createDepthBuffer();
+		createDepthStencil();
+		createDepthStencilView();
+		createRasterStates();
+
+		gContext.deviceContext = *context.GetAddressOf();
+		gContext.device = *device.GetAddressOf();
+
 		context->RSSetViewports(1, &viewport);
 
 		float fieldOfView = (float)DirectX::XM_PI / 4.0f;
@@ -42,7 +44,10 @@ namespace Nutty
 
 		orthoMatrix = DirectX::XMMatrixOrthographicLH((float)w, (float)h, nearPlane, farPlane);
 
-		defaultShader = std::make_unique<DefaultShader>(device,context, L"Shaders/Default_vs.cso", L"Shaders/Default_ps.cso");
+		std::wstring vsPath = L"Default_vs.cso";
+		std::wstring psPath = L"Default_ps.cso";
+
+		defaultShader = std::make_unique<DefaultShader>(*device.GetAddressOf(), *context.GetAddressOf(), vsPath, psPath);
 
 		defaultShader->Init();
 
@@ -105,14 +110,19 @@ namespace Nutty
 		return viewport;
 	}
 
+	GraphicsContext* D3D11Renderer::GetGraphicsContext()
+	{
+		return &gContext;
+	}
+
 	void D3D11Renderer::render(InstanceData* _data)
 	{
 		//sends data to the current shader
 		//sets the shader params
 		//calls to render on the current shader
 		defaultShader->sendMeshData(_data);
-		defaultShader->SetShaderParams();
-		defaultShader->render();
+		defaultShader->SetShaderParams(_data);
+		defaultShader->render(_data->indexCount);
 
 		
 
@@ -153,8 +163,8 @@ namespace Nutty
 		DXGI_SWAP_CHAIN_DESC desc;
 		ZeroMemory(&desc, sizeof(desc));
 		desc.BufferCount = 1;
-		desc.BufferDesc.Width = 640;
-		desc.BufferDesc.Height = 480;
+		desc.BufferDesc.Width = viewport.Width;
+		desc.BufferDesc.Height = viewport.Height;
 		desc.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 		desc.BufferDesc.RefreshRate.Numerator = 60;
 		desc.BufferDesc.RefreshRate.Denominator = 1;
@@ -186,7 +196,7 @@ namespace Nutty
 	void D3D11Renderer::createRenderTargetView()
 	{
 		ID3D11Texture2D* backBuffer;
-		swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (LPVOID*)&backBuffer);
+		HRESULT hr = swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (LPVOID*)&backBuffer);
 		device->CreateRenderTargetView(backBuffer, NULL, target.GetAddressOf());
 		backBuffer->Release();
 
@@ -197,8 +207,8 @@ namespace Nutty
 	{
 		D3D11_TEXTURE2D_DESC depthDesc;
 		ZeroMemory(&depthDesc, sizeof(depthDesc));
-		depthDesc.Width = 1920.f;
-		depthDesc.Height = 1080.f;
+		depthDesc.Width = viewport.Width;
+		depthDesc.Height = viewport.Height;
 		depthDesc.MipLevels = 1;
 		depthDesc.ArraySize = 1;
 		depthDesc.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;

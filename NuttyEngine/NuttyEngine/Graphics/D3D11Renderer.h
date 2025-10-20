@@ -24,6 +24,7 @@ namespace Nutty
 		void SetWindowDimensions(float x , float y) override;
 
 		D3D11_VIEWPORT GetViewport() override;
+		GraphicsContext* GetGraphicsContext() override;
 
 		void render(InstanceData* _data) override;
 
@@ -39,6 +40,9 @@ namespace Nutty
 
 
 	private:
+
+		GraphicsContext gContext;
+
 		//using Microsoft::wrl::ComPtr as D3d objects are all interfaces and they auto release when out of scope
 		ComPtr<IDXGISwapChain> swapChain;
 		ComPtr<ID3D11Device> device;

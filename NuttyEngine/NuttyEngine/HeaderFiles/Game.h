@@ -2,7 +2,7 @@
 #include "IGame.h"
 #include "DefaultCam.h"
 #include <memory>
-
+#include "Cube.h"
 class ID3D11Renderer;
 namespace Nutty
 {
@@ -14,7 +14,7 @@ namespace Nutty
 	{
 	public:
 		
-		Game(ID3D11Renderer* rInterface);
+		Game(ID3D11Renderer* _rInterface,ICamera* _iCam, ICube* cube);
 		~Game();
 
 
@@ -29,6 +29,7 @@ namespace Nutty
 	private:
 		//make container of scene objects and it can be indexed by the current scene
 		ID3D11Renderer* rInterface;
-		std::unique_ptr<Camera> cam;
+		ICamera* cam;
+		ICube* cube;
 	};
 };

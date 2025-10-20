@@ -16,12 +16,13 @@ namespace Nutty
 		ID3DBlob* shaderBlob = nullptr;
 		ID3DBlob* errorBlob = nullptr;
 
-		HRESULT hr = D3DReadFileToBlob(shaderName.c_str(), &shaderBlob);
+		LPCWSTR shader = shaderName.c_str();
+		HRESULT hr = D3DReadFileToBlob(shader, &shaderBlob);
 
 		if (FAILED(hr))
 		{
 			std::cout << "Failed to Compile Shader" << std::endl << std::endl;
-		
+			
 		}
 
 		return shaderBlob;

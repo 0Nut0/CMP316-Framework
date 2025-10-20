@@ -18,7 +18,7 @@ namespace Nutty
 		float height = 2 * farPlane * tanf(fov / 2);
 		float width = height * aspect;
 
-		orthoMat = DirectX::XMMatrixOrthographicLH(width, height, nearPlane, farPlane);
+		orthoMat = DirectX::XMMatrixPerspectiveLH(width, height, nearPlane, farPlane);
 
 
 	
@@ -48,6 +48,7 @@ namespace Nutty
 		up = DirectX::XMVector3TransformCoord(up, rotationMat);
 
 		lookAt = DirectX::XMVectorAdd(positionVector ,lookAt);
+		
 
 		viewMat = DirectX::XMMatrixLookAtLH(positionVector, lookAt, up );
 

@@ -2,18 +2,32 @@
 #include <iostream>
 namespace Nutty 
 {
-	DefaultShader::DefaultShader(ComPtr<ID3D11Device>& _device, ComPtr<ID3D11DeviceContext>& _context, std::wstring _vShader, std::wstring _pShader)
+	DefaultShader::DefaultShader(ID3D11Device* _device, ID3D11DeviceContext* _context, std::wstring _vShader, std::wstring _pShader)
 	{
 		device = _device;
 		context = _context;
 
 		//out\build\x64-debug\NuttyEngine\Shaders
-		ComPtr<ID3DBlob> vsShaderBuffer = LoadAndCompileShader(device, _vShader);
-		ComPtr<ID3DBlob> psShaderBuffer = LoadAndCompileShader(device, _pShader);
+		ID3DBlob* vsShaderBuffer = LoadAndCompileShader(device, _vShader);
+		ID3DBlob* psShaderBuffer = LoadAndCompileShader(device, _pShader);
 
 
-		device->CreateVertexShader(vsShaderBuffer.GetAddressOf(), vsShaderBuffer->GetBufferSize(), NULL, vShader.GetAddressOf());
-		device->CreatePixelShader(psShaderBuffer.GetAddressOf(), vsShaderBuffer->GetBufferSize(), NULL, pShader.GetAddressOf());
+		HRESULT compile = device->CreateVertexShader(vsShaderBuffer->GetBufferPointer(), vsShaderBuffer->GetBufferSize(), NULL, vShader.GetAddressOf());
+		
+		if (FAILED(compile)) 
+		{
+			std::cout << "Failed to compile Vertex Shader" << std::endl;
+			
+		}
+		
+		compile = device->CreatePixelShader(psShaderBuffer->GetBufferPointer(), psShaderBuffer->GetBufferSize(), NULL, pShader.GetAddressOf());
+		if (FAILED(compile))
+		{
+			std::cout << "Failed to compile Pixel Shader" << std::endl;
+
+		}
+
+
 		//create layout so the shader is aware of "what" we are passign in and in what order
 		https://learn.microsoft.com/en-us/windows/win32/api/dxgiformat/ne-dxgiformat-dxgi_format?devlangs=cpp&f1url=%3FappId%3DDev17IDEF1%26l%3DEN-US%26k%3Dk(DXGIFORMAT%2FDXGI_FORMAT)%3Bk(DXGI_FORMAT)%3Bk(DevLang-C%2B%2B)%3Bk(TargetOS-Windows)%26rd%3Dtrue
 		D3D11_INPUT_ELEMENT_DESC layout[] =
@@ -49,11 +63,14 @@ namespace Nutty
 		matBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
 		matBufferDesc.ByteWidth = sizeof(MatrixBuffer);
 		matBufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		matBufferDesc.CPUAccessFlags = 0;
+		matBufferDesc.CPUAccessFlags = D3D10_CPU_ACCESS_WRITE;
 		matBufferDesc.MiscFlags = 0;
 		matBufferDesc.StructureByteStride = 0;
 
-		device->CreateBuffer(&matBufferDesc, NULL, matrixBuffer.GetAddressOf());
+		HRESULT hr = device->CreateBuffer(&matBufferDesc, NULL, matrixBuffer.GetAddressOf());
+
+		std::cout << hr;
+
 		D3D11_SAMPLER_DESC samplerDesc;
 		samplerDesc.Filter = D3D11_FILTER_ANISOTROPIC;
 		samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
@@ -67,10 +84,7 @@ namespace Nutty
 		device->CreateSamplerState(&samplerDesc, samplerState.GetAddressOf());
 
 
-		//light buffer
-		D3D11_BUFFER_DESC lightBufferDesc;
-
-
+	
 
 
 
@@ -80,24 +94,42 @@ namespace Nutty
 
 	}
 
-	void DefaultShader::SetShaderParams()
+	void DefaultShader::SetShaderParams(InstanceData* _data)
 	{
 		D3D11_MAPPED_SUBRESOURCE mappedResource;
 		MatrixBuffer* matPtr;
 
-		context->Map(*matrixBuffer.GetAddressOf(), 0, D3D11_MAP_WRITE_DISCARD, 9, &mappedResource);
-		matPtr = (MatrixBuffer*)mappedResource.pData;
+		if (!context) 
+		{
+			std::cout << "context does not exist" << std::endl;
+		}
 
-		//matPtr->projection;
+
+		HRESULT hr = context->Map(*matrixBuffer.GetAddressOf(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
+
+		if (FAILED(hr)) 
+		{
+			std::cout << "failed to map constant buffer" << hr << std::endl;
+		}
+
+		matPtr = (MatrixBuffer*)mappedResource.pData;
+		matPtr->world = _data->WorldMatrix;
+		matPtr->view = _data->viewMatrix;
+		matPtr->projection = _data->OrthoMatrix;
+
+		matPtr->view *= DirectX::XMMatrixTranslationFromVector({ 0.f,0.f,-200.f });
+		context->VSSetConstantBuffers(0, 1, matrixBuffer.GetAddressOf());
+		context->Unmap(*matrixBuffer.GetAddressOf(), 0);
+
 		//set params to pass to the shaders
-		// 
+		
 
 
 	}
 
 	void DefaultShader::sendMeshData(InstanceData* _data)
 	{
-		unsigned int stride = sizeof(Vertex);
+		unsigned int stride = sizeof(Vertex) ;
 		unsigned int offset = 0;
 
 		context->IASetVertexBuffers(0, 1, _data->vertexBuffer.GetAddressOf(), &stride, &offset);
@@ -106,9 +138,15 @@ namespace Nutty
 
 	}
 
-	void DefaultShader::render()
+	void DefaultShader::render(int _indexCount)
 	{
-		//produces the final fram before present is called
+		//sets Pipeline states for the current render pass before present is called
+		context->IASetInputLayout(*inputLayout.GetAddressOf());
+
+		context->VSSetShader(*vShader.GetAddressOf(), NULL, 0);
+		context->PSSetShader(*pShader.GetAddressOf(), NULL, 0);
+
+		context->DrawIndexed(_indexCount, 0, 0);
 	}
 
 

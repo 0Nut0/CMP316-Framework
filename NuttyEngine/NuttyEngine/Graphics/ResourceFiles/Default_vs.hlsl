@@ -35,7 +35,7 @@ Output main(Input input)
     output.position = mul(output.position, projectionMat);
     
     output.tex = input.tex;
-    output.normal = normalize(mul(input.normal, (float3x3) worldMat));
+    output.normal = normalize(mul(input.normal.xyz, (float3x3) worldMat));
     
     output.worldPos = mul(input.position, worldMat).xyz;
     

@@ -20,7 +20,7 @@ namespace Nutty
 
 	struct Light 
 	{
-	
+		
 	};
 	
 	struct LightBuffer 
