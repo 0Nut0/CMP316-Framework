@@ -113,11 +113,14 @@ namespace Nutty
 		}
 
 		matPtr = (MatrixBuffer*)mappedResource.pData;
-		matPtr->world = _data->WorldMatrix;
-		matPtr->view = _data->viewMatrix;
-		matPtr->projection = _data->OrthoMatrix;
+		
 
-		matPtr->view *= DirectX::XMMatrixTranslationFromVector({ 0.f,0.f,-200.f });
+
+
+		matPtr->world =DirectX::XMMatrixTranspose( _data->WorldMatrix);
+		matPtr->view = DirectX::XMMatrixTranspose(_data->viewMatrix);
+		matPtr->projection = DirectX::XMMatrixTranspose(_data->OrthoMatrix);
+
 		context->VSSetConstantBuffers(0, 1, matrixBuffer.GetAddressOf());
 		context->Unmap(*matrixBuffer.GetAddressOf(), 0);
 

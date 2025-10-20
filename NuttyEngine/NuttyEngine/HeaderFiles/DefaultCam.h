@@ -14,7 +14,7 @@ namespace Nutty
 		Camera(ID3D11Device* _device, ID3D11DeviceContext* _context);
 		~Camera();
 
-		void Init(float nearPlane, float farPlane, float fov, float aspect) override;
+		void Init(float nearPlane, float farPlane, float fov, float aspect,float width,float height) override;
 
 		void HandleInput() override;
 		void Update(float dt) override;		

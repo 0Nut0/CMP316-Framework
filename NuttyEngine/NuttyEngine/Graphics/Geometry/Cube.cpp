@@ -8,9 +8,9 @@ namespace Nutty
 		//generate vertices uvs and normals for a cube and populate to instance data
 		std::vector<Vertex> vertexBuffer
 		{
-			Vertex({1.f,0.f,0.f,0.f},{1.f,0.f},{0.f,0.f,0.f}),
-			Vertex({0.f,1.f,0.f,0.f},{0.f,1.f},{0.f,0.f,0.f}),
-			Vertex({0.f,0.f,0.f,0.f},{0.f,0.f},{0.f,0.f,0.f}),
+			Vertex({0.f,0.f,0.5f,1.f},{0.f,0.f},{0.f,0.f,0.f}),
+			Vertex({1.f,0.f,0.5f,1.f},{1.f,0.f},{0.f,0.f,0.f}),
+			Vertex({0.f,1.f,0.5f,1.f},{0.f,1.f},{0.f,0.f,0.f}),
 
 		};
 

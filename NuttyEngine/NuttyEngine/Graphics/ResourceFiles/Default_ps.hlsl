@@ -30,10 +30,7 @@ float4 calculateLighting(float3 lightDirection, float3 normal, float4 ldiffuse)
 
 float4 main(Input input) : SV_TARGET
 {
+    return float4(1, 0, 1, 1);   
 	// Sample the texture. Calculate light intensity and colour, return light*texture for final pixel colour.
-    float4 textureColour = texture0.Sample(sampler0, input.tex);
-    float3 lightVector = normalize(position - input.worldPos);
-    float4 lightColour = ambient + calculateLighting(lightVector, input.normal, diffuse);
-	
-    return lightColour * textureColour;
+ 
 }

@@ -21,8 +21,8 @@ void Nutty::Game::init()
 	D3D11_VIEWPORT vp = rInterface->GetViewport();
 
 
-	cam->Init(1, 100, 120, (vp.Width / vp.Height));
-	cam->SetPosition({ 0.f,0.f,-100.f });
+	cam->Init(0.1f, 1000.f, 120, (vp.Width / vp.Height),vp.Width,vp.Height);
+	cam->SetPosition({ 0.f,0.f,-50.f });
 	cam->SetRotation({0.f,0.f,0.f});
 }
 
@@ -38,14 +38,13 @@ void Nutty::Game::update(float dt)
 	cam->Update(dt);
 
 	InstanceData* dat = cube->GetInstanceData();
-	dat->position = { 0.f,0.f,100.f };
+	dat->position = { 0.f,0.f,0.f };
 	DirectX::XMMATRIX world,view,projection,scale;
 	
 	view = cam->GetViewMat();
 	projection = cam->GetOrthoMat();
 	world = DirectX::XMMatrixIdentity();
-	scale = DirectX::XMMatrixScaling(0.1, 0.1, 0.1);
-	world *=  DirectX::XMMatrixTranslation(dat->position.x, dat->position.y, dat->position.z) * scale;
+	world *=  DirectX::XMMatrixTranslation(dat->position.x, dat->position.y, dat->position.z);
 
 	dat->OrthoMatrix = projection;
 	dat->WorldMatrix = world;

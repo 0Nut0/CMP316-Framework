@@ -12,13 +12,14 @@ namespace Nutty
 	
 	
 	}
-	void Camera::Init(float nearPlane,float farPlane,float fov,float aspect) 
+	void Camera::Init(float nearPlane,float farPlane,float fov,float aspect,float width,float height) 
 	{
 		https://stackoverflow.com/questions/13665932/calculating-the-viewing-frustum-in-a-3d-space
-		float height = 2 * farPlane * tanf(fov / 2);
-		float width = height * aspect;
+		//float height = 2 * farPlane * tanf(fov / 2);
+		//float width = height * aspect;
 
-		orthoMat = DirectX::XMMatrixPerspectiveLH(width, height, nearPlane, farPlane);
+		orthoMat = DirectX::XMMatrixPerspectiveFovLH(1.7f,16.f/9.f,0.1f,100.f);
+		//orthoMat = DirectX::XMMatrixOrthographicLH(640.f,480.f,0.1f,100.f);
 
 
 	
@@ -35,6 +36,7 @@ namespace Nutty
 		DirectX::XMVECTOR up = { 0.f,1.f,0.f,1.f };
 		DirectX::XMVECTOR lookAt = { 0.f,0.f,1.f,1.f };
 		DirectX::XMFLOAT3 rotRad;
+
 
 		//set position vector and caculate rotation in radians
 		rotRad.x = DirectX::XMConvertToRadians(rotation.x);
