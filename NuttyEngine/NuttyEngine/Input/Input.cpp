@@ -7,7 +7,7 @@ namespace Nutty
 	}
 	n_Input::~n_Input()
 	{
-		nI_Input::~nI_Input();
+		IInput::~IInput();
 	}
 	bool n_Input::IsKeyPressed(SDL_Keycode _key)
 	{

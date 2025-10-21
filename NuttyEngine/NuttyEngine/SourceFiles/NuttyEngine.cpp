@@ -5,10 +5,10 @@
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
-	rInterface = new D3D11Renderer(wHnd);
-	camera = new Camera(rInterface->GetGraphicsContext()->device, rInterface->GetGraphicsContext()->deviceContext);
-	cube = new Cube(rInterface->GetGraphicsContext()->device, rInterface->GetGraphicsContext()->deviceContext);
 	input = new n_Input();
+	rInterface = new D3D11Renderer(wHnd);
+	camera = new Camera(rInterface->GetGraphicsContext()->device, rInterface->GetGraphicsContext()->deviceContext,input);
+	cube = new Cube(rInterface->GetGraphicsContext()->device, rInterface->GetGraphicsContext()->deviceContext);
 }
 
 void Nutty::EngineApp::Init()

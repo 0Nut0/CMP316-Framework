@@ -2,9 +2,14 @@
 
 namespace Nutty 
 {
-	Camera::Camera(ID3D11Device* device, ID3D11DeviceContext* context)
+	Camera::Camera(ID3D11Device* _device, ID3D11DeviceContext* _context, IInput* _input)
 	{
+		device = _device;
+		context = _context;
+		input = _input;
 
+		moveSpeed = 5.f;
+		lookSensitivity = 2.f;
 	}
 
 	Camera::~Camera()
@@ -28,16 +33,49 @@ namespace Nutty
 
 	}
 
-	void Camera::HandleInput() 
+	void Camera::HandleInput(float dt) 
 	{
+		if (input->IsKeyPressed(SDLK_W))
+		{
+			XMFLOAT3 lookDir;
+			lookDir.x = DirectX::XMVectorGetByIndex(lookAt,0);
+			lookDir.y = DirectX::XMVectorGetByIndex(lookAt,1);
+			lookDir.z = DirectX::XMVectorGetByIndex(lookAt,2);
 
+			//move the position along the lookat direction
+			position.x = lookDir.x * (moveSpeed * dt);
+			position.z = lookDir.z * (moveSpeed * dt);
+		}
+
+
+		bool a = input->IsKeyPressed(SDLK_A);
+		bool d = input->IsKeyPressed(SDLK_D);
+
+		if ( a||d )
+		{
+			XMFLOAT3 rVecDir;
+			rVecDir.x = DirectX::XMVectorGetByIndex(RightVec, 0);
+			rVecDir.y = DirectX::XMVectorGetByIndex(RightVec, 1);
+			rVecDir.z = DirectX::XMVectorGetByIndex(RightVec, 2);
+
+			if (a) 
+			{
+				position.x-= rVecDir.x * (moveSpeed * dt);
+			
+			}
+			else if (d) 
+			{
+				position.x += rVecDir.x * (moveSpeed * dt);
+
+			}
+		}
 
 
 	}
 	void Camera::Update(float dt) 
 	{
-		DirectX::XMVECTOR up = { 0.f,1.f,0.f,1.f };
-		DirectX::XMVECTOR lookAt = { 0.f,0.f,1.f,1.f };
+		up = { 0.f,1.f,0.f,1.f };
+		lookAt = { 0.f,0.f,1.f,1.f };
 		DirectX::XMFLOAT3 rotRad;
 
 
@@ -54,6 +92,9 @@ namespace Nutty
 
 		lookAt = DirectX::XMVectorAdd(positionVector ,lookAt);
 		
+
+		RightVec = DirectX::XMVector3Cross(lookAt, up);
+		RightVec *= DirectX::XMVector3TransformCoord(RightVec, rotationMat);
 
 		viewMat = DirectX::XMMatrixLookAtLH(positionVector, lookAt, up );
 
@@ -87,5 +128,22 @@ namespace Nutty
 	DirectX::XMMATRIX Camera::GetOrthoMat()
 	{
 		return orthoMat;
+	}
+
+	void Nutty::Camera::SetLookSensitivity(float _multiplier) 
+	{
+		lookSensitivity = _multiplier;
+	}
+	void Nutty::Camera::SetMoveSpeed(float _speed) 
+	{
+		moveSpeed = _speed;
+	}
+	float Nutty::Camera::GetMoveSpeed()
+	{
+		return moveSpeed;
+	}
+	float Nutty::Camera::GetLookSensitivity() 
+	{
+		return lookSensitivity;
 	}
 }

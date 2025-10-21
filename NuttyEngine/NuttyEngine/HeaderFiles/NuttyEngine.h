@@ -26,9 +26,8 @@ namespace Nutty
 		SDL_Window* window;
 		ID3D11Renderer* rInterface;
 		ICamera* camera;
-		nI_Input* input;
+		IInput* input;
 		ICube* cube;
-		//D3D11Renderer* renderer;
 		
 	};
 }

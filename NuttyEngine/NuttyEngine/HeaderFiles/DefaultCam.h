@@ -3,6 +3,7 @@
 #include"d3d11.h"
 #include "WRL.h"
 #include "ICamera.h"
+#include "IInput.h"
 using namespace Microsoft::WRL;
 using namespace DirectX;
 
@@ -11,23 +12,27 @@ namespace Nutty
 	class  Camera : public ICamera
 	{
 	public:
-		Camera(ID3D11Device* _device, ID3D11DeviceContext* _context);
+		Camera(ID3D11Device* _device, ID3D11DeviceContext* _context, IInput* _input);
 		~Camera();
 
 		void Init(float nearPlane, float farPlane, float fov, float aspect,float width,float height) override;
 
-		void HandleInput() override;
+		void HandleInput(float dt) override;
 		void Update(float dt) override;		
 
+
+		void SetPosition(DirectX::XMFLOAT3 _position) override;
+		void SetRotation(DirectX::XMFLOAT3 _rotation) override;
+		void SetMoveSpeed(float _speed) override;
+		void SetLookSensitivity(float _speed) override;
+
+
+		DirectX::XMMATRIX GetViewMat() override;
+		DirectX::XMMATRIX GetOrthoMat() override;
 		DirectX::XMFLOAT3 GetPosition()override;
-		void SetPosition(DirectX::XMFLOAT3 _position)override;
-
-		DirectX::XMFLOAT3 GetRotation()override;
-		void SetRotation(DirectX::XMFLOAT3 _rotation)override;
-
-		DirectX::XMMATRIX GetViewMat();
-		DirectX::XMMATRIX GetOrthoMat();
-
+		DirectX::XMFLOAT3 GetRotation() override;
+		float GetMoveSpeed() override;
+		float GetLookSensitivity() override;
 
 
 	private:
@@ -36,11 +41,19 @@ namespace Nutty
 		DirectX::XMFLOAT3 rotation;
 		DirectX::XMMATRIX viewMat;
 		DirectX::XMMATRIX orthoMat;
+		
+		DirectX::XMVECTOR lookAt;
+		DirectX::XMVECTOR RightVec;
+		DirectX::XMVECTOR up;
 
 		ComPtr<ID3D11Device> device;
 		ComPtr<ID3D11DeviceContext> context;
 
+		IInput* input;
 
+
+		float moveSpeed;
+		float lookSensitivity;
 
 	};
 }

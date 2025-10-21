@@ -1,12 +1,12 @@
-#include "nI_Input.h"
+#include "IInput.h"
 #include <vector>
-#include <winnt.h>
+
 
 
 namespace Nutty 
 {
 	//very basic input will make etter later
-	class n_Input :	public nI_Input
+	class n_Input :	public IInput
 	{
 	public:
 		n_Input();

@@ -1,6 +1,6 @@
 #include "vector"
 #include "IGame.h"
-#include "nI_Input.h"
+#include "IInput.h"
 #include "DefaultCam.h"
 #include <memory>
 #include "Cube.h"
@@ -15,15 +15,15 @@ namespace Nutty
 	{
 	public:
 		
-		Game(ID3D11Renderer* _rInterface,ICamera* _iCam, ICube* cube, nI_Input* _input);
+		Game(ID3D11Renderer* _rInterface,ICamera* _iCam, ICube* cube ,IInput* _input);
 		~Game();
 
-
+		void HandleInput(float dt) override;
 		void update(float dt) override;
 		void init() override;
 		
 
-				
+			
 
 	
 
@@ -32,6 +32,8 @@ namespace Nutty
 		ID3D11Renderer* rInterface;
 		ICamera* cam;
 		ICube* cube;
-		nI_Input* input;
+		IInput* input;
+
+	
 	};
 };

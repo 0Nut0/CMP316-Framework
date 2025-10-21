@@ -1,7 +1,7 @@
 #include "Game.h"
 #include "ID3D11Renderer.h"
 
-Nutty::Game::Game(ID3D11Renderer* _rInterface, ICamera* _iCam,ICube* _cube,nI_Input* _input)
+Nutty::Game::Game(ID3D11Renderer* _rInterface, ICamera* _iCam,ICube* _cube,IInput* _input)
 {
 	rInterface = _rInterface;
 	cam = _iCam;
@@ -26,7 +26,10 @@ void Nutty::Game::init()
 	cam->SetRotation({0.f,0.f,0.f});
 }
 
-
+void Nutty::Game::HandleInput(float _dt) 
+{
+	cam->HandleInput(_dt);
+}
 
 void Nutty::Game::update(float dt) 
 {
@@ -61,9 +64,9 @@ void Nutty::Game::update(float dt)
 
 
 
-extern "C" __declspec(dllexport) Nutty::Game* createGame(ID3D11Renderer* renderer ,ICamera* iCam, Nutty::ICube* cube, Nutty::n_Input* input) 
+extern "C" __declspec(dllexport) Nutty::Game* createGame(ID3D11Renderer* renderer ,ICamera* iCam, Nutty::ICube* cube,Nutty::IInput* input) 
 {
-	return new Nutty::Game(renderer,iCam,cube,input);
+	return new Nutty::Game(renderer, iCam, cube,input);
 }
 
 extern "C" __declspec(dllexport) void destroyGame(Nutty::Game* game) 
