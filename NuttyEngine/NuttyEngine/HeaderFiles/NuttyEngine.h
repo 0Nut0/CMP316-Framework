@@ -1,6 +1,7 @@
 ﻿#pragma once
 //#include "Singleton.h"
 #include "D3D11Renderer.h"
+#include "Input.h"
 #include "Game.h"
 #include "DefaultCam.h"
 //Engine entry point class. Responsible for initialiseing core systems that do a lot off allocation and dealocation of memory. can also contain instances of error handlers and loggers
@@ -25,7 +26,7 @@ namespace Nutty
 		SDL_Window* window;
 		ID3D11Renderer* rInterface;
 		ICamera* camera;
-		
+		nI_Input* input;
 		ICube* cube;
 		//D3D11Renderer* renderer;
 		

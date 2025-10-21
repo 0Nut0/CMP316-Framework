@@ -10,7 +10,7 @@ FetchContent_Declare(SDL3 GIT_REPOSITORY https://github.com/libsdl-org/SDL.git G
 FetchContent_MakeAvailable(SDL3)
 
 # Add source to this project's executable.
-add_executable (NuttyEngine "SourceFiles/NuttyEngine.cpp" "HeaderFiles/NuttyEngine.h" "HeaderFiles/Game.h" "HeaderFiles/Singleton.h" "SourceFiles/Singleton.cpp" "Graphics/D3D11Renderer.h" "Graphics/D3D11Renderer.cpp" "SourceFiles/main.cpp" "Graphics/ID3D11Renderer.h" "HeaderFiles/IGame.h" "BaseClasses/BaseShader.h" "BaseClasses/BaseShader.cpp" "Graphics/MatrixBuffer.h" "Graphics/ShaderClasses/DefaultShader.h" "Graphics/ShaderClasses/DefaultShader.cpp" "Graphics/ResourceFiles/Default_vs.hlsl" "Graphics/ResourceFiles/Default_ps.hlsl" "Graphics/Vertex.h" "HeaderFiles/DefaultCam.h" "SourceFiles/DefaultCam.cpp" "HeaderFiles/ICamera.h" "Graphics/InstanceData.h"  "HeaderFiles/Cube.h" "Graphics/Geometry/Cube.cpp" "BaseClasses/BaseMesh.h" "BaseClasses/BaseMesh.cpp")
+add_executable (NuttyEngine "SourceFiles/NuttyEngine.cpp" "HeaderFiles/NuttyEngine.h" "HeaderFiles/Game.h" "HeaderFiles/Singleton.h" "SourceFiles/Singleton.cpp" "Graphics/D3D11Renderer.h" "Graphics/D3D11Renderer.cpp" "SourceFiles/main.cpp" "Graphics/ID3D11Renderer.h" "HeaderFiles/IGame.h" "BaseClasses/BaseShader.h" "BaseClasses/BaseShader.cpp" "Graphics/MatrixBuffer.h" "Graphics/ShaderClasses/DefaultShader.h" "Graphics/ShaderClasses/DefaultShader.cpp" "Graphics/ResourceFiles/Default_vs.hlsl" "Graphics/ResourceFiles/Default_ps.hlsl" "Graphics/Vertex.h" "HeaderFiles/DefaultCam.h" "SourceFiles/DefaultCam.cpp" "HeaderFiles/ICamera.h" "Graphics/InstanceData.h"  "HeaderFiles/Cube.h" "Graphics/Geometry/Cube.cpp" "BaseClasses/BaseMesh.h" "BaseClasses/BaseMesh.cpp" "Input/Input.cpp" "HeaderFiles/nI_Input.h")
 
 
 
@@ -18,6 +18,7 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Head
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/SourceFiles")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Graphics")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/BaseClasses")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Input")
 
 
 #https://stackoverflow.com/questions/71299716/how-to-compile-hlsl-shaders-during-build-with-cmake

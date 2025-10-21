@@ -30,6 +30,9 @@ namespace Nutty
 
 	void Camera::HandleInput() 
 	{
+
+
+
 	}
 	void Camera::Update(float dt) 
 	{

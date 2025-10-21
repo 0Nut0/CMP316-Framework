@@ -66,10 +66,9 @@ namespace Nutty
 	{
 		//clears the window with a chosen colour and also clears the depth stencil
 		float colour[4];
-		//0, 1, 0.925
-		colour[0] = 0.f;
-		colour[1] = 1.f;
-		colour[2] = 0.925f;
+		colour[0] = 0.53f;
+		colour[1] = 0.81f;
+		colour[2] = 0.92f;
 		colour[3] = 1.f;
 
 		

@@ -8,7 +8,7 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	rInterface = new D3D11Renderer(wHnd);
 	camera = new Camera(rInterface->GetGraphicsContext()->device, rInterface->GetGraphicsContext()->deviceContext);
 	cube = new Cube(rInterface->GetGraphicsContext()->device, rInterface->GetGraphicsContext()->deviceContext);
-
+	input = new n_Input();
 }
 
 void Nutty::EngineApp::Init()
@@ -84,12 +84,24 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 			break;
 
 		case::SDL_EVENT_WINDOW_RESIZED:
+			{
+				int w = event.window.data1;
+				int h = event.window.data2;
+				SDL_SetWindowSize(window, w, h);
+				rInterface->SetWindowDimensions(w, h);
 
+			
+			}
 			//tell renderer new dimensions of the window and other dependant classes
-			int w = event.window.data1;
-			int h = event.window.data2;
-			SDL_SetWindowSize(window, w, h);
-			rInterface->SetWindowDimensions(w, h);
+			break;
+
+		case::SDL_EVENT_KEY_DOWN:
+			
+			//find the keycode of the key pressed, pass to input
+			SDL_Keycode code;
+
+			code = event.key.scancode;
+			input->setKey(code);
 
 			break;
 
