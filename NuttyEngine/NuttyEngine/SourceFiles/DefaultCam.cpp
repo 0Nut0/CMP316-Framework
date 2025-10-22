@@ -1,5 +1,5 @@
 #include "DefaultCam.h"
-
+#include "SDL3/SDL_keyboard.h"
 namespace Nutty 
 {
 	Camera::Camera(ID3D11Device* _device, ID3D11DeviceContext* _context, IInput* _input)
@@ -8,8 +8,12 @@ namespace Nutty
 		context = _context;
 		input = _input;
 
-		moveSpeed = 5.f;
+		moveSpeed = 0.1f;
 		lookSensitivity = 2.f;
+		forward = { 0.f,0.f,1.f,1.f };
+		lookAt = { 0.f,0.f,1.f,1.f };
+		up = { 0.f,1.f,0.f,1.f };
+		RightVec = { 1.f,0.f,0.f,1.f };
 	}
 
 	Camera::~Camera()
@@ -23,7 +27,7 @@ namespace Nutty
 		//float height = 2 * farPlane * tanf(fov / 2);
 		//float width = height * aspect;
 
-		orthoMat = DirectX::XMMatrixPerspectiveFovLH(1.7f,16.f/9.f,0.1f,100.f);
+		orthoMat = DirectX::XMMatrixPerspectiveFovLH(1.7f,16.f/9.f,0.1f,1000.f);
 		//orthoMat = DirectX::XMMatrixOrthographicLH(640.f,480.f,0.1f,100.f);
 
 
@@ -33,42 +37,29 @@ namespace Nutty
 
 	}
 
-	void Camera::HandleInput(float dt) 
+	void Camera::HandleInput(float dt)
 	{
-		if (input->IsKeyPressed(SDLK_W))
-		{
-			XMFLOAT3 lookDir;
-			lookDir.x = DirectX::XMVectorGetByIndex(lookAt,0);
-			lookDir.y = DirectX::XMVectorGetByIndex(lookAt,1);
-			lookDir.z = DirectX::XMVectorGetByIndex(lookAt,2);
 
-			//move the position along the lookat direction
-			position.x = lookDir.x * (moveSpeed * dt);
-			position.z = lookDir.z * (moveSpeed * dt);
+		if (input->IsKeyDown(SDL_SCANCODE_W))//scancodes used for held keys
+		{
+			position.z += moveSpeed * dt;
 		}
 
-
-		bool a = input->IsKeyPressed(SDLK_A);
-		bool d = input->IsKeyPressed(SDLK_D);
-
-		if ( a||d )
+		if (input->IsKeyDown(SDL_SCANCODE_S))//keycodes used for pressed keys
 		{
-			XMFLOAT3 rVecDir;
-			rVecDir.x = DirectX::XMVectorGetByIndex(RightVec, 0);
-			rVecDir.y = DirectX::XMVectorGetByIndex(RightVec, 1);
-			rVecDir.z = DirectX::XMVectorGetByIndex(RightVec, 2);
-
-			if (a) 
-			{
-				position.x-= rVecDir.x * (moveSpeed * dt);
-			
-			}
-			else if (d) 
-			{
-				position.x += rVecDir.x * (moveSpeed * dt);
-
-			}
+			position.z -= moveSpeed * dt;
 		}
+
+		if (input->IsKeyDown(SDL_SCANCODE_A))//keycodes used for pressed keys
+		{
+			position.x -= moveSpeed * dt;
+		}
+
+		if (input->IsKeyDown(SDL_SCANCODE_D))//keycodes used for pressed keys
+		{
+			position.x += moveSpeed * dt;
+		}
+		
 
 
 	}
@@ -93,7 +84,6 @@ namespace Nutty
 		lookAt = DirectX::XMVectorAdd(positionVector ,lookAt);
 		
 
-		RightVec = DirectX::XMVector3Cross(lookAt, up);
 		RightVec *= DirectX::XMVector3TransformCoord(RightVec, rotationMat);
 
 		viewMat = DirectX::XMMatrixLookAtLH(positionVector, lookAt, up );

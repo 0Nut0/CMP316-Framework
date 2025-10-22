@@ -43,17 +43,17 @@ void Nutty::EngineApp::Run()
 	while (!quit)
 	{
 		prevTime = currentTime;
-		currentTime = SDL_GetTicksNS();
-
-		deltaTime = (double)currentTime - (double)prevTime;
-		prevTime = currentTime;
+		currentTime = SDL_GetPerformanceCounter();
+		deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
+		//currentTime = SDL_GetTicksNS();
+		/*deltaTime = (double)currentTime - (double)prevTime;
+		prevTime = currentTime;*/
 
 		HandleWindowEvents(&quit);
+		game->HandleInput(deltaTime);
 		game->update(deltaTime);
 
 		//MAY USE THIS INSTEAD LATER AS ITS SLIGHTLY MORE PRECISE
-		//currentTime = SDL_GetPerformanceCounter();
-		//deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
 	}
 
 
@@ -102,6 +102,9 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 
 			code = event.key.scancode;
 			input->setKey(code);
+
+			
+
 
 			break;
 

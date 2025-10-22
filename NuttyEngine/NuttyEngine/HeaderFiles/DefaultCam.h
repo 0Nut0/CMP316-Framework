@@ -43,6 +43,8 @@ namespace Nutty
 		DirectX::XMMATRIX orthoMat;
 		
 		DirectX::XMVECTOR lookAt;
+
+		DirectX::XMVECTOR forward;
 		DirectX::XMVECTOR RightVec;
 		DirectX::XMVECTOR up;
 

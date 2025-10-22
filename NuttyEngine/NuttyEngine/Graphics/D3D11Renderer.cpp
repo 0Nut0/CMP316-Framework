@@ -92,13 +92,18 @@ namespace Nutty
 		viewport.Width = x;
 		viewport.Height = y;
 
-		context->RSSetViewports(1, &viewport);
+		//context->RSSetViewports(1, &viewport);
+	
 	
 		//resize the swap chains buffer to match new client size of the window (just the renderable part of the window)
-	
 		swapChain->ResizeBuffers(0, x, y, DXGI_FORMAT_UNKNOWN, 0);
 
+		//doing so will destroy the buffers contained in the swap chain so we must recreate and set the render target and depth stencil
+
 		createRenderTargetView();
+		createDepthBuffer();
+		createDepthStencilView();
+
 
 		std::cout << "WINDOW NEW X : " << x << " | WINDOW NEW Y : " << y << std::endl;
 
