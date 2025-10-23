@@ -28,10 +28,10 @@ namespace Nutty
 		const bool* keyboard = SDL_GetKeyboardState(&numKeys);
 		
 		//check if that key is down
-		bool keyDown = keyboard[key];
+		bool keyDown = keyboard[_key];
 
 		//also check if its the key we are wanting
-		if (keyDown && _key == key) 
+		if (keyDown)
 		{
 			return true;
 		}

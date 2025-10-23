@@ -40,6 +40,9 @@ namespace Nutty
 	void Camera::HandleInput(float dt)
 	{
 
+	
+
+
 		if (input->IsKeyDown(SDL_SCANCODE_W))//scancodes used for held keys
 		{
 			position.z += moveSpeed * dt;
@@ -60,6 +63,7 @@ namespace Nutty
 			position.x += moveSpeed * dt;
 		}
 		
+
 
 
 	}
