@@ -87,6 +87,7 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 	SDL_Event event;
 	int w;
 	int h;
+	bool handled = false;
 	//used initialy then event for resizing will takeover on a window resize
 	SDL_GetWindowSize(window, &w, &h);
 	input->GetWindowDimensions(w, h);
@@ -124,7 +125,6 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 
 			//call functions that rely on window focus
 			input->SetWindowFocused(true);
-			SDL_SetWindowRelativeMouseMode(window, true);
 			break;
 
 		case::SDL_EVENT_WINDOW_FOCUS_LOST:
@@ -134,11 +134,15 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 			break;
 		case::SDL_EVENT_MOUSE_MOTION:
 
-			float xPos = event.motion.xrel;
-			float yPos = event.motion.yrel;
-			SDL_Log("X,Y: %f%f", event.motion.xrel, event.motion.yrel);
-			input->SetRelativeMousePositions(xPos,yPos);
-
+			if (!handled) 
+			{
+				float xPos = event.motion.x;
+				float yPos = event.motion.y;
+				SDL_Log("X,Y: %f%f", event.motion.x, event.motion.y);
+				input->SetRelativeMousePositions(xPos,yPos);
+				handled = true;
+			
+			}
 			break;
 
 		}

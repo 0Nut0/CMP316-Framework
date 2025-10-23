@@ -58,6 +58,9 @@ namespace Nutty
 
 		float moveSpeed;
 		float lookSensitivity;
-
+		float newX = 0;
+		float newY = 0;
+		float oldX = 0;
+		float oldY = 0;
 	};
 }

@@ -8,6 +8,7 @@ int main(int argc, char* argv[])
 	SDL_Init(SDL_INIT_VIDEO);
 
 	window = SDL_CreateWindow("Engine", 1920, 1080, SDL_WINDOW_RESIZABLE);
+	SDL_SetWindowRelativeMouseMode(window, true);
 
 
 

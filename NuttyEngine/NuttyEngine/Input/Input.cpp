@@ -82,10 +82,13 @@ namespace Nutty
 	}
 
 
-	void n_Input::LockMouseToCentre()
+	void n_Input::LockMouseToCentre(bool _flag)
 	{
+		if (_flag) 
+		{
+			SDL_WarpMouseInWindow(window, (float)windowWidth / 2.f, (float)windowHeight / 2.f);
+		}
 		//sets mouse position to the centre of the screen
-		SDL_WarpMouseInWindow(window, (float)windowWidth / 2.f, (float)windowHeight / 2.f);
 
 		
 

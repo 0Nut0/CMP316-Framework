@@ -10,7 +10,7 @@ namespace Nutty
 		input = _input;
 
 		moveSpeed = 0.1f;
-		lookSensitivity = 2.f;
+		lookSensitivity = 0.5f;
 		forward = { 0.f,0.f,1.f,1.f };
 		lookAt = { 0.f,0.f,1.f,1.f };
 		up = { 0.f,1.f,0.f,1.f };
@@ -44,13 +44,38 @@ namespace Nutty
 		//if focus is on the engine window then we can lock the cursor to the centre of the screent to calculate cam rotations
 		if (input->WindowFocused())
 		{
-			int rX = input->GetRelativeMousePositionX();
-			int rY = input->GetRelativeMousePositionY();
+			//input->LockMouseToCentre(false);
+			oldX = newX;
+			oldY = newY;
+			//get the current mouse pos
+			newX = input->GetRelativeMousePositionX();
+			newY = input->GetRelativeMousePositionY();
+		
+			//send mouse to centre window to get centre pos
+			//input->LockMouseToCentre(true);
+
+			float deltaY = newY - oldY;
+			float deltaX = newX - oldX;
+
+
+			XMFLOAT3 newRot = { deltaY* lookSensitivity, deltaX * lookSensitivity, 0.f };
+
+			rotation.x += newRot.x * dt;
+			rotation.y += newRot.y * dt;
+
+
+			rotation.x = SDL_clamp(rotation.x, -80.f, 80.f);
+			
+			rotation.y = fmod(rotation.y, 360.f);
+
+			if (rotation.y < 0.f) 
+			{
+				rotation.y += 360;
+			}
 
 			
-
-			rotation.y += rX * lookSensitivity;
-			rotation.x -= rY * lookSensitivity;
+			//input->LockMouseToCentre(true);
+			SDL_Log("ROTATION X Y %f%f", rotation.x, rotation.y);
 		}
 
 
@@ -100,7 +125,7 @@ namespace Nutty
 		lookAt = DirectX::XMVectorAdd(positionVector ,lookAt);
 		
 
-		RightVec *= DirectX::XMVector3TransformCoord(RightVec, rotationMat);
+		RightVec = DirectX::XMVector3TransformCoord(RightVec, rotationMat);
 
 		viewMat = DirectX::XMMatrixLookAtLH(positionVector, lookAt, up );
 
