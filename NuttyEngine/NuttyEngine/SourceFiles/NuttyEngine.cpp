@@ -5,10 +5,20 @@
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
-	input = new n_Input();
+	input = new n_Input(wHnd);
 	rInterface = new D3D11Renderer(wHnd);
-	camera = new Camera(rInterface->GetGraphicsContext()->device, rInterface->GetGraphicsContext()->deviceContext,input);
-	cube = new Cube(rInterface->GetGraphicsContext()->device, rInterface->GetGraphicsContext()->deviceContext);
+
+
+
+	GraphicsContext* cont = rInterface->GetGraphicsContext();
+
+	int x;
+	int y;
+
+	SDL_GetWindowSize(window, &x, &y);
+
+	camera = new Camera(cont->device, cont->deviceContext,input,x,y);
+	cube = new Cube(cont->device,cont->deviceContext);
 }
 
 void Nutty::EngineApp::Init()
@@ -75,8 +85,15 @@ void Nutty::EngineApp::Run()
 void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 {
 	SDL_Event event;
+	int w;
+	int h;
+	//used initialy then event for resizing will takeover on a window resize
+	SDL_GetWindowSize(window, &w, &h);
+	input->GetWindowDimensions(w, h);
+
 	while (SDL_PollEvent(&event))
 	{
+		//window dimensions
 		switch (event.type)
 		{
 		case::SDL_EVENT_QUIT:
@@ -84,15 +101,13 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 			break;
 
 		case::SDL_EVENT_WINDOW_RESIZED:
-			{
-				int w = event.window.data1;
-				int h = event.window.data2;
-				SDL_SetWindowSize(window, w, h);
-				rInterface->SetWindowDimensions(w, h);
-
-			
-			}
-			//tell renderer new dimensions of the window and other dependant classes
+		{
+			int w = event.window.data1;
+			int h = event.window.data2;
+			input->GetWindowDimensions(w, h);
+			SDL_SetWindowSize(window, w, h);
+			rInterface->SetWindowDimensions(w, h);
+		}	//tell renderer new dimensions of the window and other dependant classes
 			break;
 
 		case::SDL_EVENT_KEY_DOWN:
@@ -103,8 +118,26 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 			code = event.key.scancode;
 			input->setKey(code);
 
-			
+			break;
+		
+		case::SDL_EVENT_WINDOW_FOCUS_GAINED:
 
+			//call functions that rely on window focus
+			input->SetWindowFocused(true);
+			SDL_SetWindowRelativeMouseMode(window, true);
+			break;
+
+		case::SDL_EVENT_WINDOW_FOCUS_LOST:
+			input->SetWindowFocused(false);
+			SDL_SetWindowRelativeMouseMode(window, false);
+
+			break;
+		case::SDL_EVENT_MOUSE_MOTION:
+
+			float xPos = event.motion.xrel;
+			float yPos = event.motion.yrel;
+			SDL_Log("X,Y: %f%f", event.motion.xrel, event.motion.yrel);
+			input->SetRelativeMousePositions(xPos,yPos);
 
 			break;
 

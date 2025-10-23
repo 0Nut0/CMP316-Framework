@@ -3,9 +3,12 @@
 #include <iostream>
 namespace Nutty 
 {
-	n_Input::n_Input()
+	n_Input::n_Input(SDL_Window* _wHnd)
 	{
 		key = 0;
+		window = _wHnd;
+		
+	
 	}
 	n_Input::~n_Input()
 	{
@@ -44,6 +47,49 @@ namespace Nutty
 	void n_Input::setKey(uint32_t _key)
 	{
 		key = _key;
+	}
+
+	bool n_Input::WindowFocused()
+	{
+		return isFocused;
+	}
+
+	void n_Input::SetWindowFocused(bool _isFocused)
+	{
+		isFocused = _isFocused;
+	}
+
+	void n_Input::SetRelativeMousePositions(float x, float y)
+	{
+		rX = x;
+		rY = y;
+	}
+
+	float n_Input::GetRelativeMousePositionX()
+	{
+		return rX;
+	}
+
+	float n_Input::GetRelativeMousePositionY()
+	{
+		return rY;
+	}
+
+	void n_Input::GetWindowDimensions(int _w, int _h)
+	{
+		windowWidth = _w;
+		windowHeight = _h;
+	}
+
+
+	void n_Input::LockMouseToCentre()
+	{
+		//sets mouse position to the centre of the screen
+		SDL_WarpMouseInWindow(window, (float)windowWidth / 2.f, (float)windowHeight / 2.f);
+
+		
+
+
 	}
 
 

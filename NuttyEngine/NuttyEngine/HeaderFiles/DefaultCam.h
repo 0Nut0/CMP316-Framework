@@ -12,10 +12,10 @@ namespace Nutty
 	class  Camera : public ICamera
 	{
 	public:
-		Camera(ID3D11Device* _device, ID3D11DeviceContext* _context, IInput* _input);
+		Camera(ID3D11Device* _device, ID3D11DeviceContext* _context, IInput* _input,int width,int height);
 		~Camera();
 
-		void Init(float nearPlane, float farPlane, float fov, float aspect,float width,float height) override;
+		void Init(float nearPlane, float farPlane, float fov, float aspect) override;
 
 		void HandleInput(float dt) override;
 		void Update(float dt) override;		
@@ -53,6 +53,8 @@ namespace Nutty
 
 		IInput* input;
 
+		float width;
+		float height;
 
 		float moveSpeed;
 		float lookSensitivity;

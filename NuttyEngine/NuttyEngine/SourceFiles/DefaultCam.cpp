@@ -1,8 +1,9 @@
 #include "DefaultCam.h"
 #include "SDL3/SDL_keyboard.h"
+#include "SDL3/SDL.h"
 namespace Nutty 
 {
-	Camera::Camera(ID3D11Device* _device, ID3D11DeviceContext* _context, IInput* _input)
+	Camera::Camera(ID3D11Device* _device, ID3D11DeviceContext* _context, IInput* _input,int width,int height)
 	{
 		device = _device;
 		context = _context;
@@ -21,8 +22,9 @@ namespace Nutty
 	
 	
 	}
-	void Camera::Init(float nearPlane,float farPlane,float fov,float aspect,float width,float height) 
+	void Camera::Init(float nearPlane,float farPlane,float fov,float aspect) 
 	{
+		
 		https://stackoverflow.com/questions/13665932/calculating-the-viewing-frustum-in-a-3d-space
 		//float height = 2 * farPlane * tanf(fov / 2);
 		//float width = height * aspect;
@@ -39,8 +41,18 @@ namespace Nutty
 
 	void Camera::HandleInput(float dt)
 	{
+		//if focus is on the engine window then we can lock the cursor to the centre of the screent to calculate cam rotations
+		if (input->WindowFocused())
+		{
+			int rX = input->GetRelativeMousePositionX();
+			int rY = input->GetRelativeMousePositionY();
 
-	
+			
+
+			rotation.y += rX * lookSensitivity;
+			rotation.x -= rY * lookSensitivity;
+		}
+
 
 
 		if (input->IsKeyDown(SDL_SCANCODE_W))//scancodes used for held keys
