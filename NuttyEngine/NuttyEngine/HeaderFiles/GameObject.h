@@ -1,6 +1,8 @@
 
 #pragma once
-
+#include "Component.h"
+#include <map>
+#include <typeinfo>
 namespace Nutty 
 {
 	class GameObject 
@@ -9,8 +11,38 @@ namespace Nutty
 		
 		GameObject();
 		~GameObject();
+		
+		void Init();
+		void HandleInput(float dt);
+		void Update(float dt);
+
+
+		template<class CompType>
+		CompType* GetComponent(CompType* _type)
+		{
+			//get the derived type of the parent and return a pointer to that component
+			std::type_info info;
+			info = typeid(_type);
+			return components[info.name()];
+		}
+
+		template<class CompType>
+		char* AddComponent(CompType* _type) 
+		{
+			//factory creates component and returns a pointer to it.
+			//generate a typeID and add the pointer to the map, return the typeID
+
+			//USE THIS:
+			//std::type_info info;
+			//info = typeid(_type);
+			//components[info.name()] = 
+			//return info.name()
+
+		}
+
 
 	private:
-		
+		//Object will only ever have a single type of component mapped by the components typeID
+		std::map<char*,Component*> components;
 	};
 }
