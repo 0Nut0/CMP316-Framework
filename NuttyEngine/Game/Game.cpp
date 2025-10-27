@@ -21,7 +21,7 @@ void Nutty::Game::init()
 	D3D11_VIEWPORT vp = rInterface->GetViewport();
 
 
-	cam->Init(0.1f, 1000.f, 120, (vp.Width / vp.Height),vp.Width,vp.Height);
+	cam->Init(0.1f, 1000.f, 120, (vp.Width / vp.Height));
 	cam->SetPosition({ 0.f,0.f,-10.f });
 	cam->SetRotation({0.f,0.f,0.f});
 }
