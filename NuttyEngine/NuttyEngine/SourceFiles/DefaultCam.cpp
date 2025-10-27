@@ -29,7 +29,7 @@ namespace Nutty
 		//float height = 2 * farPlane * tanf(fov / 2);
 		//float width = height * aspect;
 
-		orthoMat = DirectX::XMMatrixPerspectiveFovLH(1.7f,16.f/9.f,0.1f,1000.f);
+		perspectiveMat = DirectX::XMMatrixPerspectiveFovLH(1.7f,16.f/9.f,0.1f,1000.f);
 		//orthoMat = DirectX::XMMatrixOrthographicLH(640.f,480.f,0.1f,100.f);
 
 
@@ -44,37 +44,54 @@ namespace Nutty
 		//if focus is on the engine window then we can lock the cursor to the centre of the screent to calculate cam rotations
 		if (input->WindowFocused())
 		{
-			//input->LockMouseToCentre(false);
+
 			oldX = newX;
 			oldY = newY;
 			//get the current mouse pos
 			newX = input->GetRelativeMousePositionX();
 			newY = input->GetRelativeMousePositionY();
-		
+
+			input->LockMouseToCentre();
 			//send mouse to centre window to get centre pos
-			//input->LockMouseToCentre(true);
 
-			float deltaY = newY - oldY;
-			float deltaX = newX - oldX;
+			//float deltaY = newY - oldY;
+			//float deltaX = newX - oldX;
 
 
-			XMFLOAT3 newRot = { deltaY* lookSensitivity, deltaX * lookSensitivity, 0.f };
+			//XMFLOAT3 newRot = { deltaY* lookSensitivity, deltaX * lookSensitivity, 0.f };
 
-			rotation.x += newRot.x * dt;
-			rotation.y += newRot.y * dt;
+			XMFLOAT3 newRot = { newY * lookSensitivity,newX * lookSensitivity,0.f };
+
+			//XMVECTOR newRotVec = XMVectorSet(newRot.x, newRot.y, newRot.z, 1.f);
+
+			//XMVECTOR CurrentRotVec = XMVectorSet(rotation.x, rotation.y, rotation.z, 1.f);
+
+			//lerp rotation with a weight to create smoothing
+			//CurrentRotVec = XMVectorLerp(CurrentRotVec, newRotVec,dt);
+
+	/*		rotation.x = XMVectorGetX(CurrentRotVec);
+			rotation.y = XMVectorGetY(CurrentRotVec);
+			rotation.z = XMVectorGetZ(CurrentRotVec);*/
+
+			////divide by the homogenous coordinate 
+			//rotation.x = rotation.x / XMVectorGetW(CurrentRotVec);
+			//rotation.y = rotation.y / XMVectorGetW(CurrentRotVec);
+			//rotation.z = rotation.z / XMVectorGetW(CurrentRotVec);
+
+			rotation.x += newRot.x *dt;
+			rotation.y += newRot.y*dt;
 
 
 			rotation.x = SDL_clamp(rotation.x, -80.f, 80.f);
 			
 			rotation.y = fmod(rotation.y, 360.f);
 
-			if (rotation.y < 0.f) 
+		/*	if (rotation.y < 0.f)
 			{
 				rotation.y += 360;
-			}
+			}*/
 
 			
-			//input->LockMouseToCentre(true);
 			SDL_Log("ROTATION X Y %f%f", rotation.x, rotation.y);
 		}
 
@@ -156,9 +173,9 @@ namespace Nutty
 	{
 		return viewMat;
 	}
-	DirectX::XMMATRIX Camera::GetOrthoMat()
+	DirectX::XMMATRIX Camera::GetPerspectiveMat()
 	{
-		return orthoMat;
+		return perspectiveMat;
 	}
 
 	void Nutty::Camera::SetLookSensitivity(float _multiplier) 

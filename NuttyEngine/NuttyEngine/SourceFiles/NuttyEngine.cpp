@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include "NuttyEngine.h"
+#include <functional>
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
@@ -44,6 +45,7 @@ void Nutty::EngineApp::Run()
 
 	//create a Nutty::Game pointer Function pointer with param of renderer interface and cast to the address of the extern function in the dll
 	auto createGameFunc = (Nutty::Game * (*)(ID3D11Renderer*,ICamera*,ICube*))GetProcAddress(gameDLL, "createGame");
+	
 	auto destroyGameFunc = (void(*)(Nutty::Game*))GetProcAddress(gameDLL, "destroyGame");
 
 	Nutty::Game* game = createGameFunc(rInterface,camera,cube);
@@ -63,7 +65,6 @@ void Nutty::EngineApp::Run()
 		game->HandleInput(deltaTime);
 		game->update(deltaTime);
 
-		//MAY USE THIS INSTEAD LATER AS ITS SLIGHTLY MORE PRECISE
 	}
 
 
@@ -125,6 +126,8 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 
 			//call functions that rely on window focus
 			input->SetWindowFocused(true);
+			SDL_SetWindowRelativeMouseMode(window, true);
+
 			break;
 
 		case::SDL_EVENT_WINDOW_FOCUS_LOST:
@@ -134,10 +137,10 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 			break;
 		case::SDL_EVENT_MOUSE_MOTION:
 
-			if (!handled) 
+			//if (!handled) 
 			{
-				float xPos = event.motion.x;
-				float yPos = event.motion.y;
+				float xPos = event.motion.xrel;
+				float yPos = event.motion.yrel;
 				SDL_Log("X,Y: %f%f", event.motion.x, event.motion.y);
 				input->SetRelativeMousePositions(xPos,yPos);
 				handled = true;

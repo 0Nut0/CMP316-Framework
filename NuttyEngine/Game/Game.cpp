@@ -13,8 +13,10 @@ Nutty::Game::Game(ID3D11Renderer* _rInterface, ICamera* _iCam,ICube* _cube,IInpu
 
 Nutty::Game::~Game() 
 {
-	
+
+
 }
+
 void Nutty::Game::init() 
 {
 
@@ -45,7 +47,7 @@ void Nutty::Game::update(float dt)
 	DirectX::XMMATRIX world,view,projection,scale,translation;
 	
 	view = cam->GetViewMat();
-	projection = cam->GetOrthoMat();
+	projection = cam->GetperspectiveMat();
 	scale = DirectX::XMMatrixScaling(500.f, 500.f, 500.f);
 	world = DirectX::XMMatrixIdentity();
 	translation = DirectX::XMMatrixTranslation(dat->position.x, dat->position.y, dat->position.z);

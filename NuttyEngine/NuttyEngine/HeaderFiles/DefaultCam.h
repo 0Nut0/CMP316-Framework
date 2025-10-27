@@ -28,7 +28,7 @@ namespace Nutty
 
 
 		DirectX::XMMATRIX GetViewMat() override;
-		DirectX::XMMATRIX GetOrthoMat() override;
+		DirectX::XMMATRIX GetPerspectiveMat() override;
 		DirectX::XMFLOAT3 GetPosition()override;
 		DirectX::XMFLOAT3 GetRotation() override;
 		float GetMoveSpeed() override;
@@ -40,7 +40,7 @@ namespace Nutty
 		DirectX::XMFLOAT3 position;
 		DirectX::XMFLOAT3 rotation;
 		DirectX::XMMATRIX viewMat;
-		DirectX::XMMATRIX orthoMat;
+		DirectX::XMMATRIX perspectiveMat;
 		
 		DirectX::XMVECTOR lookAt;
 

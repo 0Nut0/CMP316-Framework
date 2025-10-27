@@ -9,7 +9,7 @@ public:
 	virtual DirectX::XMFLOAT3 GetPosition() = 0;
 	virtual DirectX::XMFLOAT3 GetRotation() = 0;
 	virtual DirectX::XMMATRIX GetViewMat() = 0;
-	virtual DirectX::XMMATRIX GetOrthoMat() = 0;
+	virtual DirectX::XMMATRIX GetPerspectiveMat() = 0;
 	virtual float GetMoveSpeed() = 0;
 	virtual float GetLookSensitivity() = 0;
 

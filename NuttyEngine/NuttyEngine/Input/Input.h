@@ -26,7 +26,7 @@ namespace Nutty
 		float GetRelativeMousePositionX()override;
 		float GetRelativeMousePositionY()override;
 		void GetWindowDimensions(int w, int h) override;
-		void LockMouseToCentre(bool _flag) override;
+		void LockMouseToCentre() override;
 
 	private:
 		uint32_t key;
