@@ -5,6 +5,8 @@
 #include <typeinfo>
 namespace Nutty 
 {
+	//describes the layout of components in a structure 
+
 	class GameObject 
 	{
 	public:
@@ -18,16 +20,16 @@ namespace Nutty
 
 
 		template<class CompType>
-		CompType* GetComponent(CompType* _type)
+		CompType* GetComponent()
 		{
 			//get the derived type of the parent and return a pointer to that component
 			std::type_info info;
-			info = typeid(_type);
+			info = typeid(CompType);
 			return components[info.name()];
 		}
 
 		template<class CompType>
-		char* AddComponent(CompType* _type) 
+		char* AddComponent() 
 		{
 			//factory creates component and returns a pointer to it.
 			//generate a typeID and add the pointer to the map, return the typeID
@@ -44,5 +46,7 @@ namespace Nutty
 	private:
 		//Object will only ever have a single type of component mapped by the components typeID
 		std::map<char*,Component*> components;
+		
+		
 	};
 }

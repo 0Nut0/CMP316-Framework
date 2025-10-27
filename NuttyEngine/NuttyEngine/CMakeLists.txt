@@ -40,7 +40,7 @@ add_executable (NuttyEngine
     "HeaderFiles/IInput.h" 
     "SourceFiles/GameObject.cpp" 
     "HeaderFiles/GameObject.h" 
-    "BaseClasses/Component.h")
+    "BaseClasses/Component.h" "Components/TransformComponent.cpp")
 
 
 
