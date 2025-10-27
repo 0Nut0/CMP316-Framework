@@ -20,6 +20,7 @@ Nutty::Game::~Game()
 void Nutty::Game::init() 
 {
 
+
 	D3D11_VIEWPORT vp = rInterface->GetViewport();
 
 
@@ -47,7 +48,7 @@ void Nutty::Game::update(float dt)
 	DirectX::XMMATRIX world,view,projection,scale,translation;
 	
 	view = cam->GetViewMat();
-	projection = cam->GetperspectiveMat();
+	projection = cam->GetPerspectiveMat();
 	scale = DirectX::XMMatrixScaling(500.f, 500.f, 500.f);
 	world = DirectX::XMMatrixIdentity();
 	translation = DirectX::XMMatrixTranslation(dat->position.x, dat->position.y, dat->position.z);

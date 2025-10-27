@@ -6,8 +6,11 @@ namespace Nutty
 	class GameObject 
 	{
 	public:
-	
-	private:
+		
+		GameObject();
+		~GameObject();
 
+	private:
+		
 	};
 }

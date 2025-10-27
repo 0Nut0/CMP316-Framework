@@ -48,7 +48,10 @@ void Nutty::EngineApp::Run()
 	
 	auto destroyGameFunc = (void(*)(Nutty::Game*))GetProcAddress(gameDLL, "destroyGame");
 
+
 	Nutty::Game* game = createGameFunc(rInterface,camera,cube);
+
+
 
 	game->init();
 
