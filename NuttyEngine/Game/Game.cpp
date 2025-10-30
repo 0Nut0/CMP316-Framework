@@ -1,13 +1,15 @@
 #include "Game.h"
 #include "ID3D11Renderer.h"
 
-Nutty::Game::Game(ID3D11Renderer* _rInterface, ICamera* _iCam,ICube* _cube,IInput* _input)
+Nutty::Game::Game(ID3D11Renderer* _renderer, ICamera* _iCam, Nutty::ICube* _cube, Nutty::IInput* _input, IGameObject* _gameObjInt)
 {
-	rInterface = _rInterface;
+	rInterface = _renderer;
 	cam = _iCam;
 	cube = _cube;
 	input = _input;
-	
+	GameObjInt = _gameObjInt;
+
+	GameObjInt->CreatePlayer();
 }
 
 
@@ -68,12 +70,12 @@ void Nutty::Game::update(float dt)
 
 
 
-
-extern "C" __declspec(dllexport) Nutty::Game* createGame(ID3D11Renderer* renderer ,ICamera* iCam, Nutty::ICube* cube,Nutty::IInput* input) 
+//create game on the DLL's heap
+extern "C" __declspec(dllexport) Nutty::Game* createGame(ID3D11Renderer* renderer ,ICamera* iCam, Nutty::ICube* cube,Nutty::IInput* input, IGameObject* _gameObjInt)
 {
-	return new Nutty::Game(renderer, iCam, cube,input);
+	return new Nutty::Game(renderer, iCam, cube,input,_gameObjInt);
 }
-
+//delete the Game in the DLL's heap
 extern "C" __declspec(dllexport) void destroyGame(Nutty::Game* game) 
 {
 	delete game;

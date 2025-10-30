@@ -4,6 +4,7 @@
 #include "Input.h"
 #include "Game.h"
 #include "DefaultCam.h"
+#include "GameObjectManager.h"
 //Engine entry point class. Responsible for initialiseing core systems that do a lot off allocation and dealocation of memory. can also contain instances of error handlers and loggers
 namespace Nutty 
 {
@@ -28,6 +29,7 @@ namespace Nutty
 		ICamera* camera;
 		IInput* input;
 		ICube* cube;
+		IGameObject* GameObjInterface;
 		
 	};
 }

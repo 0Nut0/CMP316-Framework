@@ -4,6 +4,7 @@
 #include "DefaultCam.h"
 #include <memory>
 #include "Cube.h"
+#include "IGameObject.h"
 class ID3D11Renderer;
 namespace Nutty
 {
@@ -15,7 +16,7 @@ namespace Nutty
 	{
 	public:
 		
-		Game(ID3D11Renderer* _rInterface,ICamera* _iCam, ICube* cube ,IInput* _input);
+		Game(ID3D11Renderer* renderer, ICamera* iCam, Nutty::ICube* cube, Nutty::IInput* input, IGameObject* _gameObjInt);
 		~Game();
 
 		void HandleInput(float dt) override;
@@ -33,7 +34,6 @@ namespace Nutty
 		ICamera* cam;
 		ICube* cube;
 		IInput* input;
-
-	
+		IGameObject* GameObjInt;
 	};
 };
