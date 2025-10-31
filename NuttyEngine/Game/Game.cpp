@@ -10,6 +10,7 @@ Nutty::Game::Game(ID3D11Renderer* _renderer, ICamera* _iCam, Nutty::ICube* _cube
 	GameObjInt = _gameObjInt;
 
 	GameObjInt->CreatePlayer();
+	GameObjInt->Create("Temp1");
 }
 
 
@@ -71,7 +72,7 @@ void Nutty::Game::update(float dt)
 
 
 //create game on the DLL's heap
-extern "C" __declspec(dllexport) Nutty::Game* createGame(ID3D11Renderer* renderer ,ICamera* iCam, Nutty::ICube* cube,Nutty::IInput* input, IGameObject* _gameObjInt)
+extern "C" __declspec(dllexport) Nutty::Game* createGame(ID3D11Renderer* renderer ,ICamera* iCam, Nutty::ICube* cube,Nutty::IInput* input, Nutty::IGameObject* _gameObjInt)
 {
 	return new Nutty::Game(renderer, iCam, cube,input,_gameObjInt);
 }

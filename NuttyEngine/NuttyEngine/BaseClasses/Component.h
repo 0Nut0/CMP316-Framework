@@ -5,7 +5,8 @@ namespace Nutty
 	class Component
 	{
 	public:
-		virtual void Init() = 0;
+		//Component();
+		virtual void HandleInput(float dt) = 0;
 		virtual void Update(float dt) = 0;
 		virtual ~Component() = default;
 

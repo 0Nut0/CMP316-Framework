@@ -14,12 +14,12 @@ namespace Nutty
 		GameObject();
 		~GameObject();
 		
-		void Init();
 		void HandleInput(float dt);
 		void Update(float dt);
+		
+		bool isAlive();
 
-
-		template<class CompType>
+		template<typename CompType>
 		CompType* GetComponent()
 		{
 			//get the derived type of the parent and return a pointer to that component
@@ -42,10 +42,11 @@ namespace Nutty
 
 		}
 
-
 	private:
 		//Object will only ever have a single type of component mapped by the components typeID
 		std::map<char*,Component*> components;
+		bool alive = true;
+
 		
 		
 	};

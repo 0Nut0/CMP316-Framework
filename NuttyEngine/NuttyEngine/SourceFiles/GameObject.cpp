@@ -8,10 +8,24 @@ namespace Nutty
 	}
 	GameObject::~GameObject() 
 	{
-	
+		std::cout << "GameObjectDestroyed" << std::endl;
+
+
+
+	}
+	void GameObject::HandleInput(float dt)
+	{
 	}
 	void GameObject::Update(float dt)
 	{
-
+		//updates all components
+		for(auto it : components)
+		{
+			it.second->Update(dt);
+		}
+	}
+	bool GameObject::isAlive()
+	{
+		return alive;
 	}
 }

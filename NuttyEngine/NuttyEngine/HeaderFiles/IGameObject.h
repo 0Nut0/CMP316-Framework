@@ -1,11 +1,18 @@
 #pragma once
-
-class IGameObject 
+#include <string>
+namespace Nutty 
 {
-public:
-	virtual void Create() = 0;
-	virtual void CreatePlayer() = 0;
+	class GameObject;
 
-	virtual void Update(float dt) = 0;
+	class IGameObject 
+	{
+	public:
+		virtual GameObject* Create(std::string _name) = 0;
+		virtual GameObject* Get(std::string _name) = 0;
+		virtual void CreatePlayer() = 0;
 
-};
+		virtual void Update(float dt) = 0;
+
+	};
+
+}

@@ -46,7 +46,11 @@ add_executable (NuttyEngine
     "Managers/GameObjectManager.cpp"
     "BaseClasses/ObjectPool.h" 
     "BaseClasses/ObjectPool.cpp" 
-    "HeaderFiles/IGameObject.h")
+    "HeaderFiles/IGameObject.h" 
+    "Managers/ComponentManager.h" 
+    "Managers/ComponentManager.cpp"
+    "Components/TransformComponent.h"
+    "Components/TransformComponent.cpp")
 
 
 
@@ -56,6 +60,7 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Grap
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/BaseClasses")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Input")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Managers")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Components")
 
 
 #https://stackoverflow.com/questions/71299716/how-to-compile-hlsl-shaders-during-build-with-cmake

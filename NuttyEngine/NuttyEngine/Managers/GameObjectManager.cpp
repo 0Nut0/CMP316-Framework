@@ -1,9 +1,10 @@
 #include "GameObjectManager.h"
-
+#include <iostream>
 Nutty::GameObjectManager::GameObjectManager(size_t instances)
 {
 	//create object pool and setup player object
 	pool = new ObjectPool<GameObject>(instances);
+	Player = nullptr;
 }
 
 Nutty::GameObjectManager::~GameObjectManager()
@@ -14,21 +15,38 @@ Nutty::GameObjectManager::~GameObjectManager()
 
 void Nutty::GameObjectManager::Update(float dt)
 {
-	//call update on all GameObject pointersin the vector
+	//call update on all GameObjects
 	for (auto it : allObjects) 
 	{
-		it->Update(dt);
+		GameObject* obj = it.second;
+		if (!obj->isAlive()) 
+		{
+			//call destructor of object
+			obj->~GameObject();
+		}
+
+		obj->Update(dt);
 	}
 }
 
-void Nutty::GameObjectManager::Create()
+Nutty::GameObject* Nutty::GameObjectManager::Create(std::string _name)
 {
+	//create object in the pool, add it to the collection and return a pointer to it
+	std::cout << "Creating : " << _name <<std::endl;
 	GameObject* ptr = pool->Create();
-	allObjects.push_back(ptr);
+	allObjects[_name] = ptr;
 
+	return ptr;
+}
+
+Nutty::GameObject* Nutty::GameObjectManager::Get(std::string _name)
+{
+	return allObjects[_name];
 }
 
 void Nutty::GameObjectManager::CreatePlayer()
 {
+	std::cout << "Creating : " << "Player" << std::endl;
+	//utility function for creating the player. player stored out of the pool for simplicity
 	Player = pool->Create();
 }
