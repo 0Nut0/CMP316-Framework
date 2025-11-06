@@ -3,15 +3,19 @@
 #include "Component.h"
 #include <map>
 #include <typeinfo>
+#include <vector>
+#include <memory>
 namespace Nutty 
 {
-	//describes the layout of components in a structure 
+
+
 
 	class GameObject 
 	{
 	public:
 		
-		GameObject();
+		
+		GameObject(std::string name = "");
 		~GameObject();
 		
 		void HandleInput(float dt);
@@ -31,20 +35,19 @@ namespace Nutty
 		template<class CompType>
 		char* AddComponent() 
 		{
-			//factory creates component and returns a pointer to it.
-			//generate a typeID and add the pointer to the map, return the typeID
-
-			//USE THIS:
-			//std::type_info info;
-			//info = typeid(_type);
-			//components[info.name()] = 
-			//return info.name()
+			//add the component to the map and return its identifier(name), map is useful as lookups are really fast
+			std::type_info info;
+			info = typeid(CompType);
+			char* name = info.name();
+			components[] = std::make_unique<CompType>();
+			return name;
 
 		}
 
 	private:
-		//Object will only ever have a single type of component mapped by the components typeID
-		std::map<char*,Component*> components;
+		//store components in a map
+		//maps from component name/typename to a pointer to that component, each GO has ownership of its components
+		std::map<char*, std::unique_ptr<Component>> components;
 		bool alive = true;
 
 		

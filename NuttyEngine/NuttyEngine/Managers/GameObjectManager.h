@@ -12,11 +12,13 @@ namespace Nutty
 	public:
 		GameObjectManager(size_t instances);
 		~GameObjectManager();
-		GameObject* Create(std::string _name) override;
-		GameObject* Get(std::string _name) override;
-		void CreatePlayer() override;
+		void Create(std::string _name) override;
+		void Get(std::string _name) override;
+		void CreatePlayer(std::string _name) override;
 		void Update(float dt) override;
 
+		void AddComponent();
+		void GetComponent();
 
 
 
@@ -26,4 +28,5 @@ namespace Nutty
 		std::map<std::string, GameObject*> allObjects;
 	};
 	
+
 }

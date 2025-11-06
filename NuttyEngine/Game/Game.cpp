@@ -9,8 +9,11 @@ Nutty::Game::Game(ID3D11Renderer* _renderer, ICamera* _iCam, Nutty::ICube* _cube
 	input = _input;
 	GameObjInt = _gameObjInt;
 
-	GameObjInt->CreatePlayer();
-	GameObjInt->Create("Temp1");
+	GameObjInt->CreatePlayer("Player");
+	auto temp = GameObjInt->Create("Temp1");
+
+	
+	
 }
 
 

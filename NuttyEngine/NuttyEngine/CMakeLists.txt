@@ -50,7 +50,7 @@ add_executable (NuttyEngine
     "Managers/ComponentManager.h" 
     "Managers/ComponentManager.cpp"
     "Components/TransformComponent.h"
-    "Components/TransformComponent.cpp")
+    "Components/TransformComponent.cpp"  )
 
 
 

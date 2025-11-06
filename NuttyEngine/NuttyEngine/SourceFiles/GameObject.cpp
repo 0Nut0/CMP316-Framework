@@ -2,11 +2,12 @@
 #include <iostream>
 namespace Nutty 
 {
-	GameObject::GameObject() 
+	GameObject::GameObject(std::string _name)
 	{
-		std::cout << "GameObject Created" << std::endl;
+		std::cout << "GameObject : " << _name <<" Created" << std::endl;
 	}
-	GameObject::~GameObject() 
+	
+	GameObject::~GameObject()
 	{
 		std::cout << "GameObjectDestroyed" << std::endl;
 
@@ -15,11 +16,12 @@ namespace Nutty
 	}
 	void GameObject::HandleInput(float dt)
 	{
+
 	}
 	void GameObject::Update(float dt)
 	{
-		//updates all components
-		for(auto it : components)
+		//iterate over the map and update objects
+		for (const auto& it : components) 
 		{
 			it.second->Update(dt);
 		}

@@ -7,9 +7,9 @@ namespace Nutty
 	class IGameObject 
 	{
 	public:
-		virtual GameObject* Create(std::string _name) = 0;
-		virtual GameObject* Get(std::string _name) = 0;
-		virtual void CreatePlayer() = 0;
+		virtual void Create(std::string _name) = 0;
+		virtual void Get(std::string _name) = 0;
+		virtual void CreatePlayer(std::string _name) = 0;
 
 		virtual void Update(float dt) = 0;
 

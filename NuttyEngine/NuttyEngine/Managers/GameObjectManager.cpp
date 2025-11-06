@@ -33,7 +33,7 @@ Nutty::GameObject* Nutty::GameObjectManager::Create(std::string _name)
 {
 	//create object in the pool, add it to the collection and return a pointer to it
 	std::cout << "Creating : " << _name <<std::endl;
-	GameObject* ptr = pool->Create();
+	GameObject* ptr = pool->Create(_name);
 	allObjects[_name] = ptr;
 
 	return ptr;
@@ -44,9 +44,9 @@ Nutty::GameObject* Nutty::GameObjectManager::Get(std::string _name)
 	return allObjects[_name];
 }
 
-void Nutty::GameObjectManager::CreatePlayer()
+void Nutty::GameObjectManager::CreatePlayer(std::string _name)
 {
 	std::cout << "Creating : " << "Player" << std::endl;
 	//utility function for creating the player. player stored out of the pool for simplicity
-	Player = pool->Create();
+	Player = new GameObject(_name);
 }
