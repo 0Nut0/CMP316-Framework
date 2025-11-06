@@ -50,7 +50,11 @@ add_executable (NuttyEngine
     "Managers/ComponentManager.h" 
     "Managers/ComponentManager.cpp"
     "Components/TransformComponent.h"
-    "Components/TransformComponent.cpp"  )
+    "Components/TransformComponent.cpp"   
+    "ECS/ECS.h" 
+    "ECS/ECS.cpp"
+    "Libs/entt/entt.hpp"
+)
 
 
 
@@ -61,6 +65,9 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Base
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Input")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Managers")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Components")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/ECS")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Libs")
+
 
 
 #https://stackoverflow.com/questions/71299716/how-to-compile-hlsl-shaders-during-build-with-cmake
