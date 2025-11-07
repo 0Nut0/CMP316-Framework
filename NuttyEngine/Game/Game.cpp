@@ -19,6 +19,7 @@ Nutty::Game::Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input,NuttyE
 	}
 
 
+	auto* t = ecs->GetComponent<Nutty::TransformComponent>(ecs->Get("GameObject1"));
 
 
 

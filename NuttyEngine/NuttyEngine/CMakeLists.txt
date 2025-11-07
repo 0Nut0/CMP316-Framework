@@ -54,7 +54,7 @@ add_executable (NuttyEngine
     "ECS/ECS.h" 
     "ECS/ECS.cpp"
     "Libs/entt/entt.hpp"
- )
+  "HeaderFiles/IECS.h")
 
 
 
