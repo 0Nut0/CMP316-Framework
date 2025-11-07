@@ -1,6 +1,7 @@
 ﻿#pragma once
 //#include "Singleton.h"
 #include "D3D11Renderer.h"
+#include "MeshSytem/MeshSystem.h"
 #include "Input.h"
 #include "Game.h"
 //#include "ECS.h"
@@ -28,6 +29,7 @@ namespace Nutty
 		ICamera* camera;
 		IInput* input;
 		NuttyECS* ecs;
+		NuttyIMesher* meshSystem;
 	};
 }
 

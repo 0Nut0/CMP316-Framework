@@ -34,13 +34,13 @@ void Nutty::NuttyMesher::CreateMesh(entt::registry* _reg)
 			switch (mesh->type)
 			{
 			case::Nutty::MeshType::CUBE:
-				CreateCube(&vBuffer, &vBuffer);
+				CreateCube(*mesh);
 				break;
 			case::Nutty::MeshType::PLANE:
-				CreatePlane(&vBuffer, &iBuffer);
+				CreatePlane(*mesh);
 				break;
 			case ::Nutty::SPHERE:
-				CreateSphere(&vBuffer, &iBuffer);
+				CreateSphere(*mesh);
 				break;
 			default:
 				if (ent)

@@ -5,6 +5,7 @@
 #include "ECS.h"
 #include "ID3D11Renderer.h"
 #include "TransformComponent.h"
+#include "NuttyIMesher.h"
 //class ID3D11Renderer;
 #include <iostream>
 namespace Nutty
@@ -17,7 +18,7 @@ namespace Nutty
 	{ 
 	public:
 		
-		Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input, NuttyECS* _ecs);
+		Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input, NuttyECS* _ecs,Nutty::NuttyIMesher* _meshSystem);
 		~Game();
 
 		void HandleInput(float dt) override;
@@ -30,11 +31,14 @@ namespace Nutty
 	
 
 	private:
-		//make container of scene objects and it can be indexed by the current scene
+		//passed by engine
 		ID3D11Renderer* rInterface;
 		IInput* input;
 		NuttyECS* ecs;
+		NuttyIMesher* meshSystem;
 
+	private:
+		//game specific
 		entt::registry world;
 	};
 };

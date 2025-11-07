@@ -67,6 +67,7 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Mana
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Components")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/ECS")
 target_include_directories(NuttyEngine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Libs")
+target_include_directories(NuttyEngine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Systems")
 
 
 

@@ -9,8 +9,8 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	input = new n_Input(wHnd);
 	rInterface = new D3D11Renderer(wHnd);
 	ecs = new NuttyECS();
-
 	GraphicsContext* cont = rInterface->GetGraphicsContext();
+	meshSystem = new NuttyMesher(cont->device, cont->deviceContext);
 
 	int x;
 	int y;
@@ -41,12 +41,12 @@ void Nutty::EngineApp::Run()
 	HMODULE gameDLL = LoadLibraryA("Game.dll");
 
 	//create a Nutty::Game pointer Function pointer with param of renderer interface and cast to the address of the extern function in the dll
-	auto createGameFunc = (Nutty::Game * (*)(Nutty::ID3D11Renderer*,Nutty::IInput*,Nutty::NuttyECS* ))GetProcAddress(gameDLL, "createGame");
+	auto createGameFunc = (Nutty::Game * (*)(Nutty::ID3D11Renderer*,Nutty::IInput*,Nutty::NuttyECS*,Nutty::NuttyIMesher*))GetProcAddress(gameDLL, "createGame");
 	
 	auto destroyGameFunc = (void(*)(Nutty::Game*))GetProcAddress(gameDLL, "destroyGame");
 
 
-	Nutty::Game* game = createGameFunc(rInterface,input,ecs);
+	Nutty::Game* game = createGameFunc(rInterface,input,ecs,meshSystem);
 
 
 
