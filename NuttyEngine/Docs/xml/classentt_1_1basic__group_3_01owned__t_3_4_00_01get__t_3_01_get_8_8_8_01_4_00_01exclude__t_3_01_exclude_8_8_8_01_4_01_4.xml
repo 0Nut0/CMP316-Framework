@@ -1,0 +1,1222 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename...</type>
+        <declname>Get</declname>
+        <defname>Get</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Exclude</declname>
+        <defname>Exclude</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1abfc4e0614a5ed67d001461bf0c814c68" prot="private" static="no">
+        <type>std::common_type_t&lt; typename Get::base_type..., typename Exclude::base_type... &gt;</type>
+        <definition>using entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::base_type =  std::common_type_t&lt;typename Get::base_type..., typename Exclude::base_type...&gt;</definition>
+        <argsstring></argsstring>
+        <name>base_type</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::base_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15124" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a9462ed5d6a1e38cb1b831ba11aa44a0f" prot="private" static="no">
+        <type>typename base_type::entity_type</type>
+        <definition>using entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::underlying_type =  typename base_type::entity_type</definition>
+        <argsstring></argsstring>
+        <name>underlying_type</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::underlying_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15125" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15125" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac52f9ee1f7aab92da230399fba664480" prot="public" static="no">
+        <type>underlying_type</type>
+        <definition>using entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::entity_type =  underlying_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15138" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a9097b3db0054d341d6dbb31a8531b6f4" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15140" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15140" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a66cfc4cf7cc6ded38267f92436256904" prot="public" static="no">
+        <type>std::ptrdiff_t</type>
+        <definition>using entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::difference_type =  std::ptrdiff_t</definition>
+        <argsstring></argsstring>
+        <name>difference_type</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::difference_type</qualifiedname>
+        <briefdescription>
+<para>Signed integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15142" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ae404710a7c3d6d5ca6b2066d0bffea07" prot="public" static="no">
+        <type>base_type</type>
+        <definition>using entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::common_type =  base_type</definition>
+        <argsstring></argsstring>
+        <name>common_type</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::common_type</qualifiedname>
+        <briefdescription>
+<para>Common type among all storage types. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15144" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1acd96ed39873cbcb38100928945e5781f" prot="public" static="no">
+        <type>typename common_type::iterator</type>
+        <definition>using entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::iterator =  typename common_type::iterator</definition>
+        <argsstring></argsstring>
+        <name>iterator</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::iterator</qualifiedname>
+        <briefdescription>
+<para>Random access iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15146" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a1f1ebbcf7774e04d4ecc91b6b5a14469" prot="public" static="no">
+        <type>typename common_type::reverse_iterator</type>
+        <definition>using entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::reverse_iterator =  typename common_type::reverse_iterator</definition>
+        <argsstring></argsstring>
+        <name>reverse_iterator</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::reverse_iterator</qualifiedname>
+        <briefdescription>
+<para>Reverse iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15148" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a41dc2207369df205d0776db3e78be604" prot="public" static="no">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; internal::extended_group_iterator&lt; <ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1acd96ed39873cbcb38100928945e5781f" kindref="member">iterator</ref>, <ref refid="structentt_1_1owned__t" kindref="compound">owned_t</ref>&lt;&gt;, <ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>&lt; Get... &gt; &gt; &gt;</type>
+        <definition>using entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::iterable =  iterable_adaptor&lt;internal::extended_group_iterator&lt;iterator, owned_t&lt;&gt;, get_t&lt;Get...&gt;&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterable</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::iterable</qualifiedname>
+        <briefdescription>
+<para>Iterable group type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15150" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15150" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac308d47ad733d64e47937a9e9a3be3e2" prot="public" static="no">
+        <type>internal::group_handler&lt; <ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ae404710a7c3d6d5ca6b2066d0bffea07" kindref="member">common_type</ref>, 0u, sizeof...(Get), sizeof...(Exclude)&gt;</type>
+        <definition>using entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::handler =  internal::group_handler&lt;common_type, 0u, sizeof...(Get), sizeof...(Exclude)&gt;</definition>
+        <argsstring></argsstring>
+        <name>handler</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::handler</qualifiedname>
+        <briefdescription>
+<para>Group handler type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15152" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15152" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a222feacd8e1c80cb560ea4e7cdbe9d8a" prot="private" static="yes" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>std::size_t</type>
+        <definition>std::size_t entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::index_of</definition>
+        <argsstring></argsstring>
+        <name>index_of</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::index_of</qualifiedname>
+        <initializer>= <ref refid="namespaceentt_1a3a9e46d106b526d281a35901da1edea6" kindref="member">type_list_index_v</ref>&lt;std::remove_const_t&lt;Type&gt;, <ref refid="structentt_1_1type__list" kindref="compound">type_list</ref>&lt;typename Get::element_type..., typename Exclude::element_type...&gt;&gt;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15128" column="34" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15128" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a8cbdba1f09a4beaa63a8539b0ae15cce" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac308d47ad733d64e47937a9e9a3be3e2" kindref="member">handler</ref> *</type>
+        <definition>handler* entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::descriptor</definition>
+        <argsstring></argsstring>
+        <name>descriptor</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::descriptor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15502" column="13" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15502" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ab99f35f1abed667cbefaf0a4d2fecc83" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t...</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::pools_for</definition>
+        <argsstring>(std::index_sequence&lt; Index... &gt;) const noexcept</argsstring>
+        <name>pools_for</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::pools_for</qualifiedname>
+        <param>
+          <type>std::index_sequence&lt; Index... &gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15131" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15131" bodyend="15134"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a1087af5249eb3f2049610ae8d0b07bd7" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+        <definition>static id_type entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::group_id</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>group_id</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::group_id</qualifiedname>
+        <briefdescription>
+<para>Group opaque identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Group opaque identifier. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15158" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15158" bodyend="15160"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1af0007b6e275808ca8037551a4133a0b8" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::basic_group</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>basic_group</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::basic_group</qualifiedname>
+        <briefdescription>
+<para>Default constructor to use to create empty, invalid groups. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15163" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15163" bodyend="15164"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a2048d3e38b1ef64777a701d4a9e1a92d" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::basic_group</definition>
+        <argsstring>(handler &amp;ref) noexcept</argsstring>
+        <name>basic_group</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::basic_group</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac308d47ad733d64e47937a9e9a3be3e2" kindref="member">handler</ref> &amp;</type>
+          <declname>ref</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a group from a set of storage classes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ref</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A reference to a group handler. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15170" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15170" bodyend="15171"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a4d5bfe2db9bebc127208c2d19e4731f6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ae404710a7c3d6d5ca6b2066d0bffea07" kindref="member">common_type</ref> &amp;</type>
+        <definition>const common_type &amp; entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::handle</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>handle</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::handle</qualifiedname>
+        <briefdescription>
+<para>Returns the leading storage of a group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The leading storage of the group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15177" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15177" bodyend="15179"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a18edc7d92e7c5a336405c686fd102d9b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>auto *</type>
+        <definition>auto * entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::storage</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::storage</qualifiedname>
+        <briefdescription>
+<para>Returns the storage for a given element type, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element of which to return the storage. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The storage for the given element type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15187" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15187" bodyend="15189"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a18edc7d92e7c5a336405c686fd102d9b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type>auto *</type>
+        <definition>auto * entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::storage</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::storage</qualifiedname>
+        <briefdescription>
+<para>Returns the storage for a given index, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Index of the storage to return. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The storage for the given index. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15197" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15197" bodyend="15200"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1afd8a5c5072abffebe052dd8f1eeb7411" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a9097b3db0054d341d6dbb31a8531b6f4" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::size</qualifiedname>
+        <briefdescription>
+<para>Returns the number of entities that are part of the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Number of entities that are part of the group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15206" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15206" bodyend="15208"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1aaec4bf1c339ee706c1e382f81e995116" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a9097b3db0054d341d6dbb31a8531b6f4" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::capacity</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>capacity</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::capacity</qualifiedname>
+        <briefdescription>
+<para>Returns the number of elements that a group has currently allocated space for. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Capacity of the group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15215" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15215" bodyend="15217"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ab0dee7a4e6589ce4a1bdec06a38f3e59" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::shrink_to_fit</definition>
+        <argsstring>()</argsstring>
+        <name>shrink_to_fit</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::shrink_to_fit</qualifiedname>
+        <briefdescription>
+<para>Requests the removal of unused capacity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15220" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15220" bodyend="15224"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a64e489bb00e091fd7203d91b5d1aaf5a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::empty</qualifiedname>
+        <briefdescription>
+<para>Checks whether a group is empty. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the group is empty, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15230" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15230" bodyend="15232"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a02df8d2cc8e492f0faa1b8218591f258" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1acd96ed39873cbcb38100928945e5781f" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the first entity of the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the group is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac94857c70d27826612b584af4c70f200" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first entity of the group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15241" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15241" bodyend="15243"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac94857c70d27826612b584af4c70f200" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1acd96ed39873cbcb38100928945e5781f" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator that is past the last entity of the group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the entity following the last entity of the group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15250" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15250" bodyend="15252"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a3c52657f3305d9076c8859df5e2792f2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a1f1ebbcf7774e04d4ecc91b6b5a14469" kindref="member">reverse_iterator</ref></type>
+        <definition>reverse_iterator entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::rbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rbegin</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::rbegin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the first entity of the reversed group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the group is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1abfbf1ce09751a74c56743688c7769f99" kindref="member">rend()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first entity of the reversed group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15261" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15261" bodyend="15263"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1abfbf1ce09751a74c56743688c7769f99" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a1f1ebbcf7774e04d4ecc91b6b5a14469" kindref="member">reverse_iterator</ref></type>
+        <definition>reverse_iterator entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::rend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rend</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::rend</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator that is past the last entity of the reversed group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the entity following the last entity of the reversed group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15271" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15271" bodyend="15273"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ab5ba983fbaee1dce61af5edeb3872ecd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac52f9ee1f7aab92da230399fba664480" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::front</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>front</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::front</qualifiedname>
+        <briefdescription>
+<para>Returns the first entity of the group, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The first entity of the group if one exists, the null entity otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15280" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15280" bodyend="15283"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ad23be7c83702338af05db3fd851a4a1b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac52f9ee1f7aab92da230399fba664480" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::back</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>back</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::back</qualifiedname>
+        <briefdescription>
+<para>Returns the last entity of the group, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The last entity of the group if one exists, the null entity otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15290" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15290" bodyend="15293"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac63cc46269cc44038dee7f51a3663342" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1acd96ed39873cbcb38100928945e5781f" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::find</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>find</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::find</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac52f9ee1f7aab92da230399fba664480" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Finds an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the given entity if it&apos;s found, past the end iterator otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15301" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15301" bodyend="15303"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a38ee47145fc3fcb63ab0a80250f43a55" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac52f9ee1f7aab92da230399fba664480" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::operator[]</definition>
+        <argsstring>(const size_type pos) const</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::operator[]</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a9097b3db0054d341d6dbb31a8531b6f4" kindref="member">size_type</ref></type>
+          <declname>pos</declname>
+        </param>
+        <briefdescription>
+<para>Returns the identifier that occupies the given position. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pos</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Position of the element to return. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The identifier that occupies the given position. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15310" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15310" bodyend="15312"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a5032823e971e2da23bacae135c78fbd2" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::operator bool</qualifiedname>
+        <briefdescription>
+<para>Checks if a group is properly initialized. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the group is properly initialized, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15318" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15318" bodyend="15320"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a38f5f9228661385295bc7a576fb187fe" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::contains</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>contains</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::contains</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac52f9ee1f7aab92da230399fba664480" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Checks if a group contains an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the group contains the given entity, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15327" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15327" bodyend="15329"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a507bcb4508ac957e96be3b4691633aa9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Other</declname>
+            <defname>Other</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::get</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::get</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac52f9ee1f7aab92da230399fba664480" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the elements assigned to the given entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the element to get. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other types of elements to get. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The elements assigned to the entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15339" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15339" bodyend="15341"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a8a9d3d57c43e454d991d1c7c85752cd9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t...</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::get</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::get</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac52f9ee1f7aab92da230399fba664480" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the elements assigned to the given entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Indexes of the elements to get. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The elements assigned to the entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15350" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15350" bodyend="15360"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a7a9e949db960db1c091f7042b6829026" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::each</definition>
+        <argsstring>(Func func) const</argsstring>
+        <name>each</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::each</qualifiedname>
+        <param>
+          <type>Func</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>Iterates entities and elements and applies the given function object to them. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The function object is invoked for each entity. It is provided with the entity itself and a set of references to non-empty elements. The <emphasis>constness</emphasis> of the elements is as requested.<linebreak/>
+ The signature of the function must be equivalent to one of the following forms:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="classentt_1_1basic__group" kindref="compound">void</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac52f9ee1f7aab92da230399fba664480" kindref="member">entity_type</ref>,<sp/><ref refid="classentt_1_1basic__group" kindref="compound">Type</ref><sp/>&amp;...);</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="classentt_1_1basic__group" kindref="compound">void</ref>(<ref refid="classentt_1_1basic__group" kindref="compound">Type</ref><sp/>&amp;...);</highlight></codeline>
+</programlisting></para>
+<para><simplesect kind="note"><para>Empty types aren&apos;t explicitly instantiated and therefore they are never returned during iterations.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the function object to invoke. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15385" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15385" bodyend="15393"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1adc11363d541605654bf66ed62f5359eb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a41dc2207369df205d0776db3e78be604" kindref="member">iterable</ref></type>
+        <definition>iterable entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::each</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>each</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::each</qualifiedname>
+        <briefdescription>
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The iterable object returns tuples that contain the current entity and a set of references to its non-empty elements. The <emphasis>constness</emphasis> of the elements is as requested.</para>
+<para><simplesect kind="note"><para>Empty types aren&apos;t explicitly instantiated and therefore they are never returned during iterations.</para>
+</simplesect>
+<simplesect kind="return"><para>An iterable object to use to <emphasis>visit</emphasis> the group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15408" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15408" bodyend="15411"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a4f242692abecbf361c09117c14c73fe4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Other</declname>
+            <defname>Other</defname>
+          </param>
+          <param>
+            <type>typename Compare</type>
+          </param>
+          <param>
+            <type>typename Sort</type>
+            <defval><ref refid="structentt_1_1std__sort" kindref="compound">std_sort</ref></defval>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::sort</definition>
+        <argsstring>(Compare compare, Sort algo=Sort{}, Args &amp;&amp;...args)</argsstring>
+        <name>sort</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::sort</qualifiedname>
+        <param>
+          <type>Compare</type>
+          <declname>compare</declname>
+        </param>
+        <param>
+          <type>Sort</type>
+          <declname>algo</declname>
+          <defval>Sort{}</defval>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Sort a group according to the given comparison function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The comparison function object must return <computeroutput>true</computeroutput> if the first element is <emphasis>less</emphasis> than the second one, <computeroutput>false</computeroutput> otherwise. The signature of the comparison function should be equivalent to one of the following:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="classentt_1_1basic__group" kindref="compound">bool</ref>(<ref refid="classentt_1_1basic__group" kindref="compound">std::tuple&lt;Type &amp;...&gt;</ref>,<sp/><ref refid="classentt_1_1basic__group" kindref="compound">std::tuple&lt;Type &amp;...&gt;</ref>);</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="classentt_1_1basic__group" kindref="compound">bool</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classentt_1_1basic__group" kindref="compound">Type</ref><sp/>&amp;...,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classentt_1_1basic__group" kindref="compound">Type</ref><sp/>&amp;...);</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="classentt_1_1basic__group" kindref="compound">bool</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classentt_1_1basic__group" kindref="compound">Entity</ref>,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classentt_1_1basic__group" kindref="compound">Entity</ref>);</highlight></codeline>
+</programlisting></para>
+<para>Where <computeroutput>Type</computeroutput> are such that they are iterated by the group.<linebreak/>
+ Moreover, the comparison function object shall induce a <emphasis>strict weak ordering</emphasis> on the values.</para>
+<para>The sort function object must offer a member function template <computeroutput>operator()</computeroutput> that accepts three arguments:</para>
+<para><itemizedlist>
+<listitem><para>An iterator to the first element of the range to sort.</para>
+</listitem><listitem><para>An iterator past the last element of the range to sort.</para>
+</listitem><listitem><para>A comparison function to use to compare the elements.</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional type of element to compare. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other optional types of elements to compare. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Sort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of sort function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to forward to the sort function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>algo</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid sort function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Arguments to forward to the sort function object, if any. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15447" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15447" bodyend="15449"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a3be8735e76b3d7389c783a60ad80d624" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t...</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+          <param>
+            <type>typename Compare</type>
+          </param>
+          <param>
+            <type>typename Sort</type>
+            <defval><ref refid="structentt_1_1std__sort" kindref="compound">std_sort</ref></defval>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::sort</definition>
+        <argsstring>(Compare compare, Sort algo=Sort{}, Args &amp;&amp;...args)</argsstring>
+        <name>sort</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::sort</qualifiedname>
+        <param>
+          <type>Compare</type>
+          <declname>compare</declname>
+        </param>
+        <param>
+          <type>Sort</type>
+          <declname>algo</declname>
+          <defval>Sort{}</defval>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Sort a group according to the given comparison function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a4f242692abecbf361c09117c14c73fe4" kindref="member">sort</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional indexes of elements to compare. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Sort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of sort function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to forward to the sort function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>algo</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid sort function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Arguments to forward to the sort function object, if any. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15465" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15465" bodyend="15482"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a044bf4aef3d8b417e50e128dce5f78f2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::sort_as</definition>
+        <argsstring>(It first, It last) const</argsstring>
+        <name>sort_as</name>
+        <qualifiedname>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;::sort_as</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Sort entities according to their order in a range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The shared pool of entities and thus its order is affected by the changes to each and every pool that it tracks.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15495" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15495" bodyend="15499"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Non-owning group. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A non-owning group returns all entities and only the entities that are at least in the given storage. Moreover, it&apos;s guaranteed that the entity list is tightly packed in memory for fast iterations.</para>
+<para><bold>Important</bold> </para>
+<para>Iterators aren&apos;t invalidated if:</para>
+<para><itemizedlist>
+<listitem><para>New elements are added to the storage.</para>
+</listitem><listitem><para>The entity currently pointed is modified (for example, elements are added or removed from it).</para>
+</listitem><listitem><para>The entity currently pointed is destroyed.</para>
+</listitem></itemizedlist>
+</para>
+<para>In all other cases, modifying the pools iterated by the group in any way invalidates all the iterators.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Get</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of storage <emphasis>observed</emphasis> by the group. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Exclude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of storage used to filter the group. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="15123" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="15123" bodyend="15503"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ad23be7c83702338af05db3fd851a4a1b" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>back</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1abfc4e0614a5ed67d001461bf0c814c68" prot="private" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>base_type</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1af0007b6e275808ca8037551a4133a0b8" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>basic_group</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a2048d3e38b1ef64777a701d4a9e1a92d" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>basic_group</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a02df8d2cc8e492f0faa1b8218591f258" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>begin</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1aaec4bf1c339ee706c1e382f81e995116" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>capacity</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ae404710a7c3d6d5ca6b2066d0bffea07" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>common_type</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a38f5f9228661385295bc7a576fb187fe" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>contains</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a8cbdba1f09a4beaa63a8539b0ae15cce" prot="private" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>descriptor</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a66cfc4cf7cc6ded38267f92436256904" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>difference_type</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a7a9e949db960db1c091f7042b6829026" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>each</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1adc11363d541605654bf66ed62f5359eb" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>each</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a64e489bb00e091fd7203d91b5d1aaf5a" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>empty</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac94857c70d27826612b584af4c70f200" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>end</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac52f9ee1f7aab92da230399fba664480" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac63cc46269cc44038dee7f51a3663342" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>find</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ab5ba983fbaee1dce61af5edeb3872ecd" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>front</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a507bcb4508ac957e96be3b4691633aa9" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a8a9d3d57c43e454d991d1c7c85752cd9" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a1087af5249eb3f2049610ae8d0b07bd7" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>group_id</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a4d5bfe2db9bebc127208c2d19e4731f6" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>handle</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ac308d47ad733d64e47937a9e9a3be3e2" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>handler</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a222feacd8e1c80cb560ea4e7cdbe9d8a" prot="private" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>index_of</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a41dc2207369df205d0776db3e78be604" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>iterable</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1acd96ed39873cbcb38100928945e5781f" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>iterator</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a5032823e971e2da23bacae135c78fbd2" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>operator bool</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a38ee47145fc3fcb63ab0a80250f43a55" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>operator[]</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ab99f35f1abed667cbefaf0a4d2fecc83" prot="private" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>pools_for</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a3c52657f3305d9076c8859df5e2792f2" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>rbegin</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1abfbf1ce09751a74c56743688c7769f99" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>rend</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a1f1ebbcf7774e04d4ecc91b6b5a14469" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>reverse_iterator</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1ab0dee7a4e6589ce4a1bdec06a38f3e59" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>shrink_to_fit</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1afd8a5c5072abffebe052dd8f1eeb7411" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>size</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a9097b3db0054d341d6dbb31a8531b6f4" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a4f242692abecbf361c09117c14c73fe4" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>sort</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a3be8735e76b3d7389c783a60ad80d624" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>sort</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a044bf4aef3d8b417e50e128dce5f78f2" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>sort_as</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a18edc7d92e7c5a336405c686fd102d9b" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a18edc7d92e7c5a336405c686fd102d9b" prot="public" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4_1a9462ed5d6a1e38cb1b831ba11aa44a0f" prot="private" virt="non-virtual"><scope>entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</scope><name>underlying_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,1262 @@
+\doxysection{entt\+::basic\+\_\+sparse\+\_\+set\texorpdfstring{$<$}{<} Entity, Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1basic__sparse__set}{}\label{classentt_1_1basic__sparse__set}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+
+
+Sparse set implementation.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+Inheritance diagram for entt\+::basic\+\_\+sparse\+\_\+set\texorpdfstring{$<$}{<} Entity, Allocator \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classentt_1_1basic__sparse__set}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}\label{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069} 
+using {\bfseries allocator\+\_\+type} = Allocator
+\begin{DoxyCompactList}\small\item\em Allocator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}\label{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0} 
+using {\bfseries entity\+\_\+type} = typename \mbox{\hyperlink{classentt_1_1basic__entt__traits_a8d3ccdc302fc7dc567541fa12eca6b4e}{traits\+\_\+type\+::value\+\_\+type}}
+\begin{DoxyCompactList}\small\item\em Underlying entity identifier. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_a14e627591924feaaad4f04d13c4f4b2d}\label{classentt_1_1basic__sparse__set_a14e627591924feaaad4f04d13c4f4b2d} 
+using {\bfseries version\+\_\+type} = typename \mbox{\hyperlink{classentt_1_1basic__entt__traits_aa3fe33d19b228d07c5560b907f910c10}{traits\+\_\+type\+::version\+\_\+type}}
+\begin{DoxyCompactList}\small\item\em Underlying version type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}\label{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb} 
+using {\bfseries size\+\_\+type} = std\+::size\+\_\+t
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_a4e4e7bb8e12a2d1b35aa91c92bc573c3}\label{classentt_1_1basic__sparse__set_a4e4e7bb8e12a2d1b35aa91c92bc573c3} 
+using {\bfseries difference\+\_\+type} = std\+::ptrdiff\+\_\+t
+\begin{DoxyCompactList}\small\item\em Signed integer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_a8b18963e68d4f003e19389fd342f90cc}\label{classentt_1_1basic__sparse__set_a8b18963e68d4f003e19389fd342f90cc} 
+using {\bfseries pointer} = typename packed\+\_\+container\+\_\+type\+::const\+\_\+pointer
+\begin{DoxyCompactList}\small\item\em Pointer type to contained entities. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}\label{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0} 
+using {\bfseries iterator} = \mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}}
+\begin{DoxyCompactList}\small\item\em Random access iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_a3688979d568f2450725d69aa89571f4f}\label{classentt_1_1basic__sparse__set_a3688979d568f2450725d69aa89571f4f} 
+using {\bfseries const\+\_\+iterator} = \mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}}
+\begin{DoxyCompactList}\small\item\em Constant random access iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_afe62c143e816cf5e12078a607966c003}\label{classentt_1_1basic__sparse__set_afe62c143e816cf5e12078a607966c003} 
+using {\bfseries reverse\+\_\+iterator} = std\+::reverse\+\_\+iterator$<$\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}}$>$
+\begin{DoxyCompactList}\small\item\em Reverse iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_a27d66fda0fba1587a5f61e9c16f742f7}\label{classentt_1_1basic__sparse__set_a27d66fda0fba1587a5f61e9c16f742f7} 
+using {\bfseries const\+\_\+reverse\+\_\+iterator} = std\+::reverse\+\_\+iterator$<$\mbox{\hyperlink{classentt_1_1basic__sparse__set_a3688979d568f2450725d69aa89571f4f}{const\+\_\+iterator}}$>$
+\begin{DoxyCompactList}\small\item\em Constant reverse iterator type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}\label{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3} 
+{\bfseries basic\+\_\+sparse\+\_\+set} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a1b636566df9e6f3f36ff62d2bdde8d10}{basic\+\_\+sparse\+\_\+set}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Constructs an empty container with a given allocator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a8e264ab5a7e2d97a204004d25b14238b}{basic\+\_\+sparse\+\_\+set}} (\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581}{deletion\+\_\+policy}} pol, const \mbox{\hyperlink{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}{allocator\+\_\+type}} \&allocator=\{\})
+\begin{DoxyCompactList}\small\item\em Constructs an empty container with the given policy and allocator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_af5d35aae661fb35e485ac733969c84d9}{basic\+\_\+sparse\+\_\+set}} (const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \&elem, \mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581}{deletion\+\_\+policy}} pol=\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581a8223d1ccb16b6dd0b19fe9c6fdb13708}{deletion\+\_\+policy\+::swap\+\_\+and\+\_\+pop}}, const \mbox{\hyperlink{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}{allocator\+\_\+type}} \&allocator=\{\})
+\begin{DoxyCompactList}\small\item\em Constructs an empty container with the given value type, policy and allocator. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_acfbfbfe9f6967ff54f06c210d787f4ad}\label{classentt_1_1basic__sparse__set_acfbfbfe9f6967ff54f06c210d787f4ad} 
+{\bfseries basic\+\_\+sparse\+\_\+set} (const basic\+\_\+sparse\+\_\+set \&)=delete
+\begin{DoxyCompactList}\small\item\em Default copy constructor, deleted on purpose. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_aaf4d881833f592ed21079e2a0fac8d2a}{basic\+\_\+sparse\+\_\+set}} (basic\+\_\+sparse\+\_\+set \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Move constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a9d6e25d1435a6216c60b42babd64085d}{basic\+\_\+sparse\+\_\+set}} (basic\+\_\+sparse\+\_\+set \&\&other, const \mbox{\hyperlink{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Allocator-\/extended move constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_ac56f048f614c38f14b19ba9cb27faa94}\label{classentt_1_1basic__sparse__set_ac56f048f614c38f14b19ba9cb27faa94} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}basic\+\_\+sparse\+\_\+set} ()
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}{basic\+\_\+sparse\+\_\+set}} \& \mbox{\hyperlink{classentt_1_1basic__sparse__set_a71e7865957db2ed2243c77eac979c8ee}{operator=}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}{basic\+\_\+sparse\+\_\+set}} \&)=delete
+\begin{DoxyCompactList}\small\item\em Default copy assignment operator, deleted on purpose. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}{basic\+\_\+sparse\+\_\+set}} \& \mbox{\hyperlink{classentt_1_1basic__sparse__set_a53f8aad7f89c040a3ef0e79ad9e814fb}{operator=}} (\mbox{\hyperlink{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}{basic\+\_\+sparse\+\_\+set}} \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Move assignment operator. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a85505b5556cc61ab5557cd311442ad42}{swap}} (\mbox{\hyperlink{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}{basic\+\_\+sparse\+\_\+set}} \&other) noexcept
+\begin{DoxyCompactList}\small\item\em Exchanges the contents with those of a given sparse set. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}{allocator\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_ab292b60dd8782739701906aec8f381ab}{get\+\_\+allocator}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the associated allocator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581}{deletion\+\_\+policy}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a91f80e4333c16c6c3786b041c8a7e8a2}{policy}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the deletion policy of a sparse set. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_abc26c3d5467a929c2b88d7ad915c1fa9}{free\+\_\+list}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns data on the free list whose meaning depends on the mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set_acd0d917af2718dcc8f3dc71d3086e013}{free\+\_\+list}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_ab3725f4fb86b9bb73f5f397884ff1680}{value}}) noexcept
+\begin{DoxyCompactList}\small\item\em Sets data on the free list whose meaning depends on the mode. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a58d49df52ee3133a1347dc01131a4f1a}{reserve}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} cap)
+\begin{DoxyCompactList}\small\item\em Increases the capacity of a sparse set. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a17b25baaceb061cd93da56f1ec24ee98}{capacity}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the number of elements that a sparse set has currently allocated space for. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a7e10cc6ddc7ef9c733aabdec849c5b79}{shrink\+\_\+to\+\_\+fit}} ()
+\begin{DoxyCompactList}\small\item\em Requests the removal of unused capacity. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a7e51c3904b0581866f8791a04435fc5f}{extent}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the extent of a sparse set. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a69ad0662838fd351985a51ee3017fb6c}{size}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the number of elements in a sparse set. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__sparse__set_ad8936d80c3656449118a7a7a08be6258}{empty}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a sparse set is empty. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__sparse__set_a736ba15d734ea65f18e3c1fd5d748e5e}{contiguous}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a sparse set is fully packed. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a8b18963e68d4f003e19389fd342f90cc}{pointer}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a4c540ff32bca204b1adbd9e4f4a0240b}{data}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Direct access to the internal packed array. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a11b72852c0ae4f7f0dc5f27ba6001f42}{begin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a3688979d568f2450725d69aa89571f4f}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a1934fc85ed01c3528c45ab9a76712fa7}{cbegin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a3187a76bdb963346a715e0ebd833bfd7}{end}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a3688979d568f2450725d69aa89571f4f}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a9f0cc6e746fd49b0c7a0b8e5d8504fef}{cend}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_afe62c143e816cf5e12078a607966c003}{reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_aba067d644dcb69d8d11f6d5dc48b9c9b}{rbegin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reverse iterator to the beginning. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a27d66fda0fba1587a5f61e9c16f742f7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_ad57b82c12d92837a14d8904e82eb49a9}{crbegin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reverse iterator to the beginning.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_afe62c143e816cf5e12078a607966c003}{reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a408ae201025279196f63ef32cf58da9a}{rend}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reverse iterator to the end. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a27d66fda0fba1587a5f61e9c16f742f7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_ab28f2f1c7bbf2861f4a3e7602a317b96}{crend}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reverse iterator to the end.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a3688979d568f2450725d69aa89571f4f}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a8b9656b9f037aede492f66e87e57a6ca}{find}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const noexcept
+\begin{DoxyCompactList}\small\item\em Finds an entity. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__sparse__set_a97b47cbaea3fc30442fa3e6366766c86}{contains}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const noexcept
+\begin{DoxyCompactList}\small\item\em Checks if a sparse set contains an entity. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a14e627591924feaaad4f04d13c4f4b2d}{version\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a96cf0ed9f37ededbd40f6a8c38c1940b}{current}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the contained version for an identifier. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_ad8a8fc74771c26b36fce8234f5e1d1fa}{index}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the position of an entity in a sparse set. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_aba848e5d30f1f8fadce544d7bba7296a}{operator\mbox{[}$\,$\mbox{]}}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} pos) const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the entity at specified location. \end{DoxyCompactList}\item 
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__sparse__set_ab3725f4fb86b9bb73f5f397884ff1680}{value}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the element assigned to an entity, if any. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a319f3827fb68d33cddbdb5519723ea6f}{value}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) noexcept
+\begin{DoxyCompactList}\small\item\em Returns the element assigned to an entity, if any.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a8cf01b2a8d20329ec1c1d5d3b5708969}{push}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}, const void \texorpdfstring{$\ast$}{*}elem=nullptr)
+\begin{DoxyCompactList}\small\item\em Assigns an entity to a sparse set. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename It$>$ }\\\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a43205b128298f90d1255cf4ce768297c}{push}} (It first, It last)
+\begin{DoxyCompactList}\small\item\em Assigns one or more entities to a sparse set. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a14e627591924feaaad4f04d13c4f4b2d}{version\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a777ecee811e5fa5567bc462dba476771}{bump}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}})
+\begin{DoxyCompactList}\small\item\em Bump the version number of an entity. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a0a41589e81003ca86b8a6104842680cb}{erase}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}})
+\begin{DoxyCompactList}\small\item\em Erases an entity from a sparse set. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename It$>$ }\\void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a1f3bad1bb267d515e61fd717f4dbb011}{erase}} (It first, It last)
+\begin{DoxyCompactList}\small\item\em Erases entities from a set. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__sparse__set_af02e5833d5edb2450303bd1c029213b8}{remove}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}})
+\begin{DoxyCompactList}\small\item\em Removes an entity from a sparse set if it exists. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename It$>$ }\\\mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_ab2b4ee6c81e845f332c35c89acb8f436}{remove}} (It first, It last)
+\begin{DoxyCompactList}\small\item\em Removes entities from a sparse set if they exist. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_af4979ce48546cfcc705c4d23654faef2}\label{classentt_1_1basic__sparse__set_af4979ce48546cfcc705c4d23654faef2} 
+void {\bfseries compact} ()
+\begin{DoxyCompactList}\small\item\em Removes all tombstones from a sparse set. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2b82af720eca37261f3230c654d7fe1f}{swap\+\_\+elements}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} lhs, const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} rhs)
+\begin{DoxyCompactList}\small\item\em Swaps two entities in a sparse set. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Compare, typename Sort = std\+\_\+sort, typename... Args$>$ }\\void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a43c1c0aa0fa525e12cee0791cd945915}{sort\+\_\+n}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} length, Compare compare, Sort algo=Sort\{\}, Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Sort the first count elements according to the given comparison function. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Compare, typename Sort = std\+\_\+sort, typename... Args$>$ }\\void \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae7ceed81905adc0d65291eb9f4072f08}{sort}} (Compare compare, Sort algo=Sort\{\}, Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Sort all elements according to the given comparison function. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename It$>$ }\\\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a9e5bf6f1953740446496b834099c3de1}{sort\+\_\+as}} (It first, It last)
+\begin{DoxyCompactList}\small\item\em Sort entities according to their order in a range. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_a6560773b887906122d50a413aea1faad}\label{classentt_1_1basic__sparse__set_a6560773b887906122d50a413aea1faad} 
+void {\bfseries clear} ()
+\begin{DoxyCompactList}\small\item\em Clears a sparse set. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \& \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae37830b84f2801670927b8ae881d72b7}{type}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returned value type, if any. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a67b8e3f7cb0144bf663bcd6b9c6e131f}{bind}} (Type \&\&\mbox{\hyperlink{classentt_1_1basic__sparse__set_ab3725f4fb86b9bb73f5f397884ff1680}{value}}) noexcept
+\begin{DoxyCompactList}\small\item\em Forwards variables to derived classes, if any. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}\label{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a} 
+using {\bfseries basic\+\_\+iterator} = internal\+::sparse\+\_\+set\+\_\+iterator$<$packed\+\_\+container\+\_\+type$>$
+\begin{DoxyCompactList}\small\item\em Random access iterator type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set_abde0af92d2d8eade7b5acf5ab02f8038}{swap\+\_\+only}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}} it)
+\begin{DoxyCompactList}\small\item\em Erases an entity from a sparse set. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2b95c0acd8af718e712362d1177dbc1e}{swap\+\_\+and\+\_\+pop}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}} it)
+\begin{DoxyCompactList}\small\item\em Erases an entity from a sparse set. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set_aa45b7ab945ade01c286a35cba5376d7f}{in\+\_\+place\+\_\+pop}} (const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}} it)
+\begin{DoxyCompactList}\small\item\em Erases an entity from a sparse set. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a8f66cbcaa360286d296dcb7a33c7e1ce}{pop}} (\mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}} first, \mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}} last)
+\begin{DoxyCompactList}\small\item\em Erases entities from a sparse set. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classentt_1_1basic__sparse__set_a1e8e00e8bfa75311482f2fa071e244e6}{pop\+\_\+all}} ()
+\begin{DoxyCompactList}\small\item\em Erases all entities of a sparse set. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set_a1c62d9615acde55f57fcca92e44c747c}{try\+\_\+emplace}} (const Entity \mbox{\hyperlink{namespaceentt}{entt}}, const bool force\+\_\+back, const void \texorpdfstring{$\ast$}{*}=nullptr)
+\begin{DoxyCompactList}\small\item\em Assigns an entity to a sparse set. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__sparse__set_a94662470540e38b7933b23b2ab2249f7}\label{classentt_1_1basic__sparse__set_a94662470540e38b7933b23b2ab2249f7} 
+virtual void {\bfseries bind\+\_\+any} (\mbox{\hyperlink{namespaceentt_a74619fe0ddf5ff5ea9cf98812a3d70ce}{any}}) noexcept
+\begin{DoxyCompactList}\small\item\em Forwards variables to derived classes, if any. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Entity, typename Allocator$>$\newline
+class entt\+::basic\+\_\+sparse\+\_\+set$<$ Entity, Allocator $>$}
+Sparse set implementation. 
+
+Sparse set or packed array or whatever is the name users give it.~\newline
+ Two arrays\+: an {\itshape external} one and an {\itshape internal} one; a {\itshape sparse} one and a {\itshape packed} one; one used for direct access through contiguous memory, the other one used to get the data through an extra level of indirection.~\newline
+ This type of data structure is widely documented in the literature and on the web. This is nothing more than a customized implementation suitable for the purpose of the framework.
+
+\begin{DoxyNote}{Note}
+Internal data structures arrange elements to maximize performance. There are no guarantees that entities are returned in the insertion order when iterate a sparse set. Do not make assumption on the order in any case.
+\end{DoxyNote}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Entity} & A valid entity type. \\
+\hline
+{\em Allocator} & Type of allocator used to manage memory and elements. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1basic__sparse__set_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1basic__sparse__set_a1b636566df9e6f3f36ff62d2bdde8d10}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!basic\_sparse\_set@{basic\_sparse\_set}}
+\index{basic\_sparse\_set@{basic\_sparse\_set}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_sparse\_set()}{basic\_sparse\_set()}\hspace{0.1cm}{\footnotesize\ttfamily [1/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a1b636566df9e6f3f36ff62d2bdde8d10} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::basic\+\_\+sparse\+\_\+set (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs an empty container with a given allocator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_a8e264ab5a7e2d97a204004d25b14238b}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!basic\_sparse\_set@{basic\_sparse\_set}}
+\index{basic\_sparse\_set@{basic\_sparse\_set}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_sparse\_set()}{basic\_sparse\_set()}\hspace{0.1cm}{\footnotesize\ttfamily [2/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a8e264ab5a7e2d97a204004d25b14238b} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::basic\+\_\+sparse\+\_\+set (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581}{deletion\+\_\+policy}}}]{pol}{, }\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}{allocator\+\_\+type}} \&}]{allocator}{ = {\ttfamily \{\}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs an empty container with the given policy and allocator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pol} & Type of deletion policy. \\
+\hline
+{\em allocator} & The allocator to use (possibly default-\/constructed). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_af5d35aae661fb35e485ac733969c84d9}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!basic\_sparse\_set@{basic\_sparse\_set}}
+\index{basic\_sparse\_set@{basic\_sparse\_set}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_sparse\_set()}{basic\_sparse\_set()}\hspace{0.1cm}{\footnotesize\ttfamily [3/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_af5d35aae661fb35e485ac733969c84d9} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::basic\+\_\+sparse\+\_\+set (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \&}]{elem}{, }\item[{\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581}{deletion\+\_\+policy}}}]{pol}{ = {\ttfamily \mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581a8223d1ccb16b6dd0b19fe9c6fdb13708}{deletion\+\_\+policy\+::swap\+\_\+and\+\_\+pop}}}, }\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}{allocator\+\_\+type}} \&}]{allocator}{ = {\ttfamily \{\}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs an empty container with the given value type, policy and allocator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em elem} & Returned value type, if any. \\
+\hline
+{\em pol} & Type of deletion policy. \\
+\hline
+{\em allocator} & The allocator to use (possibly default-\/constructed). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_aaf4d881833f592ed21079e2a0fac8d2a}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!basic\_sparse\_set@{basic\_sparse\_set}}
+\index{basic\_sparse\_set@{basic\_sparse\_set}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_sparse\_set()}{basic\_sparse\_set()}\hspace{0.1cm}{\footnotesize\ttfamily [4/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_aaf4d881833f592ed21079e2a0fac8d2a} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::basic\+\_\+sparse\+\_\+set (\begin{DoxyParamCaption}\item[{basic\+\_\+sparse\+\_\+set$<$ Entity, Allocator $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_a9d6e25d1435a6216c60b42babd64085d}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!basic\_sparse\_set@{basic\_sparse\_set}}
+\index{basic\_sparse\_set@{basic\_sparse\_set}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_sparse\_set()}{basic\_sparse\_set()}\hspace{0.1cm}{\footnotesize\ttfamily [5/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a9d6e25d1435a6216c60b42babd64085d} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::basic\+\_\+sparse\+\_\+set (\begin{DoxyParamCaption}\item[{basic\+\_\+sparse\+\_\+set$<$ Entity, Allocator $>$ \&\&}]{other}{, }\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Allocator-\/extended move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1basic__sparse__set_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1basic__sparse__set_a11b72852c0ae4f7f0dc5f27ba6001f42}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!begin@{begin}}
+\index{begin@{begin}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a11b72852c0ae4f7f0dc5f27ba6001f42} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the beginning. 
+
+If the sparse set is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__sparse__set_a3187a76bdb963346a715e0ebd833bfd7}{end()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first entity of the sparse set. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a67b8e3f7cb0144bf663bcd6b9c6e131f}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!bind@{bind}}
+\index{bind@{bind}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{bind()}{bind()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a67b8e3f7cb0144bf663bcd6b9c6e131f} 
+template$<$typename Entity, typename Allocator$>$ \\
+template$<$typename Type$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::bind (\begin{DoxyParamCaption}\item[{Type \&\&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Forwards variables to derived classes, if any. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of the element to forward. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em value} & The element to forward. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_a777ecee811e5fa5567bc462dba476771}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!bump@{bump}}
+\index{bump@{bump}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{bump()}{bump()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a777ecee811e5fa5567bc462dba476771} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a14e627591924feaaad4f04d13c4f4b2d}{version\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::bump (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Bump the version number of an entity. 
+
+\begin{DoxyWarning}{Warning}
+Attempting to bump the version of an entity that doesn\textquotesingle{}t belong to the sparse set results in undefined behavior.
+\end{DoxyWarning}
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The version of the given identifier. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a17b25baaceb061cd93da56f1ec24ee98}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!capacity@{capacity}}
+\index{capacity@{capacity}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{capacity()}{capacity()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a17b25baaceb061cd93da56f1ec24ee98} 
+template$<$typename Entity, typename Allocator$>$ \\
+virtual \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::capacity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [virtual]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the number of elements that a sparse set has currently allocated space for. 
+
+\begin{DoxyReturn}{Returns}
+Capacity of the sparse set. 
+\end{DoxyReturn}
+
+
+Reimplemented in \mbox{\hyperlink{classentt_1_1basic__storage_a45d9ea8409804572c0ec705c2bc8c293}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, typename $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_a45d9ea8409804572c0ec705c2bc8c293}{entt\+::basic\+\_\+storage$<$ Entity, Entity, Allocator $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_a45d9ea8409804572c0ec705c2bc8c293}{entt\+::basic\+\_\+storage$<$ Type $>$}}, and \mbox{\hyperlink{classentt_1_1basic__storage_a45d9ea8409804572c0ec705c2bc8c293}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, std\+::enable\+\_\+if\+\_\+t$<$ component\+\_\+traits$<$ Type, Entity $>$\+::page\+\_\+size==0u $>$ $>$}}.
+
+\Hypertarget{classentt_1_1basic__sparse__set_a1934fc85ed01c3528c45ab9a76712fa7}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!cbegin@{cbegin}}
+\index{cbegin@{cbegin}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{cbegin()}{cbegin()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a1934fc85ed01c3528c45ab9a76712fa7} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a3688979d568f2450725d69aa89571f4f}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::cbegin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the beginning.    
+
+If the sparse set is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__sparse__set_a3187a76bdb963346a715e0ebd833bfd7}{end()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first entity of the sparse set.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a9f0cc6e746fd49b0c7a0b8e5d8504fef}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!cend@{cend}}
+\index{cend@{cend}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{cend()}{cend()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a9f0cc6e746fd49b0c7a0b8e5d8504fef} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a3688979d568f2450725d69aa89571f4f}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::cend (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the end.    
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last entity of a sparse set.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a97b47cbaea3fc30442fa3e6366766c86}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!contains@{contains}}
+\index{contains@{contains}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{contains()}{contains()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a97b47cbaea3fc30442fa3e6366766c86} 
+template$<$typename Entity, typename Allocator$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::contains (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks if a sparse set contains an entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the sparse set contains the entity, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a736ba15d734ea65f18e3c1fd5d748e5e}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!contiguous@{contiguous}}
+\index{contiguous@{contiguous}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{contiguous()}{contiguous()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a736ba15d734ea65f18e3c1fd5d748e5e} 
+template$<$typename Entity, typename Allocator$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::contiguous (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a sparse set is fully packed. 
+
+\begin{DoxyReturn}{Returns}
+True if the sparse set is fully packed, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_ad57b82c12d92837a14d8904e82eb49a9}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!crbegin@{crbegin}}
+\index{crbegin@{crbegin}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{crbegin()}{crbegin()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_ad57b82c12d92837a14d8904e82eb49a9} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a27d66fda0fba1587a5f61e9c16f742f7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::crbegin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reverse iterator to the beginning.    
+
+If the sparse set is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__sparse__set_a408ae201025279196f63ef32cf58da9a}{rend()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first entity of the reversed internal packed array.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_ab28f2f1c7bbf2861f4a3e7602a317b96}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!crend@{crend}}
+\index{crend@{crend}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{crend()}{crend()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_ab28f2f1c7bbf2861f4a3e7602a317b96} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a27d66fda0fba1587a5f61e9c16f742f7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::crend (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reverse iterator to the end.    
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last entity of the reversed sparse set.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a96cf0ed9f37ededbd40f6a8c38c1940b}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!current@{current}}
+\index{current@{current}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{current()}{current()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a96cf0ed9f37ededbd40f6a8c38c1940b} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a14e627591924feaaad4f04d13c4f4b2d}{version\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::current (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the contained version for an identifier. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The version for the given identifier if present, the tombstone version otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a4c540ff32bca204b1adbd9e4f4a0240b}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!data@{data}}
+\index{data@{data}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a4c540ff32bca204b1adbd9e4f4a0240b} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a8b18963e68d4f003e19389fd342f90cc}{pointer}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Direct access to the internal packed array. 
+
+\begin{DoxyReturn}{Returns}
+A pointer to the internal packed array. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_ad8936d80c3656449118a7a7a08be6258}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!empty@{empty}}
+\index{empty@{empty}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_ad8936d80c3656449118a7a7a08be6258} 
+template$<$typename Entity, typename Allocator$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a sparse set is empty. 
+
+\begin{DoxyReturn}{Returns}
+True if the sparse set is empty, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a3187a76bdb963346a715e0ebd833bfd7}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!end@{end}}
+\index{end@{end}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a3187a76bdb963346a715e0ebd833bfd7} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the end. 
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last entity of a sparse set. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a0a41589e81003ca86b8a6104842680cb}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!erase@{erase}}
+\index{erase@{erase}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a0a41589e81003ca86b8a6104842680cb} 
+template$<$typename Entity, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::erase (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Erases an entity from a sparse set. 
+
+\begin{DoxyWarning}{Warning}
+Attempting to erase an entity that doesn\textquotesingle{}t belong to the sparse set results in undefined behavior.
+\end{DoxyWarning}
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_a1f3bad1bb267d515e61fd717f4dbb011}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!erase@{erase}}
+\index{erase@{erase}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a1f3bad1bb267d515e61fd717f4dbb011} 
+template$<$typename Entity, typename Allocator$>$ \\
+template$<$typename It$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::erase (\begin{DoxyParamCaption}\item[{It}]{first}{, }\item[{It}]{last}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Erases entities from a set. 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classentt_1_1basic__sparse__set_a0a41589e81003ca86b8a6104842680cb}{erase}
+\end{DoxySeeAlso}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em It} & Type of input iterator. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em first} & An iterator to the first element of the range of entities. \\
+\hline
+{\em last} & An iterator past the last element of the range of entities. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_a7e51c3904b0581866f8791a04435fc5f}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!extent@{extent}}
+\index{extent@{extent}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{extent()}{extent()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a7e51c3904b0581866f8791a04435fc5f} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::extent (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the extent of a sparse set. 
+
+The extent of a sparse set is also the size of the internal sparse array. There is no guarantee that all pages have been allocated, nor that the internal packed array is be the same size.
+
+\begin{DoxyReturn}{Returns}
+Extent of the sparse set. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a8b9656b9f037aede492f66e87e57a6ca}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!find@{find}}
+\index{find@{find}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a8b9656b9f037aede492f66e87e57a6ca} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a3688979d568f2450725d69aa89571f4f}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::find (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Finds an entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to the given entity if it\textquotesingle{}s found, past the end iterator otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_abc26c3d5467a929c2b88d7ad915c1fa9}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!free\_list@{free\_list}}
+\index{free\_list@{free\_list}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{free\_list()}{free\_list()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_abc26c3d5467a929c2b88d7ad915c1fa9} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::free\+\_\+list (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns data on the free list whose meaning depends on the mode. 
+
+\begin{DoxyReturn}{Returns}
+Free list information that is mode dependent. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_acd0d917af2718dcc8f3dc71d3086e013}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!free\_list@{free\_list}}
+\index{free\_list@{free\_list}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{free\_list()}{free\_list()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_acd0d917af2718dcc8f3dc71d3086e013} 
+template$<$typename Entity, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::free\+\_\+list (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}}}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Sets data on the free list whose meaning depends on the mode. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & Free list information that is mode dependent. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_ab292b60dd8782739701906aec8f381ab}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!get\_allocator@{get\_allocator}}
+\index{get\_allocator@{get\_allocator}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{get\_allocator()}{get\_allocator()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_ab292b60dd8782739701906aec8f381ab} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_af6faaccfb0c465afb6173b0fb8a37069}{allocator\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::get\+\_\+allocator (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the associated allocator. 
+
+\begin{DoxyReturn}{Returns}
+The associated allocator. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_aa45b7ab945ade01c286a35cba5376d7f}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!in\_place\_pop@{in\_place\_pop}}
+\index{in\_place\_pop@{in\_place\_pop}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{in\_place\_pop()}{in\_place\_pop()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_aa45b7ab945ade01c286a35cba5376d7f} 
+template$<$typename Entity, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::in\+\_\+place\+\_\+pop (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}}}]{it}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+
+
+Erases an entity from a sparse set. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em it} & An iterator to the element to pop. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_ad8a8fc74771c26b36fce8234f5e1d1fa}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!index@{index}}
+\index{index@{index}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{index()}{index()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_ad8a8fc74771c26b36fce8234f5e1d1fa} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::index (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the position of an entity in a sparse set. 
+
+\begin{DoxyWarning}{Warning}
+Attempting to get the position of an entity that doesn\textquotesingle{}t belong to the sparse set results in undefined behavior.
+\end{DoxyWarning}
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The position of the entity in the sparse set. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a53f8aad7f89c040a3ef0e79ad9e814fb}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a53f8aad7f89c040a3ef0e79ad9e814fb} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}{basic\+\_\+sparse\+\_\+set}} \& \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}{basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move assignment operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This sparse set. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a71e7865957db2ed2243c77eac979c8ee}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a71e7865957db2ed2243c77eac979c8ee} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}{basic\+\_\+sparse\+\_\+set}} \& \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}{basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Default copy assignment operator, deleted on purpose. 
+
+\begin{DoxyReturn}{Returns}
+This sparse set. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_aba848e5d30f1f8fadce544d7bba7296a}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_aba848e5d30f1f8fadce544d7bba7296a} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}}}]{pos}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the entity at specified location. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pos} & The position for which to return the entity. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The entity at specified location. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a91f80e4333c16c6c3786b041c8a7e8a2}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!policy@{policy}}
+\index{policy@{policy}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{policy()}{policy()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a91f80e4333c16c6c3786b041c8a7e8a2} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581}{deletion\+\_\+policy}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::policy (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the deletion policy of a sparse set. 
+
+\begin{DoxyReturn}{Returns}
+The deletion policy of the sparse set. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a8f66cbcaa360286d296dcb7a33c7e1ce}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!pop@{pop}}
+\index{pop@{pop}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{pop()}{pop()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a8f66cbcaa360286d296dcb7a33c7e1ce} 
+template$<$typename Entity, typename Allocator$>$ \\
+virtual void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::pop (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}}}]{first}{, }\item[{\mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}}}]{last}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Erases entities from a sparse set. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em first} & An iterator to the first element of the range of entities. \\
+\hline
+{\em last} & An iterator past the last element of the range of entities. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented in \mbox{\hyperlink{classentt_1_1basic__storage_ab2d0f02c4c0a88d6fe42b95e9c2b8226}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, typename $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_ab2d0f02c4c0a88d6fe42b95e9c2b8226}{entt\+::basic\+\_\+storage$<$ Entity, Entity, Allocator $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_ab2d0f02c4c0a88d6fe42b95e9c2b8226}{entt\+::basic\+\_\+storage$<$ Type $>$}}, and \mbox{\hyperlink{classentt_1_1basic__storage_ab2d0f02c4c0a88d6fe42b95e9c2b8226}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, std\+::enable\+\_\+if\+\_\+t$<$ component\+\_\+traits$<$ Type, Entity $>$\+::page\+\_\+size==0u $>$ $>$}}.
+
+\Hypertarget{classentt_1_1basic__sparse__set_a1e8e00e8bfa75311482f2fa071e244e6}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!pop\_all@{pop\_all}}
+\index{pop\_all@{pop\_all}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{pop\_all()}{pop\_all()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a1e8e00e8bfa75311482f2fa071e244e6} 
+template$<$typename Entity, typename Allocator$>$ \\
+virtual void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::pop\+\_\+all (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Erases all entities of a sparse set. 
+
+
+
+Reimplemented in \mbox{\hyperlink{classentt_1_1basic__storage_a343212f5eacd1e124fb85be1a6841b60}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, typename $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_3_01_entity_00_01_entity_00_01_allocator_01_4_a4703e670597bf8dfebe036f8a378ca12}{entt\+::basic\+\_\+storage$<$ Entity, Entity, Allocator $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_a343212f5eacd1e124fb85be1a6841b60}{entt\+::basic\+\_\+storage$<$ Type $>$}}, and \mbox{\hyperlink{classentt_1_1basic__storage_a343212f5eacd1e124fb85be1a6841b60}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, std\+::enable\+\_\+if\+\_\+t$<$ component\+\_\+traits$<$ Type, Entity $>$\+::page\+\_\+size==0u $>$ $>$}}.
+
+\Hypertarget{classentt_1_1basic__sparse__set_a8cf01b2a8d20329ec1c1d5d3b5708969}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!push@{push}}
+\index{push@{push}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{push()}{push()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a8cf01b2a8d20329ec1c1d5d3b5708969} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::push (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{entt}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{elem}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assigns an entity to a sparse set. 
+
+\begin{DoxyWarning}{Warning}
+Attempting to assign an entity that already belongs to the sparse set results in undefined behavior.
+\end{DoxyWarning}
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+{\em elem} & Optional opaque element to forward to mixins, if any. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Iterator pointing to the emplaced element in case of success, the {\ttfamily \doxylink{classentt_1_1basic__sparse__set_a3187a76bdb963346a715e0ebd833bfd7}{end()}} iterator otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a43205b128298f90d1255cf4ce768297c}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!push@{push}}
+\index{push@{push}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{push()}{push()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a43205b128298f90d1255cf4ce768297c} 
+template$<$typename Entity, typename Allocator$>$ \\
+template$<$typename It$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::push (\begin{DoxyParamCaption}\item[{It}]{first}{, }\item[{It}]{last}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assigns one or more entities to a sparse set. 
+
+\begin{DoxyWarning}{Warning}
+Attempting to assign an entity that already belongs to the sparse set results in undefined behavior.
+\end{DoxyWarning}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em It} & Type of input iterator. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em first} & An iterator to the first element of the range of entities. \\
+\hline
+{\em last} & An iterator past the last element of the range of entities. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Iterator pointing to the first element inserted in case of success, the {\ttfamily \doxylink{classentt_1_1basic__sparse__set_a3187a76bdb963346a715e0ebd833bfd7}{end()}} iterator otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_aba067d644dcb69d8d11f6d5dc48b9c9b}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!rbegin@{rbegin}}
+\index{rbegin@{rbegin}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{rbegin()}{rbegin()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_aba067d644dcb69d8d11f6d5dc48b9c9b} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_afe62c143e816cf5e12078a607966c003}{reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::rbegin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reverse iterator to the beginning. 
+
+If the sparse set is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__sparse__set_a408ae201025279196f63ef32cf58da9a}{rend()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first entity of the reversed internal packed array. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_af02e5833d5edb2450303bd1c029213b8}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!remove@{remove}}
+\index{remove@{remove}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_af02e5833d5edb2450303bd1c029213b8} 
+template$<$typename Entity, typename Allocator$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::remove (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Removes an entity from a sparse set if it exists. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the entity is actually removed, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_ab2b4ee6c81e845f332c35c89acb8f436}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!remove@{remove}}
+\index{remove@{remove}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_ab2b4ee6c81e845f332c35c89acb8f436} 
+template$<$typename Entity, typename Allocator$>$ \\
+template$<$typename It$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::remove (\begin{DoxyParamCaption}\item[{It}]{first}{, }\item[{It}]{last}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Removes entities from a sparse set if they exist. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em It} & Type of input iterator. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em first} & An iterator to the first element of the range of entities. \\
+\hline
+{\em last} & An iterator past the last element of the range of entities. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The number of entities actually removed. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a408ae201025279196f63ef32cf58da9a}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!rend@{rend}}
+\index{rend@{rend}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{rend()}{rend()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a408ae201025279196f63ef32cf58da9a} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_afe62c143e816cf5e12078a607966c003}{reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::rend (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reverse iterator to the end. 
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last entity of the reversed sparse set. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a58d49df52ee3133a1347dc01131a4f1a}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!reserve@{reserve}}
+\index{reserve@{reserve}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{reserve()}{reserve()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a58d49df52ee3133a1347dc01131a4f1a} 
+template$<$typename Entity, typename Allocator$>$ \\
+virtual void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::reserve (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}}}]{cap}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Increases the capacity of a sparse set. 
+
+If the new capacity is greater than the current capacity, new storage is allocated, otherwise the method does nothing.
+
+
+\begin{DoxyParams}{Parameters}
+{\em cap} & Desired capacity. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented in \mbox{\hyperlink{classentt_1_1basic__storage_ad51850043e05582865e5c93fa06421be}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, typename $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_ad51850043e05582865e5c93fa06421be}{entt\+::basic\+\_\+storage$<$ Entity, Entity, Allocator $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_ad51850043e05582865e5c93fa06421be}{entt\+::basic\+\_\+storage$<$ Type $>$}}, and \mbox{\hyperlink{classentt_1_1basic__storage_ad51850043e05582865e5c93fa06421be}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, std\+::enable\+\_\+if\+\_\+t$<$ component\+\_\+traits$<$ Type, Entity $>$\+::page\+\_\+size==0u $>$ $>$}}.
+
+\Hypertarget{classentt_1_1basic__sparse__set_a7e10cc6ddc7ef9c733aabdec849c5b79}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!shrink\_to\_fit@{shrink\_to\_fit}}
+\index{shrink\_to\_fit@{shrink\_to\_fit}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{shrink\_to\_fit()}{shrink\_to\_fit()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a7e10cc6ddc7ef9c733aabdec849c5b79} 
+template$<$typename Entity, typename Allocator$>$ \\
+virtual void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::shrink\+\_\+to\+\_\+fit (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Requests the removal of unused capacity. 
+
+
+
+Reimplemented in \mbox{\hyperlink{classentt_1_1basic__storage_ad569287dadaa314c700f0e904ef71409}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, typename $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_ad569287dadaa314c700f0e904ef71409}{entt\+::basic\+\_\+storage$<$ Entity, Entity, Allocator $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_ad569287dadaa314c700f0e904ef71409}{entt\+::basic\+\_\+storage$<$ Type $>$}}, and \mbox{\hyperlink{classentt_1_1basic__storage_ad569287dadaa314c700f0e904ef71409}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, std\+::enable\+\_\+if\+\_\+t$<$ component\+\_\+traits$<$ Type, Entity $>$\+::page\+\_\+size==0u $>$ $>$}}.
+
+\Hypertarget{classentt_1_1basic__sparse__set_a69ad0662838fd351985a51ee3017fb6c}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!size@{size}}
+\index{size@{size}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a69ad0662838fd351985a51ee3017fb6c} 
+template$<$typename Entity, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the number of elements in a sparse set. 
+
+The number of elements is also the size of the internal packed array. There is no guarantee that the internal sparse array has the same size. Usually the size of the internal sparse array is equal or greater than the one of the internal packed array.
+
+\begin{DoxyReturn}{Returns}
+Number of elements. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_ae7ceed81905adc0d65291eb9f4072f08}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!sort@{sort}}
+\index{sort@{sort}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{sort()}{sort()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_ae7ceed81905adc0d65291eb9f4072f08} 
+template$<$typename Entity, typename Allocator$>$ \\
+template$<$typename Compare, typename Sort = std\+\_\+sort, typename... Args$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::sort (\begin{DoxyParamCaption}\item[{Compare}]{compare}{, }\item[{Sort}]{algo}{ = {\ttfamily Sort\{\}}, }\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sort all elements according to the given comparison function. 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classentt_1_1basic__sparse__set_a43c1c0aa0fa525e12cee0791cd945915}{sort\+\_\+n}
+\end{DoxySeeAlso}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Compare} & Type of comparison function object. \\
+\hline
+{\em Sort} & Type of sort function object. \\
+\hline
+{\em Args} & Types of arguments to forward to the sort function object. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em compare} & A valid comparison function object. \\
+\hline
+{\em algo} & A valid sort function object. \\
+\hline
+{\em args} & Arguments to forward to the sort function object, if any. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_a9e5bf6f1953740446496b834099c3de1}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!sort\_as@{sort\_as}}
+\index{sort\_as@{sort\_as}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{sort\_as()}{sort\_as()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a9e5bf6f1953740446496b834099c3de1} 
+template$<$typename Entity, typename Allocator$>$ \\
+template$<$typename It$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__sparse__set_a6cea231ae7386a12487164d918f632b0}{iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::sort\+\_\+as (\begin{DoxyParamCaption}\item[{It}]{first}{, }\item[{It}]{last}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sort entities according to their order in a range. 
+
+Entities that are part of both the sparse set and the range are ordered internally according to the order they have in the range.~\newline
+ All other entities goes to the end of the sparse set and there are no guarantees on their order.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em It} & Type of input iterator. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em first} & An iterator to the first element of the range of entities. \\
+\hline
+{\em last} & An iterator past the last element of the range of entities. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator past the last of the elements actually shared. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a43c1c0aa0fa525e12cee0791cd945915}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!sort\_n@{sort\_n}}
+\index{sort\_n@{sort\_n}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{sort\_n()}{sort\_n()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a43c1c0aa0fa525e12cee0791cd945915} 
+template$<$typename Entity, typename Allocator$>$ \\
+template$<$typename Compare, typename Sort = std\+\_\+sort, typename... Args$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::sort\+\_\+n (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_a2ec9530d8aa9ac94d421b27eb6998edb}{size\+\_\+type}}}]{length}{, }\item[{Compare}]{compare}{, }\item[{Sort}]{algo}{ = {\ttfamily Sort\{\}}, }\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sort the first count elements according to the given comparison function. 
+
+The comparison function object must return {\ttfamily true} if the first element is {\itshape less} than the second one, {\ttfamily false} otherwise. The signature of the comparison function should be equivalent to the following\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{bool(\textcolor{keyword}{const}\ Entity,\ \textcolor{keyword}{const}\ Entity);}
+
+\end{DoxyCode}
+
+
+Moreover, the comparison function object shall induce a {\itshape strict weak ordering} on the values.
+
+The sort function object must offer a member function template {\ttfamily operator()} that accepts three arguments\+:
+
+
+\begin{DoxyItemize}
+\item An iterator to the first element of the range to sort.
+\item An iterator past the last element of the range to sort.
+\item A comparison function to use to compare the elements.
+\end{DoxyItemize}
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Compare} & Type of comparison function object. \\
+\hline
+{\em Sort} & Type of sort function object. \\
+\hline
+{\em Args} & Types of arguments to forward to the sort function object. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em length} & Number of elements to sort. \\
+\hline
+{\em compare} & A valid comparison function object. \\
+\hline
+{\em algo} & A valid sort function object. \\
+\hline
+{\em args} & Arguments to forward to the sort function object, if any. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_a85505b5556cc61ab5557cd311442ad42}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!swap@{swap}}
+\index{swap@{swap}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a85505b5556cc61ab5557cd311442ad42} 
+template$<$typename Entity, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1basic__sparse__set_afc504894fc2c20ea25b7fc2864bd22e3}{basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Exchanges the contents with those of a given sparse set. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Sparse set to exchange the content with. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_a2b95c0acd8af718e712362d1177dbc1e}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!swap\_and\_pop@{swap\_and\_pop}}
+\index{swap\_and\_pop@{swap\_and\_pop}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{swap\_and\_pop()}{swap\_and\_pop()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a2b95c0acd8af718e712362d1177dbc1e} 
+template$<$typename Entity, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::swap\+\_\+and\+\_\+pop (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}}}]{it}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+
+
+Erases an entity from a sparse set. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em it} & An iterator to the element to pop. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_a2b82af720eca37261f3230c654d7fe1f}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!swap\_elements@{swap\_elements}}
+\index{swap\_elements@{swap\_elements}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{swap\_elements()}{swap\_elements()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a2b82af720eca37261f3230c654d7fe1f} 
+template$<$typename Entity, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::swap\+\_\+elements (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{lhs}{, }\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{rhs}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Swaps two entities in a sparse set. 
+
+For what it\textquotesingle{}s worth, this function affects both the internal sparse array and the internal packed array. Users should not care of that anyway.
+
+\begin{DoxyWarning}{Warning}
+Attempting to swap entities that don\textquotesingle{}t belong to the sparse set results in undefined behavior.
+\end{DoxyWarning}
+
+\begin{DoxyParams}{Parameters}
+{\em lhs} & A valid identifier. \\
+\hline
+{\em rhs} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_abde0af92d2d8eade7b5acf5ab02f8038}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!swap\_only@{swap\_only}}
+\index{swap\_only@{swap\_only}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{swap\_only()}{swap\_only()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_abde0af92d2d8eade7b5acf5ab02f8038} 
+template$<$typename Entity, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::swap\+\_\+only (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}}}]{it}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+
+
+Erases an entity from a sparse set. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em it} & An iterator to the element to pop. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__sparse__set_a1c62d9615acde55f57fcca92e44c747c}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!try\_emplace@{try\_emplace}}
+\index{try\_emplace@{try\_emplace}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{try\_emplace()}{try\_emplace()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a1c62d9615acde55f57fcca92e44c747c} 
+template$<$typename Entity, typename Allocator$>$ \\
+virtual \mbox{\hyperlink{classentt_1_1basic__sparse__set_ac56bb654b47a648d64a754d85c70b40a}{basic\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::try\+\_\+emplace (\begin{DoxyParamCaption}\item[{const Entity}]{entt}{, }\item[{const bool}]{force\+\_\+back}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Assigns an entity to a sparse set. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+{\em force\+\_\+back} & Force back insertion. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Iterator pointing to the emplaced element. 
+\end{DoxyReturn}
+
+
+Reimplemented in \mbox{\hyperlink{classentt_1_1basic__storage_a96a10490c949af09275a303e7d352f9a}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, typename $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_3_01_entity_00_01_entity_00_01_allocator_01_4_a70ee247f23204a7cd323968a19adf91e}{entt\+::basic\+\_\+storage$<$ Entity, Entity, Allocator $>$}}, \mbox{\hyperlink{classentt_1_1basic__storage_a96a10490c949af09275a303e7d352f9a}{entt\+::basic\+\_\+storage$<$ Type $>$}}, and \mbox{\hyperlink{classentt_1_1basic__storage_a96a10490c949af09275a303e7d352f9a}{entt\+::basic\+\_\+storage$<$ Type, Entity, Allocator, std\+::enable\+\_\+if\+\_\+t$<$ component\+\_\+traits$<$ Type, Entity $>$\+::page\+\_\+size==0u $>$ $>$}}.
+
+\Hypertarget{classentt_1_1basic__sparse__set_ae37830b84f2801670927b8ae881d72b7}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!type@{type}}
+\index{type@{type}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{type()}{type()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_ae37830b84f2801670927b8ae881d72b7} 
+template$<$typename Entity, typename Allocator$>$ \\
+const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \& \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returned value type, if any. 
+
+\begin{DoxyReturn}{Returns}
+Returned value type, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_ab3725f4fb86b9bb73f5f397884ff1680}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!value@{value}}
+\index{value@{value}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{value()}{value()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_ab3725f4fb86b9bb73f5f397884ff1680} 
+template$<$typename Entity, typename Allocator$>$ \\
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::value (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the element assigned to an entity, if any. 
+
+\begin{DoxyWarning}{Warning}
+Attempting to use an entity that doesn\textquotesingle{}t belong to the sparse set results in undefined behavior.
+\end{DoxyWarning}
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An opaque pointer to the element assigned to the entity, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__sparse__set_a319f3827fb68d33cddbdb5519723ea6f}\index{entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}!value@{value}}
+\index{value@{value}!entt::basic\_sparse\_set$<$ Entity, Allocator $>$@{entt::basic\_sparse\_set$<$ Entity, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{value()}{value()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__sparse__set_a319f3827fb68d33cddbdb5519723ea6f} 
+template$<$typename Entity, typename Allocator$>$ \\
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__sparse__set}{entt\+::basic\+\_\+sparse\+\_\+set}}$<$ Entity, Allocator $>$\+::value (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__sparse__set_ae90adeddf9bab1f9c8b4b1fff95980f0}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the element assigned to an entity, if any.    
+
+\begin{DoxyWarning}{Warning}
+Attempting to use an entity that doesn\textquotesingle{}t belong to the sparse set results in undefined behavior.
+\end{DoxyWarning}
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An opaque pointer to the element assigned to the entity, if any.    
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

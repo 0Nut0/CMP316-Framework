@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1value__list__index_3_01_value_00_01value__list_3_4_01_4" xml:lang="en-US">
+<title>entt::value_list_index&lt; Value, value_list&lt;&gt; &gt; Struct Template Reference</title>
+<indexterm><primary>entt::value_list_index&lt; Value, value_list&lt;&gt; &gt;</primary></indexterm>
+<para>
+
+<para>Provides compile-time type access to the values of a value list. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_structentt_1_1value__list__index_3_01_value_00_01value__list_3_4_01_4_1a620f31bb51fea7cf0227c463da75f6bb"/>using <emphasis role="strong">value_type</emphasis> = std::size_t</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Static Public Attributes    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_structentt_1_1value__list__index_3_01_value_00_01value__list_3_4_01_4_1ac295fcba272af7b37fe380b457e414ad"/>static constexpr <link linkend="_structentt_1_1value__list__index_3_01_value_00_01value__list_3_4_01_4_1a620f31bb51fea7cf0227c463da75f6bb">value_type</link> <emphasis role="strong">value</emphasis> = 0u</para>
+
+<para>Compile-time position of the given type in the sublist. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;auto Value&gt;<?linebreak?>struct entt::value_list_index&lt; Value, value_list&lt;&gt; &gt;</title></simplesect>
+
+<para>Provides compile-time type access to the values of a value list. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Value</entry><entry>
+<para>Value to look for and for which to return the index. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

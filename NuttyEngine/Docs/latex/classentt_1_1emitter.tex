@@ -1,0 +1,310 @@
+\doxysection{entt\+::emitter\texorpdfstring{$<$}{<} Derived, Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1emitter}{}\label{classentt_1_1emitter}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+
+
+General purpose event emitter.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1emitter_a0d22ffe04a17ac2cdd0a216dd17e3b5d}\label{classentt_1_1emitter_a0d22ffe04a17ac2cdd0a216dd17e3b5d} 
+using {\bfseries allocator\+\_\+type} = Allocator
+\begin{DoxyCompactList}\small\item\em Allocator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1emitter_aa72c6b30d4d14c1b954f7ebed3a4f123}\label{classentt_1_1emitter_aa72c6b30d4d14c1b954f7ebed3a4f123} 
+using {\bfseries size\+\_\+type} = std\+::size\+\_\+t
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}\label{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9} 
+{\bfseries emitter} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1emitter_a3e03b43a4239091637f18f63645c23a3}{emitter}} (const \mbox{\hyperlink{classentt_1_1emitter_a0d22ffe04a17ac2cdd0a216dd17e3b5d}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Constructs an emitter with a given allocator. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1emitter_aadc449fbe689da0e4b0042de805a4a11}\label{classentt_1_1emitter_aadc449fbe689da0e4b0042de805a4a11} 
+{\bfseries emitter} (const emitter \&)=delete
+\begin{DoxyCompactList}\small\item\em Default copy constructor, deleted on purpose. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1emitter_a351058758b1fc6840c467a10fd2912c4}{emitter}} (emitter \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Move constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1emitter_ad6eb001ae6ca77ecc0e78db86b9b5aa8}{emitter}} (emitter \&\&other, const \mbox{\hyperlink{classentt_1_1emitter_a0d22ffe04a17ac2cdd0a216dd17e3b5d}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Allocator-\/extended move constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1emitter_ae5dd15e29f22f081b59718866e481aba}\label{classentt_1_1emitter_ae5dd15e29f22f081b59718866e481aba} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}emitter} ()
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}} \& \mbox{\hyperlink{classentt_1_1emitter_a0677221836c6d2625c982d381cc4702f}{operator=}} (const \mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}} \&)=delete
+\begin{DoxyCompactList}\small\item\em Default copy assignment operator, deleted on purpose. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}} \& \mbox{\hyperlink{classentt_1_1emitter_a3cf6cad201e76ebbc43d426518928501}{operator=}} (\mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}} \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Move assignment operator. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1emitter_ab5a2f96dfb9dfb780d2b4c4e328174d1}{swap}} (\mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}} \&other) noexcept
+\begin{DoxyCompactList}\small\item\em Exchanges the contents with those of a given emitter. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1emitter_a0d22ffe04a17ac2cdd0a216dd17e3b5d}{allocator\+\_\+type}} \mbox{\hyperlink{classentt_1_1emitter_ae7a4a02a33a8b4c0fb6014f32a793dd9}{get\+\_\+allocator}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the associated allocator. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\void \mbox{\hyperlink{classentt_1_1emitter_af8d32b1f07b24db8b1b1fbb20dda89c2}{publish}} (Type value)
+\begin{DoxyCompactList}\small\item\em Publishes a given event. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\void \mbox{\hyperlink{classentt_1_1emitter_ad620441c088f7e4d1cc4f852f4ec4bad}{on}} (std\+::function$<$ void(Type \&, Derived \&)$>$ func)
+\begin{DoxyCompactList}\small\item\em Registers a listener with the event emitter. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\void \mbox{\hyperlink{classentt_1_1emitter_aa1c5ac5f75740ebb9fa3eb9f533ba23c}{erase}} ()
+\begin{DoxyCompactList}\small\item\em Disconnects a listener from the event emitter. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1emitter_a5222e50d997a70afcdfc678a26d59ca4}\label{classentt_1_1emitter_a5222e50d997a70afcdfc678a26d59ca4} 
+void {\bfseries clear} () noexcept
+\begin{DoxyCompactList}\small\item\em Disconnects all the listeners. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\bool \mbox{\hyperlink{classentt_1_1emitter_a6bced239a3a07f86dc759ebc1a71813a}{contains}} () const
+\begin{DoxyCompactList}\small\item\em Checks if there are listeners registered for the specific event. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1emitter_ac9fe97c008e4923e4e784faddc9f4eca}{empty}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks if there are listeners registered with the event emitter. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Derived, typename Allocator$>$\newline
+class entt\+::emitter$<$ Derived, Allocator $>$}
+General purpose event emitter. 
+
+To create an emitter type, derived classes must inherit from the base as\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{struct\ }my\_emitter:\ \mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}}<my\_emitter>\ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ ...}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Handlers for the different events are created internally on the fly. It\textquotesingle{}s not required to specify in advance the full list of accepted events.~\newline
+ Moreover, whenever an event is published, an emitter also passes a reference to itself to its listeners.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Derived} & Emitter type. \\
+\hline
+{\em Allocator} & Type of allocator used to manage memory and elements. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1emitter_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1emitter_a3e03b43a4239091637f18f63645c23a3}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!emitter@{emitter}}
+\index{emitter@{emitter}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{emitter()}{emitter()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_a3e03b43a4239091637f18f63645c23a3} 
+template$<$typename Derived, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::emitter (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1emitter_a0d22ffe04a17ac2cdd0a216dd17e3b5d}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs an emitter with a given allocator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1emitter_a351058758b1fc6840c467a10fd2912c4}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!emitter@{emitter}}
+\index{emitter@{emitter}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{emitter()}{emitter()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_a351058758b1fc6840c467a10fd2912c4} 
+template$<$typename Derived, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::emitter (\begin{DoxyParamCaption}\item[{emitter$<$ Derived, Allocator $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1emitter_ad6eb001ae6ca77ecc0e78db86b9b5aa8}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!emitter@{emitter}}
+\index{emitter@{emitter}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{emitter()}{emitter()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_ad6eb001ae6ca77ecc0e78db86b9b5aa8} 
+template$<$typename Derived, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::emitter (\begin{DoxyParamCaption}\item[{emitter$<$ Derived, Allocator $>$ \&\&}]{other}{, }\item[{const \mbox{\hyperlink{classentt_1_1emitter_a0d22ffe04a17ac2cdd0a216dd17e3b5d}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Allocator-\/extended move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1emitter_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1emitter_a6bced239a3a07f86dc759ebc1a71813a}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!contains@{contains}}
+\index{contains@{contains}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{contains()}{contains()}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_a6bced239a3a07f86dc759ebc1a71813a} 
+template$<$typename Derived, typename Allocator$>$ \\
+template$<$typename Type$>$ \\
+bool \mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::contains (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Checks if there are listeners registered for the specific event. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of event to test. \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+True if there are no listeners registered, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1emitter_ac9fe97c008e4923e4e784faddc9f4eca}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!empty@{empty}}
+\index{empty@{empty}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_ac9fe97c008e4923e4e784faddc9f4eca} 
+template$<$typename Derived, typename Allocator$>$ \\
+bool \mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks if there are listeners registered with the event emitter. 
+
+\begin{DoxyReturn}{Returns}
+True if there are no listeners registered, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1emitter_aa1c5ac5f75740ebb9fa3eb9f533ba23c}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!erase@{erase}}
+\index{erase@{erase}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_aa1c5ac5f75740ebb9fa3eb9f533ba23c} 
+template$<$typename Derived, typename Allocator$>$ \\
+template$<$typename Type$>$ \\
+void \mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::erase (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Disconnects a listener from the event emitter. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of event of the listener. \\
+\hline
+\end{DoxyTemplParams}
+\Hypertarget{classentt_1_1emitter_ae7a4a02a33a8b4c0fb6014f32a793dd9}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!get\_allocator@{get\_allocator}}
+\index{get\_allocator@{get\_allocator}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{get\_allocator()}{get\_allocator()}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_ae7a4a02a33a8b4c0fb6014f32a793dd9} 
+template$<$typename Derived, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1emitter_a0d22ffe04a17ac2cdd0a216dd17e3b5d}{allocator\+\_\+type}} \mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::get\+\_\+allocator (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the associated allocator. 
+
+\begin{DoxyReturn}{Returns}
+The associated allocator. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1emitter_ad620441c088f7e4d1cc4f852f4ec4bad}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!on@{on}}
+\index{on@{on}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{on()}{on()}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_ad620441c088f7e4d1cc4f852f4ec4bad} 
+template$<$typename Derived, typename Allocator$>$ \\
+template$<$typename Type$>$ \\
+void \mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::on (\begin{DoxyParamCaption}\item[{std\+::function$<$ void(Type \&, Derived \&)$>$}]{func}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Registers a listener with the event emitter. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of event to which to connect the listener. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em func} & The listener to register. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1emitter_a0677221836c6d2625c982d381cc4702f}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_a0677221836c6d2625c982d381cc4702f} 
+template$<$typename Derived, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}} \& \mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}}$<$ Derived, Allocator $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Default copy assignment operator, deleted on purpose. 
+
+\begin{DoxyReturn}{Returns}
+This emitter. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1emitter_a3cf6cad201e76ebbc43d426518928501}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_a3cf6cad201e76ebbc43d426518928501} 
+template$<$typename Derived, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}} \& \mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}}$<$ Derived, Allocator $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move assignment operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This emitter. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1emitter_af8d32b1f07b24db8b1b1fbb20dda89c2}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!publish@{publish}}
+\index{publish@{publish}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{publish()}{publish()}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_af8d32b1f07b24db8b1b1fbb20dda89c2} 
+template$<$typename Derived, typename Allocator$>$ \\
+template$<$typename Type$>$ \\
+void \mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::publish (\begin{DoxyParamCaption}\item[{Type}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Publishes a given event. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of event to trigger. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em value} & An instance of the given type of event. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1emitter_ab5a2f96dfb9dfb780d2b4c4e328174d1}\index{entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}!swap@{swap}}
+\index{swap@{swap}!entt::emitter$<$ Derived, Allocator $>$@{entt::emitter$<$ Derived, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{classentt_1_1emitter_ab5a2f96dfb9dfb780d2b4c4e328174d1} 
+template$<$typename Derived, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1emitter}{entt\+::emitter}}$<$ Derived, Allocator $>$\+::swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1emitter_a685882e0f6b442759dd109f88e5b18a9}{emitter}}$<$ Derived, Allocator $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Exchanges the contents with those of a given emitter. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Emitter to exchange the content with. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

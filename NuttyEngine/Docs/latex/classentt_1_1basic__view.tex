@@ -1,0 +1,32 @@
+\doxysection{entt\+::basic\+\_\+view\texorpdfstring{$<$}{<} typename, typename, typename \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1basic__view}{}\label{classentt_1_1basic__view}\index{entt::basic\_view$<$ typename, typename, typename $>$@{entt::basic\_view$<$ typename, typename, typename $>$}}
+
+
+View implementation.  
+
+
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename, typename, typename = void$>$\newline
+class entt\+::basic\+\_\+view$<$ typename, typename, typename $>$}
+View implementation. 
+
+Primary template isn\textquotesingle{}t defined on purpose. All the specializations give a compile-\/time error, but for a few reasonable cases.
+
+{\bfseries{Important}} 
+
+View iterators aren\textquotesingle{}t invalidated if\+:
+
+
+\begin{DoxyItemize}
+\item New elements are added to the storage iterated by the view.
+\item The entity currently returned is modified (for example, elements are added or removed from it).
+\item The entity currently returned is destroyed.
+\end{DoxyItemize}
+
+In all other cases, modifying the storage iterated by a view in any way can invalidate all iterators. 
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

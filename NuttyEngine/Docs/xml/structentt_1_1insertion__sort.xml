@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1insertion__sort" kind="struct" language="C++" prot="public">
+    <compoundname>entt::insertion_sort</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1insertion__sort_1a73a5644fe5b683f9b9376c89ac47f2b8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+          <param>
+            <type>typename Compare</type>
+            <defval>std::less&lt;&gt;</defval>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::insertion_sort::operator()</definition>
+        <argsstring>(It first, It last, Compare compare=Compare{}) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>entt::insertion_sort::operator()</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <param>
+          <type>Compare</type>
+          <declname>compare</declname>
+          <defval>Compare{}</defval>
+        </param>
+        <briefdescription>
+<para>Sorts the elements in a range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Sorts the elements in a range using the given binary comparison function.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of random access iterator. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range to sort. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range to sort. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5794" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5794" bodyend="5809"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Function object for performing insertion sort. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5781" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5781" bodyend="5810"/>
+    <listofallmembers>
+      <member refid="structentt_1_1insertion__sort_1a73a5644fe5b683f9b9376c89ac47f2b8" prot="public" virt="non-virtual"><scope>entt::insertion_sort</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

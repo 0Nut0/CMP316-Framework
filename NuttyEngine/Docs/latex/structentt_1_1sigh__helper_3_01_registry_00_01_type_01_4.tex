@@ -1,0 +1,176 @@
+\doxysection{entt\+::sigh\+\_\+helper\texorpdfstring{$<$}{<} Registry, Type \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4}{}\label{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4}\index{entt::sigh\_helper$<$ Registry, Type $>$@{entt::sigh\_helper$<$ Registry, Type $>$}}
+
+
+Signal connection helper for registries.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+Inheritance diagram for entt\+::sigh\+\_\+helper\texorpdfstring{$<$}{<} Registry, Type \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a2514fd73cb720dce8bde7d8ac2cf164d}\label{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a2514fd73cb720dce8bde7d8ac2cf164d} 
+using {\bfseries registry\+\_\+type} = Registry
+\begin{DoxyCompactList}\small\item\em Registry type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Types inherited from \mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_01_4}{entt\+::sigh\+\_\+helper$<$ Registry $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+using {\bfseries registry\+\_\+type} = Registry
+\begin{DoxyCompactList}\small\item\em Registry type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_aef132e2d47c4c2b652f24fe8155736c3}{sigh\+\_\+helper}} (\mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a2514fd73cb720dce8bde7d8ac2cf164d}{registry\+\_\+type}} \&ref, const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}} id=\mbox{\hyperlink{structentt_1_1type__hash}{type\+\_\+hash}}$<$ Type $>$\+::value())
+\begin{DoxyCompactList}\small\item\em Constructs a helper for a given registry. \end{DoxyCompactList}\item 
+{\footnotesize template$<$auto Candidate, typename... Args$>$ }\\auto \mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a1d77fc6d2924e419a9cc022231ad0e32}{on\+\_\+construct}} (Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Forwards the call to {\ttfamily \doxylink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a1d77fc6d2924e419a9cc022231ad0e32}{on\+\_\+construct}} on the underlying storage. \end{DoxyCompactList}\item 
+{\footnotesize template$<$auto Candidate, typename... Args$>$ }\\auto \mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_abbd7db28fd4c97ba98b25c22dff7c26f}{on\+\_\+update}} (Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Forwards the call to {\ttfamily \doxylink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_abbd7db28fd4c97ba98b25c22dff7c26f}{on\+\_\+update}} on the underlying storage. \end{DoxyCompactList}\item 
+{\footnotesize template$<$auto Candidate, typename... Args$>$ }\\auto \mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a0bf3fdfbe983ec6d9ce9fae4b0465ddf}{on\+\_\+destroy}} (Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Forwards the call to {\ttfamily \doxylink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a0bf3fdfbe983ec6d9ce9fae4b0465ddf}{on\+\_\+destroy}} on the underlying storage. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_01_4}{entt\+::sigh\+\_\+helper$<$ Registry $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_01_4_a4f25dc19d359844fead2611680294f93}{sigh\+\_\+helper}} (\mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_01_4_a5dd4fa0484feea38dc6b464b98f2336a}{registry\+\_\+type}} \&ref)
+\begin{DoxyCompactList}\small\item\em Constructs a helper for a given registry. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\auto \mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_01_4_a88c9f698912fac86d317762b2384aaf4}{with}} (const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}} id=\mbox{\hyperlink{structentt_1_1type__hash}{type\+\_\+hash}}$<$ Type $>$\+::value()) noexcept
+\begin{DoxyCompactList}\small\item\em Binds a properly initialized helper to a given signal type. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_01_4_a5dd4fa0484feea38dc6b464b98f2336a}{registry\+\_\+type}} \& \mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_01_4_a798580968dc076c501f84f939ef1badc}{registry}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reference to the underlying registry. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Registry, typename Type$>$\newline
+struct entt\+::sigh\+\_\+helper$<$ Registry, Type $>$}
+Signal connection helper for registries. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Registry} & Basic registry type. \\
+\hline
+{\em Type} & Type of signal to connect listeners to. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_aef132e2d47c4c2b652f24fe8155736c3}\index{entt::sigh\_helper$<$ Registry, Type $>$@{entt::sigh\_helper$<$ Registry, Type $>$}!sigh\_helper@{sigh\_helper}}
+\index{sigh\_helper@{sigh\_helper}!entt::sigh\_helper$<$ Registry, Type $>$@{entt::sigh\_helper$<$ Registry, Type $>$}}
+\doxysubsubsection{\texorpdfstring{sigh\_helper()}{sigh\_helper()}}
+{\footnotesize\ttfamily \label{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_aef132e2d47c4c2b652f24fe8155736c3} 
+template$<$typename Registry, typename Type$>$ \\
+\mbox{\hyperlink{structentt_1_1sigh__helper}{entt\+::sigh\+\_\+helper}}$<$ Registry, Type $>$\+::sigh\+\_\+helper (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a2514fd73cb720dce8bde7d8ac2cf164d}{registry\+\_\+type}} \&}]{ref}{, }\item[{const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}}}]{id}{ = {\ttfamily \mbox{\hyperlink{structentt_1_1type__hash}{type\+\_\+hash}}$<$Type$>$\+:\+:value()}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a helper for a given registry. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ref} & A valid reference to a registry. \\
+\hline
+{\em id} & Optional name for the underlying storage to use. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a1d77fc6d2924e419a9cc022231ad0e32}\index{entt::sigh\_helper$<$ Registry, Type $>$@{entt::sigh\_helper$<$ Registry, Type $>$}!on\_construct@{on\_construct}}
+\index{on\_construct@{on\_construct}!entt::sigh\_helper$<$ Registry, Type $>$@{entt::sigh\_helper$<$ Registry, Type $>$}}
+\doxysubsubsection{\texorpdfstring{on\_construct()}{on\_construct()}}
+{\footnotesize\ttfamily \label{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a1d77fc6d2924e419a9cc022231ad0e32} 
+template$<$typename Registry, typename Type$>$ \\
+template$<$auto Candidate, typename... Args$>$ \\
+auto \mbox{\hyperlink{structentt_1_1sigh__helper}{entt\+::sigh\+\_\+helper}}$<$ Registry, Type $>$\+::on\+\_\+construct (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Forwards the call to {\ttfamily \doxylink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a1d77fc6d2924e419a9cc022231ad0e32}{on\+\_\+construct}} on the underlying storage. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Candidate} & Function or member to connect. \\
+\hline
+{\em Args} & Type of class or type of payload, if any. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & A valid object that fits the purpose, if any. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This helper. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a0bf3fdfbe983ec6d9ce9fae4b0465ddf}\index{entt::sigh\_helper$<$ Registry, Type $>$@{entt::sigh\_helper$<$ Registry, Type $>$}!on\_destroy@{on\_destroy}}
+\index{on\_destroy@{on\_destroy}!entt::sigh\_helper$<$ Registry, Type $>$@{entt::sigh\_helper$<$ Registry, Type $>$}}
+\doxysubsubsection{\texorpdfstring{on\_destroy()}{on\_destroy()}}
+{\footnotesize\ttfamily \label{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a0bf3fdfbe983ec6d9ce9fae4b0465ddf} 
+template$<$typename Registry, typename Type$>$ \\
+template$<$auto Candidate, typename... Args$>$ \\
+auto \mbox{\hyperlink{structentt_1_1sigh__helper}{entt\+::sigh\+\_\+helper}}$<$ Registry, Type $>$\+::on\+\_\+destroy (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Forwards the call to {\ttfamily \doxylink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_a0bf3fdfbe983ec6d9ce9fae4b0465ddf}{on\+\_\+destroy}} on the underlying storage. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Candidate} & Function or member to connect. \\
+\hline
+{\em Args} & Type of class or type of payload, if any. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & A valid object that fits the purpose, if any. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This helper. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_abbd7db28fd4c97ba98b25c22dff7c26f}\index{entt::sigh\_helper$<$ Registry, Type $>$@{entt::sigh\_helper$<$ Registry, Type $>$}!on\_update@{on\_update}}
+\index{on\_update@{on\_update}!entt::sigh\_helper$<$ Registry, Type $>$@{entt::sigh\_helper$<$ Registry, Type $>$}}
+\doxysubsubsection{\texorpdfstring{on\_update()}{on\_update()}}
+{\footnotesize\ttfamily \label{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_abbd7db28fd4c97ba98b25c22dff7c26f} 
+template$<$typename Registry, typename Type$>$ \\
+template$<$auto Candidate, typename... Args$>$ \\
+auto \mbox{\hyperlink{structentt_1_1sigh__helper}{entt\+::sigh\+\_\+helper}}$<$ Registry, Type $>$\+::on\+\_\+update (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Forwards the call to {\ttfamily \doxylink{structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4_abbd7db28fd4c97ba98b25c22dff7c26f}{on\+\_\+update}} on the underlying storage. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Candidate} & Function or member to connect. \\
+\hline
+{\em Args} & Type of class or type of payload, if any. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & A valid object that fits the purpose, if any. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This helper. 
+\end{DoxyReturn}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

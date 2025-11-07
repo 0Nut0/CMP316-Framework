@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1type__list__cat_3_4" kind="struct" language="C++" prot="public">
+    <compoundname>entt::type_list_cat&lt;&gt;</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1type__list__cat_3_4_1a957e88d5bc4c1cbf4a13fbddbe2e176f" prot="public" static="no">
+        <type><ref refid="structentt_1_1type__list" kindref="compound">type_list</ref>&lt;&gt;</type>
+        <definition>using entt::type_list_cat&lt;&gt;::type =  type_list&lt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>entt::type_list_cat&lt;&gt;::type</qualifiedname>
+        <briefdescription>
+<para>A type list composed by the types of all the type lists. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="830" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="830" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Concatenates multiple type lists. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="828" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="828" bodyend="831"/>
+    <listofallmembers>
+      <member refid="structentt_1_1type__list__cat_3_4_1a957e88d5bc4c1cbf4a13fbddbe2e176f" prot="public" virt="non-virtual"><scope>entt::type_list_cat&lt;&gt;</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,612 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1basic__reactive__mixin" xml:lang="en-US">
+<title>entt::basic_reactive_mixin&lt; Type, Registry &gt; Class Template Reference</title>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary></indexterm>
+<para>
+
+<para>Mixin type used to add <emphasis>reactive</emphasis> support to storage types. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<para>Inheritance diagram for entt::basic_reactive_mixin&lt; Type, Registry &gt;:    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="classentt_1_1basic__reactive__mixin.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__reactive__mixin_1a838cdfaecf9e58c0786bea956453a05c"/>using <emphasis role="strong">allocator_type</emphasis> = typename underlying_type::allocator_type</para>
+
+<para>Allocator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__reactive__mixin_1aa2878e10703e6ba6456c7c45f35bfa55"/>using <emphasis role="strong">entity_type</emphasis> = typename underlying_type::entity_type</para>
+
+<para>Underlying entity identifier. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__reactive__mixin_1ad229496ac95debff57e7999efb49bb10"/>using <emphasis role="strong">registry_type</emphasis> = owner_type</para>
+
+<para>Expected registry type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b"/><emphasis role="strong">basic_reactive_mixin</emphasis> ()</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__reactive__mixin_1a24156d6ae47d5b777b6be8a9ba7aa99f">basic_reactive_mixin</link> (const <link linkend="_classentt_1_1basic__reactive__mixin_1a838cdfaecf9e58c0786bea956453a05c">allocator_type</link> &amp;allocator)</para>
+
+<para>Constructs an empty storage with a given allocator. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__reactive__mixin_1aca2d1ec327b157a1a7f41c7935a98832"/><emphasis role="strong">basic_reactive_mixin</emphasis> (const basic_reactive_mixin &amp;)=delete</para>
+
+<para>Default copy constructor, deleted on purpose. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__reactive__mixin_1a3a0067a81152d2bfbec2723e0664461a">basic_reactive_mixin</link> (basic_reactive_mixin &amp;&amp;other) noexcept</para>
+
+<para>Move constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__reactive__mixin_1a8327edcef07c577a904fee0ef5f7a64e">basic_reactive_mixin</link> (basic_reactive_mixin &amp;&amp;other, const <link linkend="_classentt_1_1basic__reactive__mixin_1a838cdfaecf9e58c0786bea956453a05c">allocator_type</link> &amp;allocator)</para>
+
+<para>Allocator-extended move constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__reactive__mixin_1a6bafc1c76baa384839156e2d672bcc43"/><emphasis role="strong">~basic_reactive_mixin</emphasis> () override=default</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin_1ae24f79e5531d76a1518efa34aa3a6e94">operator=</link> (const <link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp;)=delete</para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin_1a04cc8d9b1069319225e47cfd8feb8375">operator=</link> (<link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp;&amp;other) noexcept</para>
+
+<para>Move assignment operator. </para>
+</listitem>
+            <listitem><para>template&lt;typename Clazz, auto Candidate = &amp;basic_reactive_mixin::emplace_element&gt; </para><para><link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin_1af3eb5ddbf128303f1339f3b513168c26">on_construct</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id=<link linkend="_structentt_1_1type__hash">type_hash</link>&lt; Clazz &gt;::value())</para>
+
+<para>Makes storage <emphasis>react</emphasis> to creation of objects of the given type. </para>
+</listitem>
+            <listitem><para>template&lt;typename Clazz, auto Candidate = &amp;basic_reactive_mixin::emplace_element&gt; </para><para><link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin_1acbfcbbb0f1f889fba12104643a29beff">on_update</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id=<link linkend="_structentt_1_1type__hash">type_hash</link>&lt; Clazz &gt;::value())</para>
+
+<para>Makes storage <emphasis>react</emphasis> to update of objects of the given type. </para>
+</listitem>
+            <listitem><para>template&lt;typename Clazz, auto Candidate = &amp;basic_reactive_mixin::emplace_element&gt; </para><para><link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin_1ad4e2176d8715837b780eae5f29375a01">on_destroy</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id=<link linkend="_structentt_1_1type__hash">type_hash</link>&lt; Clazz &gt;::value())</para>
+
+<para>Makes storage <emphasis>react</emphasis> to destruction of objects of the given type. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__reactive__mixin_1a07f2a09ede7efaff93491e720d0ea081">operator bool</link> () const noexcept</para>
+
+<para>Checks if a mixin refers to a valid registry. </para>
+</listitem>
+            <listitem><para>const <link linkend="_classentt_1_1basic__reactive__mixin_1ad229496ac95debff57e7999efb49bb10">registry_type</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin_1a2dcb5310a91c138c64ef59865642f10f">registry</link> () const noexcept</para>
+
+<para>Returns a pointer to the underlying registry, if any. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__reactive__mixin_1ad229496ac95debff57e7999efb49bb10">registry_type</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin_1ada350d4506f51f1d7ef3e29493fcda61">registry</link> () noexcept</para>
+
+<para>Returns a pointer to the underlying registry, if any.    </para>
+</listitem>
+            <listitem><para>template&lt;typename... Get, typename... Exclude&gt; </para><para><link linkend="_classentt_1_1basic__view">basic_view</link>&lt; <link linkend="_structentt_1_1get__t">get_t</link>&lt; const <link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link>, typename basic_registry_type::template storage_for_type&lt; const Get &gt;... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; typename basic_registry_type::template storage_for_type&lt; const Exclude &gt;... &gt; &gt; <link linkend="_classentt_1_1basic__reactive__mixin_1a7902400038df582034a750f134b458f1">view</link> (<link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt;=<link linkend="_structentt_1_1exclude__t">exclude_t</link>{}) const</para>
+
+<para>Returns a view that is filtered by the underlying storage. </para>
+</listitem>
+            <listitem><para>template&lt;typename... Get, typename... Exclude&gt; </para><para><link linkend="_classentt_1_1basic__view">basic_view</link>&lt; <link linkend="_structentt_1_1get__t">get_t</link>&lt; const <link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link>, typename basic_registry_type::template storage_for_type&lt; Get &gt;... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; typename basic_registry_type::template storage_for_type&lt; Exclude &gt;... &gt; &gt; <link linkend="_classentt_1_1basic__reactive__mixin_1a34198add8a7511e33e26f57fbaa3b6b5">view</link> (<link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt;=<link linkend="_structentt_1_1exclude__t">exclude_t</link>{})</para>
+
+<para>Returns a view that is filtered by the underlying storage.    </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__reactive__mixin_1a13ecbd5a8b7b87e5bbead511c161fe66"/>void <emphasis role="strong">reset</emphasis> ()</para>
+
+<para>Releases all connections to the underlying registry, if any. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type, typename Registry&gt;<?linebreak?>class entt::basic_reactive_mixin&lt; Type, Registry &gt;</title></simplesect>
+
+<para>Mixin type used to add <emphasis>reactive</emphasis> support to storage types. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Underlying storage type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Registry</entry><entry>
+<para>Basic registry type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1a24156d6ae47d5b777b6be8a9ba7aa99f"/><section>
+    <title>basic_reactive_mixin()<computeroutput>[1/3]</computeroutput></title>
+<indexterm><primary>basic_reactive_mixin</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>basic_reactive_mixin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::basic_reactive_mixin (const <link linkend="_classentt_1_1basic__reactive__mixin_1a838cdfaecf9e58c0786bea956453a05c">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput></computeroutput></para><para>
+
+<para>Constructs an empty storage with a given allocator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1a3a0067a81152d2bfbec2723e0664461a"/><section>
+    <title>basic_reactive_mixin()<computeroutput>[2/3]</computeroutput></title>
+<indexterm><primary>basic_reactive_mixin</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>basic_reactive_mixin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::basic_reactive_mixin (basic_reactive_mixin&lt; Type, Registry &gt; &amp;&amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1a8327edcef07c577a904fee0ef5f7a64e"/><section>
+    <title>basic_reactive_mixin()<computeroutput>[3/3]</computeroutput></title>
+<indexterm><primary>basic_reactive_mixin</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>basic_reactive_mixin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::basic_reactive_mixin (basic_reactive_mixin&lt; Type, Registry &gt; &amp;&amp; other, const <link linkend="_classentt_1_1basic__reactive__mixin_1a838cdfaecf9e58c0786bea956453a05c">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Allocator-extended move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1af3eb5ddbf128303f1339f3b513168c26"/><section>
+    <title>on_construct()</title>
+<indexterm><primary>on_construct</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>on_construct</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><computeroutput>template&lt;typename Clazz, auto Candidate = &amp;basic_reactive_mixin::emplace_element&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::on_construct (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id = <computeroutput><link linkend="_structentt_1_1type__hash">type_hash</link>&lt;Clazz&gt;::value()</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Makes storage <emphasis>react</emphasis> to creation of objects of the given type. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Clazz</entry><entry>
+<para>Type of element to <emphasis>react</emphasis> to. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Candidate</entry><entry>
+<para>Function to use to <emphasis>react</emphasis> to the event. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Optional name used to map the storage within the registry. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This mixin. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1ad4e2176d8715837b780eae5f29375a01"/><section>
+    <title>on_destroy()</title>
+<indexterm><primary>on_destroy</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>on_destroy</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><computeroutput>template&lt;typename Clazz, auto Candidate = &amp;basic_reactive_mixin::emplace_element&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::on_destroy (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id = <computeroutput><link linkend="_structentt_1_1type__hash">type_hash</link>&lt;Clazz&gt;::value()</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Makes storage <emphasis>react</emphasis> to destruction of objects of the given type. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Clazz</entry><entry>
+<para>Type of element to <emphasis>react</emphasis> to. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Candidate</entry><entry>
+<para>Function to use to <emphasis>react</emphasis> to the event. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Optional name used to map the storage within the registry. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This mixin. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1acbfcbbb0f1f889fba12104643a29beff"/><section>
+    <title>on_update()</title>
+<indexterm><primary>on_update</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>on_update</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><computeroutput>template&lt;typename Clazz, auto Candidate = &amp;basic_reactive_mixin::emplace_element&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::on_update (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id = <computeroutput><link linkend="_structentt_1_1type__hash">type_hash</link>&lt;Clazz&gt;::value()</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Makes storage <emphasis>react</emphasis> to update of objects of the given type. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Clazz</entry><entry>
+<para>Type of element to <emphasis>react</emphasis> to. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Candidate</entry><entry>
+<para>Function to use to <emphasis>react</emphasis> to the event. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Optional name used to map the storage within the registry. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This mixin. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1a07f2a09ede7efaff93491e720d0ea081"/><section>
+    <title>operator bool()</title>
+<indexterm><primary>operator bool</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>operator bool</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::operator bool ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks if a mixin refers to a valid registry. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the mixin refers to a valid registry, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1a04cc8d9b1069319225e47cfd8feb8375"/><section>
+    <title>operator=()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::operator= (<link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link>&lt; Type, Registry &gt; &amp;&amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Move assignment operator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This mixin. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1ae24f79e5531d76a1518efa34aa3a6e94"/><section>
+    <title>operator=()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::operator= (const <link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link>&lt; Type, Registry &gt; &amp; )<computeroutput>[delete]</computeroutput></computeroutput></para><para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This mixin. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1a2dcb5310a91c138c64ef59865642f10f"/><section>
+    <title>registry()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>registry</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>registry</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><para><computeroutput>const <link linkend="_classentt_1_1basic__reactive__mixin_1ad229496ac95debff57e7999efb49bb10">registry_type</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::registry ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a pointer to the underlying registry, if any. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A pointer to the underlying registry, if any. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1ada350d4506f51f1d7ef3e29493fcda61"/><section>
+    <title>registry()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>registry</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>registry</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__reactive__mixin_1ad229496ac95debff57e7999efb49bb10">registry_type</link> &amp; <link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::registry ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a pointer to the underlying registry, if any.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A pointer to the underlying registry, if any.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1a34198add8a7511e33e26f57fbaa3b6b5"/><section>
+    <title>view()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>view</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>view</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><computeroutput>template&lt;typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__view">basic_view</link>&lt; <link linkend="_structentt_1_1get__t">get_t</link>&lt; const <link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link>, typename basic_registry_type::template storage_for_type&lt; Get &gt;... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; typename basic_registry_type::template storage_for_type&lt; Exclude &gt;... &gt; &gt; <link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::view (<link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt;  = <computeroutput><link linkend="_structentt_1_1exclude__t">exclude_t</link>{}</computeroutput>
+)<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns a view that is filtered by the underlying storage.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Get</entry><entry>
+<para>Types of elements used to construct the view. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Exclude</entry><entry>
+<para>Types of elements used to filter the view. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A newly created view.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__reactive__mixin_1a7902400038df582034a750f134b458f1"/><section>
+    <title>view()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>view</primary><secondary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_reactive_mixin&lt; Type, Registry &gt;</primary><secondary>view</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Registry&gt; </computeroutput><computeroutput>template&lt;typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__view">basic_view</link>&lt; <link linkend="_structentt_1_1get__t">get_t</link>&lt; const <link linkend="_classentt_1_1basic__reactive__mixin_1a5f95e4f7cf9cfaf3a169db75dc0c147b">basic_reactive_mixin</link>, typename basic_registry_type::template storage_for_type&lt; const Get &gt;... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; typename basic_registry_type::template storage_for_type&lt; const Exclude &gt;... &gt; &gt; <link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin</link>&lt; Type, Registry &gt;::view (<link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt;  = <computeroutput><link linkend="_structentt_1_1exclude__t">exclude_t</link>{}</computeroutput>
+) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns a view that is filtered by the underlying storage. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Get</entry><entry>
+<para>Types of elements used to construct the view. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Exclude</entry><entry>
+<para>Types of elements used to filter the view. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A newly created view. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

@@ -1,0 +1,378 @@
+\doxysection{entt\+::basic\+\_\+runtime\+\_\+view\texorpdfstring{$<$}{<} Type, Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1basic__runtime__view}{}\label{classentt_1_1basic__runtime__view}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+
+
+Generic runtime view.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__runtime__view_ab1a56d98d4a7c875fe7a6fa8d12dec1f}\label{classentt_1_1basic__runtime__view_ab1a56d98d4a7c875fe7a6fa8d12dec1f} 
+using {\bfseries allocator\+\_\+type} = Allocator
+\begin{DoxyCompactList}\small\item\em Allocator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__runtime__view_abb7738cda0849f733d0eab14831b7809}\label{classentt_1_1basic__runtime__view_abb7738cda0849f733d0eab14831b7809} 
+using {\bfseries entity\+\_\+type} = typename Type\+::entity\+\_\+type
+\begin{DoxyCompactList}\small\item\em Underlying entity identifier. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__runtime__view_af1b166605a31e752ec85b4a5ddf29e64}\label{classentt_1_1basic__runtime__view_af1b166605a31e752ec85b4a5ddf29e64} 
+using {\bfseries size\+\_\+type} = std\+::size\+\_\+t
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__runtime__view_acc80c6c7de3e3020edeb51296050eb43}\label{classentt_1_1basic__runtime__view_acc80c6c7de3e3020edeb51296050eb43} 
+using {\bfseries common\+\_\+type} = Type
+\begin{DoxyCompactList}\small\item\em Common type among all storage types. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__runtime__view_a46936cbc64be35947bf709b67cef5f3f}\label{classentt_1_1basic__runtime__view_a46936cbc64be35947bf709b67cef5f3f} 
+using {\bfseries iterator} = internal\+::runtime\+\_\+view\+\_\+iterator$<$\mbox{\hyperlink{classentt_1_1basic__runtime__view_acc80c6c7de3e3020edeb51296050eb43}{common\+\_\+type}}$>$
+\begin{DoxyCompactList}\small\item\em Bidirectional iterator type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}\label{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400} 
+{\bfseries basic\+\_\+runtime\+\_\+view} () noexcept
+\begin{DoxyCompactList}\small\item\em Default constructor to use to create empty, invalid views. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a262d2b09f30d57e67a6e8028c016b637}{basic\+\_\+runtime\+\_\+view}} (const \mbox{\hyperlink{classentt_1_1basic__runtime__view_ab1a56d98d4a7c875fe7a6fa8d12dec1f}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Constructs an empty, invalid view with a given allocator. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__runtime__view_a0f89fdc9d23992e1c86c3306ad012292}\label{classentt_1_1basic__runtime__view_a0f89fdc9d23992e1c86c3306ad012292} 
+{\bfseries basic\+\_\+runtime\+\_\+view} (const basic\+\_\+runtime\+\_\+view \&)=default
+\begin{DoxyCompactList}\small\item\em Default copy constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_ad96d2f1aaa57c82c9330e8f64f0e83fb}{basic\+\_\+runtime\+\_\+view}} (const basic\+\_\+runtime\+\_\+view \&other, const \mbox{\hyperlink{classentt_1_1basic__runtime__view_ab1a56d98d4a7c875fe7a6fa8d12dec1f}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Allocator-\/extended copy constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__runtime__view_afef04d25b27c5226bb2b0bbf073501cf}\label{classentt_1_1basic__runtime__view_afef04d25b27c5226bb2b0bbf073501cf} 
+{\bfseries basic\+\_\+runtime\+\_\+view} (basic\+\_\+runtime\+\_\+view \&\&) noexcept=default
+\begin{DoxyCompactList}\small\item\em Default move constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_ae977102b64bd4eff2e1c903bddf58492}{basic\+\_\+runtime\+\_\+view}} (basic\+\_\+runtime\+\_\+view \&\&other, const \mbox{\hyperlink{classentt_1_1basic__runtime__view_ab1a56d98d4a7c875fe7a6fa8d12dec1f}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Allocator-\/extended move constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__runtime__view_a8f374ce6d3122f0ddf71db2f8f8083a8}\label{classentt_1_1basic__runtime__view_a8f374ce6d3122f0ddf71db2f8f8083a8} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}basic\+\_\+runtime\+\_\+view} ()=default
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \& \mbox{\hyperlink{classentt_1_1basic__runtime__view_a554579a85e4c40fd1506949c01706c27}{operator=}} (const \mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \&)=default
+\begin{DoxyCompactList}\small\item\em Default copy assignment operator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \& \mbox{\hyperlink{classentt_1_1basic__runtime__view_abf9d409908a25e0eb7123a52f803c43b}{operator=}} (\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \&\&) noexcept=default
+\begin{DoxyCompactList}\small\item\em Default move assignment operator. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__runtime__view_adfcdaca31934517a51d1993f0a4f6cfd}{swap}} (\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \&other) noexcept
+\begin{DoxyCompactList}\small\item\em Exchanges the contents with those of a given view. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1basic__runtime__view_ab1a56d98d4a7c875fe7a6fa8d12dec1f}{allocator\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__runtime__view_a7461d8fe5d56fa8d1c5ec997f2b086c6}{get\+\_\+allocator}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the associated allocator. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__runtime__view_aba28ae42bd739ad6ffe2951f9213c7cd}\label{classentt_1_1basic__runtime__view_aba28ae42bd739ad6ffe2951f9213c7cd} 
+void {\bfseries clear} ()
+\begin{DoxyCompactList}\small\item\em Clears the view. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \& \mbox{\hyperlink{classentt_1_1basic__runtime__view_ae3d9cd9d4afe45ab70b76902ff600e20}{iterate}} (\mbox{\hyperlink{classentt_1_1basic__runtime__view_acc80c6c7de3e3020edeb51296050eb43}{common\+\_\+type}} \&base)
+\begin{DoxyCompactList}\small\item\em Appends an opaque storage object to a runtime view. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \& \mbox{\hyperlink{classentt_1_1basic__runtime__view_a96aac4e03af23f9c49900f43a8b6d6b8}{exclude}} (\mbox{\hyperlink{classentt_1_1basic__runtime__view_acc80c6c7de3e3020edeb51296050eb43}{common\+\_\+type}} \&base)
+\begin{DoxyCompactList}\small\item\em Adds an opaque storage object as a filter of a runtime view. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_af1b166605a31e752ec85b4a5ddf29e64}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__runtime__view_acc18bd1f09d3df3e0373e8024601e2b2}{size\+\_\+hint}} () const
+\begin{DoxyCompactList}\small\item\em Estimates the number of entities iterated by the view. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a46936cbc64be35947bf709b67cef5f3f}{iterator}} \mbox{\hyperlink{classentt_1_1basic__runtime__view_a140fca2ae84d1dcb861f4b106cd75f29}{begin}} () const
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the first entity that has the given elements. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a46936cbc64be35947bf709b67cef5f3f}{iterator}} \mbox{\hyperlink{classentt_1_1basic__runtime__view_abd8f3fcaf66b7ee4cb033aa9ba13b807}{end}} () const
+\begin{DoxyCompactList}\small\item\em Returns an iterator that is past the last entity that has the given elements. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_ae60420edc7a111866fd4164d060cc513}{operator bool}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a view is initialized or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__runtime__view_a8ff8f51d9d329fd39633960e1f79994f}{contains}} (const \mbox{\hyperlink{classentt_1_1basic__runtime__view_abb7738cda0849f733d0eab14831b7809}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const
+\begin{DoxyCompactList}\small\item\em Checks if a view contains an entity. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Func$>$ }\\void \mbox{\hyperlink{classentt_1_1basic__runtime__view_a9477a9767c87dee34b144b687dfa66ae}{each}} (Func func) const
+\begin{DoxyCompactList}\small\item\em Iterates entities and applies the given function object to them. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Type, typename Allocator$>$\newline
+class entt\+::basic\+\_\+runtime\+\_\+view$<$ Type, Allocator $>$}
+Generic runtime view. 
+
+Runtime views iterate over those entities that are at least in the given storage. During initialization, a runtime view looks at the number of entities available for each element and uses the smallest set in order to get a performance boost when iterating.
+
+{\bfseries{Important}} 
+
+Iterators aren\textquotesingle{}t invalidated if\+:
+
+
+\begin{DoxyItemize}
+\item New elements are added to the storage.
+\item The entity currently pointed is modified (for example, elements are added or removed from it).
+\item The entity currently pointed is destroyed.
+\end{DoxyItemize}
+
+In all other cases, modifying the storage iterated by the view in any way invalidates all the iterators.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Common base type. \\
+\hline
+{\em Allocator} & Type of allocator used to manage memory and elements. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1basic__runtime__view_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1basic__runtime__view_a262d2b09f30d57e67a6e8028c016b637}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!basic\_runtime\_view@{basic\_runtime\_view}}
+\index{basic\_runtime\_view@{basic\_runtime\_view}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_runtime\_view()}{basic\_runtime\_view()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_a262d2b09f30d57e67a6e8028c016b637} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::basic\+\_\+runtime\+\_\+view (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__runtime__view_ab1a56d98d4a7c875fe7a6fa8d12dec1f}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs an empty, invalid view with a given allocator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__runtime__view_ad96d2f1aaa57c82c9330e8f64f0e83fb}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!basic\_runtime\_view@{basic\_runtime\_view}}
+\index{basic\_runtime\_view@{basic\_runtime\_view}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_runtime\_view()}{basic\_runtime\_view()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_ad96d2f1aaa57c82c9330e8f64f0e83fb} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::basic\+\_\+runtime\+\_\+view (\begin{DoxyParamCaption}\item[{const basic\+\_\+runtime\+\_\+view$<$ Type, Allocator $>$ \&}]{other}{, }\item[{const \mbox{\hyperlink{classentt_1_1basic__runtime__view_ab1a56d98d4a7c875fe7a6fa8d12dec1f}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Allocator-\/extended copy constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to copy from. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__runtime__view_ae977102b64bd4eff2e1c903bddf58492}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!basic\_runtime\_view@{basic\_runtime\_view}}
+\index{basic\_runtime\_view@{basic\_runtime\_view}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_runtime\_view()}{basic\_runtime\_view()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_ae977102b64bd4eff2e1c903bddf58492} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::basic\+\_\+runtime\+\_\+view (\begin{DoxyParamCaption}\item[{basic\+\_\+runtime\+\_\+view$<$ Type, Allocator $>$ \&\&}]{other}{, }\item[{const \mbox{\hyperlink{classentt_1_1basic__runtime__view_ab1a56d98d4a7c875fe7a6fa8d12dec1f}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Allocator-\/extended move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1basic__runtime__view_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1basic__runtime__view_a140fca2ae84d1dcb861f4b106cd75f29}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!begin@{begin}}
+\index{begin@{begin}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_a140fca2ae84d1dcb861f4b106cd75f29} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a46936cbc64be35947bf709b67cef5f3f}{iterator}} \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns an iterator to the first entity that has the given elements. 
+
+If the view is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__runtime__view_abd8f3fcaf66b7ee4cb033aa9ba13b807}{end()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first entity that has the given elements. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__runtime__view_a8ff8f51d9d329fd39633960e1f79994f}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!contains@{contains}}
+\index{contains@{contains}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{contains()}{contains()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_a8ff8f51d9d329fd39633960e1f79994f} 
+template$<$typename Type, typename Allocator$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::contains (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__runtime__view_abb7738cda0849f733d0eab14831b7809}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Checks if a view contains an entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the view contains the given entity, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__runtime__view_a9477a9767c87dee34b144b687dfa66ae}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!each@{each}}
+\index{each@{each}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{each()}{each()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_a9477a9767c87dee34b144b687dfa66ae} 
+template$<$typename Type, typename Allocator$>$ \\
+template$<$typename Func$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::each (\begin{DoxyParamCaption}\item[{Func}]{func}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Iterates entities and applies the given function object to them. 
+
+The function object is invoked for each entity. It is provided only with the entity itself.~\newline
+ The signature of the function should be equivalent to the following\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{void(\textcolor{keyword}{const}\ \mbox{\hyperlink{classentt_1_1basic__runtime__view_abb7738cda0849f733d0eab14831b7809}{entity\_type}});}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Func} & Type of the function object to invoke. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em func} & A valid function object. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__runtime__view_abd8f3fcaf66b7ee4cb033aa9ba13b807}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!end@{end}}
+\index{end@{end}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_abd8f3fcaf66b7ee4cb033aa9ba13b807} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a46936cbc64be35947bf709b67cef5f3f}{iterator}} \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns an iterator that is past the last entity that has the given elements. 
+
+\begin{DoxyReturn}{Returns}
+An iterator to the entity following the last entity that has the given elements. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__runtime__view_a96aac4e03af23f9c49900f43a8b6d6b8}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!exclude@{exclude}}
+\index{exclude@{exclude}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{exclude()}{exclude()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_a96aac4e03af23f9c49900f43a8b6d6b8} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \& \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::exclude (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1basic__runtime__view_acc80c6c7de3e3020edeb51296050eb43}{common\+\_\+type}} \&}]{base}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Adds an opaque storage object as a filter of a runtime view. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em base} & An opaque reference to a storage object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This runtime view. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__runtime__view_a7461d8fe5d56fa8d1c5ec997f2b086c6}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!get\_allocator@{get\_allocator}}
+\index{get\_allocator@{get\_allocator}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{get\_allocator()}{get\_allocator()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_a7461d8fe5d56fa8d1c5ec997f2b086c6} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_ab1a56d98d4a7c875fe7a6fa8d12dec1f}{allocator\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::get\+\_\+allocator (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the associated allocator. 
+
+\begin{DoxyReturn}{Returns}
+The associated allocator. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__runtime__view_ae3d9cd9d4afe45ab70b76902ff600e20}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!iterate@{iterate}}
+\index{iterate@{iterate}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{iterate()}{iterate()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_ae3d9cd9d4afe45ab70b76902ff600e20} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \& \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::iterate (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1basic__runtime__view_acc80c6c7de3e3020edeb51296050eb43}{common\+\_\+type}} \&}]{base}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Appends an opaque storage object to a runtime view. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em base} & An opaque reference to a storage object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This runtime view. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__runtime__view_ae60420edc7a111866fd4164d060cc513}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_ae60420edc7a111866fd4164d060cc513} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a view is initialized or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the view is initialized, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__runtime__view_abf9d409908a25e0eb7123a52f803c43b}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_abf9d409908a25e0eb7123a52f803c43b} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \& \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$ \&\&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}, {\ttfamily [noexcept]}}
+
+
+
+Default move assignment operator. 
+
+\begin{DoxyReturn}{Returns}
+This runtime view. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__runtime__view_a554579a85e4c40fd1506949c01706c27}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_a554579a85e4c40fd1506949c01706c27} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}} \& \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Default copy assignment operator. 
+
+\begin{DoxyReturn}{Returns}
+This runtime view. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__runtime__view_acc18bd1f09d3df3e0373e8024601e2b2}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!size\_hint@{size\_hint}}
+\index{size\_hint@{size\_hint}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{size\_hint()}{size\_hint()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_acc18bd1f09d3df3e0373e8024601e2b2} 
+template$<$typename Type, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__runtime__view_af1b166605a31e752ec85b4a5ddf29e64}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::size\+\_\+hint (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Estimates the number of entities iterated by the view. 
+
+\begin{DoxyReturn}{Returns}
+Estimated number of entities iterated by the view. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__runtime__view_adfcdaca31934517a51d1993f0a4f6cfd}\index{entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}!swap@{swap}}
+\index{swap@{swap}!entt::basic\_runtime\_view$<$ Type, Allocator $>$@{entt::basic\_runtime\_view$<$ Type, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__runtime__view_adfcdaca31934517a51d1993f0a4f6cfd} 
+template$<$typename Type, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__runtime__view}{entt\+::basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$\+::swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1basic__runtime__view_a14c8cb432c8ddbf865f79d2765f02400}{basic\+\_\+runtime\+\_\+view}}$<$ Type, Allocator $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Exchanges the contents with those of a given view. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & View to exchange the content with. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

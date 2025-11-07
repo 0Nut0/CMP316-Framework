@@ -1,0 +1,444 @@
+\doxysection{entt\+::basic\+\_\+view\texorpdfstring{$<$}{<} get\+\_\+t\texorpdfstring{$<$}{<} Get \texorpdfstring{$>$}{>}, exclude\+\_\+t\texorpdfstring{$<$}{<}\texorpdfstring{$>$}{>} \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4}{}\label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+
+
+Storage view specialization.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+Inheritance diagram for entt\+::basic\+\_\+view\texorpdfstring{$<$}{<} get\+\_\+t\texorpdfstring{$<$}{<} Get \texorpdfstring{$>$}{>}, exclude\+\_\+t\texorpdfstring{$<$}{<}\texorpdfstring{$>$}{>} \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a353a69f58fbb7c660c140ca284d9d137}\label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a353a69f58fbb7c660c140ca284d9d137} 
+using {\bfseries common\+\_\+type} = typename \mbox{\hyperlink{classentt_1_1basic__storage__view_af3a7a5c31f0b29e30fc86119e7f76135}{base\+\_\+type\+::common\+\_\+type}}
+\begin{DoxyCompactList}\small\item\em Common type among all storage types. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a032956125db6be519c82e860b76beff1}\label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a032956125db6be519c82e860b76beff1} 
+using {\bfseries entity\+\_\+type} = typename \mbox{\hyperlink{classentt_1_1basic__storage__view_ab15a8b7dcf21202d2bb9040b18358de6}{base\+\_\+type\+::entity\+\_\+type}}
+\begin{DoxyCompactList}\small\item\em Underlying entity identifier. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_ae8943f475dd11109d4c2470e6dbffdb4}\label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_ae8943f475dd11109d4c2470e6dbffdb4} 
+using {\bfseries size\+\_\+type} = typename \mbox{\hyperlink{classentt_1_1basic__storage__view_aa0dae829f9535d9c7d256d6cfa8efe6c}{base\+\_\+type\+::size\+\_\+type}}
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0e36c5565d5d800033981bd3efe5c1b1}\label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0e36c5565d5d800033981bd3efe5c1b1} 
+using {\bfseries difference\+\_\+type} = std\+::ptrdiff\+\_\+t
+\begin{DoxyCompactList}\small\item\em Signed integer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a596bf9b9e3c27f5e02fa5dd13cf9780b}\label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a596bf9b9e3c27f5e02fa5dd13cf9780b} 
+using {\bfseries iterator} = typename \mbox{\hyperlink{classentt_1_1basic__storage__view_a948136cfa7098e8ea86e2036228e2c64}{base\+\_\+type\+::iterator}}
+\begin{DoxyCompactList}\small\item\em Random access iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a47200d684b9f5b58d61c2a87e84dc8ad}\label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a47200d684b9f5b58d61c2a87e84dc8ad} 
+using {\bfseries reverse\+\_\+iterator} = typename \mbox{\hyperlink{classentt_1_1basic__storage__view_a1e9df97e90ca800813415aa9592827be}{base\+\_\+type\+::reverse\+\_\+iterator}}
+\begin{DoxyCompactList}\small\item\em Reverse iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_afcea8ad4fe6ebb1ac142528f85f96b1b}\label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_afcea8ad4fe6ebb1ac142528f85f96b1b} 
+using {\bfseries iterable} = std\+::conditional\+\_\+t$<$Get\+::storage\+\_\+policy == \mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28}{deletion\+\_\+policy\+::in\+\_\+place}}, \mbox{\hyperlink{structentt_1_1iterable__adaptor}{iterable\+\_\+adaptor}}$<$internal\+::extended\+\_\+view\+\_\+iterator$<$\mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a596bf9b9e3c27f5e02fa5dd13cf9780b}{iterator}}, Get$>$$>$, decltype(std\+::declval$<$Get$>$().\mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_abb851243b85eccc5c978064a2196a29a}{each}}())$>$
+\begin{DoxyCompactList}\small\item\em Iterable view type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Types inherited from \mbox{\hyperlink{classentt_1_1basic__storage__view}{entt\+::basic\+\_\+storage\+\_\+view$<$ Get\+::base\+\_\+type, Get\+::storage\+\_\+policy $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+using {\bfseries common\+\_\+type}
+\begin{DoxyCompactList}\small\item\em Common type among all storage types. \end{DoxyCompactList}\item 
+using {\bfseries entity\+\_\+type}
+\begin{DoxyCompactList}\small\item\em Underlying entity identifier. \end{DoxyCompactList}\item 
+using {\bfseries size\+\_\+type}
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\item 
+using {\bfseries difference\+\_\+type}
+\begin{DoxyCompactList}\small\item\em Signed integer type. \end{DoxyCompactList}\item 
+using {\bfseries iterator}
+\begin{DoxyCompactList}\small\item\em Random access iterator type. \end{DoxyCompactList}\item 
+using {\bfseries reverse\+\_\+iterator}
+\begin{DoxyCompactList}\small\item\em Reverse iterator type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a69a56c8c2d74c132b295fd25c84926af}\label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a69a56c8c2d74c132b295fd25c84926af} 
+{\bfseries basic\+\_\+view} () noexcept
+\begin{DoxyCompactList}\small\item\em Default constructor to use to create empty, invalid views. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0d6136f906cb8929021caeacf145651e}{basic\+\_\+view}} (Get \&value) noexcept
+\begin{DoxyCompactList}\small\item\em Constructs a view from a storage class. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a02bbf202f955da7b92a11b4a0c14b425}{basic\+\_\+view}} (std\+::tuple$<$ Get \& $>$ value, std\+::tuple$<$$>$=\{\}) noexcept
+\begin{DoxyCompactList}\small\item\em Constructs a view from a storage class. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type = typename Get\+::element\+\_\+type$>$ }\\auto \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a5b27ce8e68f2df8c008a3baccc84bd4a}{storage}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the storage for a given element type, if any. \end{DoxyCompactList}\item 
+{\footnotesize template$<$std\+::size\+\_\+t Index$>$ }\\auto \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a5b27ce8e68f2df8c008a3baccc84bd4a}{storage}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the storage for a given index, if any. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_ae33d4eaa3b835a8a3e3e627248efb265}{storage}} (Get \&elem) noexcept
+\begin{DoxyCompactList}\small\item\em Assigns a storage to a view. \end{DoxyCompactList}\item 
+{\footnotesize template$<$std\+::size\+\_\+t Index$>$ }\\void \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0ef6bf301ccb7108321289aca51ee420}{storage}} (Get \&elem) noexcept
+\begin{DoxyCompactList}\small\item\em Assigns a storage to a view. \end{DoxyCompactList}\item 
+Get \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0fdbe80b1384bd2eb8d1e41cfb7c3d9f}{operator-\/$>$}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a pointer to the underlying storage. \end{DoxyCompactList}\item 
+decltype(auto) \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aee1e863b2ec94b44a87697b9969ff30e}{operator\mbox{[}$\,$\mbox{]}}} (const \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a032956125db6be519c82e860b76beff1}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const
+\begin{DoxyCompactList}\small\item\em Returns the element assigned to the given entity. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Elem$>$ }\\decltype(auto) \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aff66d06e6368e7b22b116e422d038562}{get}} (const \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a032956125db6be519c82e860b76beff1}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const
+\begin{DoxyCompactList}\small\item\em Returns the element assigned to the given entity. \end{DoxyCompactList}\item 
+{\footnotesize template$<$std\+::size\+\_\+t... Index$>$ }\\decltype(auto) \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aff66d06e6368e7b22b116e422d038562}{get}} (const \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a032956125db6be519c82e860b76beff1}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const
+\begin{DoxyCompactList}\small\item\em Returns the element assigned to the given entity. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Func$>$ }\\void \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_abb851243b85eccc5c978064a2196a29a}{each}} (Func func) const
+\begin{DoxyCompactList}\small\item\em Iterates entities and elements and applies the given function object to them. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_afcea8ad4fe6ebb1ac142528f85f96b1b}{iterable}} \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aca8aa93c28dfd02fb09310735e4e4925}{each}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterable object to use to {\itshape visit} a view. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename OGet$>$ }\\std\+::enable\+\_\+if\+\_\+t$<$ std\+::is\+\_\+base\+\_\+of\+\_\+v$<$ \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a353a69f58fbb7c660c140ca284d9d137}{common\+\_\+type}}, OGet $>$, \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a69a56c8c2d74c132b295fd25c84926af}{basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get, OGet $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$ $>$ \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aaf7ab4d560858ba63a244723b2221ca8}{operator\texorpdfstring{$\vert$}{|}}} (OGet \&other) const noexcept
+\begin{DoxyCompactList}\small\item\em Combines a view and a storage in {\itshape more specific} view. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... OGet, typename... OExclude$>$ }\\auto \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a06b95c774a25f1329bde53d85035765a}{operator\texorpdfstring{$\vert$}{|}}} (const \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a69a56c8c2d74c132b295fd25c84926af}{basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ OGet... $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$ OExclude... $>$ $>$ \&other) const noexcept
+\begin{DoxyCompactList}\small\item\em Combines two views in a {\itshape more specific} one. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classentt_1_1basic__storage__view}{entt\+::basic\+\_\+storage\+\_\+view$<$ Get\+::base\+\_\+type, Get\+::storage\+\_\+policy $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+const \mbox{\hyperlink{classentt_1_1basic__storage__view_af3a7a5c31f0b29e30fc86119e7f76135}{common\+\_\+type}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__storage__view_af229ede8e401c470bc1912752d004132}{handle}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the leading storage of a view, if any. \end{DoxyCompactList}\item 
+std\+::enable\+\_\+if\+\_\+t$<$ Pol !=\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28}{deletion\+\_\+policy\+::in\+\_\+place}}, \mbox{\hyperlink{classentt_1_1basic__storage__view_aa0dae829f9535d9c7d256d6cfa8efe6c}{size\+\_\+type}} $>$ \mbox{\hyperlink{classentt_1_1basic__storage__view_a9ff0a4d5404e4559a8d1a0406f64ba02}{size}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the number of entities that have the given element. \end{DoxyCompactList}\item 
+std\+::enable\+\_\+if\+\_\+t$<$ Pol==\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28}{deletion\+\_\+policy\+::in\+\_\+place}}, \mbox{\hyperlink{classentt_1_1basic__storage__view_aa0dae829f9535d9c7d256d6cfa8efe6c}{size\+\_\+type}} $>$ \mbox{\hyperlink{classentt_1_1basic__storage__view_a8e5c6f2e7baad9ffb9b92bca19fc0e18}{size\+\_\+hint}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Estimates the number of entities iterated by the view. \end{DoxyCompactList}\item 
+std\+::enable\+\_\+if\+\_\+t$<$ Pol !=\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28}{deletion\+\_\+policy\+::in\+\_\+place}}, bool $>$ \mbox{\hyperlink{classentt_1_1basic__storage__view_a1009b1f37493279e5f16aa9e516791ab}{empty}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a view is empty. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__storage__view_a948136cfa7098e8ea86e2036228e2c64}{iterator}} \mbox{\hyperlink{classentt_1_1basic__storage__view_acd18a7a06f28e4e56b7f89d945404f9b}{begin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the first entity of the view. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__storage__view_a948136cfa7098e8ea86e2036228e2c64}{iterator}} \mbox{\hyperlink{classentt_1_1basic__storage__view_a5b513d5daf9a12092903dfe022e02d9d}{end}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator that is past the last entity of the view. \end{DoxyCompactList}\item 
+std\+::enable\+\_\+if\+\_\+t$<$ Pol !=\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28}{deletion\+\_\+policy\+::in\+\_\+place}}, \mbox{\hyperlink{classentt_1_1basic__storage__view_a1e9df97e90ca800813415aa9592827be}{reverse\+\_\+iterator}} $>$ \mbox{\hyperlink{classentt_1_1basic__storage__view_a97a7fddfa36bb8ed8d602e76d35466ce}{rbegin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the first entity of the reversed view. \end{DoxyCompactList}\item 
+std\+::enable\+\_\+if\+\_\+t$<$ Pol !=\mbox{\hyperlink{namespaceentt_abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28}{deletion\+\_\+policy\+::in\+\_\+place}}, \mbox{\hyperlink{classentt_1_1basic__storage__view_a1e9df97e90ca800813415aa9592827be}{reverse\+\_\+iterator}} $>$ \mbox{\hyperlink{classentt_1_1basic__storage__view_a369e34fa91dc47872f5c08672505fa93}{rend}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator that is past the last entity of the reversed view. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__storage__view_ab15a8b7dcf21202d2bb9040b18358de6}{entity\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__storage__view_a05395820519fbf8866d7f94ba9c2c0a7}{front}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the first entity of the view, if any. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__storage__view_ab15a8b7dcf21202d2bb9040b18358de6}{entity\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__storage__view_a2ab99ba76cfc6d6e68eb39819bdbd960}{back}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the last entity of the view, if any. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__storage__view_a948136cfa7098e8ea86e2036228e2c64}{iterator}} \mbox{\hyperlink{classentt_1_1basic__storage__view_afc36aa8a8900f919ba7246aefffb7cda}{find}} (const \mbox{\hyperlink{classentt_1_1basic__storage__view_ab15a8b7dcf21202d2bb9040b18358de6}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const noexcept
+\begin{DoxyCompactList}\small\item\em Finds an entity. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__storage__view_a1a64743073c0809b1dda953492865db6}{operator bool}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks if a view is fully initialized. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__storage__view_a32339020ae42bc9153a7f283c2e2939b}{contains}} (const \mbox{\hyperlink{classentt_1_1basic__storage__view_ab15a8b7dcf21202d2bb9040b18358de6}{entity\+\_\+type}} \mbox{\hyperlink{namespaceentt}{entt}}) const noexcept
+\begin{DoxyCompactList}\small\item\em Checks if a view contains an entity. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Get$>$\newline
+class entt\+::basic\+\_\+view$<$ get\+\_\+t$<$ Get $>$, exclude\+\_\+t$<$$>$ $>$}
+Storage view specialization. 
+
+This specialization offers a boost in terms of performance. It can access the underlying data structure directly and avoid superfluous checks.
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classentt_1_1basic__view}{basic\+\_\+view}
+\end{DoxySeeAlso}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Get} & Type of storage iterated by the view. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0d6136f906cb8929021caeacf145651e}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!basic\_view@{basic\_view}}
+\index{basic\_view@{basic\_view}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_view()}{basic\_view()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0d6136f906cb8929021caeacf145651e} 
+template$<$typename Get$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::basic\+\_\+view (\begin{DoxyParamCaption}\item[{Get \&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Constructs a view from a storage class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & The storage for the type to iterate. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a02bbf202f955da7b92a11b4a0c14b425}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!basic\_view@{basic\_view}}
+\index{basic\_view@{basic\_view}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_view()}{basic\_view()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a02bbf202f955da7b92a11b4a0c14b425} 
+template$<$typename Get$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::basic\+\_\+view (\begin{DoxyParamCaption}\item[{std\+::tuple$<$ Get \& $>$}]{value}{, }\item[{std\+::tuple$<$$>$}]{}{ = {\ttfamily \{\}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Constructs a view from a storage class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & The storage for the type to iterate. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aca8aa93c28dfd02fb09310735e4e4925}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!each@{each}}
+\index{each@{each}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{each()}{each()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aca8aa93c28dfd02fb09310735e4e4925} 
+template$<$typename Get$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_afcea8ad4fe6ebb1ac142528f85f96b1b}{iterable}} \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::each (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterable object to use to {\itshape visit} a view. 
+
+The iterable object returns a tuple that contains the current entity and a reference to its element if it\textquotesingle{}s a non-\/empty one. The {\itshape constness} of the element is as requested.
+
+\begin{DoxyReturn}{Returns}
+An iterable object to use to {\itshape visit} the view. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_abb851243b85eccc5c978064a2196a29a}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!each@{each}}
+\index{each@{each}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{each()}{each()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_abb851243b85eccc5c978064a2196a29a} 
+template$<$typename Get$>$ \\
+template$<$typename Func$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::each (\begin{DoxyParamCaption}\item[{Func}]{func}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Iterates entities and elements and applies the given function object to them. 
+
+The signature of the function must be equivalent to one of the following (non-\/empty types only, constness as requested)\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{classentt_1_1basic__view}{void}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a032956125db6be519c82e860b76beff1}{entity\_type}},\ \mbox{\hyperlink{classentt_1_1basic__view}{Type}}\ \&);}
+\DoxyCodeLine{\mbox{\hyperlink{classentt_1_1basic__view}{void}}(\textcolor{keyword}{typename}\ \mbox{\hyperlink{classentt_1_1basic__view}{Type}}\ \&);}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Func} & Type of the function object to invoke. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em func} & A valid function object. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aff66d06e6368e7b22b116e422d038562}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!get@{get}}
+\index{get@{get}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aff66d06e6368e7b22b116e422d038562} 
+template$<$typename Get$>$ \\
+template$<$std\+::size\+\_\+t... Index$>$ \\
+decltype(auto) \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::get (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a032956125db6be519c82e860b76beff1}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the element assigned to the given entity. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Index} & Index of the element to get. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The element assigned to the entity. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aff66d06e6368e7b22b116e422d038562}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!get@{get}}
+\index{get@{get}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aff66d06e6368e7b22b116e422d038562} 
+template$<$typename Get$>$ \\
+template$<$typename Elem$>$ \\
+decltype(auto) \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::get (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a032956125db6be519c82e860b76beff1}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the element assigned to the given entity. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Elem} & Type of the element to get. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The element assigned to the entity. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0fdbe80b1384bd2eb8d1e41cfb7c3d9f}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!operator-\/$>$@{operator-\/$>$}}
+\index{operator-\/$>$@{operator-\/$>$}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{operator-\/$>$()}{operator->()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0fdbe80b1384bd2eb8d1e41cfb7c3d9f} 
+template$<$typename Get$>$ \\
+Get \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::operator-\/$>$ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a pointer to the underlying storage. 
+
+\begin{DoxyReturn}{Returns}
+A pointer to the underlying storage. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aee1e863b2ec94b44a87697b9969ff30e}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aee1e863b2ec94b44a87697b9969ff30e} 
+template$<$typename Get$>$ \\
+decltype(auto) \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a032956125db6be519c82e860b76beff1}{entity\+\_\+type}}}]{entt}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the element assigned to the given entity. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entt} & A valid identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The element assigned to the given entity. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a06b95c774a25f1329bde53d85035765a}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!operator\texttt{"|}@{operator\texttt{"|}}}
+\index{operator\texttt{"|}@{operator\texttt{"|}}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{operator\texttt{"|}()}{operator|()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a06b95c774a25f1329bde53d85035765a} 
+template$<$typename Get$>$ \\
+template$<$typename... OGet, typename... OExclude$>$ \\
+auto \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::operator\texorpdfstring{$\vert$}{|} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a69a56c8c2d74c132b295fd25c84926af}{basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ OGet... $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$ OExclude... $>$ $>$ \&}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Combines two views in a {\itshape more specific} one. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em OGet} & Element list of the view to combine with. \\
+\hline
+{\em OExclude} & Filter list of the view to combine with. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The view to combine with. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A more specific view. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aaf7ab4d560858ba63a244723b2221ca8}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!operator\texttt{"|}@{operator\texttt{"|}}}
+\index{operator\texttt{"|}@{operator\texttt{"|}}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{operator\texttt{"|}()}{operator|()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_aaf7ab4d560858ba63a244723b2221ca8} 
+template$<$typename Get$>$ \\
+template$<$typename OGet$>$ \\
+std\+::enable\+\_\+if\+\_\+t$<$ std\+::is\+\_\+base\+\_\+of\+\_\+v$<$ \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a353a69f58fbb7c660c140ca284d9d137}{common\+\_\+type}}, OGet $>$, \mbox{\hyperlink{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a69a56c8c2d74c132b295fd25c84926af}{basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get, OGet $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$ $>$ \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::operator\texorpdfstring{$\vert$}{|} (\begin{DoxyParamCaption}\item[{OGet \&}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Combines a view and a storage in {\itshape more specific} view. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em OGet} & Type of storage to combine the view with. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The storage for the type to combine the view with. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A more specific view. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a5b27ce8e68f2df8c008a3baccc84bd4a}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!storage@{storage}}
+\index{storage@{storage}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{storage()}{storage()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a5b27ce8e68f2df8c008a3baccc84bd4a} 
+template$<$typename Get$>$ \\
+template$<$std\+::size\+\_\+t Index$>$ \\
+auto \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::storage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the storage for a given index, if any. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Index} & Index of the storage to return. \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+The storage for the given index. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a5b27ce8e68f2df8c008a3baccc84bd4a}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!storage@{storage}}
+\index{storage@{storage}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{storage()}{storage()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a5b27ce8e68f2df8c008a3baccc84bd4a} 
+template$<$typename Get$>$ \\
+template$<$typename Type = typename Get\+::element\+\_\+type$>$ \\
+auto \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::storage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the storage for a given element type, if any. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of element of which to return the storage. \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+The storage for the given element type. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0ef6bf301ccb7108321289aca51ee420}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!storage@{storage}}
+\index{storage@{storage}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{storage()}{storage()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_a0ef6bf301ccb7108321289aca51ee420} 
+template$<$typename Get$>$ \\
+template$<$std\+::size\+\_\+t Index$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::storage (\begin{DoxyParamCaption}\item[{Get \&}]{elem}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Assigns a storage to a view. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Index} & Index of the storage to assign to the view. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em elem} & A storage to assign to the view. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_ae33d4eaa3b835a8a3e3e627248efb265}\index{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}!storage@{storage}}
+\index{storage@{storage}!entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$@{entt::basic\_view$<$ get\_t$<$ Get $>$, exclude\_t$<$$>$ $>$}}
+\doxysubsubsection{\texorpdfstring{storage()}{storage()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4_ae33d4eaa3b835a8a3e3e627248efb265} 
+template$<$typename Get$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__view}{entt\+::basic\+\_\+view}}$<$ \mbox{\hyperlink{structentt_1_1get__t}{get\+\_\+t}}$<$ Get $>$, \mbox{\hyperlink{structentt_1_1exclude__t}{exclude\+\_\+t}}$<$$>$ $>$\+::storage (\begin{DoxyParamCaption}\item[{Get \&}]{elem}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Assigns a storage to a view. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em elem} & A storage to assign to the view. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

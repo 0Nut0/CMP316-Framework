@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1poly__base" xml:lang="en-US">
+<title>entt::poly_base&lt; Poly &gt; Struct Template Reference</title>
+<indexterm><primary>entt::poly_base&lt; Poly &gt;</primary></indexterm>
+<para>
+
+<para>Poly base class used to inject functionalities into concepts. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>template&lt;std::size_t Member, typename... Args&gt; </para><para>decltype(auto) <link linkend="_structentt_1_1poly__base_1a814fd041b02ddfe60577b23d174e7182">invoke</link> (const <link linkend="_structentt_1_1poly__base">poly_base</link> &amp;self, Args &amp;&amp;...args) const</para>
+
+<para>Invokes a function from the static virtual table. </para>
+</listitem>
+            <listitem><para>template&lt;std::size_t Member, typename... Args&gt; </para><para>decltype(auto) <link linkend="_structentt_1_1poly__base_1a8e782d45ce62d6bd620ad22a0ee913e2">invoke</link> (<link linkend="_structentt_1_1poly__base">poly_base</link> &amp;self, Args &amp;&amp;...args)</para>
+
+<para>Invokes a function from the static virtual table.    </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Poly&gt;<?linebreak?>struct entt::poly_base&lt; Poly &gt;</title></simplesect>
+
+<para>Poly base class used to inject functionalities into concepts. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Poly</entry><entry>
+<para>The outermost poly class. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1poly__base_1a814fd041b02ddfe60577b23d174e7182"/><section>
+    <title>invoke()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>invoke</primary><secondary>entt::poly_base&lt; Poly &gt;</secondary></indexterm>
+<indexterm><primary>entt::poly_base&lt; Poly &gt;</primary><secondary>invoke</secondary></indexterm>
+<computeroutput>template&lt;typename Poly&gt; </computeroutput><computeroutput>template&lt;std::size_t Member, typename... Args&gt; </computeroutput><para><computeroutput>decltype(auto) <link linkend="_structentt_1_1poly__base">entt::poly_base</link>&lt; Poly &gt;::invoke (const <link linkend="_structentt_1_1poly__base">poly_base</link>&lt; Poly &gt; &amp; self, Args &amp;&amp;... args) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Invokes a function from the static virtual table. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Member</entry><entry>
+<para>Index of the function to invoke. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to pass to the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>self</entry><entry>
+<para>A reference to the poly object that made the call. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>The arguments to pass to the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The return value of the invoked function, if any. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1poly__base_1a8e782d45ce62d6bd620ad22a0ee913e2"/><section>
+    <title>invoke()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>invoke</primary><secondary>entt::poly_base&lt; Poly &gt;</secondary></indexterm>
+<indexterm><primary>entt::poly_base&lt; Poly &gt;</primary><secondary>invoke</secondary></indexterm>
+<computeroutput>template&lt;typename Poly&gt; </computeroutput><computeroutput>template&lt;std::size_t Member, typename... Args&gt; </computeroutput><para><computeroutput>decltype(auto) <link linkend="_structentt_1_1poly__base">entt::poly_base</link>&lt; Poly &gt;::invoke (<link linkend="_structentt_1_1poly__base">poly_base</link>&lt; Poly &gt; &amp; self, Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Invokes a function from the static virtual table.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Member</entry><entry>
+<para>Index of the function to invoke. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to pass to the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>self</entry><entry>
+<para>A reference to the poly object that made the call. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>The arguments to pass to the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The return value of the invoked function, if any.    </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

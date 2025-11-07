@@ -1,0 +1,1430 @@
+\doxysection{entt\+::dense\+\_\+map\texorpdfstring{$<$}{<} Key, Type, Hash, Key\+Equal, Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1dense__map}{}\label{classentt_1_1dense__map}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+
+
+Associative container for key-\/value pairs with unique keys.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}\label{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78} 
+using {\bfseries allocator\+\_\+type} = Allocator
+\begin{DoxyCompactList}\small\item\em Allocator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}\label{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab} 
+using {\bfseries key\+\_\+type} = Key
+\begin{DoxyCompactList}\small\item\em Key type of the container. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_a7cdfe85f102518543b7a684c9e8e3bd3}\label{classentt_1_1dense__map_a7cdfe85f102518543b7a684c9e8e3bd3} 
+using {\bfseries mapped\+\_\+type} = Type
+\begin{DoxyCompactList}\small\item\em Mapped type of the container. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_aa53501af8bfd66b6bf45e8cfa844e180}\label{classentt_1_1dense__map_aa53501af8bfd66b6bf45e8cfa844e180} 
+using {\bfseries value\+\_\+type} = std\+::pair$<$const Key, Type$>$
+\begin{DoxyCompactList}\small\item\em Key-\/value type of the container. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}\label{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1} 
+using {\bfseries size\+\_\+type} = std\+::size\+\_\+t
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_afe9ae8d1427ee98d662e7a7d635a6eff}\label{classentt_1_1dense__map_afe9ae8d1427ee98d662e7a7d635a6eff} 
+using {\bfseries difference\+\_\+type} = std\+::ptrdiff\+\_\+t
+\begin{DoxyCompactList}\small\item\em Signed integer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}\label{classentt_1_1dense__map_ae62722d472417185388e952655b120e9} 
+using {\bfseries hasher} = Hash
+\begin{DoxyCompactList}\small\item\em Type of function to use to hash the keys. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}\label{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086} 
+using {\bfseries key\+\_\+equal} = Key\+Equal
+\begin{DoxyCompactList}\small\item\em Type of function to use to compare the keys for equality. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}\label{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d} 
+using {\bfseries iterator} = internal\+::dense\+\_\+map\+\_\+iterator$<$typename packed\+\_\+container\+\_\+type\+::iterator$>$
+\begin{DoxyCompactList}\small\item\em Input iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}\label{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8} 
+using {\bfseries const\+\_\+iterator} = internal\+::dense\+\_\+map\+\_\+iterator$<$typename packed\+\_\+container\+\_\+type\+::const\+\_\+iterator$>$
+\begin{DoxyCompactList}\small\item\em Constant input iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_ad05e437f37f277cbe5c6121e67a4e89a}\label{classentt_1_1dense__map_ad05e437f37f277cbe5c6121e67a4e89a} 
+using {\bfseries local\+\_\+iterator} = internal\+::dense\+\_\+map\+\_\+local\+\_\+iterator$<$typename packed\+\_\+container\+\_\+type\+::iterator$>$
+\begin{DoxyCompactList}\small\item\em Input iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_ad699469dc43bfd00d9ea86c686afb394}\label{classentt_1_1dense__map_ad699469dc43bfd00d9ea86c686afb394} 
+using {\bfseries const\+\_\+local\+\_\+iterator} = internal\+::dense\+\_\+map\+\_\+local\+\_\+iterator$<$typename packed\+\_\+container\+\_\+type\+::const\+\_\+iterator$>$
+\begin{DoxyCompactList}\small\item\em Constant input iterator type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}\label{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f} 
+{\bfseries dense\+\_\+map} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a096357c0bdb6342d7d304716e41fcea5}{dense\+\_\+map}} (const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Constructs an empty container with a given allocator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a524c65b19c282b4a2bce0434facca4c5}{dense\+\_\+map}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} cnt, const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Constructs an empty container with a given allocator and user supplied minimal number of buckets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_acb47beb8b4689e0e09e7527bd537f69b}{dense\+\_\+map}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} cnt, const \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} \&hash, const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Constructs an empty container with a given allocator, hash function and user supplied minimal number of buckets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a07183a6c046d3a3b2e7201bd63aa8efe}{dense\+\_\+map}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} cnt, const \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} \&hash=\mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}}\{\}, const \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} \&equal=\mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}}\{\}, const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&allocator=\mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}}\{\})
+\begin{DoxyCompactList}\small\item\em Constructs an empty container with a given allocator, hash function, compare function and user supplied minimal number of buckets. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_aaa72d92d87e8020e0ca5f035cd665d8b}\label{classentt_1_1dense__map_aaa72d92d87e8020e0ca5f035cd665d8b} 
+{\bfseries dense\+\_\+map} (const dense\+\_\+map \&)=default
+\begin{DoxyCompactList}\small\item\em Default copy constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a8924f4faaa1879a84734ec58f11e6662}{dense\+\_\+map}} (const dense\+\_\+map \&other, const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Allocator-\/extended copy constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_ad43ca6e61d09cd9f55c684c659dd74cc}\label{classentt_1_1dense__map_ad43ca6e61d09cd9f55c684c659dd74cc} 
+{\bfseries dense\+\_\+map} (dense\+\_\+map \&\&) noexcept=default
+\begin{DoxyCompactList}\small\item\em Default move constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a352da8efacf3d89715b5892e65b82f66}{dense\+\_\+map}} (dense\+\_\+map \&\&other, const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Allocator-\/extended move constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_af2d0aa858937c74139ff7f48be924268}\label{classentt_1_1dense__map_af2d0aa858937c74139ff7f48be924268} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}dense\+\_\+map} ()=default
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}{dense\+\_\+map}} \& \mbox{\hyperlink{classentt_1_1dense__map_a6ee333a078e7bc2b1035a911aff3b7ed}{operator=}} (const \mbox{\hyperlink{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}{dense\+\_\+map}} \&)=default
+\begin{DoxyCompactList}\small\item\em Default copy assignment operator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}{dense\+\_\+map}} \& \mbox{\hyperlink{classentt_1_1dense__map_a3decbf479ab29fe63161d66299ef20af}{operator=}} (\mbox{\hyperlink{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}{dense\+\_\+map}} \&\&) noexcept=default
+\begin{DoxyCompactList}\small\item\em Default move assignment operator. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1dense__map_a832dc73529e19f662f63c583a5fbd340}{swap}} (\mbox{\hyperlink{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}{dense\+\_\+map}} \&other) noexcept
+\begin{DoxyCompactList}\small\item\em Exchanges the contents with those of a given container. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map_a9cd5632c26bf5281cfbbd7fbd9f85bf5}{get\+\_\+allocator}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the associated allocator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a2cef5e32d1e4575669c9afcf6bcbedc5}{cbegin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a7c0e7de10687bc1e810d67ba6a91396d}{begin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} \mbox{\hyperlink{classentt_1_1dense__map_afb7f0ff4d0988673a027ac0e0348b216}{begin}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning.       \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a5123c811e7090df1a793e9bc1821d2e5}{cend}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_afa80b6dff4ba1f455fabec3ff197e8c5}{end}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} \mbox{\hyperlink{classentt_1_1dense__map_afd4ff12e8b032e6ca5519557d07d1178}{end}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end.       \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1dense__map_ad6f1227e06bf48744b46b3fe251d72f2}{empty}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a container is empty. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map_a38b10511f585724b7eb6e5f9556dea21}{size}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the number of elements in a container. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map_a45843ecba66cc9692ae4facac5461e4d}{max\+\_\+size}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the maximum possible number of elements. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1dense__map_a096c30be0af8e15902f5585c8d1208b7}\label{classentt_1_1dense__map_a096c30be0af8e15902f5585c8d1208b7} 
+void {\bfseries clear} () noexcept
+\begin{DoxyCompactList}\small\item\em Clears the container. \end{DoxyCompactList}\item 
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map_ada4ac1f5a3295d80d8bb4fa6387023db}{insert}} (const \mbox{\hyperlink{classentt_1_1dense__map_aa53501af8bfd66b6bf45e8cfa844e180}{value\+\_\+type}} \&value)
+\begin{DoxyCompactList}\small\item\em Inserts an element into the container, if the key does not exist. \end{DoxyCompactList}\item 
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map_a71e1a562a523572405bbf0a53bb8535d}{insert}} (\mbox{\hyperlink{classentt_1_1dense__map_aa53501af8bfd66b6bf45e8cfa844e180}{value\+\_\+type}} \&\&value)
+\begin{DoxyCompactList}\small\item\em Inserts an element into the container, if the key does not exist.    \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Arg$>$ }\\std\+::enable\+\_\+if\+\_\+t$<$ std\+::is\+\_\+constructible\+\_\+v$<$ \mbox{\hyperlink{classentt_1_1dense__map_aa53501af8bfd66b6bf45e8cfa844e180}{value\+\_\+type}}, Arg \&\& $>$, std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map_a92eced5574b8354b8357f79faf16fc23}{insert}} (Arg \&\&value)
+\begin{DoxyCompactList}\small\item\em Inserts an element into the container, if the key does not exist.    \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename It$>$ }\\void \mbox{\hyperlink{classentt_1_1dense__map_a3c94e139b8d65ac65df36161183a8a49}{insert}} (It first, It last)
+\begin{DoxyCompactList}\small\item\em Inserts elements into the container, if their keys do not exist. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Arg$>$ }\\std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map_aafff57a203cd3fc561320bad6eeea0c3}{insert\+\_\+or\+\_\+assign}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key, Arg \&\&value)
+\begin{DoxyCompactList}\small\item\em Inserts an element into the container or assigns to the current element if the key already exists. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Arg$>$ }\\std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map_a9a9522dcd518bd3d73769d80d35606db}{insert\+\_\+or\+\_\+assign}} (\mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&\&key, Arg \&\&value)
+\begin{DoxyCompactList}\small\item\em Inserts an element into the container or assigns to the current element if the key already exists.    \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... Args$>$ }\\std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map_ab0dfc292981ab6694cd4609879a80dbc}{emplace}} (Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Constructs an element in-\/place, if the key does not exist. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... Args$>$ }\\std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map_a53111b5614ea1d29d8396279ebfd7d3e}{try\+\_\+emplace}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key, Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Inserts in-\/place if the key does not exist, does nothing if the key exists. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... Args$>$ }\\std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map_ab2b0e98c01ad728022e5388535333fb1}{try\+\_\+emplace}} (\mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&\&key, Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Inserts in-\/place if the key does not exist, does nothing if the key exists.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a83036e3f167d28ba9afa943271fb5587}{erase}} (\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} pos)
+\begin{DoxyCompactList}\small\item\em Removes an element from a given position. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a49bb9a8de8e27cff97395d4fc527ad04}{erase}} (\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} first, \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} last)
+\begin{DoxyCompactList}\small\item\em Removes the given elements from a container. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map_a12d1730a14bac304cbd173c05cb2cbf2}{erase}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key)
+\begin{DoxyCompactList}\small\item\em Removes the element associated with a given key. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a7cdfe85f102518543b7a684c9e8e3bd3}{mapped\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1dense__map_a468bf103c5f4779ee24d002576150689}{at}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key)
+\begin{DoxyCompactList}\small\item\em Accesses a given element with bounds checking. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classentt_1_1dense__map_a7cdfe85f102518543b7a684c9e8e3bd3}{mapped\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1dense__map_a413f21b4eee0336277f24de044fe8cb6}{at}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key) const
+\begin{DoxyCompactList}\small\item\em Accesses a given element with bounds checking.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a7cdfe85f102518543b7a684c9e8e3bd3}{mapped\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1dense__map_a9b5784ca7ce9ab1ea46b303598f9987d}{operator\mbox{[}$\,$\mbox{]}}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key)
+\begin{DoxyCompactList}\small\item\em Accesses or inserts a given element. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a7cdfe85f102518543b7a684c9e8e3bd3}{mapped\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1dense__map_a19e0c8cdb0eef57582ce061a631b0a56}{operator\mbox{[}$\,$\mbox{]}}} (\mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&\&key)
+\begin{DoxyCompactList}\small\item\em Accesses or inserts a given element. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map_a4b5f56217b3b8eae9ad34334df1a931d}{count}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key) const
+\begin{DoxyCompactList}\small\item\em Returns the number of elements matching a key (either 1 or 0). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Other$>$ }\\std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map_a3858017ba66ff9989fe2427065dd6d97}{count}} (const Other \&key) const
+\begin{DoxyCompactList}\small\item\em Returns the number of elements matching a key (either 1 or 0). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a77aa062268245a84c4c27dcc01839814}{find}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key)
+\begin{DoxyCompactList}\small\item\em Finds an element with a given key. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a5b47e5c447352298fca87921774c4a3d}{find}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key) const
+\begin{DoxyCompactList}\small\item\em Finds an element with a given key.    \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Other$>$ }\\std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map_abf771ba10ee17109769cecd68f0991c5}{find}} (const Other \&key)
+\begin{DoxyCompactList}\small\item\em Finds an element with a key that compares {\itshape equivalent} to a given key. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Other$>$ }\\std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map_a4c611a71d59737c941b1aaf29e64c9b7}{find}} (const Other \&key) const
+\begin{DoxyCompactList}\small\item\em Finds an element with a given key.    \end{DoxyCompactList}\item 
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} $>$ \mbox{\hyperlink{classentt_1_1dense__map_a77b33cb48b4784e336d87246701b2024}{equal\+\_\+range}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key)
+\begin{DoxyCompactList}\small\item\em Returns a range containing all elements with a given key. \end{DoxyCompactList}\item 
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}}, \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} $>$ \mbox{\hyperlink{classentt_1_1dense__map_af76ed82791a0f50d0f7aa0bcec46105b}{equal\+\_\+range}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key) const
+\begin{DoxyCompactList}\small\item\em Returns a range containing all elements with a given key.    \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Other$>$ }\\std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} $>$ $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map_a3d747a3b187a97814603e41ad37bf26e}{equal\+\_\+range}} (const Other \&key)
+\begin{DoxyCompactList}\small\item\em Returns a range containing all elements that compare {\itshape equivalent} to a given key. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Other$>$ }\\std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}}, \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} $>$ $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map_a973f2399943dc681e617bb8b46e9244c}{equal\+\_\+range}} (const Other \&key) const
+\begin{DoxyCompactList}\small\item\em Returns a range containing all elements with a given key.    \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1dense__map_a4d884a2b7164b3df97d93dd2804222b0}{contains}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key) const
+\begin{DoxyCompactList}\small\item\em Checks if the container contains an element with a given key. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Other$>$ }\\std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, bool $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map_a20be7fc1cde4a3ae47f22333e3220200}{contains}} (const Other \&key) const
+\begin{DoxyCompactList}\small\item\em Checks if the container contains an element with a key that compares {\itshape equivalent} to a given value. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_ad699469dc43bfd00d9ea86c686afb394}{const\+\_\+local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a9e9beebb937e95a40246455194c86c84}{cbegin}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} index) const
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning of a given bucket. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_ad699469dc43bfd00d9ea86c686afb394}{const\+\_\+local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a33900c670781f415f4eb0bfeb5be04a3}{begin}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} index) const
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning of a given bucket. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_ad05e437f37f277cbe5c6121e67a4e89a}{local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a4b71476135fb7147c02ec7a801564c72}{begin}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} index)
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning of a given bucket. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_ad699469dc43bfd00d9ea86c686afb394}{const\+\_\+local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a8125ea2706a6208565a4d67f0e6efbed}{cend}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} index) const
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end of a given bucket. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_ad699469dc43bfd00d9ea86c686afb394}{const\+\_\+local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_a3c36baa7b9aa7df7d3a07ca090319328}{end}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} index) const
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end of a given bucket. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_ad05e437f37f277cbe5c6121e67a4e89a}{local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map_ab971fb709972a0e26b95e4fdb89aa64e}{end}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} index)
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end of a given bucket. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map_aee246b41534137f279a11eb5e225a6e5}{bucket\+\_\+count}} () const
+\begin{DoxyCompactList}\small\item\em Returns the number of buckets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map_a4818548e35a239228a5fae77af01e7f5}{max\+\_\+bucket\+\_\+count}} () const
+\begin{DoxyCompactList}\small\item\em Returns the maximum number of buckets. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map_ae094f65cda09d80851306f6a4bba7b50}{bucket\+\_\+size}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} index) const
+\begin{DoxyCompactList}\small\item\em Returns the number of elements in a given bucket. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map_a9a591d419dd5649e52907a3032f8c0b8}{bucket}} (const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&key) const
+\begin{DoxyCompactList}\small\item\em Returns the bucket for a given key. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classentt_1_1dense__map_a0ebd2095ae61e1908572efa33dc3df56}{load\+\_\+factor}} () const
+\begin{DoxyCompactList}\small\item\em Returns the average number of elements per bucket. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{classentt_1_1dense__map_a54a2dd65d401a992fd91fb8a91faea86}{max\+\_\+load\+\_\+factor}} () const
+\begin{DoxyCompactList}\small\item\em Returns the maximum average number of elements per bucket. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1dense__map_a608539db499acbc3a7548421ea5d8709}{max\+\_\+load\+\_\+factor}} (const float value)
+\begin{DoxyCompactList}\small\item\em Sets the desired maximum average number of elements per bucket. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1dense__map_a7cea2e02e86eec9421ddaab64f15db6b}{rehash}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} cnt)
+\begin{DoxyCompactList}\small\item\em Reserves at least the specified number of buckets and regenerates the hash table. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1dense__map_a47084f57549451518ef81a0f7cbdae0e}{reserve}} (const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} cnt)
+\begin{DoxyCompactList}\small\item\em Reserves space for at least the specified number of elements and regenerates the hash table. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} \mbox{\hyperlink{classentt_1_1dense__map_afa1426bfb2ff55c9c4d0471303fcf6cc}{hash\+\_\+function}} () const
+\begin{DoxyCompactList}\small\item\em Returns the function used to hash the keys. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} \mbox{\hyperlink{classentt_1_1dense__map_ac2039886ad16466a4f9928dc737cd711}{key\+\_\+eq}} () const
+\begin{DoxyCompactList}\small\item\em Returns the function used to compare keys for equality. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$\newline
+class entt\+::dense\+\_\+map$<$ Key, Type, Hash, Key\+Equal, Allocator $>$}
+Associative container for key-\/value pairs with unique keys. 
+
+Internally, elements are organized into buckets. Which bucket an element is placed into depends entirely on the hash of its key. Keys with the same hash code appear in the same bucket.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Key} & Key type of the associative container. \\
+\hline
+{\em Type} & Mapped type of the associative container. \\
+\hline
+{\em Hash} & Type of function to use to hash the keys. \\
+\hline
+{\em Key\+Equal} & Type of function to use to compare the keys for equality. \\
+\hline
+{\em Allocator} & Type of allocator used to manage memory and elements. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1dense__map_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1dense__map_a096357c0bdb6342d7d304716e41fcea5}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!dense\_map@{dense\_map}}
+\index{dense\_map@{dense\_map}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{dense\_map()}{dense\_map()}\hspace{0.1cm}{\footnotesize\ttfamily [1/6]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a096357c0bdb6342d7d304716e41fcea5} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::dense\+\_\+map (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs an empty container with a given allocator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1dense__map_a524c65b19c282b4a2bce0434facca4c5}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!dense\_map@{dense\_map}}
+\index{dense\_map@{dense\_map}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{dense\_map()}{dense\_map()}\hspace{0.1cm}{\footnotesize\ttfamily [2/6]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a524c65b19c282b4a2bce0434facca4c5} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::dense\+\_\+map (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{cnt}{, }\item[{const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs an empty container with a given allocator and user supplied minimal number of buckets. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em cnt} & Minimal number of buckets. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1dense__map_acb47beb8b4689e0e09e7527bd537f69b}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!dense\_map@{dense\_map}}
+\index{dense\_map@{dense\_map}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{dense\_map()}{dense\_map()}\hspace{0.1cm}{\footnotesize\ttfamily [3/6]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_acb47beb8b4689e0e09e7527bd537f69b} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::dense\+\_\+map (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{cnt}{, }\item[{const \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} \&}]{hash}{, }\item[{const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs an empty container with a given allocator, hash function and user supplied minimal number of buckets. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em cnt} & Minimal number of buckets. \\
+\hline
+{\em hash} & Hash function to use. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1dense__map_a07183a6c046d3a3b2e7201bd63aa8efe}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!dense\_map@{dense\_map}}
+\index{dense\_map@{dense\_map}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{dense\_map()}{dense\_map()}\hspace{0.1cm}{\footnotesize\ttfamily [4/6]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a07183a6c046d3a3b2e7201bd63aa8efe} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::dense\+\_\+map (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{cnt}{, }\item[{const \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} \&}]{hash}{ = {\ttfamily \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}}\{\}}, }\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} \&}]{equal}{ = {\ttfamily \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}}\{\}}, }\item[{const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&}]{allocator}{ = {\ttfamily \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}}\{\}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs an empty container with a given allocator, hash function, compare function and user supplied minimal number of buckets. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em cnt} & Minimal number of buckets. \\
+\hline
+{\em hash} & Hash function to use. \\
+\hline
+{\em equal} & Compare function to use. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1dense__map_a8924f4faaa1879a84734ec58f11e6662}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!dense\_map@{dense\_map}}
+\index{dense\_map@{dense\_map}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{dense\_map()}{dense\_map()}\hspace{0.1cm}{\footnotesize\ttfamily [5/6]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a8924f4faaa1879a84734ec58f11e6662} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::dense\+\_\+map (\begin{DoxyParamCaption}\item[{const dense\+\_\+map$<$ Key, Type, Hash, Key\+Equal, Allocator $>$ \&}]{other}{, }\item[{const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Allocator-\/extended copy constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to copy from. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1dense__map_a352da8efacf3d89715b5892e65b82f66}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!dense\_map@{dense\_map}}
+\index{dense\_map@{dense\_map}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{dense\_map()}{dense\_map()}\hspace{0.1cm}{\footnotesize\ttfamily [6/6]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a352da8efacf3d89715b5892e65b82f66} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::dense\+\_\+map (\begin{DoxyParamCaption}\item[{dense\+\_\+map$<$ Key, Type, Hash, Key\+Equal, Allocator $>$ \&\&}]{other}{, }\item[{const \mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Allocator-\/extended move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1dense__map_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1dense__map_a468bf103c5f4779ee24d002576150689}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!at@{at}}
+\index{at@{at}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{at()}{at()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a468bf103c5f4779ee24d002576150689} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a7cdfe85f102518543b7a684c9e8e3bd3}{mapped\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::at (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Accesses a given element with bounds checking. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & A key of an element to find. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A reference to the mapped value of the requested element. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a413f21b4eee0336277f24de044fe8cb6}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!at@{at}}
+\index{at@{at}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{at()}{at()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a413f21b4eee0336277f24de044fe8cb6} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+const \mbox{\hyperlink{classentt_1_1dense__map_a7cdfe85f102518543b7a684c9e8e3bd3}{mapped\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::at (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Accesses a given element with bounds checking.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & A key of an element to find. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A reference to the mapped value of the requested element.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a7c0e7de10687bc1e810d67ba6a91396d}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!begin@{begin}}
+\index{begin@{begin}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a7c0e7de10687bc1e810d67ba6a91396d} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the beginning.    
+
+If the array is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1dense__map_afa80b6dff4ba1f455fabec3ff197e8c5}{end()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first instance of the internal array.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_afb7f0ff4d0988673a027ac0e0348b216}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!begin@{begin}}
+\index{begin@{begin}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_afb7f0ff4d0988673a027ac0e0348b216} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the beginning.       
+
+If the array is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1dense__map_afa80b6dff4ba1f455fabec3ff197e8c5}{end()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first instance of the internal array.       
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a4b71476135fb7147c02ec7a801564c72}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!begin@{begin}}
+\index{begin@{begin}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a4b71476135fb7147c02ec7a801564c72} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_ad05e437f37f277cbe5c6121e67a4e89a}{local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::begin (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{index}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns an iterator to the beginning of a given bucket. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & An index of a bucket to access. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to the beginning of the given bucket. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a33900c670781f415f4eb0bfeb5be04a3}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!begin@{begin}}
+\index{begin@{begin}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a33900c670781f415f4eb0bfeb5be04a3} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_ad699469dc43bfd00d9ea86c686afb394}{const\+\_\+local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::begin (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{index}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns an iterator to the beginning of a given bucket. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & An index of a bucket to access. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to the beginning of the given bucket. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a9a591d419dd5649e52907a3032f8c0b8}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!bucket@{bucket}}
+\index{bucket@{bucket}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{bucket()}{bucket()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a9a591d419dd5649e52907a3032f8c0b8} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::bucket (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the bucket for a given key. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The value of the key to examine. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The bucket for the given key. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_aee246b41534137f279a11eb5e225a6e5}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!bucket\_count@{bucket\_count}}
+\index{bucket\_count@{bucket\_count}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{bucket\_count()}{bucket\_count()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_aee246b41534137f279a11eb5e225a6e5} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::bucket\+\_\+count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the number of buckets. 
+
+\begin{DoxyReturn}{Returns}
+The number of buckets. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_ae094f65cda09d80851306f6a4bba7b50}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!bucket\_size@{bucket\_size}}
+\index{bucket\_size@{bucket\_size}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{bucket\_size()}{bucket\_size()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_ae094f65cda09d80851306f6a4bba7b50} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::bucket\+\_\+size (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{index}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the number of elements in a given bucket. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & The index of the bucket to examine. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The number of elements in the given bucket. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a2cef5e32d1e4575669c9afcf6bcbedc5}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!cbegin@{cbegin}}
+\index{cbegin@{cbegin}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{cbegin()}{cbegin()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a2cef5e32d1e4575669c9afcf6bcbedc5} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::cbegin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the beginning. 
+
+If the array is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1dense__map_afa80b6dff4ba1f455fabec3ff197e8c5}{end()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first instance of the internal array. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a9e9beebb937e95a40246455194c86c84}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!cbegin@{cbegin}}
+\index{cbegin@{cbegin}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{cbegin()}{cbegin()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a9e9beebb937e95a40246455194c86c84} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_ad699469dc43bfd00d9ea86c686afb394}{const\+\_\+local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::cbegin (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{index}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns an iterator to the beginning of a given bucket. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & An index of a bucket to access. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to the beginning of the given bucket. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a5123c811e7090df1a793e9bc1821d2e5}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!cend@{cend}}
+\index{cend@{cend}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{cend()}{cend()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a5123c811e7090df1a793e9bc1821d2e5} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::cend (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the end. 
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last instance of the internal array. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a8125ea2706a6208565a4d67f0e6efbed}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!cend@{cend}}
+\index{cend@{cend}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{cend()}{cend()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a8125ea2706a6208565a4d67f0e6efbed} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_ad699469dc43bfd00d9ea86c686afb394}{const\+\_\+local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::cend (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{index}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns an iterator to the end of a given bucket. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & An index of a bucket to access. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to the end of the given bucket. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a4d884a2b7164b3df97d93dd2804222b0}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!contains@{contains}}
+\index{contains@{contains}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{contains()}{contains()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a4d884a2b7164b3df97d93dd2804222b0} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+bool \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::contains (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Checks if the container contains an element with a given key. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if there is such an element, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a20be7fc1cde4a3ae47f22333e3220200}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!contains@{contains}}
+\index{contains@{contains}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{contains()}{contains()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a20be7fc1cde4a3ae47f22333e3220200} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename Other$>$ \\
+std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, bool $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::contains (\begin{DoxyParamCaption}\item[{const Other \&}]{key}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Checks if the container contains an element with a key that compares {\itshape equivalent} to a given value. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Other} & Type of the key value of an element to search for. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if there is such an element, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a4b5f56217b3b8eae9ad34334df1a931d}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!count@{count}}
+\index{count@{count}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{count()}{count()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a4b5f56217b3b8eae9ad34334df1a931d} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::count (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the number of elements matching a key (either 1 or 0). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of elements matching the key (either 1 or 0). 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a3858017ba66ff9989fe2427065dd6d97}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!count@{count}}
+\index{count@{count}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{count()}{count()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a3858017ba66ff9989fe2427065dd6d97} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename Other$>$ \\
+std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::count (\begin{DoxyParamCaption}\item[{const Other \&}]{key}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the number of elements matching a key (either 1 or 0). 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Other} & Type of the key value of an element to search for. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of elements matching the key (either 1 or 0). 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_ab0dfc292981ab6694cd4609879a80dbc}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!emplace@{emplace}}
+\index{emplace@{emplace}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{emplace()}{emplace()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_ab0dfc292981ab6694cd4609879a80dbc} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename... Args$>$ \\
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::emplace (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs an element in-\/place, if the key does not exist. 
+
+The element is also constructed when the container already has the key, in which case the newly constructed object is destroyed immediately.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to forward to the constructor of the element. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Arguments to forward to the constructor of the element. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_ad6f1227e06bf48744b46b3fe251d72f2}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!empty@{empty}}
+\index{empty@{empty}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_ad6f1227e06bf48744b46b3fe251d72f2} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+bool \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a container is empty. 
+
+\begin{DoxyReturn}{Returns}
+True if the container is empty, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_afa80b6dff4ba1f455fabec3ff197e8c5}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!end@{end}}
+\index{end@{end}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_afa80b6dff4ba1f455fabec3ff197e8c5} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the end.    
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last instance of the internal array.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_afd4ff12e8b032e6ca5519557d07d1178}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!end@{end}}
+\index{end@{end}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_afd4ff12e8b032e6ca5519557d07d1178} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the end.       
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last instance of the internal array.       
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_ab971fb709972a0e26b95e4fdb89aa64e}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!end@{end}}
+\index{end@{end}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_ab971fb709972a0e26b95e4fdb89aa64e} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_ad05e437f37f277cbe5c6121e67a4e89a}{local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::end (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{index}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns an iterator to the end of a given bucket. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & An index of a bucket to access. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to the end of the given bucket. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a3c36baa7b9aa7df7d3a07ca090319328}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!end@{end}}
+\index{end@{end}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a3c36baa7b9aa7df7d3a07ca090319328} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_ad699469dc43bfd00d9ea86c686afb394}{const\+\_\+local\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::end (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{index}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns an iterator to the end of a given bucket. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & An index of a bucket to access. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to the end of the given bucket. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a77b33cb48b4784e336d87246701b2024}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!equal\_range@{equal\_range}}
+\index{equal\_range@{equal\_range}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{equal\_range()}{equal\_range()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a77b33cb48b4784e336d87246701b2024} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::equal\+\_\+range (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns a range containing all elements with a given key. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair of iterators pointing to the first element and past the last element of the range. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_af76ed82791a0f50d0f7aa0bcec46105b}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!equal\_range@{equal\_range}}
+\index{equal\_range@{equal\_range}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{equal\_range()}{equal\_range()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_af76ed82791a0f50d0f7aa0bcec46105b} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}}, \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::equal\+\_\+range (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns a range containing all elements with a given key.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair of iterators pointing to the first element and past the last element of the range.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a3d747a3b187a97814603e41ad37bf26e}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!equal\_range@{equal\_range}}
+\index{equal\_range@{equal\_range}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{equal\_range()}{equal\_range()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a3d747a3b187a97814603e41ad37bf26e} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename Other$>$ \\
+std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} $>$ $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::equal\+\_\+range (\begin{DoxyParamCaption}\item[{const Other \&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns a range containing all elements that compare {\itshape equivalent} to a given key. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Other} & Type of an element to search for. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair of iterators pointing to the first element and past the last element of the range. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a973f2399943dc681e617bb8b46e9244c}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!equal\_range@{equal\_range}}
+\index{equal\_range@{equal\_range}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{equal\_range()}{equal\_range()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a973f2399943dc681e617bb8b46e9244c} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename Other$>$ \\
+std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}}, \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} $>$ $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::equal\+\_\+range (\begin{DoxyParamCaption}\item[{const Other \&}]{key}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns a range containing all elements with a given key.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair of iterators pointing to the first element and past the last element of the range.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a12d1730a14bac304cbd173c05cb2cbf2}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!erase@{erase}}
+\index{erase@{erase}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a12d1730a14bac304cbd173c05cb2cbf2} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::erase (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Removes the element associated with a given key. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & A key value of an element to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of elements removed (either 0 or 1). 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a49bb9a8de8e27cff97395d4fc527ad04}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!erase@{erase}}
+\index{erase@{erase}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a49bb9a8de8e27cff97395d4fc527ad04} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::erase (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}}}]{first}{, }\item[{\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}}}]{last}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Removes the given elements from a container. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em first} & An iterator to the first element of the range of elements. \\
+\hline
+{\em last} & An iterator past the last element of the range of elements. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator following the last removed element. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a83036e3f167d28ba9afa943271fb5587}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!erase@{erase}}
+\index{erase@{erase}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a83036e3f167d28ba9afa943271fb5587} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::erase (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}}}]{pos}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Removes an element from a given position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pos} & An iterator to the element to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator following the removed element. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a77aa062268245a84c4c27dcc01839814}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!find@{find}}
+\index{find@{find}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a77aa062268245a84c4c27dcc01839814} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::find (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Finds an element with a given key. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to an element with the given key. If no such element is found, a past-\/the-\/end iterator is returned. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a5b47e5c447352298fca87921774c4a3d}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!find@{find}}
+\index{find@{find}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a5b47e5c447352298fca87921774c4a3d} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::find (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Finds an element with a given key.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to an element with the given key. If no such element is found, a past-\/the-\/end iterator is returned.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_abf771ba10ee17109769cecd68f0991c5}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!find@{find}}
+\index{find@{find}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_abf771ba10ee17109769cecd68f0991c5} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename Other$>$ \\
+std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}} $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::find (\begin{DoxyParamCaption}\item[{const Other \&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Finds an element with a key that compares {\itshape equivalent} to a given key. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Other} & Type of the key value of an element to search for. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to an element with the given key. If no such element is found, a past-\/the-\/end iterator is returned. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a4c611a71d59737c941b1aaf29e64c9b7}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!find@{find}}
+\index{find@{find}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a4c611a71d59737c941b1aaf29e64c9b7} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename Other$>$ \\
+std\+::enable\+\_\+if\+\_\+t$<$ \mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} $>$ \&\&\mbox{\hyperlink{namespaceentt_a5fd3998d86cc531f800d0104478771f4}{is\+\_\+transparent\+\_\+v}}$<$ \mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} $>$, std\+::conditional\+\_\+t$<$ false, Other, \mbox{\hyperlink{classentt_1_1dense__map_a5c236223418b9ef327397424e2df24f8}{const\+\_\+iterator}} $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::find (\begin{DoxyParamCaption}\item[{const Other \&}]{key}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Finds an element with a given key.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & Key value of an element to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator to an element with the given key. If no such element is found, a past-\/the-\/end iterator is returned.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a9cd5632c26bf5281cfbbd7fbd9f85bf5}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!get\_allocator@{get\_allocator}}
+\index{get\_allocator@{get\_allocator}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{get\_allocator()}{get\_allocator()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a9cd5632c26bf5281cfbbd7fbd9f85bf5} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_adc7feba2153b3764cc7789f31b926d78}{allocator\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::get\+\_\+allocator (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the associated allocator. 
+
+\begin{DoxyReturn}{Returns}
+The associated allocator. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_afa1426bfb2ff55c9c4d0471303fcf6cc}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!hash\_function@{hash\_function}}
+\index{hash\_function@{hash\_function}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{hash\_function()}{hash\_function()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_afa1426bfb2ff55c9c4d0471303fcf6cc} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_ae62722d472417185388e952655b120e9}{hasher}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::hash\+\_\+function (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the function used to hash the keys. 
+
+\begin{DoxyReturn}{Returns}
+The function used to hash the keys. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a92eced5574b8354b8357f79faf16fc23}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!insert@{insert}}
+\index{insert@{insert}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a92eced5574b8354b8357f79faf16fc23} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename Arg$>$ \\
+std\+::enable\+\_\+if\+\_\+t$<$ std\+::is\+\_\+constructible\+\_\+v$<$ \mbox{\hyperlink{classentt_1_1dense__map_aa53501af8bfd66b6bf45e8cfa844e180}{value\+\_\+type}}, Arg \&\& $>$, std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::insert (\begin{DoxyParamCaption}\item[{Arg \&\&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inserts an element into the container, if the key does not exist.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & A key-\/value pair eventually convertible to the value type. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place.    
+\end{DoxyReturn}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Arg} & Type of the key-\/value pair to insert into the container. \\
+\hline
+\end{DoxyTemplParams}
+\Hypertarget{classentt_1_1dense__map_ada4ac1f5a3295d80d8bb4fa6387023db}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!insert@{insert}}
+\index{insert@{insert}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_ada4ac1f5a3295d80d8bb4fa6387023db} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::insert (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aa53501af8bfd66b6bf45e8cfa844e180}{value\+\_\+type}} \&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inserts an element into the container, if the key does not exist. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & A key-\/value pair eventually convertible to the value type. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a3c94e139b8d65ac65df36161183a8a49}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!insert@{insert}}
+\index{insert@{insert}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a3c94e139b8d65ac65df36161183a8a49} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename It$>$ \\
+void \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::insert (\begin{DoxyParamCaption}\item[{It}]{first}{, }\item[{It}]{last}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inserts elements into the container, if their keys do not exist. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em It} & Type of input iterator. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em first} & An iterator to the first element of the range of elements. \\
+\hline
+{\em last} & An iterator past the last element of the range of elements. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1dense__map_a71e1a562a523572405bbf0a53bb8535d}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!insert@{insert}}
+\index{insert@{insert}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a71e1a562a523572405bbf0a53bb8535d} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::insert (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1dense__map_aa53501af8bfd66b6bf45e8cfa844e180}{value\+\_\+type}} \&\&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inserts an element into the container, if the key does not exist.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & A key-\/value pair eventually convertible to the value type. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_aafff57a203cd3fc561320bad6eeea0c3}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!insert\_or\_assign@{insert\_or\_assign}}
+\index{insert\_or\_assign@{insert\_or\_assign}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{insert\_or\_assign()}{insert\_or\_assign()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_aafff57a203cd3fc561320bad6eeea0c3} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename Arg$>$ \\
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::insert\+\_\+or\+\_\+assign (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{, }\item[{Arg \&\&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inserts an element into the container or assigns to the current element if the key already exists. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Arg} & Type of the value to insert or assign. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & A key used both to look up and to insert if not found. \\
+\hline
+{\em value} & A value to insert or assign. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair consisting of an iterator to the element and a bool denoting whether the insertion took place. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a9a9522dcd518bd3d73769d80d35606db}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!insert\_or\_assign@{insert\_or\_assign}}
+\index{insert\_or\_assign@{insert\_or\_assign}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{insert\_or\_assign()}{insert\_or\_assign()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a9a9522dcd518bd3d73769d80d35606db} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename Arg$>$ \\
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::insert\+\_\+or\+\_\+assign (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&\&}]{key}{, }\item[{Arg \&\&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inserts an element into the container or assigns to the current element if the key already exists.    
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Arg} & Type of the value to insert or assign. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & A key used both to look up and to insert if not found. \\
+\hline
+{\em value} & A value to insert or assign. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair consisting of an iterator to the element and a bool denoting whether the insertion took place.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_ac2039886ad16466a4f9928dc737cd711}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!key\_eq@{key\_eq}}
+\index{key\_eq@{key\_eq}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{key\_eq()}{key\_eq()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_ac2039886ad16466a4f9928dc737cd711} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a41a26ee3be60abf7b5ecf16c99948086}{key\+\_\+equal}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::key\+\_\+eq (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the function used to compare keys for equality. 
+
+\begin{DoxyReturn}{Returns}
+The function used to compare keys for equality. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a0ebd2095ae61e1908572efa33dc3df56}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!load\_factor@{load\_factor}}
+\index{load\_factor@{load\_factor}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{load\_factor()}{load\_factor()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a0ebd2095ae61e1908572efa33dc3df56} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+float \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::load\+\_\+factor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the average number of elements per bucket. 
+
+\begin{DoxyReturn}{Returns}
+The average number of elements per bucket. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a4818548e35a239228a5fae77af01e7f5}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!max\_bucket\_count@{max\_bucket\_count}}
+\index{max\_bucket\_count@{max\_bucket\_count}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{max\_bucket\_count()}{max\_bucket\_count()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a4818548e35a239228a5fae77af01e7f5} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::max\+\_\+bucket\+\_\+count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the maximum number of buckets. 
+
+\begin{DoxyReturn}{Returns}
+The maximum number of buckets. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a54a2dd65d401a992fd91fb8a91faea86}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!max\_load\_factor@{max\_load\_factor}}
+\index{max\_load\_factor@{max\_load\_factor}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{max\_load\_factor()}{max\_load\_factor()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a54a2dd65d401a992fd91fb8a91faea86} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+float \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::max\+\_\+load\+\_\+factor (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the maximum average number of elements per bucket. 
+
+\begin{DoxyReturn}{Returns}
+The maximum average number of elements per bucket. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a608539db499acbc3a7548421ea5d8709}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!max\_load\_factor@{max\_load\_factor}}
+\index{max\_load\_factor@{max\_load\_factor}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{max\_load\_factor()}{max\_load\_factor()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a608539db499acbc3a7548421ea5d8709} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::max\+\_\+load\+\_\+factor (\begin{DoxyParamCaption}\item[{const float}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sets the desired maximum average number of elements per bucket. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & A desired maximum average number of elements per bucket. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1dense__map_a45843ecba66cc9692ae4facac5461e4d}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!max\_size@{max\_size}}
+\index{max\_size@{max\_size}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{max\_size()}{max\_size()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a45843ecba66cc9692ae4facac5461e4d} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::max\+\_\+size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the maximum possible number of elements. 
+
+\begin{DoxyReturn}{Returns}
+Maximum possible number of elements. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a6ee333a078e7bc2b1035a911aff3b7ed}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a6ee333a078e7bc2b1035a911aff3b7ed} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}{dense\+\_\+map}} \& \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}{dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Default copy assignment operator. 
+
+\begin{DoxyReturn}{Returns}
+This container. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a3decbf479ab29fe63161d66299ef20af}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a3decbf479ab29fe63161d66299ef20af} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}{dense\+\_\+map}} \& \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}{dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$ \&\&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}, {\ttfamily [noexcept]}}
+
+
+
+Default move assignment operator. 
+
+\begin{DoxyReturn}{Returns}
+This container. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a9b5784ca7ce9ab1ea46b303598f9987d}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a9b5784ca7ce9ab1ea46b303598f9987d} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a7cdfe85f102518543b7a684c9e8e3bd3}{mapped\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Accesses or inserts a given element. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & A key of an element to find or insert. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A reference to the mapped value of the requested element. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a19e0c8cdb0eef57582ce061a631b0a56}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a19e0c8cdb0eef57582ce061a631b0a56} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a7cdfe85f102518543b7a684c9e8e3bd3}{mapped\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&\&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Accesses or inserts a given element. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & A key of an element to find or insert. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A reference to the mapped value of the requested element. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a7cea2e02e86eec9421ddaab64f15db6b}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!rehash@{rehash}}
+\index{rehash@{rehash}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{rehash()}{rehash()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a7cea2e02e86eec9421ddaab64f15db6b} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::rehash (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{cnt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Reserves at least the specified number of buckets and regenerates the hash table. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em cnt} & New number of buckets. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1dense__map_a47084f57549451518ef81a0f7cbdae0e}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!reserve@{reserve}}
+\index{reserve@{reserve}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{reserve()}{reserve()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a47084f57549451518ef81a0f7cbdae0e} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::reserve (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}}}]{cnt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Reserves space for at least the specified number of elements and regenerates the hash table. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em cnt} & New number of elements. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1dense__map_a38b10511f585724b7eb6e5f9556dea21}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!size@{size}}
+\index{size@{size}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a38b10511f585724b7eb6e5f9556dea21} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1dense__map_a38ef651a1992486e3d2151e7829777f1}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the number of elements in a container. 
+
+\begin{DoxyReturn}{Returns}
+Number of elements in a container. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_a832dc73529e19f662f63c583a5fbd340}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!swap@{swap}}
+\index{swap@{swap}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a832dc73529e19f662f63c583a5fbd340} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1dense__map_af163bec2cf56f3571000a5fc0145832f}{dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Exchanges the contents with those of a given container. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Container to exchange the content with. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1dense__map_a53111b5614ea1d29d8396279ebfd7d3e}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!try\_emplace@{try\_emplace}}
+\index{try\_emplace@{try\_emplace}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{try\_emplace()}{try\_emplace()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_a53111b5614ea1d29d8396279ebfd7d3e} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename... Args$>$ \\
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::try\+\_\+emplace (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&}]{key}{, }\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inserts in-\/place if the key does not exist, does nothing if the key exists. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to forward to the constructor of the element. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & A key used both to look up and to insert if not found. \\
+\hline
+{\em args} & Arguments to forward to the constructor of the element. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1dense__map_ab2b0e98c01ad728022e5388535333fb1}\index{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}!try\_emplace@{try\_emplace}}
+\index{try\_emplace@{try\_emplace}!entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$@{entt::dense\_map$<$ Key, Type, Hash, KeyEqual, Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{try\_emplace()}{try\_emplace()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1dense__map_ab2b0e98c01ad728022e5388535333fb1} 
+template$<$typename Key, typename Type, typename Hash, typename Key\+Equal, typename Allocator$>$ \\
+template$<$typename... Args$>$ \\
+std\+::pair$<$ \mbox{\hyperlink{classentt_1_1dense__map_acc07b299f15a57db885089cc1a31322d}{iterator}}, bool $>$ \mbox{\hyperlink{classentt_1_1dense__map}{entt\+::dense\+\_\+map}}$<$ Key, Type, Hash, Key\+Equal, Allocator $>$\+::try\+\_\+emplace (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1dense__map_aeb9e305df1fc9e886d6c761324dc15ab}{key\+\_\+type}} \&\&}]{key}{, }\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Inserts in-\/place if the key does not exist, does nothing if the key exists.    
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to forward to the constructor of the element. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em key} & A key used both to look up and to insert if not found. \\
+\hline
+{\em args} & Arguments to forward to the constructor of the element. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place.    
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

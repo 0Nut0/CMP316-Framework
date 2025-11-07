@@ -1,0 +1,405 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__snapshot" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_snapshot</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Registry</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__snapshot_1a7bac411d5ad6149fbe5746b83fd431dd" prot="private" static="no">
+        <type><ref refid="structentt_1_1entt__traits" kindref="compound">entt_traits</ref>&lt; typename Registry::entity_type &gt;</type>
+        <definition>using entt::basic_snapshot&lt; Registry &gt;::traits_type =  entt_traits&lt;typename Registry::entity_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>traits_type</name>
+        <qualifiedname>entt::basic_snapshot::traits_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41233" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41233" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__snapshot_1a0c9d161ffb8b94259166b432852efbac" prot="public" static="no">
+        <type>Registry</type>
+        <definition>using entt::basic_snapshot&lt; Registry &gt;::registry_type =  Registry</definition>
+        <argsstring></argsstring>
+        <name>registry_type</name>
+        <qualifiedname>entt::basic_snapshot::registry_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Basic registry type. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41237" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41237" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__snapshot_1a052964a4a99d37ab39219bda2372c17b" prot="public" static="no">
+        <type>typename registry_type::entity_type</type>
+        <definition>using entt::basic_snapshot&lt; Registry &gt;::entity_type =  typename registry_type::entity_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_snapshot::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41239" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41239" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__snapshot_1a2aeb08e25e9646361a2bb9d2a0cbe156" prot="private" static="no" mutable="no">
+        <type>const <ref refid="classentt_1_1basic__snapshot_1a0c9d161ffb8b94259166b432852efbac" kindref="member">registry_type</ref> *</type>
+        <definition>const registry_type* entt::basic_snapshot&lt; Registry &gt;::reg</definition>
+        <argsstring></argsstring>
+        <name>reg</name>
+        <qualifiedname>entt::basic_snapshot::reg</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41346" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41346" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__snapshot_1a04da73375c3f546f52852aa174a2ab06" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_snapshot&lt; Registry &gt;::basic_snapshot</definition>
+        <argsstring>(const registry_type &amp;source) noexcept</argsstring>
+        <name>basic_snapshot</name>
+        <qualifiedname>entt::basic_snapshot::basic_snapshot</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__snapshot_1a0c9d161ffb8b94259166b432852efbac" kindref="member">registry_type</ref> &amp;</type>
+          <declname>source</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an instance that is bound to a given registry. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>source</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid reference to a registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41245" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41245" bodyend="41246"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__snapshot_1a66159be5a4f741e09369831ac59c771a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_snapshot&lt; Registry &gt;::basic_snapshot</definition>
+        <argsstring>(const basic_snapshot &amp;)=delete</argsstring>
+        <name>basic_snapshot</name>
+        <qualifiedname>entt::basic_snapshot::basic_snapshot</qualifiedname>
+        <param>
+          <type>const basic_snapshot &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41249" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__snapshot_1ae8d0d610dad9fc00c73c167dc46cba8f" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_snapshot&lt; Registry &gt;::basic_snapshot</definition>
+        <argsstring>(basic_snapshot &amp;&amp;) noexcept=default</argsstring>
+        <name>basic_snapshot</name>
+        <qualifiedname>entt::basic_snapshot::basic_snapshot</qualifiedname>
+        <param>
+          <type>basic_snapshot &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41252" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__snapshot_1a909db76e0eb7d320d1c65dafe490aa39" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_snapshot&lt; Registry &gt;::~basic_snapshot</definition>
+        <argsstring>()=default</argsstring>
+        <name>~basic_snapshot</name>
+        <qualifiedname>entt::basic_snapshot::~basic_snapshot</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41255" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__snapshot_1aa5883b6e7876173f6e2fb25d50e6f021" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__snapshot_1a04da73375c3f546f52852aa174a2ab06" kindref="member">basic_snapshot</ref> &amp;</type>
+        <definition>basic_snapshot &amp; entt::basic_snapshot&lt; Registry &gt;::operator=</definition>
+        <argsstring>(const basic_snapshot &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_snapshot::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__snapshot_1a04da73375c3f546f52852aa174a2ab06" kindref="member">basic_snapshot</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This snapshot. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41261" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__snapshot_1a149c419863771ff599abd2103647ec6b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__snapshot_1a04da73375c3f546f52852aa174a2ab06" kindref="member">basic_snapshot</ref> &amp;</type>
+        <definition>basic_snapshot &amp; entt::basic_snapshot&lt; Registry &gt;::operator=</definition>
+        <argsstring>(basic_snapshot &amp;&amp;) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_snapshot::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__snapshot_1a04da73375c3f546f52852aa174a2ab06" kindref="member">basic_snapshot</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This snapshot. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41267" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__snapshot_1a6d49e430bdc8a0558c5eca20be7ad382" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename Archive</type>
+          </param>
+        </templateparamlist>
+        <type>const <ref refid="classentt_1_1basic__snapshot_1a04da73375c3f546f52852aa174a2ab06" kindref="member">basic_snapshot</ref> &amp;</type>
+        <definition>const basic_snapshot &amp; entt::basic_snapshot&lt; Registry &gt;::get</definition>
+        <argsstring>(Archive &amp;archive, const id_type id=type_hash&lt; Type &gt;::value()) const</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_snapshot::get</qualifiedname>
+        <param>
+          <type>Archive &amp;</type>
+          <declname>archive</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+          <defval><ref refid="structentt_1_1type__hash" kindref="compound">type_hash</ref>&lt; Type &gt;::value()</defval>
+        </param>
+        <briefdescription>
+<para>Serializes all elements of a type with associated identifiers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of elements to serialize. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Archive</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of output archive. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>archive</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid reference to an output archive. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name used to map the storage within the registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An object of this type to continue creating the snapshot. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41278" column="26" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41278" bodyend="41309"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__snapshot_1ae4c96723bedd73f8db3789389f933b94" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename Archive</type>
+          </param>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>const <ref refid="classentt_1_1basic__snapshot_1a04da73375c3f546f52852aa174a2ab06" kindref="member">basic_snapshot</ref> &amp;</type>
+        <definition>const basic_snapshot &amp; entt::basic_snapshot&lt; Registry &gt;::get</definition>
+        <argsstring>(Archive &amp;archive, It first, It last, const id_type id=type_hash&lt; Type &gt;::value()) const</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_snapshot::get</qualifiedname>
+        <param>
+          <type>Archive &amp;</type>
+          <declname>archive</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+          <defval><ref refid="structentt_1_1type__hash" kindref="compound">type_hash</ref>&lt; Type &gt;::value()</defval>
+        </param>
+        <briefdescription>
+<para>Serializes all elements of a type with associated identifiers for the entities in a range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of elements to serialize. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Archive</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of output archive. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>archive</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid reference to an output archive. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range to serialize. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range to serialize. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name used to map the storage within the registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An object of this type to continue creating the snapshot. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41324" column="26" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41324" bodyend="41343"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Utility class to create snapshots from a registry. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A <emphasis>snapshot</emphasis> can be either a dump of the entire registry or a narrower selection of elements of interest.<linebreak/>
+ This type can be used in both cases if provided with a correctly configured output archive.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Registry</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Basic registry type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41231" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41231" bodyend="41347"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__snapshot_1a04da73375c3f546f52852aa174a2ab06" prot="public" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>basic_snapshot</name></member>
+      <member refid="classentt_1_1basic__snapshot_1a66159be5a4f741e09369831ac59c771a" prot="public" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>basic_snapshot</name></member>
+      <member refid="classentt_1_1basic__snapshot_1ae8d0d610dad9fc00c73c167dc46cba8f" prot="public" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>basic_snapshot</name></member>
+      <member refid="classentt_1_1basic__snapshot_1a052964a4a99d37ab39219bda2372c17b" prot="public" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__snapshot_1a6d49e430bdc8a0558c5eca20be7ad382" prot="public" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__snapshot_1ae4c96723bedd73f8db3789389f933b94" prot="public" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__snapshot_1aa5883b6e7876173f6e2fb25d50e6f021" prot="public" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__snapshot_1a149c419863771ff599abd2103647ec6b" prot="public" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__snapshot_1a2aeb08e25e9646361a2bb9d2a0cbe156" prot="private" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>reg</name></member>
+      <member refid="classentt_1_1basic__snapshot_1a0c9d161ffb8b94259166b432852efbac" prot="public" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>registry_type</name></member>
+      <member refid="classentt_1_1basic__snapshot_1a7bac411d5ad6149fbe5746b83fd431dd" prot="private" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>traits_type</name></member>
+      <member refid="classentt_1_1basic__snapshot_1a909db76e0eb7d320d1c65dafe490aa39" prot="public" virt="non-virtual"><scope>entt::basic_snapshot</scope><name>~basic_snapshot</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

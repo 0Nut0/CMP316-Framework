@@ -1,0 +1,525 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1meta__handle" xml:lang="en-US">
+<title>entt::meta_handle Struct Reference</title>
+<indexterm><primary>entt::meta_handle</primary></indexterm>
+<para>
+
+<para>Opaque pointers to instances of any type. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> ()=default</para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__handle_1ae49bd4f8600e9b2ca010d1957174af1c">meta_handle</link> (<link linkend="_classentt_1_1meta__ctx__arg__t">meta_ctx_arg_t</link>, const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area)</para>
+
+<para>Context aware constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__handle_1ae76ed97e67730f4b901e9d27313ddadb">meta_handle</link> (<link linkend="_classentt_1_1meta__any">meta_any</link> &amp;value)</para>
+
+<para>Creates a handle that points to an unmanaged object. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__handle_1a14f204ee9172d932389f84b9e1f18714">meta_handle</link> (const <link linkend="_classentt_1_1meta__any">meta_any</link> &amp;value)</para>
+
+<para>Creates a handle that points to an unmanaged object. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename = std::enable_if_t&lt;!std::is_same_v&lt;std::decay_t&lt;Type&gt;, meta_handle&gt;&gt;&gt; </para><para><link linkend="_structentt_1_1meta__handle_1a379cb22588ec1a71e313e3df5380cd32">meta_handle</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;ctx, Type &amp;value)</para>
+
+<para>Creates a handle that points to an unmanaged object. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename = std::enable_if_t&lt;!std::is_same_v&lt;std::decay_t&lt;Type&gt;, meta_handle&gt;&gt;&gt; </para><para><link linkend="_structentt_1_1meta__handle_1aed6a735b7dd561d9231334e54fe6fe55">meta_handle</link> (Type &amp;value)</para>
+
+<para>Creates a handle that points to an unmanaged object. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__handle_1a947d0bfa9519665cd6d7d6aec5ab6500">meta_handle</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area, const meta_handle &amp;other)</para>
+
+<para>Context aware copy constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__handle_1ac25571687a6a744a99841b9277cd9986">meta_handle</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area, meta_handle &amp;&amp;other)</para>
+
+<para>Context aware move constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_structentt_1_1meta__handle_1acaaa33d743703cf1af62691de0b86f50"/><emphasis role="strong">meta_handle</emphasis> (const meta_handle &amp;)=delete</para>
+
+<para>Default copy constructor, deleted on purpose. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_structentt_1_1meta__handle_1aa988b1809a9687be4d25f21722075da5"/><emphasis role="strong">meta_handle</emphasis> (meta_handle &amp;&amp;)=default</para>
+
+<para>Default move constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_structentt_1_1meta__handle_1a426657a6fd8aaffab9146c3e225bcd2d"/><emphasis role="strong">~meta_handle</emphasis> ()=default</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp; <link linkend="_structentt_1_1meta__handle_1a2d301c4614d689edbeab106a27fc8e46">operator=</link> (const <link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp;)=delete</para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp; <link linkend="_structentt_1_1meta__handle_1aed732316016fd9d0da3b2bd51b3ac229">operator=</link> (<link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp;&amp;)=default</para>
+
+<para>Default move assignment operator. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__handle_1a581c82651e531f669d95fbe2a673b1c6">operator bool</link> () const noexcept</para>
+
+<para>Returns false if a handle is invalid, true otherwise. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_structentt_1_1meta__handle_1aa50eb4ecc61428fae6cdced618d75608">operator==</link> (const <link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp;other) const noexcept</para>
+
+<para>Checks if two wrappers differ in their content.       </para>
+</listitem>
+            <listitem><para>bool <link linkend="_structentt_1_1meta__handle_1a11b6e0b55c075f6fff13a7f5ebae586e">operator!=</link> (const <link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp;other) const noexcept</para>
+
+<para>Checks if two wrappers differ in their content.       </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__any">meta_any</link> * <link linkend="_structentt_1_1meta__handle_1af23a9a171e4e55cb8cd75888dab84b8b">operator-&gt;</link> ()</para>
+
+<para>Access operator for accessing the contained opaque object. </para>
+</listitem>
+            <listitem><para>const <link linkend="_classentt_1_1meta__any">meta_any</link> * <link linkend="_structentt_1_1meta__handle_1ac9ff12a3e7d7abc0ed9fd8a90a402b7c">operator-&gt;</link> () const</para>
+
+<para>Access operator for accessing the contained opaque object.    </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+
+<para>Opaque pointers to instances of any type. </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c"/><section>
+    <title>meta_handle()<computeroutput>[1/8]</computeroutput></title>
+<indexterm><primary>meta_handle</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>meta_handle</secondary></indexterm>
+<para><computeroutput>entt::meta_handle::meta_handle ( )<computeroutput>[default]</computeroutput></computeroutput></para>
+<para>Default constructor. </para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1ae49bd4f8600e9b2ca010d1957174af1c"/><section>
+    <title>meta_handle()<computeroutput>[2/8]</computeroutput></title>
+<indexterm><primary>meta_handle</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>meta_handle</secondary></indexterm>
+<para><computeroutput>entt::meta_handle::meta_handle (<link linkend="_classentt_1_1meta__ctx__arg__t">meta_ctx_arg_t</link> , const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Context aware constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1ae76ed97e67730f4b901e9d27313ddadb"/><section>
+    <title>meta_handle()<computeroutput>[3/8]</computeroutput></title>
+<indexterm><primary>meta_handle</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>meta_handle</secondary></indexterm>
+<para><computeroutput>entt::meta_handle::meta_handle (<link linkend="_classentt_1_1meta__any">meta_any</link> &amp; value)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Creates a handle that points to an unmanaged object. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>value</entry><entry>
+<para>An instance of an object to use to initialize the handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1a14f204ee9172d932389f84b9e1f18714"/><section>
+    <title>meta_handle()<computeroutput>[4/8]</computeroutput></title>
+<indexterm><primary>meta_handle</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>meta_handle</secondary></indexterm>
+<para><computeroutput>entt::meta_handle::meta_handle (const <link linkend="_classentt_1_1meta__any">meta_any</link> &amp; value)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Creates a handle that points to an unmanaged object. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>value</entry><entry>
+<para>An instance of an object to use to initialize the handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1a379cb22588ec1a71e313e3df5380cd32"/><section>
+    <title>meta_handle()<computeroutput>[5/8]</computeroutput></title>
+<indexterm><primary>meta_handle</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>meta_handle</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename = std::enable_if_t&lt;!std::is_same_v&lt;std::decay_t&lt;Type&gt;, meta_handle&gt;&gt;&gt; </computeroutput><para><computeroutput>entt::meta_handle::meta_handle (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; ctx, Type &amp; value)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Creates a handle that points to an unmanaged object. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of object to use to initialize the handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>ctx</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>value</entry><entry>
+<para>An instance of an object to use to initialize the handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1aed6a735b7dd561d9231334e54fe6fe55"/><section>
+    <title>meta_handle()<computeroutput>[6/8]</computeroutput></title>
+<indexterm><primary>meta_handle</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>meta_handle</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename = std::enable_if_t&lt;!std::is_same_v&lt;std::decay_t&lt;Type&gt;, meta_handle&gt;&gt;&gt; </computeroutput><para><computeroutput>entt::meta_handle::meta_handle (Type &amp; value)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Creates a handle that points to an unmanaged object. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of object to use to initialize the handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>value</entry><entry>
+<para>An instance of an object to use to initialize the handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1a947d0bfa9519665cd6d7d6aec5ab6500"/><section>
+    <title>meta_handle()<computeroutput>[7/8]</computeroutput></title>
+<indexterm><primary>meta_handle</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>meta_handle</secondary></indexterm>
+<para><computeroutput>entt::meta_handle::meta_handle (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area, const meta_handle &amp; other)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Context aware copy constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to copy from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1ac25571687a6a744a99841b9277cd9986"/><section>
+    <title>meta_handle()<computeroutput>[8/8]</computeroutput></title>
+<indexterm><primary>meta_handle</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>meta_handle</secondary></indexterm>
+<para><computeroutput>entt::meta_handle::meta_handle (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area, meta_handle &amp;&amp; other)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Context aware move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1meta__handle_1a581c82651e531f669d95fbe2a673b1c6"/><section>
+    <title>operator bool()</title>
+<indexterm><primary>operator bool</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>operator bool</secondary></indexterm>
+<para><computeroutput>entt::meta_handle::operator bool ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns false if a handle is invalid, true otherwise. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>False if the handle is invalid, true otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1a11b6e0b55c075f6fff13a7f5ebae586e"/><section>
+    <title>operator!=()</title>
+<indexterm><primary>operator!=</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>operator!=</secondary></indexterm>
+<para><computeroutput>bool entt::meta_handle::operator!= (const <link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp; other) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks if two wrappers differ in their content.       </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>Wrapper with which to compare. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True if the two objects differ in their content, false otherwise.       </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1af23a9a171e4e55cb8cd75888dab84b8b"/><section>
+    <title>operator-&gt;()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator-&gt;</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>operator-&gt;</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__any">meta_any</link> * entt::meta_handle::operator-&gt; ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Access operator for accessing the contained opaque object. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A wrapper that shares a reference to an unmanaged object. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1ac9ff12a3e7d7abc0ed9fd8a90a402b7c"/><section>
+    <title>operator-&gt;()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator-&gt;</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>operator-&gt;</secondary></indexterm>
+<para><computeroutput>const <link linkend="_classentt_1_1meta__any">meta_any</link> * entt::meta_handle::operator-&gt; ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Access operator for accessing the contained opaque object.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A wrapper that shares a reference to an unmanaged object.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1a2d301c4614d689edbeab106a27fc8e46"/><section>
+    <title>operator=()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>operator=</secondary></indexterm>
+<para><computeroutput><link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp; entt::meta_handle::operator= (const <link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp; )<computeroutput>[delete]</computeroutput></computeroutput></para><para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This meta handle. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1aed732316016fd9d0da3b2bd51b3ac229"/><section>
+    <title>operator=()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>operator=</secondary></indexterm>
+<para><computeroutput><link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp; entt::meta_handle::operator= (<link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp;&amp; )<computeroutput>[default]</computeroutput></computeroutput></para><para>
+
+<para>Default move assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This meta handle. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__handle_1aa50eb4ecc61428fae6cdced618d75608"/><section>
+    <title>operator==()</title>
+<indexterm><primary>operator==</primary><secondary>entt::meta_handle</secondary></indexterm>
+<indexterm><primary>entt::meta_handle</primary><secondary>operator==</secondary></indexterm>
+<para><computeroutput>bool entt::meta_handle::operator== (const <link linkend="_structentt_1_1meta__handle_1a8d02bbf3a8088aa698db4491374dbf4c">meta_handle</link> &amp; other) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks if two wrappers differ in their content.       </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>Wrapper with which to compare. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>False if the two objects differ in their content, true otherwise.       </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

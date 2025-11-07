@@ -38,23 +38,23 @@ add_executable (NuttyEngine
     "BaseClasses/BaseMesh.cpp" 
     "Input/Input.cpp"  
     "HeaderFiles/IInput.h" 
-    "SourceFiles/GameObject.cpp" 
-    "HeaderFiles/GameObject.h" 
-    "BaseClasses/Component.h" 
+    #"SourceFiles/GameObject.cpp" 
+    #"HeaderFiles/GameObject.h" 
+    "Components/Component.h" 
     "Components/TransformComponent.cpp" 
-    "Managers/GameObjectManager.h" 
-    "Managers/GameObjectManager.cpp"
-    "BaseClasses/ObjectPool.h" 
-    "BaseClasses/ObjectPool.cpp" 
-    "HeaderFiles/IGameObject.h" 
-    "Managers/ComponentManager.h" 
-    "Managers/ComponentManager.cpp"
+    #"Managers/GameObjectManager.h" 
+    #"Managers/GameObjectManager.cpp"
+    #"BaseClasses/ObjectPool.h" 
+    #"BaseClasses/ObjectPool.cpp" 
+    #"HeaderFiles/IGameObject.h" 
+    #"Managers/ComponentManager.h" 
+    #"Managers/ComponentManager.cpp"
     "Components/TransformComponent.h"
     "Components/TransformComponent.cpp"   
     "ECS/ECS.h" 
     "ECS/ECS.cpp"
     "Libs/entt/entt.hpp"
-)
+ )
 
 
 
@@ -66,7 +66,7 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Inpu
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Managers")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Components")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/ECS")
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Libs")
+target_include_directories(NuttyEngine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Libs")
 
 
 
@@ -108,7 +108,6 @@ endforeach(FILE)
 
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
 target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler)
-
 target_compile_definitions(NuttyEngine PRIVATE ENGINE_EXPORTS)
 
 

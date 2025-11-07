@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1storage__type_3_01reactive_00_01_entity_00_01_allocator_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>entt::storage_type&lt; reactive, Entity, Allocator &gt;</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Entity</type>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1storage__type_3_01reactive_00_01_entity_00_01_allocator_01_4_1afb2f10ecaf4bab16db2b85824621f8c9" prot="public" static="no">
+        <type>ENTT_STORAGE(<ref refid="namespaceentt_1a7d9d8ddc2e43b7cda372aa52cbcc2725" kindref="member">reactive_mixin</ref>, <ref refid="classentt_1_1basic__storage" kindref="compound">basic_storage</ref>&lt; <ref refid="structentt_1_1reactive" kindref="compound">reactive</ref>, Entity, Allocator &gt;)</type>
+        <definition>using entt::storage_type&lt; reactive, Entity, Allocator &gt;::type =  ENTT_STORAGE(reactive_mixin, basic_storage&lt;reactive, Entity, Allocator&gt;)</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>entt::storage_type&lt; reactive, Entity, Allocator &gt;::type</qualifiedname>
+        <briefdescription>
+<para>Type-to-storage conversion result. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="12816" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="12816" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>@ brief Partial specialization for reactive storage types. <parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid entity type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="12814" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="12814" bodyend="12817"/>
+    <listofallmembers>
+      <member refid="structentt_1_1storage__type_3_01reactive_00_01_entity_00_01_allocator_01_4_1afb2f10ecaf4bab16db2b85824621f8c9" prot="public" virt="non-virtual"><scope>entt::storage_type&lt; reactive, Entity, Allocator &gt;</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

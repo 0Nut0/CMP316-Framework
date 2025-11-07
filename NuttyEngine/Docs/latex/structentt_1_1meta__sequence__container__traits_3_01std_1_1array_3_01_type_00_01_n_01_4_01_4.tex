@@ -1,0 +1,68 @@
+\doxysection{entt\+::meta\+\_\+sequence\+\_\+container\+\_\+traits\texorpdfstring{$<$}{<} std\+::array\texorpdfstring{$<$}{<} Type, N \texorpdfstring{$>$}{>} \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structentt_1_1meta__sequence__container__traits_3_01std_1_1array_3_01_type_00_01_n_01_4_01_4}{}\label{structentt_1_1meta__sequence__container__traits_3_01std_1_1array_3_01_type_00_01_n_01_4_01_4}\index{entt::meta\_sequence\_container\_traits$<$ std::array$<$ Type, N $>$ $>$@{entt::meta\_sequence\_container\_traits$<$ std::array$<$ Type, N $>$ $>$}}
+
+
+Meta sequence container traits for {\ttfamily std\+::array}s of any type.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+Inheritance diagram for entt\+::meta\+\_\+sequence\+\_\+container\+\_\+traits\texorpdfstring{$<$}{<} std\+::array\texorpdfstring{$<$}{<} Type, N \texorpdfstring{$>$}{>} \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{structentt_1_1meta__sequence__container__traits_3_01std_1_1array_3_01_type_00_01_n_01_4_01_4}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Types inherited from \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits}{entt\+::basic\+\_\+meta\+\_\+sequence\+\_\+container\+\_\+traits$<$ std\+::array$<$ Type, N $>$ $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+using {\bfseries size\+\_\+type}
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\item 
+using {\bfseries iterator}
+\begin{DoxyCompactList}\small\item\em Meta iterator type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits}{entt\+::basic\+\_\+meta\+\_\+sequence\+\_\+container\+\_\+traits$<$ std\+::array$<$ Type, N $>$ $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a0405a3e8a5f7ac240afefc1a8da7428a}{size\+\_\+type}} \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a32190b7ee5cef442af74161cc671ede0}{size}} (const void \texorpdfstring{$\ast$}{*}container)
+\begin{DoxyCompactList}\small\item\em Returns the number of elements in a container. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_affb4a17eac2bdc76e5cb67a6c40695a7}{clear}} (void \texorpdfstring{$\ast$}{*}container)
+\begin{DoxyCompactList}\small\item\em Clears a container. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a842bc739039a15323bbe223b3d1eadd5}{reserve}} (void \texorpdfstring{$\ast$}{*}container, const \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a0405a3e8a5f7ac240afefc1a8da7428a}{size\+\_\+type}} sz)
+\begin{DoxyCompactList}\small\item\em Increases the capacity of a container. \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a8340365cc11eecb9f52f4740f1da5cd8}{resize}} (void \texorpdfstring{$\ast$}{*}container, const \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a0405a3e8a5f7ac240afefc1a8da7428a}{size\+\_\+type}} sz)
+\begin{DoxyCompactList}\small\item\em Resizes a container. \end{DoxyCompactList}\item 
+static \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a04287f0c1dc224c4625090a4040691f0}{iterator}} \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a28386fe73674349ccb626e287c6d4cc1}{begin}} (const \mbox{\hyperlink{classentt_1_1meta__ctx}{meta\+\_\+ctx}} \&area, void \texorpdfstring{$\ast$}{*}container, const void \texorpdfstring{$\ast$}{*}as\+\_\+const)
+\begin{DoxyCompactList}\small\item\em Returns a possibly const iterator to the beginning. \end{DoxyCompactList}\item 
+static \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a04287f0c1dc224c4625090a4040691f0}{iterator}} \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a4505157dd3ad54f5c0b87a9b7393b4aa}{end}} (const \mbox{\hyperlink{classentt_1_1meta__ctx}{meta\+\_\+ctx}} \&area, void \texorpdfstring{$\ast$}{*}container, const void \texorpdfstring{$\ast$}{*}as\+\_\+const)
+\begin{DoxyCompactList}\small\item\em Returns a possibly const iterator to the end. \end{DoxyCompactList}\item 
+static \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a04287f0c1dc224c4625090a4040691f0}{iterator}} \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a7caf932772ff942247e61673d8c3df61}{insert}} (const \mbox{\hyperlink{classentt_1_1meta__ctx}{meta\+\_\+ctx}} \&area, void \texorpdfstring{$\ast$}{*}container, const void \texorpdfstring{$\ast$}{*}value, const void \texorpdfstring{$\ast$}{*}cref, const \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a04287f0c1dc224c4625090a4040691f0}{iterator}} \&it)
+\begin{DoxyCompactList}\small\item\em Assigns one element to a container and constructs its object from a given opaque instance. \end{DoxyCompactList}\item 
+static \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a04287f0c1dc224c4625090a4040691f0}{iterator}} \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a713961f32e3f23541b5d082ed6e6a6c2}{erase}} (const \mbox{\hyperlink{classentt_1_1meta__ctx}{meta\+\_\+ctx}} \&area, void \texorpdfstring{$\ast$}{*}container, const \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits_a04287f0c1dc224c4625090a4040691f0}{iterator}} \&it)
+\begin{DoxyCompactList}\small\item\em Erases an element from a container. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes inherited from \mbox{\hyperlink{structentt_1_1basic__meta__sequence__container__traits}{entt\+::basic\+\_\+meta\+\_\+sequence\+\_\+container\+\_\+traits$<$ std\+::array$<$ Type, N $>$ $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr bool {\bfseries fixed\+\_\+size}
+\begin{DoxyCompactList}\small\item\em True in case of key-\/only containers, false otherwise. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Type, auto N$>$\newline
+struct entt\+::meta\+\_\+sequence\+\_\+container\+\_\+traits$<$ std\+::array$<$ Type, N $>$ $>$}
+Meta sequence container traits for {\ttfamily std\+::array}s of any type. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Template arguments for the container. \\
+\hline
+{\em N} & Template arguments for the container. \\
+\hline
+\end{DoxyTemplParams}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

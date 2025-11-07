@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1null__t" xml:lang="en-US">
+<title>entt::null_t Struct Reference</title>
+<indexterm><primary>entt::null_t</primary></indexterm>
+<para>
+
+<para>Null object for all identifiers. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>template&lt;typename Entity&gt; </para><para>constexpr <link linkend="_structentt_1_1null__t_1a645f6d96cbb99f7b245058a05bf0e28b">operator Entity</link> () const noexcept</para>
+
+<para>Converts the null object to identifiers of any type. </para>
+</listitem>
+            <listitem><para>constexpr bool <link linkend="_structentt_1_1null__t_1aed9c63b072bec4c7c6c15dc110620a93">operator==</link> (const <link linkend="_structentt_1_1null__t">null_t</link> other) const noexcept</para>
+
+<para>Compares two null objects. </para>
+</listitem>
+            <listitem><para>constexpr bool <link linkend="_structentt_1_1null__t_1a6736a78ac5ffa158b229fdf4fefcdc34">operator!=</link> (const <link linkend="_structentt_1_1null__t">null_t</link> other) const noexcept</para>
+
+<para>Compares two null objects. </para>
+</listitem>
+            <listitem><para>template&lt;typename Entity&gt; </para><para>constexpr bool <link linkend="_structentt_1_1null__t_1a1b143232fe50fc52fee376f4f8e23a76">operator==</link> (const Entity <link linkend="_namespaceentt_1a0b54e231d069e8a231e14b223388808a">entity</link>) const noexcept</para>
+
+<para>Compares a null object and an identifier of any type. </para>
+</listitem>
+            <listitem><para>template&lt;typename Entity&gt; </para><para>constexpr bool <link linkend="_structentt_1_1null__t_1a2c8a4bdade66b7f7520d10b4bb4fc858">operator!=</link> (const Entity <link linkend="_namespaceentt_1a0b54e231d069e8a231e14b223388808a">entity</link>) const noexcept</para>
+
+<para>Compares a null object and an identifier of any type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+
+<para>Null object for all identifiers. </para>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1null__t_1a645f6d96cbb99f7b245058a05bf0e28b"/><section>
+    <title>operator Entity()</title>
+<indexterm><primary>operator Entity</primary><secondary>entt::null_t</secondary></indexterm>
+<indexterm><primary>entt::null_t</primary><secondary>operator Entity</secondary></indexterm>
+<computeroutput>template&lt;typename Entity&gt; </computeroutput><para><computeroutput>entt::null_t::operator Entity ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Converts the null object to identifiers of any type. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Entity</entry><entry>
+<para>Type of identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The null representation for the given type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1null__t_1a2c8a4bdade66b7f7520d10b4bb4fc858"/><section>
+    <title>operator!=()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator!=</primary><secondary>entt::null_t</secondary></indexterm>
+<indexterm><primary>entt::null_t</primary><secondary>operator!=</secondary></indexterm>
+<computeroutput>template&lt;typename Entity&gt; </computeroutput><para><computeroutput>bool entt::null_t::operator!= (const Entity entity) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Compares a null object and an identifier of any type. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Entity</entry><entry>
+<para>Type of identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entity</entry><entry>
+<para>Identifier with which to compare. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True if the two elements differ, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1null__t_1a6736a78ac5ffa158b229fdf4fefcdc34"/><section>
+    <title>operator!=()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator!=</primary><secondary>entt::null_t</secondary></indexterm>
+<indexterm><primary>entt::null_t</primary><secondary>operator!=</secondary></indexterm>
+<para><computeroutput>bool entt::null_t::operator!= (const <link linkend="_structentt_1_1null__t">null_t</link> other) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Compares two null objects. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>A null object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>False in all cases. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1null__t_1a1b143232fe50fc52fee376f4f8e23a76"/><section>
+    <title>operator==()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator==</primary><secondary>entt::null_t</secondary></indexterm>
+<indexterm><primary>entt::null_t</primary><secondary>operator==</secondary></indexterm>
+<computeroutput>template&lt;typename Entity&gt; </computeroutput><para><computeroutput>bool entt::null_t::operator== (const Entity entity) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Compares a null object and an identifier of any type. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Entity</entry><entry>
+<para>Type of identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entity</entry><entry>
+<para>Identifier with which to compare. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>False if the two elements differ, true otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1null__t_1aed9c63b072bec4c7c6c15dc110620a93"/><section>
+    <title>operator==()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator==</primary><secondary>entt::null_t</secondary></indexterm>
+<indexterm><primary>entt::null_t</primary><secondary>operator==</secondary></indexterm>
+<para><computeroutput>bool entt::null_t::operator== (const <link linkend="_structentt_1_1null__t">null_t</link> other) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Compares two null objects. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>A null object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True in all cases. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

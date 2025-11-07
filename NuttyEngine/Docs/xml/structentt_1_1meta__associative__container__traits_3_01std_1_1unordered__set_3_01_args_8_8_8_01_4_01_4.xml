@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1meta__associative__container__traits_3_01std_1_1unordered__set_3_01_args_8_8_8_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</compoundname>
+    <basecompoundref refid="structentt_1_1basic__meta__associative__container__traits" prot="public" virt="non-virtual">entt::basic_meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</basecompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename...</type>
+        <declname>Args</declname>
+        <defname>Args</defname>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+<para>Meta associative container traits for <computeroutput>std::unordered_set</computeroutput>s of any type. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Template arguments for the container. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>entt::basic_meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</label>
+        <link refid="structentt_1_1basic__meta__associative__container__traits"/>
+      </node>
+      <node id="1">
+        <label>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</label>
+        <link refid="structentt_1_1meta__associative__container__traits_3_01std_1_1unordered__set_3_01_args_8_8_8_01_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>entt::basic_meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</label>
+        <link refid="structentt_1_1basic__meta__associative__container__traits"/>
+      </node>
+      <node id="1">
+        <label>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</label>
+        <link refid="structentt_1_1meta__associative__container__traits_3_01std_1_1unordered__set_3_01_args_8_8_8_01_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="66128" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="66129" bodyend="66129"/>
+    <listofallmembers>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1a08ae7f3871f82ab98e4516dd34afbb7f" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>begin</name></member>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1adf9bc27ae40de083f96c62fcc7bf5aa3" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>clear</name></member>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1a17a453ea97824664906c5d2296b63543" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>end</name></member>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1aea3b661f27c029a72fdbc4f70ae798fb" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>erase</name></member>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1a10b86dc92a1d115c794d171472288428" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>find</name></member>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1ae403d257c39ca55b238e86689e890b19" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>insert</name></member>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1a40e3448c9cd000ed80e672847be3c684" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>iterator</name></member>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1aa9fe6930c973e89b94aa223ef6c4dc75" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>key_only</name></member>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1a263fa80500498c321763405824267b5a" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>reserve</name></member>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1ac8eef423df02a2cea999257011b26d5e" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>size</name></member>
+      <member refid="structentt_1_1basic__meta__associative__container__traits_1ad307302808908d988ec7f8d6f7988e29" prot="public" virt="non-virtual"><scope>entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</scope><name>size_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

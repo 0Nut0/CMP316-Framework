@@ -1,0 +1,625 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1resource" xml:lang="en-US">
+<title>entt::resource&lt; Type &gt; Class Template Reference</title>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary></indexterm>
+<para>
+
+<para>Basic resource handle. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1resource_1a26674fadd2d6b8be621375d4b3195836"/>using <emphasis role="strong">element_type</emphasis> = Type</para>
+
+<para>Resource type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource_1ae7e7cbc1c49a5c8d1c2f9714f7863182"/>using <emphasis role="strong">handle_type</emphasis> = std::shared_ptr&lt;<link linkend="_classentt_1_1resource_1a26674fadd2d6b8be621375d4b3195836">element_type</link>&gt;</para>
+
+<para>Handle type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1resource_1ac4972d8dc6b7bda2b1568bfe2166a4b9"/><emphasis role="strong">resource</emphasis> () noexcept</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource_1a936d0b259b7a6c280f87b64332bb50a5">resource</link> (<link linkend="_classentt_1_1resource_1ae7e7cbc1c49a5c8d1c2f9714f7863182">handle_type</link> res) noexcept</para>
+
+<para>Creates a new resource handle. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource_1a2dc2eaa16ff968418e62f882f672ec69"/><emphasis role="strong">resource</emphasis> (const resource &amp;) noexcept=default</para>
+
+<para>Default copy constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource_1afcea4e846c96c313bfcbab0935d5e8db"/><emphasis role="strong">resource</emphasis> (resource &amp;&amp;) noexcept=default</para>
+
+<para>Default move constructor. </para>
+</listitem>
+            <listitem><para>template&lt;typename Other&gt; </para><para><link linkend="_classentt_1_1resource_1a884bb0ae510b8811579b7f0b7120799e">resource</link> (const resource&lt; Other &gt; &amp;other, <link linkend="_classentt_1_1resource_1a26674fadd2d6b8be621375d4b3195836">element_type</link> &amp;res) noexcept</para>
+
+<para>Aliasing constructor. </para>
+</listitem>
+            <listitem><para>template&lt;typename Other, typename = std::enable_if_t&lt;is_acceptable&lt;Other&gt;&gt;&gt; </para><para><link linkend="_classentt_1_1resource_1a1650c75857ed7d9682ff43d1578ac73b">resource</link> (const resource&lt; Other &gt; &amp;other) noexcept</para>
+
+<para>Copy constructs a handle which shares ownership of the resource. </para>
+</listitem>
+            <listitem><para>template&lt;typename Other, typename = std::enable_if_t&lt;is_acceptable&lt;Other&gt;&gt;&gt; </para><para><link linkend="_classentt_1_1resource_1afb2ba4422ecf3564ef14a03fa77d65f8">resource</link> (resource&lt; Other &gt; &amp;&amp;other) noexcept</para>
+
+<para>Move constructs a handle which takes ownership of the resource. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource_1ace158e095d852c0159d66cc8d1548a76"/><emphasis role="strong">~resource</emphasis> ()=default</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para>resource &amp; <link linkend="_classentt_1_1resource_1a712fbb5bb404c4510999ef9383651f5d">operator=</link> (const resource &amp;) noexcept=default</para>
+
+<para>Default copy assignment operator. </para>
+</listitem>
+            <listitem><para>resource &amp; <link linkend="_classentt_1_1resource_1a8b209d227259b38f2a8a90f59b93894c">operator=</link> (resource &amp;&amp;) noexcept=default</para>
+
+<para>Default move assignment operator. </para>
+</listitem>
+            <listitem><para>template&lt;typename Other, typename = std::enable_if_t&lt;is_acceptable&lt;Other&gt;&gt;&gt; </para><para>resource &amp; <link linkend="_classentt_1_1resource_1a4f265832bcfbe190b85cacd9c3f439b2">operator=</link> (const resource&lt; Other &gt; &amp;other) noexcept</para>
+
+<para>Copy assignment operator from foreign handle. </para>
+</listitem>
+            <listitem><para>template&lt;typename Other, typename = std::enable_if_t&lt;is_acceptable&lt;Other&gt;&gt;&gt; </para><para>resource &amp; <link linkend="_classentt_1_1resource_1a3d5ead24b83945b4fbed0aaca5a9c7e8">operator=</link> (resource&lt; Other &gt; &amp;&amp;other) noexcept</para>
+
+<para>Move assignment operator from foreign handle. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1resource_1a9e96e84b8f36937266087163cfe09aaf">swap</link> (resource &amp;other) noexcept</para>
+
+<para>Exchanges the content with that of a given resource. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource_1a26674fadd2d6b8be621375d4b3195836">element_type</link> &amp; <link linkend="_classentt_1_1resource_1a3e7db8eefa9359ac9988d834b3962207">operator*</link> () const noexcept</para>
+
+<para>Returns a reference to the managed resource. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource_1ab4ab5d954d3603d3080e5434691f81b9">operator element_type &amp;</link> () const noexcept</para>
+
+<para>Returns a reference to the managed resource.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource_1a26674fadd2d6b8be621375d4b3195836">element_type</link> * <link linkend="_classentt_1_1resource_1a7b38d4c222cb67f5576872dcb8fe1d13">operator-&gt;</link> () const noexcept</para>
+
+<para>Returns a pointer to the managed resource. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource_1a45e0fc4a3de1153c781729a79a7d5314">operator bool</link> () const noexcept</para>
+
+<para>Returns true if a handle contains a resource, false otherwise. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource_1a883d62138c381c76896b516ddc5b5391"/>void <emphasis role="strong">reset</emphasis> ()</para>
+
+<para>Releases the ownership of the managed resource. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1resource_1a80722fe49df8f2e2d4ede7437797500b">reset</link> (<link linkend="_classentt_1_1resource_1ae7e7cbc1c49a5c8d1c2f9714f7863182">handle_type</link> other)</para>
+
+<para>Replaces the managed resource. </para>
+</listitem>
+            <listitem><para>const <link linkend="_classentt_1_1resource_1ae7e7cbc1c49a5c8d1c2f9714f7863182">handle_type</link> &amp; <link linkend="_classentt_1_1resource_1a54b9a81a75cae1cba84c940e653a9f19">handle</link> () const noexcept</para>
+
+<para>Returns the underlying resource handle. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type&gt;<?linebreak?>class entt::resource&lt; Type &gt;</title></simplesect>
+
+<para>Basic resource handle. </para>
+
+
+
+<para>A handle wraps a resource and extends its lifetime. It also shares the same resource with all other handles constructed from the same element.<?linebreak?> As a rule of thumb, resources should never be copied nor moved. Handles are the way to go to push references around.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of resource managed by a handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1resource_1a936d0b259b7a6c280f87b64332bb50a5"/><section>
+    <title>resource()<computeroutput>[1/4]</computeroutput></title>
+<indexterm><primary>resource</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>resource</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::resource (<link linkend="_classentt_1_1resource_1ae7e7cbc1c49a5c8d1c2f9714f7863182">handle_type</link> res)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Creates a new resource handle. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>res</entry><entry>
+<para>A handle to a resource. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a884bb0ae510b8811579b7f0b7120799e"/><section>
+    <title>resource()<computeroutput>[2/4]</computeroutput></title>
+<indexterm><primary>resource</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>resource</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename Other&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::resource (const resource&lt; Other &gt; &amp; other, <link linkend="_classentt_1_1resource_1a26674fadd2d6b8be621375d4b3195836">element_type</link> &amp; res)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Aliasing constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Other</entry><entry>
+<para>Type of resource managed by the received handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The handle with which to share ownership information. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>res</entry><entry>
+<para>Unrelated and unmanaged resources. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a1650c75857ed7d9682ff43d1578ac73b"/><section>
+    <title>resource()<computeroutput>[3/4]</computeroutput></title>
+<indexterm><primary>resource</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>resource</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename Other, typename = std::enable_if_t&lt;is_acceptable&lt;Other&gt;&gt;&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::resource (const resource&lt; Other &gt; &amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Copy constructs a handle which shares ownership of the resource. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Other</entry><entry>
+<para>Type of resource managed by the received handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The handle to copy from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1afb2ba4422ecf3564ef14a03fa77d65f8"/><section>
+    <title>resource()<computeroutput>[4/4]</computeroutput></title>
+<indexterm><primary>resource</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>resource</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename Other, typename = std::enable_if_t&lt;is_acceptable&lt;Other&gt;&gt;&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::resource (resource&lt; Other &gt; &amp;&amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Move constructs a handle which takes ownership of the resource. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Other</entry><entry>
+<para>Type of resource managed by the received handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The handle to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1resource_1a54b9a81a75cae1cba84c940e653a9f19"/><section>
+    <title>handle()</title>
+<indexterm><primary>handle</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>handle</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>const <link linkend="_classentt_1_1resource_1ae7e7cbc1c49a5c8d1c2f9714f7863182">handle_type</link> &amp; <link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::handle ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the underlying resource handle. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The underlying resource handle. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a45e0fc4a3de1153c781729a79a7d5314"/><section>
+    <title>operator bool()</title>
+<indexterm><primary>operator bool</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>operator bool</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::operator bool ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns true if a handle contains a resource, false otherwise. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the handle contains a resource, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1ab4ab5d954d3603d3080e5434691f81b9"/><section>
+    <title>operator element_type &amp;()</title>
+<indexterm><primary>operator element_type &amp;</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>operator element_type &amp;</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::operator <link linkend="_classentt_1_1resource_1a26674fadd2d6b8be621375d4b3195836">element_type</link> &amp; ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reference to the managed resource.    </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>The behavior is undefined if the handle doesn&apos;t contain a resource.</para>
+</warning>
+<formalpara><title>Returns</title>
+
+<para>A reference to the managed resource.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a3e7db8eefa9359ac9988d834b3962207"/><section>
+    <title>operator*()</title>
+<indexterm><primary>operator*</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>operator*</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource_1a26674fadd2d6b8be621375d4b3195836">element_type</link> &amp; <link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::operator* ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reference to the managed resource. </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>The behavior is undefined if the handle doesn&apos;t contain a resource.</para>
+</warning>
+<formalpara><title>Returns</title>
+
+<para>A reference to the managed resource. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a7b38d4c222cb67f5576872dcb8fe1d13"/><section>
+    <title>operator-&gt;()</title>
+<indexterm><primary>operator-&gt;</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>operator-&gt;</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource_1a26674fadd2d6b8be621375d4b3195836">element_type</link> * <link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::operator-&gt; ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a pointer to the managed resource. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A pointer to the managed resource. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a712fbb5bb404c4510999ef9383651f5d"/><section>
+    <title>operator=()<computeroutput>[1/4]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>resource &amp; <link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::operator= (const resource&lt; Type &gt; &amp; )<computeroutput>[default]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Default copy assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This resource handle. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a4f265832bcfbe190b85cacd9c3f439b2"/><section>
+    <title>operator=()<computeroutput>[2/4]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename Other, typename = std::enable_if_t&lt;is_acceptable&lt;Other&gt;&gt;&gt; </computeroutput><para><computeroutput>resource &amp; <link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::operator= (const resource&lt; Other &gt; &amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Copy assignment operator from foreign handle. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Other</entry><entry>
+<para>Type of resource managed by the received handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The handle to copy from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This resource handle. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a8b209d227259b38f2a8a90f59b93894c"/><section>
+    <title>operator=()<computeroutput>[3/4]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>resource &amp; <link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::operator= (resource&lt; Type &gt; &amp;&amp; )<computeroutput>[default]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Default move assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This resource handle. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a3d5ead24b83945b4fbed0aaca5a9c7e8"/><section>
+    <title>operator=()<computeroutput>[4/4]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename Other, typename = std::enable_if_t&lt;is_acceptable&lt;Other&gt;&gt;&gt; </computeroutput><para><computeroutput>resource &amp; <link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::operator= (resource&lt; Other &gt; &amp;&amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Move assignment operator from foreign handle. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Other</entry><entry>
+<para>Type of resource managed by the received handle. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The handle to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This resource handle. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a80722fe49df8f2e2d4ede7437797500b"/><section>
+    <title>reset()</title>
+<indexterm><primary>reset</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>reset</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::reset (<link linkend="_classentt_1_1resource_1ae7e7cbc1c49a5c8d1c2f9714f7863182">handle_type</link> other)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Replaces the managed resource. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>A handle to a resource. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1resource_1a9e96e84b8f36937266087163cfe09aaf"/><section>
+    <title>swap()</title>
+<indexterm><primary>swap</primary><secondary>entt::resource&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource&lt; Type &gt;</primary><secondary>swap</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1resource">entt::resource</link>&lt; Type &gt;::swap (resource&lt; Type &gt; &amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Exchanges the content with that of a given resource. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>Resource to exchange the content with. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

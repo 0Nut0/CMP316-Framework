@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1is__equality__comparable" xml:lang="en-US">
+<title>entt::is_equality_comparable&lt; Type &gt; Struct Template Reference</title>
+<indexterm><primary>entt::is_equality_comparable&lt; Type &gt;</primary></indexterm>
+<para>
+
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is equality comparable, false otherwise. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<para>Inheritance diagram for entt::is_equality_comparable&lt; Type &gt;:    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="structentt_1_1is__equality__comparable.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type&gt;<?linebreak?>struct entt::is_equality_comparable&lt; Type &gt;</title></simplesect>
+
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is equality comparable, false otherwise. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>The type to test. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

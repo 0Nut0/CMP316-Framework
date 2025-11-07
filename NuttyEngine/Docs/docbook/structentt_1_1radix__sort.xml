@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1radix__sort" xml:lang="en-US">
+<title>entt::radix_sort&lt; Bit, N &gt; Struct Template Reference</title>
+<indexterm><primary>entt::radix_sort&lt; Bit, N &gt;</primary></indexterm>
+<para>
+
+<para>Function object for performing LSD radix sort. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>template&lt;typename It, typename Getter = identity&gt; </para><para>void <link linkend="_structentt_1_1radix__sort_1a1989f6fbe18d3d82fdea9745d6b9ee96">operator()</link> (It first, It last, Getter getter=Getter{}) const</para>
+
+<para>Sorts the elements in a range. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;std::size_t Bit, std::size_t N&gt;<?linebreak?>struct entt::radix_sort&lt; Bit, N &gt;</title></simplesect>
+
+<para>Function object for performing LSD radix sort. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Bit</entry><entry>
+<para>Number of bits processed per pass. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>N</entry><entry>
+<para>Maximum number of bits to sort. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1radix__sort_1a1989f6fbe18d3d82fdea9745d6b9ee96"/><section>
+    <title>operator()()</title>
+<indexterm><primary>operator()</primary><secondary>entt::radix_sort&lt; Bit, N &gt;</secondary></indexterm>
+<indexterm><primary>entt::radix_sort&lt; Bit, N &gt;</primary><secondary>operator()</secondary></indexterm>
+<computeroutput>template&lt;std::size_t Bit, std::size_t N&gt; </computeroutput><computeroutput>template&lt;typename It, typename Getter = identity&gt; </computeroutput><para><computeroutput>void <link linkend="_structentt_1_1radix__sort">entt::radix_sort</link>&lt; Bit, N &gt;::operator() (It first, It last, Getter getter = <computeroutput>Getter{}</computeroutput>
+) const<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Sorts the elements in a range. </para>
+</para>
+
+<para>Sorts the elements in a range using the given <emphasis>getter</emphasis> to access the actual data to be sorted.</para>
+
+<para>This implementation is inspired by the online book <link xlink:href="http://www.pbr-book.org/3ed-2018/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies.html#RadixSort">Physically Based Rendering</link>.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>It</entry><entry>
+<para>Type of random access iterator. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Getter</entry><entry>
+<para>Type of <emphasis>getter</emphasis> function object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>first</entry><entry>
+<para>An iterator to the first element of the range to sort. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>last</entry><entry>
+<para>An iterator past the last element of the range to sort. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>getter</entry><entry>
+<para>A valid <emphasis>getter</emphasis> function object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

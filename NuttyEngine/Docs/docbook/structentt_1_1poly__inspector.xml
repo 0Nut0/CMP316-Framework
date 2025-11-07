@@ -1,0 +1,191 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1poly__inspector" xml:lang="en-US">
+<title>entt::poly_inspector Struct Reference</title>
+<indexterm><primary>entt::poly_inspector</primary></indexterm>
+<para>
+
+<para>Inspector class used to infer the type of the virtual table. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>template&lt;typename Type&gt; </para><para><link linkend="_structentt_1_1poly__inspector_1a5b44cbea11e79b2ff918165b7bf100eb">operator Type &amp;&amp;</link> () const</para>
+
+<para>Generic conversion operator (definition only). </para>
+</listitem>
+            <listitem><para>template&lt;std::size_t Member, typename... Args&gt; </para><para><link linkend="_structentt_1_1poly__inspector">poly_inspector</link> <link linkend="_structentt_1_1poly__inspector_1a8539b30952dd5a66aa24f334ae4976de">invoke</link> (Args &amp;&amp;...args) const</para>
+
+<para>Dummy invocation function (definition only). </para>
+</listitem>
+            <listitem><para>template&lt;std::size_t Member, typename... Args&gt; </para><para><link linkend="_structentt_1_1poly__inspector">poly_inspector</link> <link linkend="_structentt_1_1poly__inspector_1ac829c393c3d78f306edd0307f71139cb">invoke</link> (Args &amp;&amp;...args)</para>
+
+<para>Dummy invocation function (definition only).    </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+
+<para>Inspector class used to infer the type of the virtual table. </para>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1poly__inspector_1ac829c393c3d78f306edd0307f71139cb"/><section>
+    <title>invoke()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>invoke</primary><secondary>entt::poly_inspector</secondary></indexterm>
+<indexterm><primary>entt::poly_inspector</primary><secondary>invoke</secondary></indexterm>
+<computeroutput>template&lt;std::size_t Member, typename... Args&gt; </computeroutput><para><computeroutput><link linkend="_structentt_1_1poly__inspector">poly_inspector</link> entt::poly_inspector::invoke (Args &amp;&amp;... args)<computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Dummy invocation function (definition only).    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Member</entry><entry>
+<para>Index of the function to invoke. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to pass to the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>args</entry><entry>
+<para>The arguments to pass to the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A poly inspector convertible to any type.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1poly__inspector_1a8539b30952dd5a66aa24f334ae4976de"/><section>
+    <title>invoke()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>invoke</primary><secondary>entt::poly_inspector</secondary></indexterm>
+<indexterm><primary>entt::poly_inspector</primary><secondary>invoke</secondary></indexterm>
+<computeroutput>template&lt;std::size_t Member, typename... Args&gt; </computeroutput><para><computeroutput><link linkend="_structentt_1_1poly__inspector">poly_inspector</link> entt::poly_inspector::invoke (Args &amp;&amp;... args) const<computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Dummy invocation function (definition only). </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Member</entry><entry>
+<para>Index of the function to invoke. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to pass to the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>args</entry><entry>
+<para>The arguments to pass to the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A poly inspector convertible to any type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1poly__inspector_1a5b44cbea11e79b2ff918165b7bf100eb"/><section>
+    <title>operator Type &amp;&amp;()</title>
+<indexterm><primary>operator Type &amp;&amp;</primary><secondary>entt::poly_inspector</secondary></indexterm>
+<indexterm><primary>entt::poly_inspector</primary><secondary>operator Type &amp;&amp;</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>entt::poly_inspector::operator Type &amp;&amp; ( ) const</computeroutput></para><para>
+
+<para>Generic conversion operator (definition only). </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type to which conversion is requested. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

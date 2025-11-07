@@ -1,0 +1,416 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_annotated" xml:lang="en-US">
+<title>Class List</title>
+Here are the classes, structs, unions and interfaces with brief descriptions:<link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix&lt; Category, Allocator &gt;</link>
+<para>Basic implementation of a directed adjacency matrix </para>
+<link linkend="_structentt_1_1adl__meta__pointer__like">entt::adl_meta_pointer_like&lt; Type &gt;</link>
+<para>Fake ADL based lookup function for meta pointer-like types </para>
+<link linkend="_structentt_1_1allocation__deleter">entt::allocation_deleter&lt; Allocator &gt;</link>
+<para>Deleter for allocator-aware unique pointers (waiting for C++20) </para>
+<link linkend="_structentt_1_1as__cref__t">entt::as_cref_t</link>
+<para>Empty class type used to request the <emphasis>as cref</emphasis> policy </para>
+<link linkend="_classentt_1_1as__group">entt::as_group&lt; Registry &gt;</link>
+<para>Converts a registry to a group </para>
+<link linkend="_structentt_1_1as__is__t">entt::as_is_t</link>
+<para>Empty class type used to request the <emphasis>as-is</emphasis> policy </para>
+<link linkend="_structentt_1_1as__ref__t">entt::as_ref_t</link>
+<para>Empty class type used to request the <emphasis>as ref</emphasis> policy </para>
+<link linkend="_classentt_1_1as__view">entt::as_view&lt; Registry &gt;</link>
+<para>Converts a registry to a view </para>
+<link linkend="_structentt_1_1as__void__t">entt::as_void_t</link>
+<para>Empty class type used to request the <emphasis>as void</emphasis> policy </para>
+<link linkend="_classentt_1_1basic__any">entt::basic_any&lt; Len, Align &gt;</link>
+<para>A SBO friendly, type-safe container for single values of any type </para>
+<link linkend="_classentt_1_1basic__common__view">entt::basic_common_view&lt; Type, Checked, Get, Exclude &gt;</link>
+<para>Basic storage view implementation </para>
+<link linkend="_classentt_1_1basic__continuous__loader">entt::basic_continuous_loader&lt; Registry &gt;</link>
+<para>Utility class for <emphasis>continuous loading</emphasis> </para>
+<link linkend="_classentt_1_1basic__dispatcher">entt::basic_dispatcher&lt; Allocator &gt;</link>
+<para>Basic dispatcher implementation </para>
+<link linkend="_classentt_1_1basic__entt__traits">entt::basic_entt_traits&lt; Traits &gt;</link>
+<para>Common basic entity traits implementation </para>
+<link linkend="_classentt_1_1basic__flow">entt::basic_flow&lt; Allocator &gt;</link>
+<para>Utility class for creating task graphs </para>
+<link linkend="_classentt_1_1basic__group">entt::basic_group&lt; typename, typename, typename &gt;</link>
+<para>Group </para>
+<link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45">entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</link>
+<para>Owning group </para>
+<link linkend="_classentt_1_1basic__group_3_01owned__t_3_4_00_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_01_4">entt::basic_group&lt; owned_t&lt;&gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</link>
+<para>Non-owning group </para>
+<link linkend="_classentt_1_1basic__handle">entt::basic_handle&lt; Registry, Scope &gt;</link>
+<para>Non-owning handle to an entity </para>
+<link linkend="_classentt_1_1basic__hashed__string">entt::basic_hashed_string&lt; Char &gt;</link>
+<para>Zero overhead unique identifier </para>
+<link linkend="_structentt_1_1basic__meta__associative__container__traits">entt::basic_meta_associative_container_traits&lt; Type &gt;</link>
+<para>General purpose implementation of meta associative container traits </para>
+<link linkend="_structentt_1_1basic__meta__sequence__container__traits">entt::basic_meta_sequence_container_traits&lt; Type &gt;</link>
+<para>General purpose implementation of meta sequence container traits </para>
+<link linkend="_classentt_1_1basic__organizer">entt::basic_organizer&lt; Registry &gt;</link>
+<para>Utility class for creating a static task graph </para>
+<link linkend="_classentt_1_1basic__poly">entt::basic_poly&lt; Concept, Len, Align &gt;</link>
+<para>Static polymorphism made simple and within everyone&apos;s reach </para>
+<link linkend="_classentt_1_1basic__reactive__mixin">entt::basic_reactive_mixin&lt; Type, Registry &gt;</link>
+<para>Mixin type used to add <emphasis>reactive</emphasis> support to storage types </para>
+<link linkend="_classentt_1_1basic__registry">entt::basic_registry&lt; Entity, Allocator &gt;</link>
+<para>Fast and reliable entity-component system </para>
+<link linkend="_classentt_1_1basic__runtime__view">entt::basic_runtime_view&lt; Type, Allocator &gt;</link>
+<para>Generic runtime view </para>
+<link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler&lt; Delta, Allocator &gt;</link>
+<para>Cooperative scheduler for processes </para>
+<link linkend="_classentt_1_1basic__sigh__mixin">entt::basic_sigh_mixin&lt; Type, Registry &gt;</link>
+<para>Mixin type used to add signal support to storage types </para>
+<link linkend="_classentt_1_1basic__snapshot">entt::basic_snapshot&lt; Registry &gt;</link>
+<para>Utility class to create snapshots from a registry </para>
+<link linkend="_classentt_1_1basic__snapshot__loader">entt::basic_snapshot_loader&lt; Registry &gt;</link>
+<para>Utility class to restore a snapshot as a whole </para>
+<link linkend="_classentt_1_1basic__sparse__set">entt::basic_sparse_set&lt; Entity, Allocator &gt;</link>
+<para>Sparse set implementation </para>
+<link linkend="_classentt_1_1basic__storage">entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</link>
+<para>Storage implementation </para>
+<link linkend="_classentt_1_1basic__storage_3_01_entity_00_01_entity_00_01_allocator_01_4">entt::basic_storage&lt; Entity, Entity, Allocator &gt;</link>
+<para>Swap-only entity storage specialization </para>
+<link linkend="_classentt_1_1basic__storage_3_01_type_00_01_entity_00_01_allocator_00_01std_1_1enable__if__t_3_0db7eebb780529ddcb3df1a965703ca8b">entt::basic_storage&lt; Type, Entity, Allocator, std::enable_if_t&lt; component_traits&lt; Type, Entity &gt;::page_size==0u &gt; &gt;</link>
+<para>Default constructor.    </para>
+<link linkend="_classentt_1_1basic__storage__view">entt::basic_storage_view&lt; Type, Policy &gt;</link>
+<para>Basic storage view implementation </para>
+<link linkend="_classentt_1_1basic__table">entt::basic_table&lt; Container &gt;</link>
+<para>Basic table implementation </para>
+<link linkend="_classentt_1_1basic__view">entt::basic_view&lt; typename, typename, typename &gt;</link>
+<para>View implementation </para>
+<link linkend="_classentt_1_1basic__view_3_01get__t_3_01_get_01_4_00_01exclude__t_3_4_01_4">entt::basic_view&lt; get_t&lt; Get &gt;, exclude_t&lt;&gt; &gt;</link>
+<para>Storage view specialization </para>
+<link linkend="_classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b">entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</link>
+<para>General purpose view </para>
+<link linkend="_structentt_1_1choice__t">entt::choice_t&lt; N &gt;</link>
+<para>Utility class to disambiguate overloaded functions </para>
+<link linkend="_structentt_1_1choice__t_3_010_01_4">entt::choice_t&lt; 0 &gt;</link>
+<para>Utility class to disambiguate overloaded functions.    </para>
+<link linkend="_structentt_1_1component__traits">entt::component_traits&lt; Type, Entity, typename &gt;</link>
+<para>Common way to access various properties of components </para>
+<link linkend="_classentt_1_1compressed__pair">entt::compressed_pair&lt; First, Second &gt;</link>
+<para>A compressed pair </para>
+<link linkend="_structentt_1_1connect__arg__t">entt::connect_arg_t&lt; auto &gt;</link>
+<para>Disambiguation tag for constructors and the like </para>
+<link linkend="_classentt_1_1connection">entt::connection</link>
+<para>Connection class </para>
+<link linkend="_structentt_1_1constness__as">entt::constness_as&lt; To, From &gt;</link>
+<para>Transcribes the constness of a type to another type </para>
+<link linkend="_structentt_1_1constness__as_3_01_to_00_01const_01_from_01_4">entt::constness_as&lt; To, const From &gt;</link>
+<para>Transcribes the constness of a type to another type.    </para>
+<link linkend="_classentt_1_1delegate">entt::delegate&lt; typename &gt;</link>
+<para>Basic delegate implementation </para>
+<link linkend="_classentt_1_1delegate_3_01_ret_07_args_8_8_8_08_4">entt::delegate&lt; Ret(Args...)&gt;</link>
+<para>Utility class to use to send around functions and members </para>
+<link linkend="_classentt_1_1dense__map">entt::dense_map&lt; Key, Type, Hash, KeyEqual, Allocator &gt;</link>
+<para>Associative container for key-value pairs with unique keys </para>
+<link linkend="_classentt_1_1dense__set">entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;</link>
+<para>Associative container for unique objects of a given type </para>
+<link linkend="_structentt_1_1directed__tag">entt::directed_tag</link>
+<para>Undirected graph category tag </para>
+<link linkend="_classentt_1_1emitter">entt::emitter&lt; Derived, Allocator &gt;</link>
+<para>General purpose event emitter </para>
+<link linkend="_structentt_1_1entt__traits">entt::entt_traits&lt; Type &gt;</link>
+<para>Entity traits </para>
+<link linkend="_structentt_1_1enum__as__bitmask">entt::enum_as_bitmask&lt; Type, typename &gt;</link>
+<para>Enable bitmask support for enum classes </para>
+<link linkend="_structentt_1_1enum__as__bitmask_3_01_type_00_01std_1_1void__t_3_01decltype_07_type_1_1__entt__enum__as__bitmask_08_4_01_4">entt::enum_as_bitmask&lt; Type, std::void_t&lt; decltype(Type::_entt_enum_as_bitmask)&gt; &gt;</link>
+<para>Enable bitmask support for enum classes.    </para>
+<link linkend="_structentt_1_1exclude__t">entt::exclude_t&lt; Type &gt;</link>
+<para>Alias for exclusion lists </para>
+<link linkend="_classentt_1_1family">entt::family&lt;... &gt;</link>
+<para>Dynamic identifier generator </para>
+<link linkend="_structentt_1_1forward__apply">entt::forward_apply&lt; Func &gt;</link>
+<para>Utility class to forward-and-apply tuple objects </para>
+<link linkend="_structentt_1_1get__t">entt::get_t&lt; Type &gt;</link>
+<para>Alias for lists of observed elements </para>
+<link linkend="_classentt_1_1ident">entt::ident&lt; Type &gt;</link>
+<para>Type integral identifiers </para>
+<link linkend="_structentt_1_1identity">entt::identity</link>
+<para>Identity function object (waiting for C++20) </para>
+<link linkend="_structentt_1_1input__iterator__pointer">entt::input_iterator_pointer&lt; Type &gt;</link>
+<para>Helper type to use as pointer with input iterators </para>
+<link linkend="_structentt_1_1insertion__sort">entt::insertion_sort</link>
+<para>Function object for performing insertion sort </para>
+<link linkend="_classentt_1_1iota__iterator">entt::iota_iterator&lt; Type &gt;</link>
+<para>Plain iota iterator (waiting for C++20) </para>
+<link linkend="_structentt_1_1is__applicable">entt::is_applicable&lt; typename, typename &gt;</link>
+<para>Same as std::is_invocable, but with tuples </para>
+<link linkend="_structentt_1_1is__applicable_3_01_func_00_01const_01_tuple_3_01_args_8_8_8_01_4_01_4">entt::is_applicable&lt; Func, const Tuple&lt; Args... &gt; &gt;</link>
+<para>Same as std::is_invocable, but with tuples.    </para>
+<link linkend="_structentt_1_1is__applicable_3_01_func_00_01_tuple_3_01_args_8_8_8_01_4_01_4">entt::is_applicable&lt; Func, Tuple&lt; Args... &gt; &gt;</link>
+<para>Same as std::is_invocable, but with tuples.    </para>
+<link linkend="_structentt_1_1is__applicable__r">entt::is_applicable_r&lt; typename, typename, typename &gt;</link>
+<para>Same as std::is_invocable_r, but with tuples for arguments </para>
+<link linkend="_structentt_1_1is__applicable__r_3_01_ret_00_01_func_00_01std_1_1tuple_3_01_args_8_8_8_01_4_01_4">entt::is_applicable_r&lt; Ret, Func, std::tuple&lt; Args... &gt; &gt;</link>
+<para>Same as std::is_invocable_r, but with tuples for arguments.    </para>
+<link linkend="_structentt_1_1is__complete">entt::is_complete&lt; Type, typename &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is complete, false otherwise </para>
+<link linkend="_structentt_1_1is__complete_3_01_type_00_01std_1_1void__t_3_01decltype_07sizeof_07_type_08_08_4_01_4">entt::is_complete&lt; Type, std::void_t&lt; decltype(sizeof(Type))&gt; &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is complete, false otherwise.    </para>
+<link linkend="_structentt_1_1is__ebco__eligible">entt::is_ebco_eligible&lt; Type &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is both an empty and non-final class, false otherwise </para>
+<link linkend="_structentt_1_1is__equality__comparable">entt::is_equality_comparable&lt; Type &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is equality comparable, false otherwise </para>
+<link linkend="_structentt_1_1is__equality__comparable_3_01const_01_type_01_4">entt::is_equality_comparable&lt; const Type &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is equality comparable, false otherwise.    </para>
+<link linkend="_structentt_1_1is__iterator">entt::is_iterator&lt; Type, typename &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is an iterator, false otherwise </para>
+<link linkend="_structentt_1_1is__iterator_3_01_type_00_01std_1_1enable__if__t_3_9std_1_1is__void__v_3_01std_1_15751056b94de6e84869c8de85f6a943e">entt::is_iterator&lt; Type, std::enable_if_t&lt;!std::is_void_v&lt; std::remove_cv_t&lt; std::remove_pointer_t&lt; Type &gt; &gt; &gt; &gt; &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is an iterator, false otherwise.    </para>
+<link linkend="_structentt_1_1is__meta__pointer__like">entt::is_meta_pointer_like&lt; typename, typename &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is a pointer-like type from the point of view of the meta system, false otherwise </para>
+<link linkend="_structentt_1_1is__meta__pointer__like_3_01const_01_type_01_4">entt::is_meta_pointer_like&lt; const Type &gt;</link>
+<para>Partial specialization to ensure that const pointer-like types are also accepted </para>
+<link linkend="_structentt_1_1is__meta__pointer__like_3_01std_1_1shared__ptr_3_01_type_01_4_01_4">entt::is_meta_pointer_like&lt; std::shared_ptr&lt; Type &gt; &gt;</link>
+<para>Makes <computeroutput>std::shared_ptr</computeroutput>s of any type pointer-like types for the meta system </para>
+<link linkend="_structentt_1_1is__meta__pointer__like_3_01std_1_1unique__ptr_3_01_type_00_01_args_8_8_8_01_4_01_4">entt::is_meta_pointer_like&lt; std::unique_ptr&lt; Type, Args... &gt; &gt;</link>
+<para>Makes <computeroutput>std::unique_ptr</computeroutput>s of any type pointer-like types for the meta system </para>
+<link linkend="_structentt_1_1is__meta__pointer__like_3_01_type_01_5_01_4">entt::is_meta_pointer_like&lt; Type * &gt;</link>
+<para>Makes plain pointers pointer-like types for the meta system </para>
+<link linkend="_structentt_1_1is__meta__pointer__like_3_01_type_07_5_08_0f_n_0e_4">entt::is_meta_pointer_like&lt; Type(*)[N]&gt;</link>
+<para>Partial specialization used to reject pointers to arrays </para>
+<link linkend="_structentt_1_1is__meta__pointer__like_3_01_type_00_01std_1_1void__t_3_01typename_01_type_1_1is__meta__pointer__like_01_4_01_4">entt::is_meta_pointer_like&lt; Type, std::void_t&lt; typename Type::is_meta_pointer_like &gt; &gt;</link>
+<para>Specialization for self-proclaimed meta pointer like types </para>
+<link linkend="_structentt_1_1is__meta__policy">entt::is_meta_policy&lt; Type &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a type also is a meta policy, false otherwise </para>
+<link linkend="_structentt_1_1is__transparent">entt::is_transparent&lt; Type, typename &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if <computeroutput>Type::is_transparent</computeroutput> is valid and denotes a type, false otherwise </para>
+<link linkend="_structentt_1_1is__transparent_3_01_type_00_01std_1_1void__t_3_01typename_01_type_1_1is__transparent_01_4_01_4">entt::is_transparent&lt; Type, std::void_t&lt; typename Type::is_transparent &gt; &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if <computeroutput>Type::is_transparent</computeroutput> is valid and denotes a type, false otherwise.    </para>
+<link linkend="_structentt_1_1is__tuple">entt::is_tuple&lt; Type &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is a tuple, false otherwise </para>
+<link linkend="_structentt_1_1is__tuple_3_01std_1_1tuple_3_01_args_8_8_8_01_4_01_4">entt::is_tuple&lt; std::tuple&lt; Args... &gt; &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is a tuple, false otherwise.    </para>
+<link linkend="_structentt_1_1iterable__adaptor">entt::iterable_adaptor&lt; It, Sentinel &gt;</link>
+<para>Utility class to create an iterable object from a pair of iterators </para>
+<link linkend="_classentt_1_1locator">entt::locator&lt; Service &gt;</link>
+<para>Service locator, nothing more </para>
+<link linkend="_classentt_1_1member__class">entt::member_class&lt; Member &gt;</link>
+<para>Extracts the class of a non-static member object or function </para>
+<link linkend="_classentt_1_1meta__any">entt::meta_any</link>
+<para>Opaque wrapper for values of any type </para>
+<link linkend="_classentt_1_1meta__associative__container">entt::meta_associative_container</link>
+<para>Proxy object for associative containers </para>
+<link linkend="_structentt_1_1meta__associative__container__traits">entt::meta_associative_container_traits&lt; typename &gt;</link>
+<para>Traits class template to be specialized to enable support for meta associative containers </para>
+<link linkend="_structentt_1_1meta__associative__container__traits_3_01dense__map_3_01_args_8_8_8_01_4_01_4">entt::meta_associative_container_traits&lt; dense_map&lt; Args... &gt; &gt;</link>
+<para>Meta associative container traits for <computeroutput><link linkend="_classentt_1_1dense__map">dense_map</link></computeroutput>s of any type </para>
+<link linkend="_structentt_1_1meta__associative__container__traits_3_01dense__set_3_01_args_8_8_8_01_4_01_4">entt::meta_associative_container_traits&lt; dense_set&lt; Args... &gt; &gt;</link>
+<para>Meta associative container traits for <computeroutput><link linkend="_classentt_1_1dense__set">dense_set</link></computeroutput>s of any type </para>
+<link linkend="_structentt_1_1meta__associative__container__traits_3_01std_1_1map_3_01_args_8_8_8_01_4_01_4">entt::meta_associative_container_traits&lt; std::map&lt; Args... &gt; &gt;</link>
+<para>Meta associative container traits for <computeroutput>std::map</computeroutput>s of any type </para>
+<link linkend="_structentt_1_1meta__associative__container__traits_3_01std_1_1set_3_01_args_8_8_8_01_4_01_4">entt::meta_associative_container_traits&lt; std::set&lt; Args... &gt; &gt;</link>
+<para>Meta associative container traits for <computeroutput>std::set</computeroutput>s of any type </para>
+<link linkend="_structentt_1_1meta__associative__container__traits_3_01std_1_1unordered__map_3_01_args_8_8_8_01_4_01_4">entt::meta_associative_container_traits&lt; std::unordered_map&lt; Args... &gt; &gt;</link>
+<para>Meta associative container traits for <computeroutput>std::unordered_map</computeroutput>s of any type </para>
+<link linkend="_structentt_1_1meta__associative__container__traits_3_01std_1_1unordered__set_3_01_args_8_8_8_01_4_01_4">entt::meta_associative_container_traits&lt; std::unordered_set&lt; Args... &gt; &gt;</link>
+<para>Meta associative container traits for <computeroutput>std::unordered_set</computeroutput>s of any type </para>
+<link linkend="_structentt_1_1meta__class__template__tag">entt::meta_class_template_tag&lt; class &gt;</link>
+<para>Utility class to disambiguate class templates </para>
+<link linkend="_classentt_1_1meta__ctx">entt::meta_ctx</link>
+<para>Opaque meta context type </para>
+<link linkend="_classentt_1_1meta__ctx__arg__t">entt::meta_ctx_arg_t</link>
+<para>Disambiguation tag for constructors and the like </para>
+<link linkend="_structentt_1_1meta__custom">entt::meta_custom</link>
+<para>Opaque wrapper for user defined data of any type </para>
+<link linkend="_structentt_1_1meta__data">entt::meta_data</link>
+<para>Opaque wrapper for data members </para>
+<link linkend="_classentt_1_1meta__factory">entt::meta_factory&lt; Type &gt;</link>
+<para>Meta factory to be used for reflection purposes </para>
+<link linkend="_structentt_1_1meta__func">entt::meta_func</link>
+<para>Opaque wrapper for member functions </para>
+<link linkend="_structentt_1_1meta__function__descriptor">entt::meta_function_descriptor&lt; typename, typename &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1meta__function__descriptor_3_01_type_00_01_ret_01_class_1_1_5_01_4">entt::meta_function_descriptor&lt; Type, Ret Class::* &gt;</link>
+<para>Meta function descriptor </para>
+<link linkend="_structentt_1_1meta__function__descriptor_3_01_type_00_01_ret_07_5_08_07_08_4">entt::meta_function_descriptor&lt; Type, Ret(*)()&gt;</link>
+<para>Meta function descriptor </para>
+<link linkend="_structentt_1_1meta__function__descriptor_3_01_type_00_01_ret_07_5_08_07_maybe_type_00_01_args_8_8_8_08_4">entt::meta_function_descriptor&lt; Type, Ret(*)(MaybeType, Args...)&gt;</link>
+<para>Meta function descriptor </para>
+<link linkend="_structentt_1_1meta__function__descriptor_3_01_type_00_01_ret_07_class_1_1_5_08_07_args_8_8_8_08_01const_01_4">entt::meta_function_descriptor&lt; Type, Ret(Class::*)(Args...) const &gt;</link>
+<para>Meta function descriptor </para>
+<link linkend="_structentt_1_1meta__function__descriptor_3_01_type_00_01_ret_07_class_1_1_5_08_07_args_8_8_8_08_4">entt::meta_function_descriptor&lt; Type, Ret(Class::*)(Args...)&gt;</link>
+<para>Meta function descriptor </para>
+<link linkend="_structentt_1_1meta__function__descriptor__traits">entt::meta_function_descriptor_traits&lt; Ret, Args, Static, Const &gt;</link>
+<para>Meta function descriptor traits </para>
+<link linkend="_classentt_1_1meta__function__helper">entt::meta_function_helper&lt; Type, Candidate &gt;</link>
+<para>Meta function helper </para>
+<link linkend="_structentt_1_1meta__handle">entt::meta_handle</link>
+<para>Opaque pointers to instances of any type </para>
+<link linkend="_classentt_1_1meta__sequence__container">entt::meta_sequence_container</link>
+<para>Proxy object for sequence containers </para>
+<link linkend="_structentt_1_1meta__sequence__container__traits">entt::meta_sequence_container_traits&lt; typename &gt;</link>
+<para>Traits class template to be specialized to enable support for meta sequence containers </para>
+<link linkend="_structentt_1_1meta__sequence__container__traits_3_01std_1_1array_3_01_type_00_01_n_01_4_01_4">entt::meta_sequence_container_traits&lt; std::array&lt; Type, N &gt; &gt;</link>
+<para>Meta sequence container traits for <computeroutput>std::array</computeroutput>s of any type </para>
+<link linkend="_structentt_1_1meta__sequence__container__traits_3_01std_1_1deque_3_01_args_8_8_8_01_4_01_4">entt::meta_sequence_container_traits&lt; std::deque&lt; Args... &gt; &gt;</link>
+<para>Meta sequence container traits for <computeroutput>std::deque</computeroutput>s of any type </para>
+<link linkend="_structentt_1_1meta__sequence__container__traits_3_01std_1_1list_3_01_args_8_8_8_01_4_01_4">entt::meta_sequence_container_traits&lt; std::list&lt; Args... &gt; &gt;</link>
+<para>Meta sequence container traits for <computeroutput>std::list</computeroutput>s of any type </para>
+<link linkend="_structentt_1_1meta__sequence__container__traits_3_01std_1_1vector_3_01_args_8_8_8_01_4_01_4">entt::meta_sequence_container_traits&lt; std::vector&lt; Args... &gt; &gt;</link>
+<para>Meta sequence container traits for <computeroutput>std::vector</computeroutput>s of any type </para>
+<link linkend="_structentt_1_1meta__template__traits">entt::meta_template_traits&lt; typename &gt;</link>
+<para>Traits class template to be specialized to enable support for meta template information </para>
+<link linkend="_structentt_1_1meta__template__traits_3_01_clazz_3_01_args_8_8_8_01_4_01_4">entt::meta_template_traits&lt; Clazz&lt; Args... &gt; &gt;</link>
+<para>General purpose traits class for generating meta template information </para>
+<link linkend="_classentt_1_1meta__type">entt::meta_type</link>
+<para>Opaque wrapper for types </para>
+<link linkend="_structentt_1_1monostate">entt::monostate&lt; id_type &gt;</link>
+<para>Minimal implementation of the monostate pattern </para>
+<link linkend="_classentt_1_1nth__argument">entt::nth_argument&lt; Index, Candidate &gt;</link>
+<para>Extracts the n-th argument of a <emphasis>callable</emphasis> type </para>
+<link linkend="_structentt_1_1null__t">entt::null_t</link>
+<para>Null object for all identifiers </para>
+<link linkend="_structentt_1_1overloaded">entt::overloaded&lt; Func &gt;</link>
+<para>Helper type for visitors </para>
+<link linkend="_structentt_1_1owned__t">entt::owned_t&lt; Type &gt;</link>
+<para>Alias for lists of owned elements </para>
+<link linkend="_structentt_1_1poly__base">entt::poly_base&lt; Poly &gt;</link>
+<para>Poly base class used to inject functionalities into concepts </para>
+<link linkend="_structentt_1_1poly__inspector">entt::poly_inspector</link>
+<para>Inspector class used to infer the type of the virtual table </para>
+<link linkend="_classentt_1_1poly__vtable">entt::poly_vtable&lt; Concept, Len, Align &gt;</link>
+<para>Static virtual table factory </para>
+<link linkend="_classentt_1_1process">entt::process&lt; Derived, Delta &gt;</link>
+<para>Base class for processes </para>
+<link linkend="_structentt_1_1process__adaptor">entt::process_adaptor&lt; Func, Delta &gt;</link>
+<para>Adaptor for lambdas and functors to turn them into processes </para>
+<link linkend="_structentt_1_1radix__sort">entt::radix_sort&lt; Bit, N &gt;</link>
+<para>Function object for performing LSD radix sort </para>
+<link linkend="_structentt_1_1reactive">entt::reactive</link>
+<para>Empty value type for reactive storage types </para>
+<link linkend="_classentt_1_1resource">entt::resource&lt; Type &gt;</link>
+<para>Basic resource handle </para>
+<link linkend="_classentt_1_1resource__cache">entt::resource_cache&lt; Type, Loader, Allocator &gt;</link>
+<para>Basic cache for resources of any type </para>
+<link linkend="_structentt_1_1resource__loader">entt::resource_loader&lt; Type &gt;</link>
+<para>Transparent loader for shared resources </para>
+<link linkend="_structentt_1_1scoped__connection">entt::scoped_connection</link>
+<para>Scoped connection class </para>
+<link linkend="_classentt_1_1sigh">entt::sigh&lt; Type, typename &gt;</link>
+<para>Unmanaged signal handler </para>
+<link linkend="_classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4">entt::sigh&lt; Ret(Args...), Allocator &gt;</link>
+<para>Unmanaged signal handler </para>
+<link linkend="_structentt_1_1sigh__helper">entt::sigh_helper&lt;... &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1sigh__helper_3_01_registry_01_4">entt::sigh_helper&lt; Registry &gt;</link>
+<para>Signal connection helper for registries </para>
+<link linkend="_structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4">entt::sigh_helper&lt; Registry, Type &gt;</link>
+<para>Signal connection helper for registries </para>
+<link linkend="_classentt_1_1sink">entt::sink&lt; typename &gt;</link>
+<para>Sink class </para>
+<link linkend="_classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4">entt::sink&lt; sigh&lt; Ret(Args...), Allocator &gt; &gt;</link>
+<para>Sink class </para>
+<link linkend="_structentt_1_1size__of">entt::size_of&lt; Type, typename &gt;</link>
+<para>A type-only <computeroutput>sizeof</computeroutput> wrapper that returns 0 where <computeroutput>sizeof</computeroutput> complains </para>
+<link linkend="_structentt_1_1size__of_3_01_type_00_01std_1_1void__t_3_01decltype_07sizeof_07_type_08_08_4_01_4">entt::size_of&lt; Type, std::void_t&lt; decltype(sizeof(Type))&gt; &gt;</link>
+<para>A type-only <computeroutput>sizeof</computeroutput> wrapper that returns 0 where <computeroutput>sizeof</computeroutput> complains.    </para>
+<link linkend="_structentt_1_1std__sort">entt::std_sort</link>
+<para>Function object to wrap <computeroutput>std::sort</computeroutput> in a class type </para>
+<link linkend="_structentt_1_1storage__for">entt::storage_for&lt; Type, Entity, Allocator &gt;</link><link linkend="_structentt_1_1storage__type">entt::storage_type&lt; Type, Entity, Allocator, typename &gt;</link>
+<para>Provides a common way to define storage types </para>
+<link linkend="_structentt_1_1storage__type_3_01reactive_00_01_entity_00_01_allocator_01_4">entt::storage_type&lt; reactive, Entity, Allocator &gt;</link><link linkend="_structentt_1_1tombstone__t">entt::tombstone_t</link>
+<para>Tombstone object for all identifiers </para>
+<link linkend="_structstd_1_1tuple__element_3_01_index_00_01entt_1_1compressed__pair_3_01_first_00_01_second_01_4_01_4">std::tuple_element&lt; Index, entt::compressed_pair&lt; First, Second &gt; &gt;</link>
+<para><computeroutput>std::tuple_element</computeroutput> specialization for <computeroutput>compressed_pair</computeroutput>s </para>
+<link linkend="_structstd_1_1tuple__element_3_01_index_00_01entt_1_1type__list_3_01_type_8_8_8_01_4_01_4">std::tuple_element&lt; Index, entt::type_list&lt; Type... &gt; &gt;</link><link linkend="_structstd_1_1tuple__element_3_01_index_00_01entt_1_1value__list_3_01_value_8_8_8_01_4_01_4">std::tuple_element&lt; Index, entt::value_list&lt; Value... &gt; &gt;</link><link linkend="_structstd_1_1tuple__size_3_01entt_1_1compressed__pair_3_01_first_00_01_second_01_4_01_4">std::tuple_size&lt; entt::compressed_pair&lt; First, Second &gt; &gt;</link>
+<para><computeroutput>std::tuple_size</computeroutput> specialization for <computeroutput>compressed_pair</computeroutput>s </para>
+<link linkend="_structstd_1_1tuple__size_3_01entt_1_1type__list_3_01_type_8_8_8_01_4_01_4">std::tuple_size&lt; entt::type_list&lt; Type... &gt; &gt;</link><link linkend="_structstd_1_1tuple__size_3_01entt_1_1value__list_3_01_value_8_8_8_01_4_01_4">std::tuple_size&lt; entt::value_list&lt; Value... &gt; &gt;</link><link linkend="_structentt_1_1type__hash">entt::type_hash&lt; Type, typename &gt;</link>
+<para>Type hash </para>
+<link linkend="_structentt_1_1type__identity">entt::type_identity&lt; Type &gt;</link>
+<para>Identity type trait </para>
+<link linkend="_structentt_1_1type__index">entt::type_index&lt; Type, typename &gt;</link>
+<para>Type sequential identifier </para>
+<link linkend="_structentt_1_1type__info">entt::type_info</link>
+<para>Implementation specific information about a type </para>
+<link linkend="_structentt_1_1type__list">entt::type_list&lt; Type &gt;</link>
+<para>A class to use to push around lists of types, nothing more </para>
+<link linkend="_structentt_1_1type__list__cat">entt::type_list_cat&lt;... &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1type__list__cat_3_01type__list_3_01_type_8_8_8_01_4_01_4">entt::type_list_cat&lt; type_list&lt; Type... &gt; &gt;</link>
+<para>Concatenates multiple type lists </para>
+<link linkend="_structentt_1_1type__list__cat_3_01type__list_3_01_type_8_8_8_01_4_00_01type__list_3_01_other_8_8_8_01_4_00_01_list_8_8_8_01_4">entt::type_list_cat&lt; type_list&lt; Type... &gt;, type_list&lt; Other... &gt;, List... &gt;</link>
+<para>Concatenates multiple type lists </para>
+<link linkend="_structentt_1_1type__list__cat_3_4">entt::type_list_cat&lt;&gt;</link>
+<para>Concatenates multiple type lists </para>
+<link linkend="_structentt_1_1type__list__contains">entt::type_list_contains&lt; List, Type &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a type list contains a given type, false otherwise </para>
+<link linkend="_structentt_1_1type__list__contains_3_01type__list_3_01_type_8_8_8_01_4_00_01_other_01_4">entt::type_list_contains&lt; type_list&lt; Type... &gt;, Other &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a type list contains a given type, false otherwise.    </para>
+<link linkend="_structentt_1_1type__list__diff">entt::type_list_diff&lt;... &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1type__list__diff_3_01type__list_3_01_type_8_8_8_01_4_00_01type__list_3_01_other_8_8_8_01_4_01_4">entt::type_list_diff&lt; type_list&lt; Type... &gt;, type_list&lt; Other... &gt; &gt;</link>
+<para>Computes the difference between two type lists </para>
+<link linkend="_structentt_1_1type__list__element">entt::type_list_element&lt; size_t, typename &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1type__list__element_3_010u_00_01type__list_3_01_first_00_01_other_8_8_8_01_4_01_4">entt::type_list_element&lt; 0u, type_list&lt; First, Other... &gt; &gt;</link>
+<para>Provides compile-time indexed access to the types of a type list </para>
+<link linkend="_structentt_1_1type__list__element_3_01_index_00_01type__list_3_01_first_00_01_other_8_8_8_01_4_01_4">entt::type_list_element&lt; Index, type_list&lt; First, Other... &gt; &gt;</link>
+<para>Provides compile-time indexed access to the types of a type list </para>
+<link linkend="_structentt_1_1type__list__index">entt::type_list_index&lt; typename, typename &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1type__list__index_3_01_type_00_01type__list_3_01_first_00_01_other_8_8_8_01_4_01_4">entt::type_list_index&lt; Type, type_list&lt; First, Other... &gt; &gt;</link>
+<para>Provides compile-time type access to the types of a type list </para>
+<link linkend="_structentt_1_1type__list__index_3_01_type_00_01type__list_3_01_type_00_01_other_8_8_8_01_4_01_4">entt::type_list_index&lt; Type, type_list&lt; Type, Other... &gt; &gt;</link>
+<para>Provides compile-time type access to the types of a type list </para>
+<link linkend="_structentt_1_1type__list__index_3_01_type_00_01type__list_3_4_01_4">entt::type_list_index&lt; Type, type_list&lt;&gt; &gt;</link>
+<para>Provides compile-time type access to the types of a type list </para>
+<link linkend="_structentt_1_1type__list__transform">entt::type_list_transform&lt; typename, class &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1type__list__transform_3_01exclude__t_3_01_type_8_8_8_01_4_00_01_op_01_4">entt::type_list_transform&lt; exclude_t&lt; Type... &gt;, Op &gt;</link>
+<para>Applies a given <emphasis>function</emphasis> to an exclude list and generate a new list </para>
+<link linkend="_structentt_1_1type__list__transform_3_01get__t_3_01_type_8_8_8_01_4_00_01_op_01_4">entt::type_list_transform&lt; get_t&lt; Type... &gt;, Op &gt;</link>
+<para>Applies a given <emphasis>function</emphasis> to a get list and generate a new list </para>
+<link linkend="_structentt_1_1type__list__transform_3_01owned__t_3_01_type_8_8_8_01_4_00_01_op_01_4">entt::type_list_transform&lt; owned_t&lt; Type... &gt;, Op &gt;</link>
+<para>Applies a given <emphasis>function</emphasis> to an owned list and generate a new list </para>
+<link linkend="_structentt_1_1type__list__transform_3_01type__list_3_01_type_8_8_8_01_4_00_01_op_01_4">entt::type_list_transform&lt; type_list&lt; Type... &gt;, Op &gt;</link>
+<para>Applies a given <emphasis>function</emphasis> to a type list and generate a new list </para>
+<link linkend="_structentt_1_1type__list__unique">entt::type_list_unique&lt; List &gt;</link>
+<para>Removes duplicates types from a type list </para>
+<link linkend="_structentt_1_1type__name">entt::type_name&lt; Type, typename &gt;</link>
+<para>Type name </para>
+<link linkend="_structentt_1_1undirected__tag">entt::undirected_tag</link>
+<para>Directed graph category tag </para>
+<link linkend="_structentt_1_1value__list">entt::value_list&lt; Value &gt;</link>
+<para>A class to use to push around lists of constant values, nothing more </para>
+<link linkend="_structentt_1_1value__list__cat">entt::value_list_cat&lt;... &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1value__list__cat_3_01value__list_3_01_value_8_8_8_01_4_01_4">entt::value_list_cat&lt; value_list&lt; Value... &gt; &gt;</link>
+<para>Concatenates multiple value lists </para>
+<link linkend="_structentt_1_1value__list__cat_3_01value__list_3_01_value_8_8_8_01_4_00_01value__list_3_01_other76c57eafd1b61aa3a8f878b35b33ff12">entt::value_list_cat&lt; value_list&lt; Value... &gt;, value_list&lt; Other... &gt;, List... &gt;</link>
+<para>Concatenates multiple value lists </para>
+<link linkend="_structentt_1_1value__list__cat_3_4">entt::value_list_cat&lt;&gt;</link>
+<para>Concatenates multiple value lists </para>
+<link linkend="_structentt_1_1value__list__contains">entt::value_list_contains&lt; List, Value &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a value list contains a given value, false otherwise </para>
+<link linkend="_structentt_1_1value__list__contains_3_01value__list_3_01_value_8_8_8_01_4_00_01_other_01_4">entt::value_list_contains&lt; value_list&lt; Value... &gt;, Other &gt;</link>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a value list contains a given value, false otherwise.    </para>
+<link linkend="_structentt_1_1value__list__diff">entt::value_list_diff&lt;... &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1value__list__diff_3_01value__list_3_01_value_8_8_8_01_4_00_01value__list_3_01_other_8_8_8_01_4_01_4">entt::value_list_diff&lt; value_list&lt; Value... &gt;, value_list&lt; Other... &gt; &gt;</link>
+<para>Computes the difference between two value lists </para>
+<link linkend="_structentt_1_1value__list__element">entt::value_list_element&lt; size_t, typename &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1value__list__element_3_010u_00_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4">entt::value_list_element&lt; 0u, value_list&lt; Value, Other... &gt; &gt;</link>
+<para>Provides compile-time indexed access to the types of a type list </para>
+<link linkend="_structentt_1_1value__list__element_3_01_index_00_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4">entt::value_list_element&lt; Index, value_list&lt; Value, Other... &gt; &gt;</link>
+<para>Provides compile-time indexed access to the values of a value list </para>
+<link linkend="_structentt_1_1value__list__index">entt::value_list_index&lt; auto, typename &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1value__list__index_3_01_value_00_01value__list_3_01_first_00_01_other_8_8_8_01_4_01_4">entt::value_list_index&lt; Value, value_list&lt; First, Other... &gt; &gt;</link>
+<para>Provides compile-time type access to the values of a value list </para>
+<link linkend="_structentt_1_1value__list__index_3_01_value_00_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4">entt::value_list_index&lt; Value, value_list&lt; Value, Other... &gt; &gt;</link>
+<para>Provides compile-time type access to the values of a value list </para>
+<link linkend="_structentt_1_1value__list__index_3_01_value_00_01value__list_3_4_01_4">entt::value_list_index&lt; Value, value_list&lt;&gt; &gt;</link>
+<para>Provides compile-time type access to the values of a value list </para>
+<link linkend="_structentt_1_1value__list__unique">entt::value_list_unique&lt; typename &gt;</link>
+<para>Primary template isn&apos;t defined on purpose </para>
+<link linkend="_structentt_1_1value__list__unique_3_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4">entt::value_list_unique&lt; value_list&lt; Value, Other... &gt; &gt;</link>
+<para>Removes duplicates values from a value list </para>
+<link linkend="_structentt_1_1value__list__unique_3_01value__list_3_4_01_4">entt::value_list_unique&lt; value_list&lt;&gt; &gt;</link>
+<para>Removes duplicates values from a value list </para>
+<link linkend="_structentt_1_1basic__organizer_1_1vertex">entt::basic_organizer&lt; Registry &gt;::vertex</link>
+<para>Vertex type of a task graph defined as an adjacency list </para>
+<link linkend="_structentt_1_1y__combinator">entt::y_combinator&lt; Func &gt;</link>
+<para>Basic implementation of a y-combinator </para>
+</section>

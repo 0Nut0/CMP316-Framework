@@ -1,0 +1,56 @@
+\doxysection{entt\+::connection Class Reference}
+\hypertarget{classentt_1_1connection}{}\label{classentt_1_1connection}\index{entt::connection@{entt::connection}}
+
+
+Connection class.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1connection_a6cee78e145a8b503654cb0d564848749}\label{classentt_1_1connection_a6cee78e145a8b503654cb0d564848749} 
+{\bfseries connection} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1connection_a408ef4df083d255a92f708219c7dffc6}{operator bool}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a connection is properly initialized. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1connection_ae564477ab623301169916c1992c970a8}\label{classentt_1_1connection_ae564477ab623301169916c1992c970a8} 
+void {\bfseries release} ()
+\begin{DoxyCompactList}\small\item\em Breaks the connection. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1connection_afe2b37ace8306e708a0dc76c658a4b19}\label{classentt_1_1connection_afe2b37ace8306e708a0dc76c658a4b19} 
+{\footnotesize template$<$typename$>$ }\\class {\bfseries sink}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Connection class. 
+
+Opaque object the aim of which is to allow users to release an already estabilished connection without having to keep a reference to the signal or the sink that generated it. 
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1connection_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1connection_a408ef4df083d255a92f708219c7dffc6}\index{entt::connection@{entt::connection}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!entt::connection@{entt::connection}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{classentt_1_1connection_a408ef4df083d255a92f708219c7dffc6} 
+entt\+::connection\+::operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a connection is properly initialized. 
+
+\begin{DoxyReturn}{Returns}
+True if the connection is properly initialized, false otherwise. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

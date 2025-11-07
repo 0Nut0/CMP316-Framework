@@ -1,0 +1,375 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__entt__traits" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_entt_traits</compoundname>
+    <derivedcompoundref refid="structentt_1_1entt__traits" prot="public" virt="non-virtual">entt::entt_traits&lt; typename Registry::entity_type &gt;</derivedcompoundref>
+    <derivedcompoundref refid="structentt_1_1entt__traits" prot="public" virt="non-virtual">entt::entt_traits&lt; Entity &gt;</derivedcompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Traits</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" prot="public" static="no">
+        <type>typename Traits::value_type</type>
+        <definition>using entt::basic_entt_traits&lt; Traits &gt;::value_type =  typename Traits::value_type</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>entt::basic_entt_traits::value_type</qualifiedname>
+        <briefdescription>
+<para>Value type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13062" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13062" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793" prot="public" static="no">
+        <type>typename Traits::entity_type</type>
+        <definition>using entt::basic_entt_traits&lt; Traits &gt;::entity_type =  typename Traits::entity_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_entt_traits::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13064" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13064" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__entt__traits_1aa3fe33d19b228d07c5560b907f910c10" prot="public" static="no">
+        <type>typename Traits::version_type</type>
+        <definition>using entt::basic_entt_traits&lt; Traits &gt;::version_type =  typename Traits::version_type</definition>
+        <argsstring></argsstring>
+        <name>version_type</name>
+        <qualifiedname>entt::basic_entt_traits::version_type</qualifiedname>
+        <briefdescription>
+<para>Underlying version type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13066" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13066" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__entt__traits_1aab61e10ff98fc5626c920e37003e9066" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto entt::basic_entt_traits&lt; Traits &gt;::length</definition>
+        <argsstring></argsstring>
+        <name>length</name>
+        <qualifiedname>entt::basic_entt_traits::length</qualifiedname>
+        <initializer>= <ref refid="namespaceentt_1afab136c473d8c862b183cec9d4a13915" kindref="member">popcount</ref>(Traits::entity_mask)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13055" column="27" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13055" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__entt__traits_1a6b93920c3b3347171c485fdbdead14ec" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_entt_traits&lt; Traits &gt;::entity_mask</definition>
+        <argsstring></argsstring>
+        <name>entity_mask</name>
+        <qualifiedname>entt::basic_entt_traits::entity_mask</qualifiedname>
+        <initializer>= Traits::entity_mask</initializer>
+        <briefdescription>
+<para>Entity mask size. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13069" column="34" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13069" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__entt__traits_1a0bd49c229b049ac5dc0fb21195b4bcc3" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_entt_traits&lt; Traits &gt;::version_mask</definition>
+        <argsstring></argsstring>
+        <name>version_mask</name>
+        <qualifiedname>entt::basic_entt_traits::version_mask</qualifiedname>
+        <initializer>= Traits::version_mask</initializer>
+        <briefdescription>
+<para>Version mask size. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13071" column="34" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13071" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classentt_1_1basic__entt__traits_1a4eb435084cf47d4fbc840654f2e8c9e0" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793" kindref="member">entity_type</ref></type>
+        <definition>static constexpr entity_type entt::basic_entt_traits&lt; Traits &gt;::to_integral</definition>
+        <argsstring>(const value_type value) noexcept</argsstring>
+        <name>to_integral</name>
+        <qualifiedname>entt::basic_entt_traits::to_integral</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" kindref="member">value_type</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Converts an entity to its underlying type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value to convert. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The integral representation of the given value. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13078" column="35" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13078" bodyend="13080"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__entt__traits_1a8c02bc8db33817ec509b7d32773fa463" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793" kindref="member">entity_type</ref></type>
+        <definition>static constexpr entity_type entt::basic_entt_traits&lt; Traits &gt;::to_entity</definition>
+        <argsstring>(const value_type value) noexcept</argsstring>
+        <name>to_entity</name>
+        <qualifiedname>entt::basic_entt_traits::to_entity</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" kindref="member">value_type</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns the entity part once converted to the underlying type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value to convert. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The integral representation of the entity part. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13087" column="35" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13087" bodyend="13089"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__entt__traits_1af1e3c418f09660a761fab21078df6700" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__entt__traits_1aa3fe33d19b228d07c5560b907f910c10" kindref="member">version_type</ref></type>
+        <definition>static constexpr version_type entt::basic_entt_traits&lt; Traits &gt;::to_version</definition>
+        <argsstring>(const value_type value) noexcept</argsstring>
+        <name>to_version</name>
+        <qualifiedname>entt::basic_entt_traits::to_version</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" kindref="member">value_type</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns the version part once converted to the underlying type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value to convert. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The integral representation of the version part. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13096" column="36" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13096" bodyend="13102"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__entt__traits_1a42a94cfb5923165804979505731ad7c6" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" kindref="member">value_type</ref></type>
+        <definition>static constexpr value_type entt::basic_entt_traits&lt; Traits &gt;::next</definition>
+        <argsstring>(const value_type value) noexcept</argsstring>
+        <name>next</name>
+        <qualifiedname>entt::basic_entt_traits::next</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" kindref="member">value_type</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns the successor of a given identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The identifier of which to return the successor. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The successor of the given identifier. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13109" column="34" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13109" bodyend="13112"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__entt__traits_1a3d3c3e8fd538fb4394ea505dd0415ec5" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" kindref="member">value_type</ref></type>
+        <definition>static constexpr value_type entt::basic_entt_traits&lt; Traits &gt;::construct</definition>
+        <argsstring>(const entity_type entity, const version_type version) noexcept</argsstring>
+        <name>construct</name>
+        <qualifiedname>entt::basic_entt_traits::construct</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793" kindref="member">entity_type</ref></type>
+          <declname>entity</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__entt__traits_1aa3fe33d19b228d07c5560b907f910c10" kindref="member">version_type</ref></type>
+          <declname>version</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an identifier from its parts. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the version part is not provided, a tombstone is returned.<linebreak/>
+ If the entity part is not provided, a null identifier is returned.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The entity part of the identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The version part of the identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A properly constructed identifier. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13124" column="34" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13124" bodyend="13130"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__entt__traits_1ad00358aea03a19c59efae2f8c005ae9b" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" kindref="member">value_type</ref></type>
+        <definition>static constexpr value_type entt::basic_entt_traits&lt; Traits &gt;::combine</definition>
+        <argsstring>(const entity_type lhs, const entity_type rhs) noexcept</argsstring>
+        <name>combine</name>
+        <qualifiedname>entt::basic_entt_traits::combine</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793" kindref="member">entity_type</ref></type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793" kindref="member">entity_type</ref></type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Combines two identifiers in a single one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The returned identifier is a copy of the first element except for its version, which is taken from the second element.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The identifier from which to take the entity part. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The identifier from which to take the version part. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A properly constructed identifier. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13142" column="34" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13142" bodyend="13148"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Common basic entity traits implementation. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Traits</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Actual entity traits to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>entt::basic_entt_traits&lt; Traits &gt;</label>
+        <link refid="classentt_1_1basic__entt__traits"/>
+      </node>
+      <node id="3">
+        <label>entt::entt_traits&lt; Entity &gt;</label>
+        <link refid="structentt_1_1entt__traits"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>entt::entt_traits&lt; typename Registry::entity_type &gt;</label>
+        <link refid="structentt_1_1entt__traits"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13054" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13054" bodyend="13149"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__entt__traits_1ad00358aea03a19c59efae2f8c005ae9b" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>combine</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1a3d3c3e8fd538fb4394ea505dd0415ec5" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>construct</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1a6b93920c3b3347171c485fdbdead14ec" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>entity_mask</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1aab61e10ff98fc5626c920e37003e9066" prot="private" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>length</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1a42a94cfb5923165804979505731ad7c6" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>next</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1a8c02bc8db33817ec509b7d32773fa463" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>to_entity</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1a4eb435084cf47d4fbc840654f2e8c9e0" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>to_integral</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1af1e3c418f09660a761fab21078df6700" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>to_version</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>value_type</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1a0bd49c229b049ac5dc0fb21195b4bcc3" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>version_mask</name></member>
+      <member refid="classentt_1_1basic__entt__traits_1aa3fe33d19b228d07c5560b907f910c10" prot="public" virt="non-virtual"><scope>entt::basic_entt_traits</scope><name>version_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

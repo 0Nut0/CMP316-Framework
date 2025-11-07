@@ -1,0 +1,562 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__organizer" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_organizer</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <innerclass refid="structentt_1_1basic__organizer_1_1vertex__data" prot="private">entt::basic_organizer::vertex_data</innerclass>
+    <innerclass refid="structentt_1_1basic__organizer_1_1vertex" prot="public">entt::basic_organizer::vertex</innerclass>
+    <templateparamlist>
+      <param>
+        <type>typename Registry</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__organizer_1a6feb5bf5ad100f27c8152d4d5554bc61" prot="private" static="no">
+        <type>void(const void *, Registry &amp;)</type>
+        <definition>using entt::basic_organizer&lt; Registry &gt;::callback_type =  void(const void *, Registry &amp;)</definition>
+        <argsstring></argsstring>
+        <name>callback_type</name>
+        <qualifiedname>entt::basic_organizer::callback_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34611" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34611" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__organizer_1a319411c65d9a637d972099536e617439" prot="private" static="no">
+        <type>void(Registry &amp;)</type>
+        <definition>using entt::basic_organizer&lt; Registry &gt;::prepare_type =  void(Registry &amp;)</definition>
+        <argsstring></argsstring>
+        <name>prepare_type</name>
+        <qualifiedname>entt::basic_organizer::prepare_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34612" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34612" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__organizer_1a1dc74f7b599651ac802d931a071f7c96" prot="private" static="no">
+        <type>std::size_t(const bool, const <ref refid="structentt_1_1type__info" kindref="compound">type_info</ref> **, const std::size_t)</type>
+        <definition>using entt::basic_organizer&lt; Registry &gt;::dependency_type =  std::size_t(const bool, const type_info **, const std::size_t)</definition>
+        <argsstring></argsstring>
+        <name>dependency_type</name>
+        <qualifiedname>entt::basic_organizer::dependency_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34613" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34613" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__organizer_1a204c62d3d8111ed5e0d2c34fa816235c" prot="public" static="no">
+        <type>Registry</type>
+        <definition>using entt::basic_organizer&lt; Registry &gt;::registry_type =  Registry</definition>
+        <argsstring></argsstring>
+        <name>registry_type</name>
+        <qualifiedname>entt::basic_organizer::registry_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Basic registry type. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34672" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34672" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__organizer_1adca9a9f4e7676507c10ecd0c46fb7757" prot="public" static="no">
+        <type>typename registry_type::entity_type</type>
+        <definition>using entt::basic_organizer&lt; Registry &gt;::entity_type =  typename registry_type::entity_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_organizer::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34674" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34674" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::basic_organizer&lt; Registry &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_organizer::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34676" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34676" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__organizer_1ab4111ab706d0160d4bbf3a9223583d94" prot="public" static="no">
+        <type>callback_type</type>
+        <definition>using entt::basic_organizer&lt; Registry &gt;::function_type =  callback_type</definition>
+        <argsstring></argsstring>
+        <name>function_type</name>
+        <qualifiedname>entt::basic_organizer::function_type</qualifiedname>
+        <briefdescription>
+<para>Raw task function type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34678" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34678" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__organizer_1a05722c53734593bd2ef5821330296dc7" prot="private" static="no" mutable="no">
+        <type>std::vector&lt; vertex_data &gt;</type>
+        <definition>std::vector&lt;vertex_data&gt; entt::basic_organizer&lt; Registry &gt;::vertices</definition>
+        <argsstring></argsstring>
+        <name>vertices</name>
+        <qualifiedname>entt::basic_organizer::vertices</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34924" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34924" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__organizer_1a313612a68d39c1f0d51fc1203a7c3078" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceentt_1a74a376b45d5e5ea92f89da92f531975b" kindref="member">flow</ref></type>
+        <definition>flow entt::basic_organizer&lt; Registry &gt;::builder</definition>
+        <argsstring></argsstring>
+        <name>builder</name>
+        <qualifiedname>entt::basic_organizer::builder</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34925" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34925" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classentt_1_1basic__organizer_1aa3b68c31d6a2604a65c6f0400d52edc3" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>static decltype(auto) entt::basic_organizer&lt; Registry &gt;::extract</definition>
+        <argsstring>(Registry &amp;reg)</argsstring>
+        <name>extract</name>
+        <qualifiedname>entt::basic_organizer::extract</qualifiedname>
+        <param>
+          <type>Registry &amp;</type>
+          <declname>reg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34627" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34627" bodyend="34637"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__organizer_1a2a9bd57f0d8eeeffd665c02a828322be" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>static auto entt::basic_organizer&lt; Registry &gt;::to_args</definition>
+        <argsstring>(Registry &amp;reg, type_list&lt; Args... &gt;)</argsstring>
+        <name>to_args</name>
+        <qualifiedname>entt::basic_organizer::to_args</qualifiedname>
+        <param>
+          <type>Registry &amp;</type>
+          <declname>reg</declname>
+        </param>
+        <param>
+          <type><ref refid="structentt_1_1type__list" kindref="compound">type_list</ref>&lt; Args... &gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34640" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34640" bodyend="34642"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__organizer_1a2b02e150fbc04d7fe1c6f5cf04aacf79" prot="private" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>std::size_t</type>
+        <definition>static std::size_t entt::basic_organizer&lt; Registry &gt;::fill_dependencies</definition>
+        <argsstring>(type_list&lt; Type... &gt;, const type_info **buffer, const std::size_t count)</argsstring>
+        <name>fill_dependencies</name>
+        <qualifiedname>entt::basic_organizer::fill_dependencies</qualifiedname>
+        <param>
+          <type><ref refid="structentt_1_1type__list" kindref="compound">type_list</ref>&lt; Type... &gt;</type>
+        </param>
+        <param>
+          <type>const <ref refid="structentt_1_1type__info" kindref="compound">type_info</ref> **</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>const std::size_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34645" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34645" bodyend="34660"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1basic__organizer_1ad21b4f5bc2891313230a73afd1702996" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>RO</declname>
+            <defname>RO</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>RW</declname>
+            <defname>RW</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_organizer&lt; Registry &gt;::track_dependencies</definition>
+        <argsstring>(std::size_t index, const bool requires_registry, type_list&lt; RO... &gt;, type_list&lt; RW... &gt;)</argsstring>
+        <name>track_dependencies</name>
+        <qualifiedname>entt::basic_organizer::track_dependencies</qualifiedname>
+        <param>
+          <type>std::size_t</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>requires_registry</declname>
+        </param>
+        <param>
+          <type><ref refid="structentt_1_1type__list" kindref="compound">type_list</ref>&lt; RO... &gt;</type>
+        </param>
+        <param>
+          <type><ref refid="structentt_1_1type__list" kindref="compound">type_list</ref>&lt; RW... &gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34663" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34663" bodyend="34668"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__organizer_1a813786d2c24e14f9f14d4a9c8799d868" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>auto</type>
+            <declname>Candidate</declname>
+            <defname>Candidate</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Req</declname>
+            <defname>Req</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_organizer&lt; Registry &gt;::emplace</definition>
+        <argsstring>(const char *name=nullptr)</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::basic_organizer::emplace</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Adds a free function to the task list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Candidate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Function to add to the task list. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Req</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Additional requirements and/or override resource access mode. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name to associate with the task. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34809" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34809" bodyend="34829"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__organizer_1ac40558158f729efc26c7787cdc451e11" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>auto</type>
+            <declname>Candidate</declname>
+            <defname>Candidate</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Req</declname>
+            <defname>Req</defname>
+          </param>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_organizer&lt; Registry &gt;::emplace</definition>
+        <argsstring>(Type &amp;value_or_instance, const char *name=nullptr)</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::basic_organizer::emplace</qualifiedname>
+        <param>
+          <type>Type &amp;</type>
+          <declname>value_or_instance</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Adds a free function with payload or a member function with an instance to the task list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Candidate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Function or member to add to the task list. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Req</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Additional requirements and/or override resource access mode. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of class or type of payload. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value_or_instance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid object that fits the purpose. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name to associate with the task. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34841" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34841" bodyend="34862"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__organizer_1ab902bd0bc4dd15f0ac1e02ac5517a8e8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Req</declname>
+            <defname>Req</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_organizer&lt; Registry &gt;::emplace</definition>
+        <argsstring>(function_type *func, const void *payload=nullptr, const char *name=nullptr)</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::basic_organizer::emplace</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__organizer_1ab4111ab706d0160d4bbf3a9223583d94" kindref="member">function_type</ref> *</type>
+          <declname>func</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>payload</declname>
+          <defval>nullptr</defval>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Adds an user defined function with optional payload to the task list. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Req</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Additional requirements and/or override resource access mode. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Function to add to the task list. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>payload</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>User defined arbitrary data. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name to associate with the task. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34873" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34873" bodyend="34888"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__organizer_1a540973737740605acac4c35d1176abde" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="structentt_1_1basic__organizer_1_1vertex" kindref="compound">vertex</ref> &gt;</type>
+        <definition>std::vector&lt; vertex &gt; entt::basic_organizer&lt; Registry &gt;::graph</definition>
+        <argsstring>()</argsstring>
+        <name>graph</name>
+        <qualifiedname>entt::basic_organizer::graph</qualifiedname>
+        <briefdescription>
+<para>Generates a task graph for the current content. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The adjacency list of the task graph. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34894" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34894" bodyend="34915"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__organizer_1a755aaa8b355f58aff645bd54d5674317" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_organizer&lt; Registry &gt;::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::basic_organizer::clear</qualifiedname>
+        <briefdescription>
+<para>Erases all elements from a container. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34918" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34918" bodyend="34921"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Utility class for creating a static task graph. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This class offers minimal support (but sufficient in many cases) for creating an execution graph from functions and their requirements on resources.<linebreak/>
+ Note that the resulting tasks aren&apos;t executed in any case. This isn&apos;t the goal of the tool. Instead, they are returned to the user in the form of a graph that allows for safe execution.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Registry</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Basic registry type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34610" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34610" bodyend="34926"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__organizer_1a313612a68d39c1f0d51fc1203a7c3078" prot="private" virt="non-virtual"><scope>entt::basic_organizer</scope><name>builder</name></member>
+      <member refid="classentt_1_1basic__organizer_1a6feb5bf5ad100f27c8152d4d5554bc61" prot="private" virt="non-virtual"><scope>entt::basic_organizer</scope><name>callback_type</name></member>
+      <member refid="classentt_1_1basic__organizer_1a755aaa8b355f58aff645bd54d5674317" prot="public" virt="non-virtual"><scope>entt::basic_organizer</scope><name>clear</name></member>
+      <member refid="classentt_1_1basic__organizer_1a1dc74f7b599651ac802d931a071f7c96" prot="private" virt="non-virtual"><scope>entt::basic_organizer</scope><name>dependency_type</name></member>
+      <member refid="classentt_1_1basic__organizer_1a813786d2c24e14f9f14d4a9c8799d868" prot="public" virt="non-virtual"><scope>entt::basic_organizer</scope><name>emplace</name></member>
+      <member refid="classentt_1_1basic__organizer_1ac40558158f729efc26c7787cdc451e11" prot="public" virt="non-virtual"><scope>entt::basic_organizer</scope><name>emplace</name></member>
+      <member refid="classentt_1_1basic__organizer_1ab902bd0bc4dd15f0ac1e02ac5517a8e8" prot="public" virt="non-virtual"><scope>entt::basic_organizer</scope><name>emplace</name></member>
+      <member refid="classentt_1_1basic__organizer_1adca9a9f4e7676507c10ecd0c46fb7757" prot="public" virt="non-virtual"><scope>entt::basic_organizer</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__organizer_1aa3b68c31d6a2604a65c6f0400d52edc3" prot="private" virt="non-virtual"><scope>entt::basic_organizer</scope><name>extract</name></member>
+      <member refid="classentt_1_1basic__organizer_1a2b02e150fbc04d7fe1c6f5cf04aacf79" prot="private" virt="non-virtual"><scope>entt::basic_organizer</scope><name>fill_dependencies</name></member>
+      <member refid="classentt_1_1basic__organizer_1ab4111ab706d0160d4bbf3a9223583d94" prot="public" virt="non-virtual"><scope>entt::basic_organizer</scope><name>function_type</name></member>
+      <member refid="classentt_1_1basic__organizer_1a540973737740605acac4c35d1176abde" prot="public" virt="non-virtual"><scope>entt::basic_organizer</scope><name>graph</name></member>
+      <member refid="classentt_1_1basic__organizer_1a319411c65d9a637d972099536e617439" prot="private" virt="non-virtual"><scope>entt::basic_organizer</scope><name>prepare_type</name></member>
+      <member refid="classentt_1_1basic__organizer_1a204c62d3d8111ed5e0d2c34fa816235c" prot="public" virt="non-virtual"><scope>entt::basic_organizer</scope><name>registry_type</name></member>
+      <member refid="classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48" prot="public" virt="non-virtual"><scope>entt::basic_organizer</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__organizer_1a2a9bd57f0d8eeeffd665c02a828322be" prot="private" virt="non-virtual"><scope>entt::basic_organizer</scope><name>to_args</name></member>
+      <member refid="classentt_1_1basic__organizer_1ad21b4f5bc2891313230a73afd1702996" prot="private" virt="non-virtual"><scope>entt::basic_organizer</scope><name>track_dependencies</name></member>
+      <member refid="classentt_1_1basic__organizer_1a05722c53734593bd2ef5821330296dc7" prot="private" virt="non-virtual"><scope>entt::basic_organizer</scope><name>vertices</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

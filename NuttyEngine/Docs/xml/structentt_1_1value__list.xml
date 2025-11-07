@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1value__list" kind="struct" language="C++" prot="public">
+    <compoundname>entt::value_list</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>auto...</type>
+        <declname>Value</declname>
+        <defname>Value</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1value__list_1ae89d3f18fec9ab261e040bb4581001af" prot="public" static="no">
+        <type><ref refid="structentt_1_1value__list" kindref="compound">value_list</ref></type>
+        <definition>using entt::value_list&lt; Value &gt;::type =  value_list</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>entt::value_list::type</qualifiedname>
+        <briefdescription>
+<para>Value list type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="976" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="976" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structentt_1_1value__list_1a26bdc12c949cf22068f1bd411acf6cc7" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto entt::value_list&lt; Value &gt;::size</definition>
+        <argsstring></argsstring>
+        <name>size</name>
+        <qualifiedname>entt::value_list::size</qualifiedname>
+        <initializer>= sizeof...(Value)</initializer>
+        <briefdescription>
+<para>Compile-time number of elements in the value list. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="978" column="27" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="978" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A class to use to push around lists of constant values, nothing more. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Values provided by the value list. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="974" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="974" bodyend="979"/>
+    <listofallmembers>
+      <member refid="structentt_1_1value__list_1a26bdc12c949cf22068f1bd411acf6cc7" prot="public" virt="non-virtual"><scope>entt::value_list</scope><name>size</name></member>
+      <member refid="structentt_1_1value__list_1ae89d3f18fec9ab261e040bb4581001af" prot="public" virt="non-virtual"><scope>entt::value_list</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

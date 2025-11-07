@@ -1,0 +1,538 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__storage__view" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_storage_view</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+      <param>
+        <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+        <declname>Policy</declname>
+        <defname>Policy</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__storage__view_1af3a7a5c31f0b29e30fc86119e7f76135" prot="public" static="no">
+        <type>Type</type>
+        <definition>using entt::basic_storage_view&lt; Type, Policy &gt;::common_type =  Type</definition>
+        <argsstring></argsstring>
+        <name>common_type</name>
+        <qualifiedname>entt::basic_storage_view::common_type</qualifiedname>
+        <briefdescription>
+<para>Common type among all storage types. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22685" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22685" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage__view_1ab15a8b7dcf21202d2bb9040b18358de6" prot="public" static="no">
+        <type>typename common_type::entity_type</type>
+        <definition>using entt::basic_storage_view&lt; Type, Policy &gt;::entity_type =  typename common_type::entity_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_storage_view::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22687" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22687" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage__view_1aa0dae829f9535d9c7d256d6cfa8efe6c" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::basic_storage_view&lt; Type, Policy &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_storage_view::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22689" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22689" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage__view_1a29e595d99538b8cf4fafb7fec24e5019" prot="public" static="no">
+        <type>std::ptrdiff_t</type>
+        <definition>using entt::basic_storage_view&lt; Type, Policy &gt;::difference_type =  std::ptrdiff_t</definition>
+        <argsstring></argsstring>
+        <name>difference_type</name>
+        <qualifiedname>entt::basic_storage_view::difference_type</qualifiedname>
+        <briefdescription>
+<para>Signed integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22691" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22691" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage__view_1a948136cfa7098e8ea86e2036228e2c64" prot="public" static="no">
+        <type>std::conditional_t&lt; Policy==<ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28" kindref="member">deletion_policy::in_place</ref>, internal::view_iterator&lt; <ref refid="classentt_1_1basic__storage__view_1af3a7a5c31f0b29e30fc86119e7f76135" kindref="member">common_type</ref>, true, 1u, 0u &gt;, typename common_type::iterator &gt;</type>
+        <definition>using entt::basic_storage_view&lt; Type, Policy &gt;::iterator =  std::conditional_t&lt;Policy == deletion_policy::in_place, internal::view_iterator&lt;common_type, true, 1u, 0u&gt;, typename common_type::iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterator</name>
+        <qualifiedname>entt::basic_storage_view::iterator</qualifiedname>
+        <briefdescription>
+<para>Random access iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22693" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22693" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage__view_1a1e9df97e90ca800813415aa9592827be" prot="public" static="no">
+        <type>std::conditional_t&lt; Policy==<ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28" kindref="member">deletion_policy::in_place</ref>, void, typename common_type::reverse_iterator &gt;</type>
+        <definition>using entt::basic_storage_view&lt; Type, Policy &gt;::reverse_iterator =  std::conditional_t&lt;Policy == deletion_policy::in_place, void, typename common_type::reverse_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>reverse_iterator</name>
+        <qualifiedname>entt::basic_storage_view::reverse_iterator</qualifiedname>
+        <briefdescription>
+<para>Reverse iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22695" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22695" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__storage__view_1ab3bf77f5c4c02e8e6048b71b6630ac74" prot="private" static="no" mutable="no">
+        <type>const <ref refid="classentt_1_1basic__storage__view_1af3a7a5c31f0b29e30fc86119e7f76135" kindref="member">common_type</ref> *</type>
+        <definition>const common_type* entt::basic_storage_view&lt; Type, Policy &gt;::leading</definition>
+        <argsstring></argsstring>
+        <name>leading</name>
+        <qualifiedname>entt::basic_storage_view::leading</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22885" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22885" bodyend="22885"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1af229ede8e401c470bc1912752d004132" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classentt_1_1basic__storage__view_1af3a7a5c31f0b29e30fc86119e7f76135" kindref="member">common_type</ref> *</type>
+        <definition>const common_type * entt::basic_storage_view&lt; Type, Policy &gt;::handle</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>handle</name>
+        <qualifiedname>entt::basic_storage_view::handle</qualifiedname>
+        <briefdescription>
+<para>Returns the leading storage of a view, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The leading storage of the view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22701" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22701" bodyend="22703"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1a9ff0a4d5404e4559a8d1a0406f64ba02" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+          </param>
+          <param>
+            <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+            <declname>Pol</declname>
+            <defname>Pol</defname>
+            <defval>Policy</defval>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; Pol !=<ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28" kindref="member">deletion_policy::in_place</ref>, <ref refid="classentt_1_1basic__storage__view_1aa0dae829f9535d9c7d256d6cfa8efe6c" kindref="member">size_type</ref> &gt;</type>
+        <definition>std::enable_if_t&lt; Pol !=deletion_policy::in_place, size_type &gt; entt::basic_storage_view&lt; Type, Policy &gt;::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::basic_storage_view::size</qualifiedname>
+        <briefdescription>
+<para>Returns the number of entities that have the given element. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pol</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Dummy template parameter used for sfinae purposes only. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Number of entities that have the given element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22711" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22711" bodyend="22718"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1a8e5c6f2e7baad9ffb9b92bca19fc0e18" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+          </param>
+          <param>
+            <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+            <declname>Pol</declname>
+            <defname>Pol</defname>
+            <defval>Policy</defval>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; Pol==<ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28" kindref="member">deletion_policy::in_place</ref>, <ref refid="classentt_1_1basic__storage__view_1aa0dae829f9535d9c7d256d6cfa8efe6c" kindref="member">size_type</ref> &gt;</type>
+        <definition>std::enable_if_t&lt; Pol==deletion_policy::in_place, size_type &gt; entt::basic_storage_view&lt; Type, Policy &gt;::size_hint</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size_hint</name>
+        <qualifiedname>entt::basic_storage_view::size_hint</qualifiedname>
+        <briefdescription>
+<para>Estimates the number of entities iterated by the view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pol</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Dummy template parameter used for sfinae purposes only. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Estimated number of entities iterated by the view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22726" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22726" bodyend="22728"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1a1009b1f37493279e5f16aa9e516791ab" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+          </param>
+          <param>
+            <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+            <declname>Pol</declname>
+            <defname>Pol</defname>
+            <defval>Policy</defval>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; Pol !=<ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28" kindref="member">deletion_policy::in_place</ref>, bool &gt;</type>
+        <definition>std::enable_if_t&lt; Pol !=deletion_policy::in_place, bool &gt; entt::basic_storage_view&lt; Type, Policy &gt;::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>entt::basic_storage_view::empty</qualifiedname>
+        <briefdescription>
+<para>Checks whether a view is empty. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pol</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Dummy template parameter used for sfinae purposes only. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the view is empty, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22736" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22736" bodyend="22743"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1acd18a7a06f28e4e56b7f89d945404f9b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage__view_1a948136cfa7098e8ea86e2036228e2c64" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_storage_view&lt; Type, Policy &gt;::begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::basic_storage_view::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the first entity of the view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the view is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__storage__view_1a5b513d5daf9a12092903dfe022e02d9d" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first entity of the view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22752" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22752" bodyend="22761"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1a5b513d5daf9a12092903dfe022e02d9d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage__view_1a948136cfa7098e8ea86e2036228e2c64" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_storage_view&lt; Type, Policy &gt;::end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::basic_storage_view::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator that is past the last entity of the view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the entity following the last entity of the view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22767" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22767" bodyend="22774"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1a97a7fddfa36bb8ed8d602e76d35466ce" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+          </param>
+          <param>
+            <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+            <declname>Pol</declname>
+            <defname>Pol</defname>
+            <defval>Policy</defval>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; Pol !=<ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28" kindref="member">deletion_policy::in_place</ref>, <ref refid="classentt_1_1basic__storage__view_1a1e9df97e90ca800813415aa9592827be" kindref="member">reverse_iterator</ref> &gt;</type>
+        <definition>std::enable_if_t&lt; Pol !=deletion_policy::in_place, reverse_iterator &gt; entt::basic_storage_view&lt; Type, Policy &gt;::rbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rbegin</name>
+        <qualifiedname>entt::basic_storage_view::rbegin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the first entity of the reversed view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the view is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__storage__view_1a369e34fa91dc47872f5c08672505fa93" kindref="member">rend()</ref></computeroutput>.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pol</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Dummy template parameter used for sfinae purposes only. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the first entity of the reversed view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22785" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22785" bodyend="22787"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1a369e34fa91dc47872f5c08672505fa93" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+          </param>
+          <param>
+            <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+            <declname>Pol</declname>
+            <defname>Pol</defname>
+            <defval>Policy</defval>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; Pol !=<ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581aa49f99ae99ae9daddd1fb79b73d2db28" kindref="member">deletion_policy::in_place</ref>, <ref refid="classentt_1_1basic__storage__view_1a1e9df97e90ca800813415aa9592827be" kindref="member">reverse_iterator</ref> &gt;</type>
+        <definition>std::enable_if_t&lt; Pol !=deletion_policy::in_place, reverse_iterator &gt; entt::basic_storage_view&lt; Type, Policy &gt;::rend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rend</name>
+        <qualifiedname>entt::basic_storage_view::rend</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator that is past the last entity of the reversed view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Pol</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Dummy template parameter used for sfinae purposes only. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the entity following the last entity of the reversed view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22797" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22797" bodyend="22804"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1a05395820519fbf8866d7f94ba9c2c0a7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage__view_1ab15a8b7dcf21202d2bb9040b18358de6" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_storage_view&lt; Type, Policy &gt;::front</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>front</name>
+        <qualifiedname>entt::basic_storage_view::front</qualifiedname>
+        <briefdescription>
+<para>Returns the first entity of the view, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The first entity of the view if one exists, the null entity otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22811" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22811" bodyend="22821"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1a2ab99ba76cfc6d6e68eb39819bdbd960" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage__view_1ab15a8b7dcf21202d2bb9040b18358de6" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_storage_view&lt; Type, Policy &gt;::back</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>back</name>
+        <qualifiedname>entt::basic_storage_view::back</qualifiedname>
+        <briefdescription>
+<para>Returns the last entity of the view, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The last entity of the view if one exists, the null entity otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22828" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22828" bodyend="22843"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1afc36aa8a8900f919ba7246aefffb7cda" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage__view_1a948136cfa7098e8ea86e2036228e2c64" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_storage_view&lt; Type, Policy &gt;::find</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>find</name>
+        <qualifiedname>entt::basic_storage_view::find</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage__view_1ab15a8b7dcf21202d2bb9040b18358de6" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Finds an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the given entity if it&apos;s found, past the end iterator otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22851" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22851" bodyend="22860"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1a1a64743073c0809b1dda953492865db6" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_storage_view&lt; Type, Policy &gt;::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>entt::basic_storage_view::operator bool</qualifiedname>
+        <briefdescription>
+<para>Checks if a view is fully initialized. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the view is fully initialized, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22866" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22866" bodyend="22868"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage__view_1a32339020ae42bc9153a7f283c2e2939b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_storage_view&lt; Type, Policy &gt;::contains</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>contains</name>
+        <qualifiedname>entt::basic_storage_view::contains</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage__view_1ab15a8b7dcf21202d2bb9040b18358de6" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Checks if a view contains an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the view contains the given entity, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22875" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22875" bodyend="22882"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Basic storage view implementation. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><simplesect kind="warning"><para>For internal use only, backward compatibility not guaranteed. </para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Common type among all storage types. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Storage policy. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22670" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22670" bodyend="22886"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__storage__view_1a2ab99ba76cfc6d6e68eb39819bdbd960" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>back</name></member>
+      <member refid="classentt_1_1basic__storage__view_1acd18a7a06f28e4e56b7f89d945404f9b" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>begin</name></member>
+      <member refid="classentt_1_1basic__storage__view_1af3a7a5c31f0b29e30fc86119e7f76135" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>common_type</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a32339020ae42bc9153a7f283c2e2939b" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>contains</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a29e595d99538b8cf4fafb7fec24e5019" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>difference_type</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a1009b1f37493279e5f16aa9e516791ab" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>empty</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a5b513d5daf9a12092903dfe022e02d9d" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>end</name></member>
+      <member refid="classentt_1_1basic__storage__view_1ab15a8b7dcf21202d2bb9040b18358de6" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__storage__view_1afc36aa8a8900f919ba7246aefffb7cda" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>find</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a05395820519fbf8866d7f94ba9c2c0a7" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>front</name></member>
+      <member refid="classentt_1_1basic__storage__view_1af229ede8e401c470bc1912752d004132" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>handle</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a948136cfa7098e8ea86e2036228e2c64" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>iterator</name></member>
+      <member refid="classentt_1_1basic__storage__view_1ab3bf77f5c4c02e8e6048b71b6630ac74" prot="private" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>leading</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a1a64743073c0809b1dda953492865db6" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>operator bool</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a97a7fddfa36bb8ed8d602e76d35466ce" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>rbegin</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a369e34fa91dc47872f5c08672505fa93" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>rend</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a1e9df97e90ca800813415aa9592827be" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>reverse_iterator</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a9ff0a4d5404e4559a8d1a0406f64ba02" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>size</name></member>
+      <member refid="classentt_1_1basic__storage__view_1a8e5c6f2e7baad9ffb9b92bca19fc0e18" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>size_hint</name></member>
+      <member refid="classentt_1_1basic__storage__view_1aa0dae829f9535d9c7d256d6cfa8efe6c" prot="public" virt="non-virtual"><scope>entt::basic_storage_view</scope><name>size_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

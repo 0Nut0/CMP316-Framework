@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1entt__traits" xml:lang="en-US">
+<title>entt::entt_traits&lt; Type &gt; Struct Template Reference</title>
+<indexterm><primary>entt::entt_traits&lt; Type &gt;</primary></indexterm>
+<para>
+
+<para>Entity traits. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<para>Inheritance diagram for entt::entt_traits&lt; Type &gt;:    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="structentt_1_1entt__traits.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_structentt_1_1entt__traits_1a8012c0ec9d8d57ef5622a5619f03c342"/>using <emphasis role="strong">base_type</emphasis> = <link linkend="_classentt_1_1basic__entt__traits">basic_entt_traits</link>&lt;internal::entt_traits&lt;Type&gt;&gt;</para>
+
+<para>Base type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+Public Types inherited from <link linkend="_classentt_1_1basic__entt__traits">entt::basic_entt_traits&lt; internal::entt_traits&lt; Type &gt; &gt;</link>        <itemizedlist>
+            <listitem><para>using <emphasis role="strong">value_type</emphasis></para>
+
+<para>Value type. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">entity_type</emphasis></para>
+
+<para>Underlying entity type. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">version_type</emphasis></para>
+
+<para>Underlying version type. </para>
+</listitem>
+        </itemizedlist>
+<simplesect>
+    <title>Static Public Attributes    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_structentt_1_1entt__traits_1a187c362626da03111928aff88f43bb83"/>static constexpr std::size_t <emphasis role="strong">page_size</emphasis> = ENTT_SPARSE_PAGE</para>
+
+<para>Page size, default is <computeroutput>ENTT_SPARSE_PAGE</computeroutput>. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+Static Public Attributes inherited from <link linkend="_classentt_1_1basic__entt__traits">entt::basic_entt_traits&lt; internal::entt_traits&lt; Type &gt; &gt;</link>        <itemizedlist>
+            <listitem><para>static constexpr <link linkend="_classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793">entity_type</link> <emphasis role="strong">entity_mask</emphasis></para>
+
+<para>Entity mask size. </para>
+</listitem>
+            <listitem><para>static constexpr <link linkend="_classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793">entity_type</link> <emphasis role="strong">version_mask</emphasis></para>
+
+<para>Version mask size. </para>
+</listitem>
+        </itemizedlist>
+<simplesect>
+    <title>Additional Inherited Members    </title>
+Static Public Member Functions inherited from <link linkend="_classentt_1_1basic__entt__traits">entt::basic_entt_traits&lt; internal::entt_traits&lt; Type &gt; &gt;</link>        <itemizedlist>
+            <listitem><para>static constexpr <link linkend="_classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793">entity_type</link> <link linkend="_classentt_1_1basic__entt__traits_1a4eb435084cf47d4fbc840654f2e8c9e0">to_integral</link> (const <link linkend="_classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e">value_type</link> value) noexcept</para>
+
+<para>Converts an entity to its underlying type. </para>
+</listitem>
+            <listitem><para>static constexpr <link linkend="_classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793">entity_type</link> <link linkend="_classentt_1_1basic__entt__traits_1a8c02bc8db33817ec509b7d32773fa463">to_entity</link> (const <link linkend="_classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e">value_type</link> value) noexcept</para>
+
+<para>Returns the entity part once converted to the underlying type. </para>
+</listitem>
+            <listitem><para>static constexpr <link linkend="_classentt_1_1basic__entt__traits_1aa3fe33d19b228d07c5560b907f910c10">version_type</link> <link linkend="_classentt_1_1basic__entt__traits_1af1e3c418f09660a761fab21078df6700">to_version</link> (const <link linkend="_classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e">value_type</link> value) noexcept</para>
+
+<para>Returns the version part once converted to the underlying type. </para>
+</listitem>
+            <listitem><para>static constexpr <link linkend="_classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e">value_type</link> <link linkend="_classentt_1_1basic__entt__traits_1a42a94cfb5923165804979505731ad7c6">next</link> (const <link linkend="_classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e">value_type</link> value) noexcept</para>
+
+<para>Returns the successor of a given identifier. </para>
+</listitem>
+            <listitem><para>static constexpr <link linkend="_classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e">value_type</link> <link linkend="_classentt_1_1basic__entt__traits_1a3d3c3e8fd538fb4394ea505dd0415ec5">construct</link> (const <link linkend="_classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793">entity_type</link> <link linkend="_namespaceentt_1a0b54e231d069e8a231e14b223388808a">entity</link>, const <link linkend="_classentt_1_1basic__entt__traits_1aa3fe33d19b228d07c5560b907f910c10">version_type</link> version) noexcept</para>
+
+<para>Constructs an identifier from its parts. </para>
+</listitem>
+            <listitem><para>static constexpr <link linkend="_classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e">value_type</link> <link linkend="_classentt_1_1basic__entt__traits_1ad00358aea03a19c59efae2f8c005ae9b">combine</link> (const <link linkend="_classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793">entity_type</link> lhs, const <link linkend="_classentt_1_1basic__entt__traits_1a066f3db5d13496df1e1fbc8659197793">entity_type</link> rhs) noexcept</para>
+
+<para>Combines two identifiers in a single one. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type&gt;<?linebreak?>struct entt::entt_traits&lt; Type &gt;</title></simplesect>
+
+<para>Entity traits. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

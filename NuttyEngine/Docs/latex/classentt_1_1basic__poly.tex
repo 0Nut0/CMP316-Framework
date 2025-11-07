@@ -1,0 +1,283 @@
+\doxysection{entt\+::basic\+\_\+poly\texorpdfstring{$<$}{<} Concept, Len, Align \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1basic__poly}{}\label{classentt_1_1basic__poly}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+
+
+Static polymorphism made simple and within everyone\textquotesingle{}s reach.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+Inheritance diagram for entt\+::basic\+\_\+poly\texorpdfstring{$<$}{<} Concept, Len, Align \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{classentt_1_1basic__poly}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__poly_a71786016b64718d72167ff763f4793cf}\label{classentt_1_1basic__poly_a71786016b64718d72167ff763f4793cf} 
+using {\bfseries concept\+\_\+type} = typename Concept\+::template \mbox{\hyperlink{classentt_1_1basic__poly_a0341f0451d35dbe7a70634e4cf5037db}{type}}$<$\mbox{\hyperlink{structentt_1_1poly__base}{poly\+\_\+base}}$<$\mbox{\hyperlink{classentt_1_1basic__poly_af1ee3622b7b01d9934dd903f54846e44}{basic\+\_\+poly}}$>$$>$
+\begin{DoxyCompactList}\small\item\em Concept type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__poly_abf0092d4a0a8976a742ff76a68851054}\label{classentt_1_1basic__poly_abf0092d4a0a8976a742ff76a68851054} 
+using {\bfseries vtable\+\_\+type} = typename \mbox{\hyperlink{classentt_1_1poly__vtable}{poly\+\_\+vtable}}$<$Concept, Len, Align$>$\mbox{\hyperlink{classentt_1_1basic__poly_a0341f0451d35dbe7a70634e4cf5037db}{\+::type}}
+\begin{DoxyCompactList}\small\item\em Virtual table type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__poly_af1ee3622b7b01d9934dd903f54846e44}\label{classentt_1_1basic__poly_af1ee3622b7b01d9934dd903f54846e44} 
+{\bfseries basic\+\_\+poly} () noexcept=default
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type, typename... Args$>$ }\\\mbox{\hyperlink{classentt_1_1basic__poly_aed074839fc14e757f761d89606895062}{basic\+\_\+poly}} (std\+::in\+\_\+place\+\_\+type\+\_\+t$<$ Type $>$, Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Constructs a poly by directly initializing the new object. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type, typename = std\+::enable\+\_\+if\+\_\+t$<$!std\+::is\+\_\+same\+\_\+v$<$std\+::remove\+\_\+cv\+\_\+t$<$std\+::remove\+\_\+reference\+\_\+t$<$\+Type$>$$>$, basic\+\_\+poly$>$$>$$>$ }\\\mbox{\hyperlink{classentt_1_1basic__poly_aa587d96479005de4cd19047a7c76cf94}{basic\+\_\+poly}} (Type \&\&value) noexcept
+\begin{DoxyCompactList}\small\item\em Constructs a poly from a given value. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \& \mbox{\hyperlink{classentt_1_1basic__poly_a0341f0451d35dbe7a70634e4cf5037db}{type}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the object type if any, {\ttfamily \doxylink{namespaceentt_adb9682d476edbbe4434680363f9c0eb3}{type\+\_\+id}\texorpdfstring{$<$}{<}void\texorpdfstring{$>$}{>}()} otherwise. \end{DoxyCompactList}\item 
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__poly_aee4305d651f7b2f5248eba2cbfea4f17}{data}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an opaque pointer to the contained instance. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__poly_a37aafd6c5ebf21b0eb66c3934abcbc06}{data}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns an opaque pointer to the contained instance.    \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type, typename... Args$>$ }\\void \mbox{\hyperlink{classentt_1_1basic__poly_a6aaa4ef03f6f2a599abcf633412d6a8d}{emplace}} (Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Replaces the contained object by creating a new instance directly. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__poly_a43ab35169a0fdb31f7f5db5e5ad0e17d}\label{classentt_1_1basic__poly_a43ab35169a0fdb31f7f5db5e5ad0e17d} 
+void {\bfseries reset} ()
+\begin{DoxyCompactList}\small\item\em Destroys contained object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__poly_a9bd854e20fcb28a1c8bd9e616cce21a7}{operator bool}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns false if a poly is empty, true otherwise. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__poly_a71786016b64718d72167ff763f4793cf}{concept\+\_\+type}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__poly_a490333415cfcb0c59b12a11f8ccd36c7}{operator-\/$>$}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns a pointer to the underlying concept. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{classentt_1_1basic__poly_a71786016b64718d72167ff763f4793cf}{concept\+\_\+type}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__poly_aa4453091b5b53c536ae2f6a1b1fce189}{operator-\/$>$}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a pointer to the underlying concept.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__poly_af1ee3622b7b01d9934dd903f54846e44}{basic\+\_\+poly}} \mbox{\hyperlink{classentt_1_1basic__poly_a327c0a52b8eff8be5746bd0215d6a6d0}{as\+\_\+ref}} () noexcept
+\begin{DoxyCompactList}\small\item\em Aliasing constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__poly_af1ee3622b7b01d9934dd903f54846e44}{basic\+\_\+poly}} \mbox{\hyperlink{classentt_1_1basic__poly_a8293af6e4643b9917aee7962016f5470}{as\+\_\+ref}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Aliasing constructor.    \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__poly_a4f532417307014ab3c9eb0070beaf7fc}\label{classentt_1_1basic__poly_a4f532417307014ab3c9eb0070beaf7fc} 
+struct {\bfseries poly\+\_\+base$<$ basic\+\_\+poly $>$}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$\newline
+class entt\+::basic\+\_\+poly$<$ Concept, Len, Align $>$}
+Static polymorphism made simple and within everyone\textquotesingle{}s reach. 
+
+Static polymorphism is a very powerful tool in C++, albeit sometimes cumbersome to obtain.~\newline
+ This class aims to make it simple and easy to use.
+
+\begin{DoxyNote}{Note}
+Both deduced and defined static virtual tables are supported.~\newline
+ Moreover, the {\ttfamily \doxylink{namespaceentt_ab6d2fe9024bafa328c5f4e4adbc96298}{poly}} class template also works with unmanaged objects.
+\end{DoxyNote}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Concept} & Concept descriptor. \\
+\hline
+{\em Len} & Size of the storage reserved for the small buffer optimization. \\
+\hline
+{\em Align} & Optional alignment requirement. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1basic__poly_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1basic__poly_aed074839fc14e757f761d89606895062}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!basic\_poly@{basic\_poly}}
+\index{basic\_poly@{basic\_poly}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_poly()}{basic\_poly()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_aed074839fc14e757f761d89606895062} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+template$<$typename Type, typename... Args$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::basic\+\_\+poly (\begin{DoxyParamCaption}\item[{std\+::in\+\_\+place\+\_\+type\+\_\+t$<$ Type $>$}]{}{, }\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs a poly by directly initializing the new object. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of object to use to initialize the poly. \\
+\hline
+{\em Args} & Types of arguments to use to construct the new instance. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the instance. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__poly_aa587d96479005de4cd19047a7c76cf94}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!basic\_poly@{basic\_poly}}
+\index{basic\_poly@{basic\_poly}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_poly()}{basic\_poly()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_aa587d96479005de4cd19047a7c76cf94} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+template$<$typename Type, typename = std\+::enable\+\_\+if\+\_\+t$<$!std\+::is\+\_\+same\+\_\+v$<$std\+::remove\+\_\+cv\+\_\+t$<$std\+::remove\+\_\+reference\+\_\+t$<$\+Type$>$$>$, basic\+\_\+poly$>$$>$$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::basic\+\_\+poly (\begin{DoxyParamCaption}\item[{Type \&\&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Constructs a poly from a given value. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of object to use to initialize the poly. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em value} & An instance of an object to use to initialize the poly. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1basic__poly_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1basic__poly_a8293af6e4643b9917aee7962016f5470}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!as\_ref@{as\_ref}}
+\index{as\_ref@{as\_ref}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{as\_ref()}{as\_ref()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_a8293af6e4643b9917aee7962016f5470} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__poly_af1ee3622b7b01d9934dd903f54846e44}{basic\+\_\+poly}} \mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::as\+\_\+ref (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Aliasing constructor.    
+
+\begin{DoxyReturn}{Returns}
+A poly that shares a reference to an unmanaged object.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__poly_a327c0a52b8eff8be5746bd0215d6a6d0}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!as\_ref@{as\_ref}}
+\index{as\_ref@{as\_ref}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{as\_ref()}{as\_ref()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_a327c0a52b8eff8be5746bd0215d6a6d0} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__poly_af1ee3622b7b01d9934dd903f54846e44}{basic\+\_\+poly}} \mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::as\+\_\+ref (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Aliasing constructor. 
+
+\begin{DoxyReturn}{Returns}
+A poly that shares a reference to an unmanaged object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__poly_aee4305d651f7b2f5248eba2cbfea4f17}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!data@{data}}
+\index{data@{data}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_aee4305d651f7b2f5248eba2cbfea4f17} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an opaque pointer to the contained instance. 
+
+\begin{DoxyReturn}{Returns}
+An opaque pointer the contained instance, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__poly_a37aafd6c5ebf21b0eb66c3934abcbc06}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!data@{data}}
+\index{data@{data}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_a37aafd6c5ebf21b0eb66c3934abcbc06} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an opaque pointer to the contained instance.    
+
+\begin{DoxyReturn}{Returns}
+An opaque pointer the contained instance, if any.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__poly_a6aaa4ef03f6f2a599abcf633412d6a8d}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!emplace@{emplace}}
+\index{emplace@{emplace}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{emplace()}{emplace()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_a6aaa4ef03f6f2a599abcf633412d6a8d} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+template$<$typename Type, typename... Args$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::emplace (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Replaces the contained object by creating a new instance directly. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of object to use to initialize the poly. \\
+\hline
+{\em Args} & Types of arguments to use to construct the new instance. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the instance. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__poly_a9bd854e20fcb28a1c8bd9e616cce21a7}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_a9bd854e20fcb28a1c8bd9e616cce21a7} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns false if a poly is empty, true otherwise. 
+
+\begin{DoxyReturn}{Returns}
+False if the poly is empty, true otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__poly_aa4453091b5b53c536ae2f6a1b1fce189}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!operator-\/$>$@{operator-\/$>$}}
+\index{operator-\/$>$@{operator-\/$>$}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{operator-\/$>$()}{operator->()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_aa4453091b5b53c536ae2f6a1b1fce189} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+const \mbox{\hyperlink{classentt_1_1basic__poly_a71786016b64718d72167ff763f4793cf}{concept\+\_\+type}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::operator-\/$>$ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a pointer to the underlying concept.    
+
+\begin{DoxyReturn}{Returns}
+A pointer to the underlying concept.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__poly_a490333415cfcb0c59b12a11f8ccd36c7}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!operator-\/$>$@{operator-\/$>$}}
+\index{operator-\/$>$@{operator-\/$>$}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{operator-\/$>$()}{operator->()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_a490333415cfcb0c59b12a11f8ccd36c7} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__poly_a71786016b64718d72167ff763f4793cf}{concept\+\_\+type}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::operator-\/$>$ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a pointer to the underlying concept. 
+
+\begin{DoxyReturn}{Returns}
+A pointer to the underlying concept. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__poly_a0341f0451d35dbe7a70634e4cf5037db}\index{entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}!type@{type}}
+\index{type@{type}!entt::basic\_poly$<$ Concept, Len, Align $>$@{entt::basic\_poly$<$ Concept, Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{type()}{type()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__poly_a0341f0451d35dbe7a70634e4cf5037db} 
+template$<$typename Concept, std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \& \mbox{\hyperlink{classentt_1_1basic__poly}{entt\+::basic\+\_\+poly}}$<$ Concept, Len, Align $>$\+::type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the object type if any, {\ttfamily \doxylink{namespaceentt_adb9682d476edbbe4434680363f9c0eb3}{type\+\_\+id}\texorpdfstring{$<$}{<}void\texorpdfstring{$>$}{>}()} otherwise. 
+
+\begin{DoxyReturn}{Returns}
+The object type if any, {\ttfamily \doxylink{namespaceentt_adb9682d476edbbe4434680363f9c0eb3}{type\+\_\+id}\texorpdfstring{$<$}{<}void\texorpdfstring{$>$}{>}()} otherwise. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

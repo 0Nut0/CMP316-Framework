@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1y__combinator" kind="struct" language="C++" prot="public">
+    <compoundname>entt::y_combinator</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Func</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="structentt_1_1y__combinator_1ab9649fa2e19ecb694f55219578374b76" prot="private" static="no" mutable="no">
+        <type>Func</type>
+        <definition>Func entt::y_combinator&lt; Func &gt;::func</definition>
+        <argsstring></argsstring>
+        <name>func</name>
+        <qualifiedname>entt::y_combinator::func</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5742" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5742" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1y__combinator_1adde65963ec96a6e81a331dd16a7da7f4" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="std::is_nothrow_move_constructible_v&lt; Func &gt;" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>entt::y_combinator&lt; Func &gt;::y_combinator</definition>
+        <argsstring>(Func recursive)</argsstring>
+        <name>y_combinator</name>
+        <qualifiedname>entt::y_combinator::y_combinator</qualifiedname>
+        <param>
+          <type>Func</type>
+          <declname>recursive</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a y-combinator from a given function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>recursive</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A potentially recursive function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5721" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5721" bodyend="5722"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1y__combinator_1a60dcd896c4b8724ed4886c63977943fa" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="std::is_nothrow_invocable_v&lt; Func, const y_combinator &amp;, Args... &gt;" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::y_combinator&lt; Func &gt;::operator()</definition>
+        <argsstring>(Args &amp;&amp;...args) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>entt::y_combinator::operator()</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Invokes a y-combinator and therefore its underlying function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to invoke the underlying function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to invoke the underlying function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Return value of the underlying function, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5731" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5731" bodyend="5733"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1y__combinator_1a1811863af3a07ef59aa25b9bff2a1e1d" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="std::is_nothrow_invocable_v&lt; Func, y_combinator &amp;, Args... &gt;" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::y_combinator&lt; Func &gt;::operator()</definition>
+        <argsstring>(Args &amp;&amp;...args)</argsstring>
+        <name>operator()</name>
+        <qualifiedname>entt::y_combinator::operator()</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Invokes a y-combinator and therefore its underlying function.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to invoke the underlying function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to invoke the underlying function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Return value of the underlying function, if any.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5737" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5737" bodyend="5739"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Basic implementation of a y-combinator. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of a potentially recursive function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5716" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5716" bodyend="5743"/>
+    <listofallmembers>
+      <member refid="structentt_1_1y__combinator_1ab9649fa2e19ecb694f55219578374b76" prot="private" virt="non-virtual"><scope>entt::y_combinator</scope><name>func</name></member>
+      <member refid="structentt_1_1y__combinator_1a60dcd896c4b8724ed4886c63977943fa" prot="public" virt="non-virtual"><scope>entt::y_combinator</scope><name>operator()</name></member>
+      <member refid="structentt_1_1y__combinator_1a1811863af3a07ef59aa25b9bff2a1e1d" prot="public" virt="non-virtual"><scope>entt::y_combinator</scope><name>operator()</name></member>
+      <member refid="structentt_1_1y__combinator_1adde65963ec96a6e81a331dd16a7da7f4" prot="public" virt="non-virtual"><scope>entt::y_combinator</scope><name>y_combinator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

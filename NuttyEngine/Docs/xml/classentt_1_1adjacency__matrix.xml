@@ -1,0 +1,893 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1adjacency__matrix" kind="class" language="C++" prot="public">
+    <compoundname>entt::adjacency_matrix</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Category</type>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1a954e781ca542b088bbb69ab8d1d801b4" prot="private" static="no">
+        <type>std::allocator_traits&lt; Allocator &gt;</type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::alloc_traits =  std::allocator_traits&lt;Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>alloc_traits</name>
+        <qualifiedname>entt::adjacency_matrix::alloc_traits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26950" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26950" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1ac71833f54ff93cf9e4d03ac4a2b69078" prot="private" static="no">
+        <type>std::vector&lt; std::size_t, typename alloc_traits::template rebind_alloc&lt; std::size_t &gt; &gt;</type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::container_type =  std::vector&lt;std::size_t, typename alloc_traits::template rebind_alloc&lt;std::size_t&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>container_type</name>
+        <qualifiedname>entt::adjacency_matrix::container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26953" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26953" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8" prot="public" static="no">
+        <type>Allocator</type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::allocator_type =  Allocator</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>entt::adjacency_matrix::allocator_type</qualifiedname>
+        <briefdescription>
+<para>Allocator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26957" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26957" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::adjacency_matrix::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26959" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26959" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" prot="public" static="no">
+        <type><ref refid="classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c" kindref="member">size_type</ref></type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::vertex_type =  size_type</definition>
+        <argsstring></argsstring>
+        <name>vertex_type</name>
+        <qualifiedname>entt::adjacency_matrix::vertex_type</qualifiedname>
+        <briefdescription>
+<para>Vertex type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26961" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26961" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1aa2ac50f08d437489d4f761b418c48eda" prot="public" static="no">
+        <type>std::pair&lt; <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref>, <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref> &gt;</type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::edge_type =  std::pair&lt;vertex_type, vertex_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>edge_type</name>
+        <qualifiedname>entt::adjacency_matrix::edge_type</qualifiedname>
+        <briefdescription>
+<para>Edge type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26963" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26963" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1a2a5cd6977bd31867ed853b737f3a2ff1" prot="public" static="no">
+        <type><ref refid="classentt_1_1iota__iterator" kindref="compound">iota_iterator</ref>&lt; <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref> &gt;</type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::vertex_iterator =  iota_iterator&lt;vertex_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>vertex_iterator</name>
+        <qualifiedname>entt::adjacency_matrix::vertex_iterator</qualifiedname>
+        <briefdescription>
+<para>Vertex iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26965" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26965" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8" prot="public" static="no">
+        <type>internal::edge_iterator&lt; typename container_type::const_iterator &gt;</type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::edge_iterator =  internal::edge_iterator&lt;typename container_type::const_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>edge_iterator</name>
+        <qualifiedname>entt::adjacency_matrix::edge_iterator</qualifiedname>
+        <briefdescription>
+<para>Edge iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26967" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26967" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1a88b3a1f0df93f9785b51ece42cb71852" prot="public" static="no">
+        <type><ref refid="classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8" kindref="member">edge_iterator</ref></type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::out_edge_iterator =  edge_iterator</definition>
+        <argsstring></argsstring>
+        <name>out_edge_iterator</name>
+        <qualifiedname>entt::adjacency_matrix::out_edge_iterator</qualifiedname>
+        <briefdescription>
+<para>Out-edge iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26969" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26969" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1ad1eb3bad19846f57d9a6a44bed6f360d" prot="public" static="no">
+        <type><ref refid="classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8" kindref="member">edge_iterator</ref></type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::in_edge_iterator =  edge_iterator</definition>
+        <argsstring></argsstring>
+        <name>in_edge_iterator</name>
+        <qualifiedname>entt::adjacency_matrix::in_edge_iterator</qualifiedname>
+        <briefdescription>
+<para>In-edge iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26971" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26971" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1adjacency__matrix_1a3beccfd9cecbffa10c80dc702ef95917" prot="public" static="no">
+        <type>Category</type>
+        <definition>using entt::adjacency_matrix&lt; Category, Allocator &gt;::graph_category =  Category</definition>
+        <argsstring></argsstring>
+        <name>graph_category</name>
+        <qualifiedname>entt::adjacency_matrix::graph_category</qualifiedname>
+        <briefdescription>
+<para>Graph category tag. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26973" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26973" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1adjacency__matrix_1a0344e96cf452859bbef6b61af66e36a4" prot="private" static="no" mutable="no">
+        <type>container_type</type>
+        <definition>container_type entt::adjacency_matrix&lt; Category, Allocator &gt;::matrix</definition>
+        <argsstring></argsstring>
+        <name>matrix</name>
+        <qualifiedname>entt::adjacency_matrix::matrix</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27188" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27188" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1adjacency__matrix_1a3fde72cf8c52fe104b198be0331305cc" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c" kindref="member">size_type</ref></type>
+        <definition>size_type entt::adjacency_matrix&lt; Category, Allocator &gt;::vert</definition>
+        <argsstring></argsstring>
+        <name>vert</name>
+        <qualifiedname>entt::adjacency_matrix::vert</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27189" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27189" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(allocator_type{})" virt="non-virtual">
+        <type></type>
+        <definition>entt::adjacency_matrix&lt; Category, Allocator &gt;::adjacency_matrix</definition>
+        <argsstring>()</argsstring>
+        <name>adjacency_matrix</name>
+        <qualifiedname>entt::adjacency_matrix::adjacency_matrix</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26976" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26976" bodyend="26978"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1ae6940bc105cd3cd328a6abc3f19c14dc" prot="public" static="no" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::adjacency_matrix&lt; Category, Allocator &gt;::adjacency_matrix</definition>
+        <argsstring>(const allocator_type &amp;allocator) noexcept</argsstring>
+        <name>adjacency_matrix</name>
+        <qualifiedname>entt::adjacency_matrix::adjacency_matrix</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an empty container with a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26984" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26984" bodyend="26985"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a854098472673c06c946df5efec991517" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::adjacency_matrix&lt; Category, Allocator &gt;::adjacency_matrix</definition>
+        <argsstring>(const size_type vertices, const allocator_type &amp;allocator=allocator_type{})</argsstring>
+        <name>adjacency_matrix</name>
+        <qualifiedname>entt::adjacency_matrix::adjacency_matrix</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c" kindref="member">size_type</ref></type>
+          <declname>vertices</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+          <defval><ref refid="classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8" kindref="member">allocator_type</ref>{}</defval>
+        </param>
+        <briefdescription>
+<para>Constructs an empty container with a given allocator and user supplied number of vertices. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vertices</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of vertices. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26993" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26993" bodyend="26995"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a1b5b018fd516b2f3fbb5222ea47a2bbf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::adjacency_matrix&lt; Category, Allocator &gt;::adjacency_matrix</definition>
+        <argsstring>(const adjacency_matrix &amp;)=default</argsstring>
+        <name>adjacency_matrix</name>
+        <qualifiedname>entt::adjacency_matrix::adjacency_matrix</qualifiedname>
+        <param>
+          <type>const adjacency_matrix &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26998" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1adaa9b708b88f549673e7a9db7203b96c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::adjacency_matrix&lt; Category, Allocator &gt;::adjacency_matrix</definition>
+        <argsstring>(const adjacency_matrix &amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>adjacency_matrix</name>
+        <qualifiedname>entt::adjacency_matrix::adjacency_matrix</qualifiedname>
+        <param>
+          <type>const adjacency_matrix &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to copy from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27005" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27005" bodyend="27007"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1adcbf612110d41734771cf1c5a6d999e3" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::adjacency_matrix&lt; Category, Allocator &gt;::adjacency_matrix</definition>
+        <argsstring>(adjacency_matrix &amp;&amp;) noexcept=default</argsstring>
+        <name>adjacency_matrix</name>
+        <qualifiedname>entt::adjacency_matrix::adjacency_matrix</qualifiedname>
+        <param>
+          <type>adjacency_matrix &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27010" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a7195a32e20c1099e6e32ef3e73475801" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::adjacency_matrix&lt; Category, Allocator &gt;::adjacency_matrix</definition>
+        <argsstring>(adjacency_matrix &amp;&amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>adjacency_matrix</name>
+        <qualifiedname>entt::adjacency_matrix::adjacency_matrix</qualifiedname>
+        <param>
+          <type>adjacency_matrix &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27017" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27017" bodyend="27019"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1aabdea98cbe302052e65e1a5328b49106" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::adjacency_matrix&lt; Category, Allocator &gt;::~adjacency_matrix</definition>
+        <argsstring>()=default</argsstring>
+        <name>~adjacency_matrix</name>
+        <qualifiedname>entt::adjacency_matrix::~adjacency_matrix</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27022" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1ab26e50bcbe59bf835f6a34a21a622095" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365" kindref="member">adjacency_matrix</ref> &amp;</type>
+        <definition>adjacency_matrix &amp; entt::adjacency_matrix&lt; Category, Allocator &gt;::operator=</definition>
+        <argsstring>(const adjacency_matrix &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::adjacency_matrix::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365" kindref="member">adjacency_matrix</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This container. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27028" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a760b57bbb50f8e98a9f6bf8c6c6a19c5" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365" kindref="member">adjacency_matrix</ref> &amp;</type>
+        <definition>adjacency_matrix &amp; entt::adjacency_matrix&lt; Category, Allocator &gt;::operator=</definition>
+        <argsstring>(adjacency_matrix &amp;&amp;) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::adjacency_matrix::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365" kindref="member">adjacency_matrix</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This container. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27034" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a5ee4c669461f74485c4263ece0c05f2f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::adjacency_matrix&lt; Category, Allocator &gt;::swap</definition>
+        <argsstring>(adjacency_matrix &amp;other) noexcept</argsstring>
+        <name>swap</name>
+        <qualifiedname>entt::adjacency_matrix::swap</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365" kindref="member">adjacency_matrix</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Exchanges the contents with those of a given adjacency matrix. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Adjacency matrix to exchange the content with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27040" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27040" bodyend="27044"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1aea59b70885fd22df3f80f59cf6e9e58b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8" kindref="member">allocator_type</ref></type>
+        <definition>allocator_type entt::adjacency_matrix&lt; Category, Allocator &gt;::get_allocator</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_allocator</name>
+        <qualifiedname>entt::adjacency_matrix::get_allocator</qualifiedname>
+        <briefdescription>
+<para>Returns the associated allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The associated allocator. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27050" column="31" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27050" bodyend="27052"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a81931cd90488b3e5269217f7d6064c93" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::adjacency_matrix&lt; Category, Allocator &gt;::clear</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::adjacency_matrix::clear</qualifiedname>
+        <briefdescription>
+<para>Clears the adjacency matrix. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27055" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27055" bodyend="27058"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a4d262116700a6aeda88d3bd0d0f2e3c2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::adjacency_matrix&lt; Category, Allocator &gt;::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>entt::adjacency_matrix::empty</qualifiedname>
+        <briefdescription>
+<para>Returns true if an adjacency matrix is empty, false otherwise. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Potentially expensive, try to avoid it on hot paths.</para>
+</simplesect>
+<simplesect kind="return"><para>True if the adjacency matrix is empty, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27068" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27068" bodyend="27071"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a70f8706c96d4c000ceab51d88402ca74" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c" kindref="member">size_type</ref></type>
+        <definition>size_type entt::adjacency_matrix&lt; Category, Allocator &gt;::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::adjacency_matrix::size</qualifiedname>
+        <briefdescription>
+<para>Returns the number of vertices. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The number of vertices. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27077" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27077" bodyend="27079"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1aac3dbc29bb2a31de879b62742124ddd4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; <ref refid="classentt_1_1adjacency__matrix_1a2a5cd6977bd31867ed853b737f3a2ff1" kindref="member">vertex_iterator</ref> &gt;</type>
+        <definition>iterable_adaptor&lt; vertex_iterator &gt; entt::adjacency_matrix&lt; Category, Allocator &gt;::vertices</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>vertices</name>
+        <qualifiedname>entt::adjacency_matrix::vertices</qualifiedname>
+        <briefdescription>
+<para>Returns an iterable object to visit all vertices of a matrix. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterable object to visit all vertices of a matrix. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27085" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27085" bodyend="27087"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1ab6638e821360bafa2d7ce2e12ef0825a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; <ref refid="classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8" kindref="member">edge_iterator</ref> &gt;</type>
+        <definition>iterable_adaptor&lt; edge_iterator &gt; entt::adjacency_matrix&lt; Category, Allocator &gt;::edges</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>edges</name>
+        <qualifiedname>entt::adjacency_matrix::edges</qualifiedname>
+        <briefdescription>
+<para>Returns an iterable object to visit all edges of a matrix. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterable object to visit all edges of a matrix. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27093" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27093" bodyend="27097"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a4e28de523aa924aea9c8c78b5981a9df" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; <ref refid="classentt_1_1adjacency__matrix_1a88b3a1f0df93f9785b51ece42cb71852" kindref="member">out_edge_iterator</ref> &gt;</type>
+        <definition>iterable_adaptor&lt; out_edge_iterator &gt; entt::adjacency_matrix&lt; Category, Allocator &gt;::out_edges</definition>
+        <argsstring>(const vertex_type vertex) const noexcept</argsstring>
+        <name>out_edges</name>
+        <qualifiedname>entt::adjacency_matrix::out_edges</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref></type>
+          <declname>vertex</declname>
+        </param>
+        <briefdescription>
+<para>Returns an iterable object to visit all out-edges of a vertex. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vertex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vertex of which to return all out-edges. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterable object to visit all out-edges of a vertex. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27104" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27104" bodyend="27109"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a9213407b3d7b543348000a44357ccca1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; <ref refid="classentt_1_1adjacency__matrix_1ad1eb3bad19846f57d9a6a44bed6f360d" kindref="member">in_edge_iterator</ref> &gt;</type>
+        <definition>iterable_adaptor&lt; in_edge_iterator &gt; entt::adjacency_matrix&lt; Category, Allocator &gt;::in_edges</definition>
+        <argsstring>(const vertex_type vertex) const noexcept</argsstring>
+        <name>in_edges</name>
+        <qualifiedname>entt::adjacency_matrix::in_edges</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref></type>
+          <declname>vertex</declname>
+        </param>
+        <briefdescription>
+<para>Returns an iterable object to visit all in-edges of a vertex. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vertex</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The vertex of which to return all in-edges. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterable object to visit all in-edges of a vertex. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27116" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27116" bodyend="27121"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1ad45c4c6b938ed028d7c99b1d1a678b9e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::adjacency_matrix&lt; Category, Allocator &gt;::resize</definition>
+        <argsstring>(const size_type vertices)</argsstring>
+        <name>resize</name>
+        <qualifiedname>entt::adjacency_matrix::resize</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c" kindref="member">size_type</ref></type>
+          <declname>vertices</declname>
+        </param>
+        <briefdescription>
+<para>Resizes an adjacency matrix. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>vertices</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The new number of vertices. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27127" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27127" bodyend="27135"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a16d422fbdac17535196b27001b4bfd63" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; <ref refid="classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8" kindref="member">edge_iterator</ref>, bool &gt;</type>
+        <definition>std::pair&lt; edge_iterator, bool &gt; entt::adjacency_matrix&lt; Category, Allocator &gt;::insert</definition>
+        <argsstring>(const vertex_type lhs, const vertex_type rhs)</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::adjacency_matrix::insert</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref></type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref></type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Inserts an edge into the adjacency matrix, if it does not exist. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The left hand vertex of the edge. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The right hand vertex of the edge. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27145" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27145" bodyend="27156"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1adf91bac04f07bf7ce0478ecd5baeece7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c" kindref="member">size_type</ref></type>
+        <definition>size_type entt::adjacency_matrix&lt; Category, Allocator &gt;::erase</definition>
+        <argsstring>(const vertex_type lhs, const vertex_type rhs)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::adjacency_matrix::erase</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref></type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref></type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Removes the edge associated with a pair of given vertices. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The left hand vertex of the edge. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The right hand vertex of the edge. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Number of elements removed (either 0 or 1). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27164" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27164" bodyend="27174"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1adjacency__matrix_1a783833a34672bcbd0afab063ab417a97" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::adjacency_matrix&lt; Category, Allocator &gt;::contains</definition>
+        <argsstring>(const vertex_type lhs, const vertex_type rhs) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>entt::adjacency_matrix::contains</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref></type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" kindref="member">vertex_type</ref></type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Checks if an adjacency matrix contains a given edge. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The left hand vertex of the edge. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The right hand vertex of the edge. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if there is such an edge, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="27182" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="27182" bodyend="27185"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Basic implementation of a directed adjacency matrix. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Category</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Either a directed or undirected category tag. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="26949" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="26949" bodyend="27190"/>
+    <listofallmembers>
+      <member refid="classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>adjacency_matrix</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1ae6940bc105cd3cd328a6abc3f19c14dc" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>adjacency_matrix</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a854098472673c06c946df5efec991517" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>adjacency_matrix</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a1b5b018fd516b2f3fbb5222ea47a2bbf" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>adjacency_matrix</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1adaa9b708b88f549673e7a9db7203b96c" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>adjacency_matrix</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1adcbf612110d41734771cf1c5a6d999e3" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>adjacency_matrix</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a7195a32e20c1099e6e32ef3e73475801" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>adjacency_matrix</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a954e781ca542b088bbb69ab8d1d801b4" prot="private" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>alloc_traits</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>allocator_type</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a81931cd90488b3e5269217f7d6064c93" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>clear</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1ac71833f54ff93cf9e4d03ac4a2b69078" prot="private" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>container_type</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a783833a34672bcbd0afab063ab417a97" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>contains</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>edge_iterator</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1aa2ac50f08d437489d4f761b418c48eda" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>edge_type</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1ab6638e821360bafa2d7ce2e12ef0825a" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>edges</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a4d262116700a6aeda88d3bd0d0f2e3c2" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>empty</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1adf91bac04f07bf7ce0478ecd5baeece7" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>erase</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1aea59b70885fd22df3f80f59cf6e9e58b" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>get_allocator</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a3beccfd9cecbffa10c80dc702ef95917" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>graph_category</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1ad1eb3bad19846f57d9a6a44bed6f360d" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>in_edge_iterator</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a9213407b3d7b543348000a44357ccca1" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>in_edges</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a16d422fbdac17535196b27001b4bfd63" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>insert</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a0344e96cf452859bbef6b61af66e36a4" prot="private" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>matrix</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1ab26e50bcbe59bf835f6a34a21a622095" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>operator=</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a760b57bbb50f8e98a9f6bf8c6c6a19c5" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>operator=</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a88b3a1f0df93f9785b51ece42cb71852" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>out_edge_iterator</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a4e28de523aa924aea9c8c78b5981a9df" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>out_edges</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1ad45c4c6b938ed028d7c99b1d1a678b9e" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>resize</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a70f8706c96d4c000ceab51d88402ca74" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>size</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>size_type</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a5ee4c669461f74485c4263ece0c05f2f" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>swap</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a3fde72cf8c52fe104b198be0331305cc" prot="private" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>vert</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1a2a5cd6977bd31867ed853b737f3a2ff1" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>vertex_iterator</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>vertex_type</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1aac3dbc29bb2a31de879b62742124ddd4" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>vertices</name></member>
+      <member refid="classentt_1_1adjacency__matrix_1aabdea98cbe302052e65e1a5328b49106" prot="public" virt="non-virtual"><scope>entt::adjacency_matrix</scope><name>~adjacency_matrix</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,2563 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__sparse__set" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_sparse_set</compoundname>
+    <derivedcompoundref refid="classentt_1_1basic__storage_3_01_entity_00_01_entity_00_01_allocator_01_4" prot="public" virt="non-virtual">entt::basic_storage&lt; Entity, Entity, Allocator &gt;</derivedcompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Entity</type>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1a62c3cfdb9ef0e7844d539c5063034839" prot="private" static="no">
+        <type>std::allocator_traits&lt; Allocator &gt;</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::alloc_traits =  std::allocator_traits&lt;Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>alloc_traits</name>
+        <qualifiedname>entt::basic_sparse_set::alloc_traits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19773" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19773" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1ad3f10d7a135584918e9a854bbfbdf9d5" prot="private" static="no">
+        <type>std::vector&lt; typename alloc_traits::pointer, typename alloc_traits::template rebind_alloc&lt; typename alloc_traits::pointer &gt; &gt;</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::sparse_container_type =  std::vector&lt;typename alloc_traits::pointer, typename alloc_traits::template rebind_alloc&lt;typename alloc_traits::pointer&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>sparse_container_type</name>
+        <qualifiedname>entt::basic_sparse_set::sparse_container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19775" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19775" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1aed9f9a8676ffd8488591ad7c5d4ce611" prot="private" static="no">
+        <type>std::vector&lt; Entity, Allocator &gt;</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::packed_container_type =  std::vector&lt;Entity, Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>packed_container_type</name>
+        <qualifiedname>entt::basic_sparse_set::packed_container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19776" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19776" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1ac1f56bb6b949b338ddad09977c631706" prot="private" static="no">
+        <type><ref refid="structentt_1_1entt__traits" kindref="compound">entt_traits</ref>&lt; Entity &gt;</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::traits_type =  entt_traits&lt;Entity&gt;</definition>
+        <argsstring></argsstring>
+        <name>traits_type</name>
+        <qualifiedname>entt::basic_sparse_set::traits_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19777" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19777" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" prot="protected" static="no">
+        <type>internal::sparse_set_iterator&lt; packed_container_type &gt;</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::basic_iterator =  internal::sparse_set_iterator&lt;packed_container_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>basic_iterator</name>
+        <qualifiedname>entt::basic_sparse_set::basic_iterator</qualifiedname>
+        <briefdescription>
+<para>Random access iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19861" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19861" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1af6faaccfb0c465afb6173b0fb8a37069" prot="public" static="no">
+        <type>Allocator</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::allocator_type =  Allocator</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>entt::basic_sparse_set::allocator_type</qualifiedname>
+        <briefdescription>
+<para>Allocator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20001" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20001" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" kindref="member">traits_type::value_type</ref></type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::entity_type =  typename traits_type::value_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_sparse_set::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20003" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20003" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1a14e627591924feaaad4f04d13c4f4b2d" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1basic__entt__traits_1aa3fe33d19b228d07c5560b907f910c10" kindref="member">traits_type::version_type</ref></type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::version_type =  typename traits_type::version_type</definition>
+        <argsstring></argsstring>
+        <name>version_type</name>
+        <qualifiedname>entt::basic_sparse_set::version_type</qualifiedname>
+        <briefdescription>
+<para>Underlying version type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20005" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20005" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_sparse_set::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20007" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20007" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1a4e4e7bb8e12a2d1b35aa91c92bc573c3" prot="public" static="no">
+        <type>std::ptrdiff_t</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::difference_type =  std::ptrdiff_t</definition>
+        <argsstring></argsstring>
+        <name>difference_type</name>
+        <qualifiedname>entt::basic_sparse_set::difference_type</qualifiedname>
+        <briefdescription>
+<para>Signed integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20009" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20009" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1a8b18963e68d4f003e19389fd342f90cc" prot="public" static="no">
+        <type>typename packed_container_type::const_pointer</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::pointer =  typename packed_container_type::const_pointer</definition>
+        <argsstring></argsstring>
+        <name>pointer</name>
+        <qualifiedname>entt::basic_sparse_set::pointer</qualifiedname>
+        <briefdescription>
+<para>Pointer type to contained entities. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20011" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20011" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0" prot="public" static="no">
+        <type><ref refid="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" kindref="member">basic_iterator</ref></type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::iterator =  basic_iterator</definition>
+        <argsstring></argsstring>
+        <name>iterator</name>
+        <qualifiedname>entt::basic_sparse_set::iterator</qualifiedname>
+        <briefdescription>
+<para>Random access iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20013" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20013" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f" prot="public" static="no">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0" kindref="member">iterator</ref></type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::const_iterator =  iterator</definition>
+        <argsstring></argsstring>
+        <name>const_iterator</name>
+        <qualifiedname>entt::basic_sparse_set::const_iterator</qualifiedname>
+        <briefdescription>
+<para>Constant random access iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20015" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20015" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1afe62c143e816cf5e12078a607966c003" prot="public" static="no">
+        <type>std::reverse_iterator&lt; <ref refid="classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0" kindref="member">iterator</ref> &gt;</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::reverse_iterator =  std::reverse_iterator&lt;iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>reverse_iterator</name>
+        <qualifiedname>entt::basic_sparse_set::reverse_iterator</qualifiedname>
+        <briefdescription>
+<para>Reverse iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20017" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20017" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sparse__set_1a27d66fda0fba1587a5f61e9c16f742f7" prot="public" static="no">
+        <type>std::reverse_iterator&lt; <ref refid="classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f" kindref="member">const_iterator</ref> &gt;</type>
+        <definition>using entt::basic_sparse_set&lt; Entity, Allocator &gt;::const_reverse_iterator =  std::reverse_iterator&lt;const_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>const_reverse_iterator</name>
+        <qualifiedname>entt::basic_sparse_set::const_reverse_iterator</qualifiedname>
+        <briefdescription>
+<para>Constant reverse iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20019" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20019" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__sparse__set_1af7f7c85fda58850bdb7b1b3afe65c290" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>auto</type>
+        <definition>auto entt::basic_sparse_set&lt; Entity, Allocator &gt;::max_size</definition>
+        <argsstring></argsstring>
+        <name>max_size</name>
+        <qualifiedname>entt::basic_sparse_set::max_size</qualifiedname>
+        <initializer>= static_cast&lt;std::size_t&gt;(<ref refid="classentt_1_1basic__entt__traits_1a8c02bc8db33817ec509b7d32773fa463" kindref="member">traits_type::to_entity</ref>(<ref refid="namespaceentt_1a2f0c0a1c1d953ea991591748744cdd8b" kindref="member">null</ref>))</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19779" column="27" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19779" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__sparse__set_1aa457fbedd3b160ba687a8c357ef2b33b" prot="private" static="no" mutable="no">
+        <type>sparse_container_type</type>
+        <definition>sparse_container_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::sparse</definition>
+        <argsstring></argsstring>
+        <name>sparse</name>
+        <qualifiedname>entt::basic_sparse_set::sparse</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20714" column="27" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20714" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__sparse__set_1abe122ca733edb1370795cc69b6a9f149" prot="private" static="no" mutable="no">
+        <type>packed_container_type</type>
+        <definition>packed_container_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::packed</definition>
+        <argsstring></argsstring>
+        <name>packed</name>
+        <qualifiedname>entt::basic_sparse_set::packed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20715" column="27" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20715" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__sparse__set_1ab6ddb329a8622e18a64ebb56f05fe70e" prot="private" static="no" mutable="no">
+        <type>const <ref refid="structentt_1_1type__info" kindref="compound">type_info</ref> *</type>
+        <definition>const type_info* entt::basic_sparse_set&lt; Entity, Allocator &gt;::info</definition>
+        <argsstring></argsstring>
+        <name>info</name>
+        <qualifiedname>entt::basic_sparse_set::info</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20716" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20716" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__sparse__set_1aec6179b905981cee0503174c8b544440" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+        <definition>deletion_policy entt::basic_sparse_set&lt; Entity, Allocator &gt;::mode</definition>
+        <argsstring></argsstring>
+        <name>mode</name>
+        <qualifiedname>entt::basic_sparse_set::mode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20717" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20717" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__sparse__set_1aec5b258385c1d6f093ed85f826fbd5ec" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::head</definition>
+        <argsstring></argsstring>
+        <name>head</name>
+        <qualifiedname>entt::basic_sparse_set::head</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20718" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20718" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ab4b23c3f43007793ebe8aceaadb644c5" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::size_t</type>
+        <definition>std::size_t entt::basic_sparse_set&lt; Entity, Allocator &gt;::policy_to_head</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>policy_to_head</name>
+        <qualifiedname>entt::basic_sparse_set::policy_to_head</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19782" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19782" bodyend="19784"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a294212cfca46b1df08f816bc93c873c9" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto entt::basic_sparse_set&lt; Entity, Allocator &gt;::entity_to_pos</definition>
+        <argsstring>(const Entity entt) const noexcept</argsstring>
+        <name>entity_to_pos</name>
+        <qualifiedname>entt::basic_sparse_set::entity_to_pos</qualifiedname>
+        <param>
+          <type>const Entity</type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19786" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19786" bodyend="19788"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a51f98874958fef63a56f412b62121a7b" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto entt::basic_sparse_set&lt; Entity, Allocator &gt;::pos_to_page</definition>
+        <argsstring>(const std::size_t pos) const noexcept</argsstring>
+        <name>pos_to_page</name>
+        <qualifiedname>entt::basic_sparse_set::pos_to_page</qualifiedname>
+        <param>
+          <type>const std::size_t</type>
+          <declname>pos</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19790" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19790" bodyend="19792"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a213929ee9bb662a3e51567d788889076" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto entt::basic_sparse_set&lt; Entity, Allocator &gt;::sparse_ptr</definition>
+        <argsstring>(const Entity entt) const</argsstring>
+        <name>sparse_ptr</name>
+        <qualifiedname>entt::basic_sparse_set::sparse_ptr</qualifiedname>
+        <param>
+          <type>const Entity</type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19794" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19794" bodyend="19798"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ab1d64afe65fc498e9615e260394fa0ed" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto &amp;</type>
+        <definition>auto &amp; entt::basic_sparse_set&lt; Entity, Allocator &gt;::sparse_ref</definition>
+        <argsstring>(const Entity entt) const</argsstring>
+        <name>sparse_ref</name>
+        <qualifiedname>entt::basic_sparse_set::sparse_ref</qualifiedname>
+        <param>
+          <type>const Entity</type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19800" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19800" bodyend="19804"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ac995f4b61b0190718b1960ae5dea5cd5" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto entt::basic_sparse_set&lt; Entity, Allocator &gt;::to_iterator</definition>
+        <argsstring>(const Entity entt) const</argsstring>
+        <name>to_iterator</name>
+        <qualifiedname>entt::basic_sparse_set::to_iterator</qualifiedname>
+        <param>
+          <type>const Entity</type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19806" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19806" bodyend="19808"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a81a4fbd597ff8dd9906ad582b7428523" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto &amp;</type>
+        <definition>auto &amp; entt::basic_sparse_set&lt; Entity, Allocator &gt;::assure_at_least</definition>
+        <argsstring>(const Entity entt)</argsstring>
+        <name>assure_at_least</name>
+        <qualifiedname>entt::basic_sparse_set::assure_at_least</qualifiedname>
+        <param>
+          <type>const Entity</type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19810" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19810" bodyend="19826"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a78ef7edf961f702563b0c3b59cb9485a" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::release_sparse_pages</definition>
+        <argsstring>()</argsstring>
+        <name>release_sparse_pages</name>
+        <qualifiedname>entt::basic_sparse_set::release_sparse_pages</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19828" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19828" bodyend="19838"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1aece8d1b71906967491ee44f9374e20d2" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::swap_at</definition>
+        <argsstring>(const std::size_t lhs, const std::size_t rhs)</argsstring>
+        <name>swap_at</name>
+        <qualifiedname>entt::basic_sparse_set::swap_at</qualifiedname>
+        <param>
+          <type>const std::size_t</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const std::size_t</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19840" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19840" bodyend="19848"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a3149322253b27ce08ed13a0a387d128b" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>const void *</type>
+        <definition>virtual const void * entt::basic_sparse_set&lt; Entity, Allocator &gt;::get_at</definition>
+        <argsstring>(const std::size_t) const</argsstring>
+        <name>get_at</name>
+        <qualifiedname>entt::basic_sparse_set::get_at</qualifiedname>
+        <reimplementedby refid="classentt_1_1basic__storage_1aa72e82c7c622b68895bb846b789d679c">get_at</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1aa72e82c7c622b68895bb846b789d679c">get_at</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1aa72e82c7c622b68895bb846b789d679c">get_at</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1aa72e82c7c622b68895bb846b789d679c">get_at</reimplementedby>
+        <param>
+          <type>const std::size_t</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19851" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19851" bodyend="19853"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a35bbce2298652d30ce01f75cbca440db" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void entt::basic_sparse_set&lt; Entity, Allocator &gt;::swap_or_move</definition>
+        <argsstring>(const std::size_t lhs, const std::size_t rhs)</argsstring>
+        <name>swap_or_move</name>
+        <qualifiedname>entt::basic_sparse_set::swap_or_move</qualifiedname>
+        <reimplementedby refid="classentt_1_1basic__storage_1ab61526072fc74db1e25a2d2c1bbf535c">swap_or_move</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ab61526072fc74db1e25a2d2c1bbf535c">swap_or_move</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ab61526072fc74db1e25a2d2c1bbf535c">swap_or_move</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ab61526072fc74db1e25a2d2c1bbf535c">swap_or_move</reimplementedby>
+        <param>
+          <type>const std::size_t</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const std::size_t</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19855" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19855" bodyend="19857"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1abde0af92d2d8eade7b5acf5ab02f8038" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::swap_only</definition>
+        <argsstring>(const basic_iterator it)</argsstring>
+        <name>swap_only</name>
+        <qualifiedname>entt::basic_sparse_set::swap_only</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" kindref="member">basic_iterator</ref></type>
+          <declname>it</declname>
+        </param>
+        <briefdescription>
+<para>Erases an entity from a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the element to pop. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19867" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19867" bodyend="19872"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a2b95c0acd8af718e712362d1177dbc1e" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::swap_and_pop</definition>
+        <argsstring>(const basic_iterator it)</argsstring>
+        <name>swap_and_pop</name>
+        <qualifiedname>entt::basic_sparse_set::swap_and_pop</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" kindref="member">basic_iterator</ref></type>
+          <declname>it</declname>
+        </param>
+        <briefdescription>
+<para>Erases an entity from a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the element to pop. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19878" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19878" bodyend="19890"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1aa45b7ab945ade01c286a35cba5376d7f" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::in_place_pop</definition>
+        <argsstring>(const basic_iterator it)</argsstring>
+        <name>in_place_pop</name>
+        <qualifiedname>entt::basic_sparse_set::in_place_pop</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" kindref="member">basic_iterator</ref></type>
+          <declname>it</declname>
+        </param>
+        <briefdescription>
+<para>Erases an entity from a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the element to pop. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19896" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19896" bodyend="19900"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a8f66cbcaa360286d296dcb7a33c7e1ce" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void entt::basic_sparse_set&lt; Entity, Allocator &gt;::pop</definition>
+        <argsstring>(basic_iterator first, basic_iterator last)</argsstring>
+        <name>pop</name>
+        <qualifiedname>entt::basic_sparse_set::pop</qualifiedname>
+        <reimplementedby refid="classentt_1_1basic__storage_1ab2d0f02c4c0a88d6fe42b95e9c2b8226">pop</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ab2d0f02c4c0a88d6fe42b95e9c2b8226">pop</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ab2d0f02c4c0a88d6fe42b95e9c2b8226">pop</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ab2d0f02c4c0a88d6fe42b95e9c2b8226">pop</reimplementedby>
+        <param>
+          <type><ref refid="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" kindref="member">basic_iterator</ref></type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type><ref refid="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" kindref="member">basic_iterator</ref></type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Erases entities from a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19907" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19907" bodyend="19925"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a1e8e00e8bfa75311482f2fa071e244e6" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void entt::basic_sparse_set&lt; Entity, Allocator &gt;::pop_all</definition>
+        <argsstring>()</argsstring>
+        <name>pop_all</name>
+        <qualifiedname>entt::basic_sparse_set::pop_all</qualifiedname>
+        <reimplementedby refid="classentt_1_1basic__storage_1a343212f5eacd1e124fb85be1a6841b60">pop_all</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_3_01_entity_00_01_entity_00_01_allocator_01_4_1a4703e670597bf8dfebe036f8a378ca12">pop_all</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1a343212f5eacd1e124fb85be1a6841b60">pop_all</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1a343212f5eacd1e124fb85be1a6841b60">pop_all</reimplementedby>
+        <briefdescription>
+<para>Erases all entities of a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19928" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19928" bodyend="19950"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a1c62d9615acde55f57fcca92e44c747c" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" kindref="member">basic_iterator</ref></type>
+        <definition>virtual basic_iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::try_emplace</definition>
+        <argsstring>(const Entity entt, const bool force_back, const void *=nullptr)</argsstring>
+        <name>try_emplace</name>
+        <qualifiedname>entt::basic_sparse_set::try_emplace</qualifiedname>
+        <reimplementedby refid="classentt_1_1basic__storage_1a96a10490c949af09275a303e7d352f9a">try_emplace</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_3_01_entity_00_01_entity_00_01_allocator_01_4_1a70ee247f23204a7cd323968a19adf91e">try_emplace</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1a96a10490c949af09275a303e7d352f9a">try_emplace</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1a96a10490c949af09275a303e7d352f9a">try_emplace</reimplementedby>
+        <param>
+          <type>const Entity</type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>force_back</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Assigns an entity to a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>force_back</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Force back insertion. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Iterator pointing to the emplaced element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19958" column="28" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19958" bodyend="19993"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a94662470540e38b7933b23b2ab2249f7" prot="protected" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void entt::basic_sparse_set&lt; Entity, Allocator &gt;::bind_any</definition>
+        <argsstring>(any) noexcept</argsstring>
+        <name>bind_any</name>
+        <qualifiedname>entt::basic_sparse_set::bind_any</qualifiedname>
+        <param>
+          <type><ref refid="namespaceentt_1a74619fe0ddf5ff5ea9cf98812a3d70ce" kindref="member">any</ref></type>
+        </param>
+        <briefdescription>
+<para>Forwards variables to derived classes, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19997" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19997" bodyend="19997"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sparse_set&lt; Entity, Allocator &gt;::basic_sparse_set</definition>
+        <argsstring>()</argsstring>
+        <name>basic_sparse_set</name>
+        <qualifiedname>entt::basic_sparse_set::basic_sparse_set</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20022" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20022" bodyend="20023"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a1b636566df9e6f3f36ff62d2bdde8d10" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sparse_set&lt; Entity, Allocator &gt;::basic_sparse_set</definition>
+        <argsstring>(const allocator_type &amp;allocator)</argsstring>
+        <name>basic_sparse_set</name>
+        <qualifiedname>entt::basic_sparse_set::basic_sparse_set</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1af6faaccfb0c465afb6173b0fb8a37069" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an empty container with a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20029" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20029" bodyend="20030"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a8e264ab5a7e2d97a204004d25b14238b" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sparse_set&lt; Entity, Allocator &gt;::basic_sparse_set</definition>
+        <argsstring>(deletion_policy pol, const allocator_type &amp;allocator={})</argsstring>
+        <name>basic_sparse_set</name>
+        <qualifiedname>entt::basic_sparse_set::basic_sparse_set</qualifiedname>
+        <param>
+          <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+          <declname>pol</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1af6faaccfb0c465afb6173b0fb8a37069" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Constructs an empty container with the given policy and allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pol</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of deletion policy. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use (possibly default-constructed). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20037" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20037" bodyend="20038"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1af5d35aae661fb35e485ac733969c84d9" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sparse_set&lt; Entity, Allocator &gt;::basic_sparse_set</definition>
+        <argsstring>(const type_info &amp;elem, deletion_policy pol=deletion_policy::swap_and_pop, const allocator_type &amp;allocator={})</argsstring>
+        <name>basic_sparse_set</name>
+        <qualifiedname>entt::basic_sparse_set::basic_sparse_set</qualifiedname>
+        <param>
+          <type>const <ref refid="structentt_1_1type__info" kindref="compound">type_info</ref> &amp;</type>
+          <declname>elem</declname>
+        </param>
+        <param>
+          <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+          <declname>pol</declname>
+          <defval><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581a8223d1ccb16b6dd0b19fe9c6fdb13708" kindref="member">deletion_policy::swap_and_pop</ref></defval>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1af6faaccfb0c465afb6173b0fb8a37069" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Constructs an empty container with the given value type, policy and allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Returned value type, if any. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>pol</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of deletion policy. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use (possibly default-constructed). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20047" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20047" bodyend="20054"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1acfbfbfe9f6967ff54f06c210d787f4ad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sparse_set&lt; Entity, Allocator &gt;::basic_sparse_set</definition>
+        <argsstring>(const basic_sparse_set &amp;)=delete</argsstring>
+        <name>basic_sparse_set</name>
+        <qualifiedname>entt::basic_sparse_set::basic_sparse_set</qualifiedname>
+        <param>
+          <type>const basic_sparse_set &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20057" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1aaf4d881833f592ed21079e2a0fac8d2a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sparse_set&lt; Entity, Allocator &gt;::basic_sparse_set</definition>
+        <argsstring>(basic_sparse_set &amp;&amp;other) noexcept</argsstring>
+        <name>basic_sparse_set</name>
+        <qualifiedname>entt::basic_sparse_set::basic_sparse_set</qualifiedname>
+        <param>
+          <type>basic_sparse_set &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20063" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20063" bodyend="20068"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a9d6e25d1435a6216c60b42babd64085d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sparse_set&lt; Entity, Allocator &gt;::basic_sparse_set</definition>
+        <argsstring>(basic_sparse_set &amp;&amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>basic_sparse_set</name>
+        <qualifiedname>entt::basic_sparse_set::basic_sparse_set</qualifiedname>
+        <param>
+          <type>basic_sparse_set &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1af6faaccfb0c465afb6173b0fb8a37069" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20075" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20075" bodyend="20082"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ac56f048f614c38f14b19ba9cb27faa94" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type></type>
+        <definition>virtual entt::basic_sparse_set&lt; Entity, Allocator &gt;::~basic_sparse_set</definition>
+        <argsstring>()</argsstring>
+        <name>~basic_sparse_set</name>
+        <qualifiedname>entt::basic_sparse_set::~basic_sparse_set</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20085" column="13" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20085" bodyend="20087"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a71e7865957db2ed2243c77eac979c8ee" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3" kindref="member">basic_sparse_set</ref> &amp;</type>
+        <definition>basic_sparse_set &amp; entt::basic_sparse_set&lt; Entity, Allocator &gt;::operator=</definition>
+        <argsstring>(const basic_sparse_set &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_sparse_set::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3" kindref="member">basic_sparse_set</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This sparse set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20093" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a53f8aad7f89c040a3ef0e79ad9e814fb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3" kindref="member">basic_sparse_set</ref> &amp;</type>
+        <definition>basic_sparse_set &amp; entt::basic_sparse_set&lt; Entity, Allocator &gt;::operator=</definition>
+        <argsstring>(basic_sparse_set &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_sparse_set::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3" kindref="member">basic_sparse_set</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This sparse set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20100" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20100" bodyend="20104"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a85505b5556cc61ab5557cd311442ad42" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::swap</definition>
+        <argsstring>(basic_sparse_set &amp;other) noexcept</argsstring>
+        <name>swap</name>
+        <qualifiedname>entt::basic_sparse_set::swap</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3" kindref="member">basic_sparse_set</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Exchanges the contents with those of a given sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Sparse set to exchange the content with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20110" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20110" bodyend="20117"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ab292b60dd8782739701906aec8f381ab" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1af6faaccfb0c465afb6173b0fb8a37069" kindref="member">allocator_type</ref></type>
+        <definition>allocator_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::get_allocator</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_allocator</name>
+        <qualifiedname>entt::basic_sparse_set::get_allocator</qualifiedname>
+        <briefdescription>
+<para>Returns the associated allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The associated allocator. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20123" column="31" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20123" bodyend="20125"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a91f80e4333c16c6c3786b041c8a7e8a2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+        <definition>deletion_policy entt::basic_sparse_set&lt; Entity, Allocator &gt;::policy</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>policy</name>
+        <qualifiedname>entt::basic_sparse_set::policy</qualifiedname>
+        <briefdescription>
+<para>Returns the deletion policy of a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The deletion policy of the sparse set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20131" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20131" bodyend="20133"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1abc26c3d5467a929c2b88d7ad915c1fa9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::free_list</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>free_list</name>
+        <qualifiedname>entt::basic_sparse_set::free_list</qualifiedname>
+        <briefdescription>
+<para>Returns data on the free list whose meaning depends on the mode. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Free list information that is mode dependent. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20139" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20139" bodyend="20141"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1acd0d917af2718dcc8f3dc71d3086e013" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::free_list</definition>
+        <argsstring>(const size_type value) noexcept</argsstring>
+        <name>free_list</name>
+        <qualifiedname>entt::basic_sparse_set::free_list</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets data on the free list whose meaning depends on the mode. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Free list information that is mode dependent. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20147" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20147" bodyend="20150"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a58d49df52ee3133a1347dc01131a4f1a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void entt::basic_sparse_set&lt; Entity, Allocator &gt;::reserve</definition>
+        <argsstring>(const size_type cap)</argsstring>
+        <name>reserve</name>
+        <qualifiedname>entt::basic_sparse_set::reserve</qualifiedname>
+        <reimplementedby refid="classentt_1_1basic__storage_1ad51850043e05582865e5c93fa06421be">reserve</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ad51850043e05582865e5c93fa06421be">reserve</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ad51850043e05582865e5c93fa06421be">reserve</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ad51850043e05582865e5c93fa06421be">reserve</reimplementedby>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+          <declname>cap</declname>
+        </param>
+        <briefdescription>
+<para>Increases the capacity of a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the new capacity is greater than the current capacity, new storage is allocated, otherwise the method does nothing.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Desired capacity. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20160" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20160" bodyend="20162"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a17b25baaceb061cd93da56f1ec24ee98" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+        <definition>virtual size_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::capacity</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>capacity</name>
+        <qualifiedname>entt::basic_sparse_set::capacity</qualifiedname>
+        <reimplementedby refid="classentt_1_1basic__storage_1a45d9ea8409804572c0ec705c2bc8c293">capacity</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1a45d9ea8409804572c0ec705c2bc8c293">capacity</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1a45d9ea8409804572c0ec705c2bc8c293">capacity</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1a45d9ea8409804572c0ec705c2bc8c293">capacity</reimplementedby>
+        <briefdescription>
+<para>Returns the number of elements that a sparse set has currently allocated space for. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Capacity of the sparse set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20169" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20169" bodyend="20171"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a7e10cc6ddc7ef9c733aabdec849c5b79" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void entt::basic_sparse_set&lt; Entity, Allocator &gt;::shrink_to_fit</definition>
+        <argsstring>()</argsstring>
+        <name>shrink_to_fit</name>
+        <qualifiedname>entt::basic_sparse_set::shrink_to_fit</qualifiedname>
+        <reimplementedby refid="classentt_1_1basic__storage_1ad569287dadaa314c700f0e904ef71409">shrink_to_fit</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ad569287dadaa314c700f0e904ef71409">shrink_to_fit</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ad569287dadaa314c700f0e904ef71409">shrink_to_fit</reimplementedby>
+        <reimplementedby refid="classentt_1_1basic__storage_1ad569287dadaa314c700f0e904ef71409">shrink_to_fit</reimplementedby>
+        <briefdescription>
+<para>Requests the removal of unused capacity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20174" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20174" bodyend="20203"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a7e51c3904b0581866f8791a04435fc5f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::extent</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>extent</name>
+        <qualifiedname>entt::basic_sparse_set::extent</qualifiedname>
+        <briefdescription>
+<para>Returns the extent of a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The extent of a sparse set is also the size of the internal sparse array. There is no guarantee that all pages have been allocated, nor that the internal packed array is be the same size.</para>
+<para><simplesect kind="return"><para>Extent of the sparse set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20214" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20214" bodyend="20216"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a69ad0662838fd351985a51ee3017fb6c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::basic_sparse_set::size</qualifiedname>
+        <briefdescription>
+<para>Returns the number of elements in a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The number of elements is also the size of the internal packed array. There is no guarantee that the internal sparse array has the same size. Usually the size of the internal sparse array is equal or greater than the one of the internal packed array.</para>
+<para><simplesect kind="return"><para>Number of elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20228" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20228" bodyend="20230"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ad8936d80c3656449118a7a7a08be6258" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_sparse_set&lt; Entity, Allocator &gt;::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>entt::basic_sparse_set::empty</qualifiedname>
+        <briefdescription>
+<para>Checks whether a sparse set is empty. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the sparse set is empty, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20236" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20236" bodyend="20238"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a736ba15d734ea65f18e3c1fd5d748e5e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_sparse_set&lt; Entity, Allocator &gt;::contiguous</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>contiguous</name>
+        <qualifiedname>entt::basic_sparse_set::contiguous</qualifiedname>
+        <briefdescription>
+<para>Checks whether a sparse set is fully packed. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the sparse set is fully packed, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20244" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20244" bodyend="20246"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a4c540ff32bca204b1adbd9e4f4a0240b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a8b18963e68d4f003e19389fd342f90cc" kindref="member">pointer</ref></type>
+        <definition>pointer entt::basic_sparse_set&lt; Entity, Allocator &gt;::data</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>entt::basic_sparse_set::data</qualifiedname>
+        <briefdescription>
+<para>Direct access to the internal packed array. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A pointer to the internal packed array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20252" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20252" bodyend="20254"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a11b72852c0ae4f7f0dc5f27ba6001f42" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::basic_sparse_set::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the sparse set is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__sparse__set_1a3187a76bdb963346a715e0ebd833bfd7" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first entity of the sparse set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20264" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20264" bodyend="20267"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a1934fc85ed01c3528c45ab9a76712fa7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::cbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cbegin</name>
+        <qualifiedname>entt::basic_sparse_set::cbegin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the sparse set is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__sparse__set_1a3187a76bdb963346a715e0ebd833bfd7" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first entity of the sparse set.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20270" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20270" bodyend="20272"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a3187a76bdb963346a715e0ebd833bfd7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::basic_sparse_set::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last entity of a sparse set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20279" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20279" bodyend="20281"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a9f0cc6e746fd49b0c7a0b8e5d8504fef" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::cend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cend</name>
+        <qualifiedname>entt::basic_sparse_set::cend</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last entity of a sparse set.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20284" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20284" bodyend="20286"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1aba067d644dcb69d8d11f6d5dc48b9c9b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1afe62c143e816cf5e12078a607966c003" kindref="member">reverse_iterator</ref></type>
+        <definition>reverse_iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::rbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rbegin</name>
+        <qualifiedname>entt::basic_sparse_set::rbegin</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the beginning. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the sparse set is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__sparse__set_1a408ae201025279196f63ef32cf58da9a" kindref="member">rend()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first entity of the reversed internal packed array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20297" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20297" bodyend="20299"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ad57b82c12d92837a14d8904e82eb49a9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a27d66fda0fba1587a5f61e9c16f742f7" kindref="member">const_reverse_iterator</ref></type>
+        <definition>const_reverse_iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::crbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>crbegin</name>
+        <qualifiedname>entt::basic_sparse_set::crbegin</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the beginning.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the sparse set is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__sparse__set_1a408ae201025279196f63ef32cf58da9a" kindref="member">rend()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first entity of the reversed internal packed array.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20302" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20302" bodyend="20304"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a408ae201025279196f63ef32cf58da9a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1afe62c143e816cf5e12078a607966c003" kindref="member">reverse_iterator</ref></type>
+        <definition>reverse_iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::rend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rend</name>
+        <qualifiedname>entt::basic_sparse_set::rend</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the end. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last entity of the reversed sparse set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20311" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20311" bodyend="20313"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ab28f2f1c7bbf2861f4a3e7602a317b96" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a27d66fda0fba1587a5f61e9c16f742f7" kindref="member">const_reverse_iterator</ref></type>
+        <definition>const_reverse_iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::crend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>crend</name>
+        <qualifiedname>entt::basic_sparse_set::crend</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the end.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last entity of the reversed sparse set.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20316" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20316" bodyend="20318"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a8b9656b9f037aede492f66e87e57a6ca" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::find</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>find</name>
+        <qualifiedname>entt::basic_sparse_set::find</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Finds an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the given entity if it&apos;s found, past the end iterator otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20326" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20326" bodyend="20328"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a97b47cbaea3fc30442fa3e6366766c86" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_sparse_set&lt; Entity, Allocator &gt;::contains</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>contains</name>
+        <qualifiedname>entt::basic_sparse_set::contains</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Checks if a sparse set contains an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the sparse set contains the entity, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20335" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20335" bodyend="20341"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a96cf0ed9f37ededbd40f6a8c38c1940b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a14e627591924feaaad4f04d13c4f4b2d" kindref="member">version_type</ref></type>
+        <definition>version_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::current</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>current</name>
+        <qualifiedname>entt::basic_sparse_set::current</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the contained version for an identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The version for the given identifier if present, the tombstone version otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20349" column="19" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20349" bodyend="20353"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ad8a8fc74771c26b36fce8234f5e1d1fa" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::index</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>index</name>
+        <qualifiedname>entt::basic_sparse_set::index</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the position of an entity in a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to get the position of an entity that doesn&apos;t belong to the sparse set results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The position of the entity in the sparse set. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20365" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20365" bodyend="20368"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1aba848e5d30f1f8fadce544d7bba7296a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::operator[]</definition>
+        <argsstring>(const size_type pos) const noexcept</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>entt::basic_sparse_set::operator[]</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+          <declname>pos</declname>
+        </param>
+        <briefdescription>
+<para>Returns the entity at specified location. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pos</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The position for which to return the entity. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The entity at specified location. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20375" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20375" bodyend="20378"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ab3725f4fb86b9bb73f5f397884ff1680" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const void *</type>
+        <definition>const void * entt::basic_sparse_set&lt; Entity, Allocator &gt;::value</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>value</name>
+        <qualifiedname>entt::basic_sparse_set::value</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the element assigned to an entity, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to use an entity that doesn&apos;t belong to the sparse set results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An opaque pointer to the element assigned to the entity, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20390" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20390" bodyend="20392"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a319f3827fb68d33cddbdb5519723ea6f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void *</type>
+        <definition>void * entt::basic_sparse_set&lt; Entity, Allocator &gt;::value</definition>
+        <argsstring>(const entity_type entt) noexcept</argsstring>
+        <name>value</name>
+        <qualifiedname>entt::basic_sparse_set::value</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the element assigned to an entity, if any.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to use an entity that doesn&apos;t belong to the sparse set results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An opaque pointer to the element assigned to the entity, if any.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20395" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20395" bodyend="20397"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a8cf01b2a8d20329ec1c1d5d3b5708969" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::push</definition>
+        <argsstring>(const entity_type entt, const void *elem=nullptr)</argsstring>
+        <name>push</name>
+        <qualifiedname>entt::basic_sparse_set::push</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>elem</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Assigns an entity to a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to assign an entity that already belongs to the sparse set results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>elem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional opaque element to forward to mixins, if any. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Iterator pointing to the emplaced element in case of success, the <computeroutput><ref refid="classentt_1_1basic__sparse__set_1a3187a76bdb963346a715e0ebd833bfd7" kindref="member">end()</ref></computeroutput> iterator otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20411" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20411" bodyend="20413"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a43205b128298f90d1255cf4ce768297c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::push</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>push</name>
+        <qualifiedname>entt::basic_sparse_set::push</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Assigns one or more entities to a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to assign an entity that already belongs to the sparse set results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Iterator pointing to the first element inserted in case of success, the <computeroutput><ref refid="classentt_1_1basic__sparse__set_1a3187a76bdb963346a715e0ebd833bfd7" kindref="member">end()</ref></computeroutput> iterator otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20429" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20429" bodyend="20437"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a777ecee811e5fa5567bc462dba476771" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sparse__set_1a14e627591924feaaad4f04d13c4f4b2d" kindref="member">version_type</ref></type>
+        <definition>version_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::bump</definition>
+        <argsstring>(const entity_type entt)</argsstring>
+        <name>bump</name>
+        <qualifiedname>entt::basic_sparse_set::bump</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Bump the version number of an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to bump the version of an entity that doesn&apos;t belong to the sparse set results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The version of the given identifier. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20449" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20449" bodyend="20455"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a0a41589e81003ca86b8a6104842680cb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::erase</definition>
+        <argsstring>(const entity_type entt)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::basic_sparse_set::erase</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Erases an entity from a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to erase an entity that doesn&apos;t belong to the sparse set results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20466" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20466" bodyend="20469"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a1f3bad1bb267d515e61fd717f4dbb011" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::erase</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::basic_sparse_set::erase</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Erases entities from a set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__sparse__set_1a0a41589e81003ca86b8a6104842680cb" kindref="member">erase</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20481" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20481" bodyend="20489"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1af02e5833d5edb2450303bd1c029213b8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_sparse_set&lt; Entity, Allocator &gt;::remove</definition>
+        <argsstring>(const entity_type entt)</argsstring>
+        <name>remove</name>
+        <qualifiedname>entt::basic_sparse_set::remove</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Removes an entity from a sparse set if it exists. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the entity is actually removed, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20496" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20496" bodyend="20498"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ab2b4ee6c81e845f332c35c89acb8f436" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_sparse_set&lt; Entity, Allocator &gt;::remove</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>remove</name>
+        <qualifiedname>entt::basic_sparse_set::remove</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Removes entities from a sparse set if they exist. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of entities actually removed. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20508" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20508" bodyend="20533"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1af4979ce48546cfcc705c4d23654faef2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::compact</definition>
+        <argsstring>()</argsstring>
+        <name>compact</name>
+        <qualifiedname>entt::basic_sparse_set::compact</qualifiedname>
+        <briefdescription>
+<para>Removes all tombstones from a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20536" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20536" bodyend="20558"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a2b82af720eca37261f3230c654d7fe1f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::swap_elements</definition>
+        <argsstring>(const entity_type lhs, const entity_type rhs)</argsstring>
+        <name>swap_elements</name>
+        <qualifiedname>entt::basic_sparse_set::swap_elements</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" kindref="member">entity_type</ref></type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Swaps two entities in a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>For what it&apos;s worth, this function affects both the internal sparse array and the internal packed array. Users should not care of that anyway.</para>
+<para><simplesect kind="warning"><para>Attempting to swap entities that don&apos;t belong to the sparse set results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>lhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>rhs</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20573" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20573" bodyend="20580"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a43c1c0aa0fa525e12cee0791cd945915" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Compare</type>
+          </param>
+          <param>
+            <type>typename Sort</type>
+            <defval><ref refid="structentt_1_1std__sort" kindref="compound">std_sort</ref></defval>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::sort_n</definition>
+        <argsstring>(const size_type length, Compare compare, Sort algo=Sort{}, Args &amp;&amp;...args)</argsstring>
+        <name>sort_n</name>
+        <qualifiedname>entt::basic_sparse_set::sort_n</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" kindref="member">size_type</ref></type>
+          <declname>length</declname>
+        </param>
+        <param>
+          <type>Compare</type>
+          <declname>compare</declname>
+        </param>
+        <param>
+          <type>Sort</type>
+          <declname>algo</declname>
+          <defval>Sort{}</defval>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Sort the first count elements according to the given comparison function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The comparison function object must return <computeroutput>true</computeroutput> if the first element is <emphasis>less</emphasis> than the second one, <computeroutput>false</computeroutput> otherwise. The signature of the comparison function should be equivalent to the following:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">bool(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Entity,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Entity);</highlight></codeline>
+</programlisting></para>
+<para>Moreover, the comparison function object shall induce a <emphasis>strict weak ordering</emphasis> on the values.</para>
+<para>The sort function object must offer a member function template <computeroutput>operator()</computeroutput> that accepts three arguments:</para>
+<para><itemizedlist>
+<listitem><para>An iterator to the first element of the range to sort.</para>
+</listitem><listitem><para>An iterator past the last element of the range to sort.</para>
+</listitem><listitem><para>A comparison function to use to compare the elements.</para>
+</listitem></itemizedlist>
+</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Sort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of sort function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to forward to the sort function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>length</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of elements to sort. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>algo</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid sort function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Arguments to forward to the sort function object, if any. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20613" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20613" bodyend="20633"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ae7ceed81905adc0d65291eb9f4072f08" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Compare</type>
+          </param>
+          <param>
+            <type>typename Sort</type>
+            <defval><ref refid="structentt_1_1std__sort" kindref="compound">std_sort</ref></defval>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::sort</definition>
+        <argsstring>(Compare compare, Sort algo=Sort{}, Args &amp;&amp;...args)</argsstring>
+        <name>sort</name>
+        <qualifiedname>entt::basic_sparse_set::sort</qualifiedname>
+        <param>
+          <type>Compare</type>
+          <declname>compare</declname>
+        </param>
+        <param>
+          <type>Sort</type>
+          <declname>algo</declname>
+          <defval>Sort{}</defval>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Sort all elements according to the given comparison function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__sparse__set_1a43c1c0aa0fa525e12cee0791cd945915" kindref="member">sort_n</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Sort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of sort function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to forward to the sort function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>algo</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid sort function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Arguments to forward to the sort function object, if any. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20648" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20648" bodyend="20651"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a9e5bf6f1953740446496b834099c3de1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_sparse_set&lt; Entity, Allocator &gt;::sort_as</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>sort_as</name>
+        <qualifiedname>entt::basic_sparse_set::sort_as</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Sort entities according to their order in a range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Entities that are part of both the sparse set and the range are ordered internally according to the order they have in the range.<linebreak/>
+ All other entities goes to the end of the sparse set and there are no guarantees on their order.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator past the last of the elements actually shared. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20667" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20667" bodyend="20684"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a6560773b887906122d50a413aea1faad" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::basic_sparse_set::clear</qualifiedname>
+        <briefdescription>
+<para>Clears a sparse set. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20687" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20687" bodyend="20693"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1ae37830b84f2801670927b8ae881d72b7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="structentt_1_1type__info" kindref="compound">type_info</ref> &amp;</type>
+        <definition>const type_info &amp; entt::basic_sparse_set&lt; Entity, Allocator &gt;::type</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>type</name>
+        <qualifiedname>entt::basic_sparse_set::type</qualifiedname>
+        <briefdescription>
+<para>Returned value type, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Returned value type, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20699" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20699" bodyend="20701"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sparse__set_1a67b8e3f7cb0144bf663bcd6b9c6e131f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_sparse_set&lt; Entity, Allocator &gt;::bind</definition>
+        <argsstring>(Type &amp;&amp;value) noexcept</argsstring>
+        <name>bind</name>
+        <qualifiedname>entt::basic_sparse_set::bind</qualifiedname>
+        <param>
+          <type>Type &amp;&amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Forwards variables to derived classes, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the element to forward. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The element to forward. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20709" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20709" bodyend="20711"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Sparse set implementation. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Sparse set or packed array or whatever is the name users give it.<linebreak/>
+ Two arrays: an <emphasis>external</emphasis> one and an <emphasis>internal</emphasis> one; a <emphasis>sparse</emphasis> one and a <emphasis>packed</emphasis> one; one used for direct access through contiguous memory, the other one used to get the data through an extra level of indirection.<linebreak/>
+ This type of data structure is widely documented in the literature and on the web. This is nothing more than a customized implementation suitable for the purpose of the framework.</para>
+<para><simplesect kind="note"><para>Internal data structures arrange elements to maximize performance. There are no guarantees that entities are returned in the insertion order when iterate a sparse set. Do not make assumption on the order in any case.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid entity type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>entt::basic_sparse_set&lt; Entity, Allocator &gt;</label>
+        <link refid="classentt_1_1basic__sparse__set"/>
+      </node>
+      <node id="2">
+        <label>entt::basic_storage&lt; Entity, Entity, Allocator &gt;</label>
+        <link refid="classentt_1_1basic__storage_3_01_entity_00_01_entity_00_01_allocator_01_4"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="19772" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="19772" bodyend="20719"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__sparse__set_1a62c3cfdb9ef0e7844d539c5063034839" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>alloc_traits</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1af6faaccfb0c465afb6173b0fb8a37069" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>allocator_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a81a4fbd597ff8dd9906ad582b7428523" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>assure_at_least</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" prot="protected" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>basic_iterator</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>basic_sparse_set</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a1b636566df9e6f3f36ff62d2bdde8d10" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>basic_sparse_set</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a8e264ab5a7e2d97a204004d25b14238b" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>basic_sparse_set</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1af5d35aae661fb35e485ac733969c84d9" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>basic_sparse_set</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1acfbfbfe9f6967ff54f06c210d787f4ad" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>basic_sparse_set</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aaf4d881833f592ed21079e2a0fac8d2a" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>basic_sparse_set</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a9d6e25d1435a6216c60b42babd64085d" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>basic_sparse_set</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a11b72852c0ae4f7f0dc5f27ba6001f42" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>begin</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a67b8e3f7cb0144bf663bcd6b9c6e131f" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>bind</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a94662470540e38b7933b23b2ab2249f7" prot="protected" virt="virtual"><scope>entt::basic_sparse_set</scope><name>bind_any</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a777ecee811e5fa5567bc462dba476771" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>bump</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a17b25baaceb061cd93da56f1ec24ee98" prot="public" virt="virtual"><scope>entt::basic_sparse_set</scope><name>capacity</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a1934fc85ed01c3528c45ab9a76712fa7" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>cbegin</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a9f0cc6e746fd49b0c7a0b8e5d8504fef" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>cend</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a6560773b887906122d50a413aea1faad" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>clear</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1af4979ce48546cfcc705c4d23654faef2" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>compact</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>const_iterator</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a27d66fda0fba1587a5f61e9c16f742f7" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>const_reverse_iterator</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a97b47cbaea3fc30442fa3e6366766c86" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>contains</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a736ba15d734ea65f18e3c1fd5d748e5e" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>contiguous</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ad57b82c12d92837a14d8904e82eb49a9" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>crbegin</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ab28f2f1c7bbf2861f4a3e7602a317b96" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>crend</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a96cf0ed9f37ededbd40f6a8c38c1940b" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>current</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a4c540ff32bca204b1adbd9e4f4a0240b" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>data</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a4e4e7bb8e12a2d1b35aa91c92bc573c3" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>difference_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ad8936d80c3656449118a7a7a08be6258" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>empty</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a3187a76bdb963346a715e0ebd833bfd7" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>end</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a294212cfca46b1df08f816bc93c873c9" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>entity_to_pos</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a0a41589e81003ca86b8a6104842680cb" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>erase</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a1f3bad1bb267d515e61fd717f4dbb011" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>erase</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a7e51c3904b0581866f8791a04435fc5f" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>extent</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a8b9656b9f037aede492f66e87e57a6ca" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>find</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1abc26c3d5467a929c2b88d7ad915c1fa9" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>free_list</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1acd0d917af2718dcc8f3dc71d3086e013" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>free_list</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ab292b60dd8782739701906aec8f381ab" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>get_allocator</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a3149322253b27ce08ed13a0a387d128b" prot="private" virt="virtual"><scope>entt::basic_sparse_set</scope><name>get_at</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aec5b258385c1d6f093ed85f826fbd5ec" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>head</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aa45b7ab945ade01c286a35cba5376d7f" prot="protected" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>in_place_pop</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ad8a8fc74771c26b36fce8234f5e1d1fa" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>index</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ab6ddb329a8622e18a64ebb56f05fe70e" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>info</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>iterator</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1af7f7c85fda58850bdb7b1b3afe65c290" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>max_size</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aec6179b905981cee0503174c8b544440" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>mode</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a71e7865957db2ed2243c77eac979c8ee" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a53f8aad7f89c040a3ef0e79ad9e814fb" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aba848e5d30f1f8fadce544d7bba7296a" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>operator[]</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1abe122ca733edb1370795cc69b6a9f149" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>packed</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aed9f9a8676ffd8488591ad7c5d4ce611" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>packed_container_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a8b18963e68d4f003e19389fd342f90cc" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>pointer</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a91f80e4333c16c6c3786b041c8a7e8a2" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>policy</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ab4b23c3f43007793ebe8aceaadb644c5" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>policy_to_head</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a8f66cbcaa360286d296dcb7a33c7e1ce" prot="protected" virt="virtual"><scope>entt::basic_sparse_set</scope><name>pop</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a1e8e00e8bfa75311482f2fa071e244e6" prot="protected" virt="virtual"><scope>entt::basic_sparse_set</scope><name>pop_all</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a51f98874958fef63a56f412b62121a7b" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>pos_to_page</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a8cf01b2a8d20329ec1c1d5d3b5708969" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>push</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a43205b128298f90d1255cf4ce768297c" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>push</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aba067d644dcb69d8d11f6d5dc48b9c9b" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>rbegin</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a78ef7edf961f702563b0c3b59cb9485a" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>release_sparse_pages</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1af02e5833d5edb2450303bd1c029213b8" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>remove</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ab2b4ee6c81e845f332c35c89acb8f436" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>remove</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a408ae201025279196f63ef32cf58da9a" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>rend</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a58d49df52ee3133a1347dc01131a4f1a" prot="public" virt="virtual"><scope>entt::basic_sparse_set</scope><name>reserve</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1afe62c143e816cf5e12078a607966c003" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>reverse_iterator</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a7e10cc6ddc7ef9c733aabdec849c5b79" prot="public" virt="virtual"><scope>entt::basic_sparse_set</scope><name>shrink_to_fit</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a69ad0662838fd351985a51ee3017fb6c" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>size</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ae7ceed81905adc0d65291eb9f4072f08" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>sort</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a9e5bf6f1953740446496b834099c3de1" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>sort_as</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a43c1c0aa0fa525e12cee0791cd945915" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>sort_n</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aa457fbedd3b160ba687a8c357ef2b33b" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>sparse</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ad3f10d7a135584918e9a854bbfbdf9d5" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>sparse_container_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a213929ee9bb662a3e51567d788889076" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>sparse_ptr</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ab1d64afe65fc498e9615e260394fa0ed" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>sparse_ref</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a85505b5556cc61ab5557cd311442ad42" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>swap</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a2b95c0acd8af718e712362d1177dbc1e" prot="protected" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>swap_and_pop</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aece8d1b71906967491ee44f9374e20d2" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>swap_at</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a2b82af720eca37261f3230c654d7fe1f" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>swap_elements</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1abde0af92d2d8eade7b5acf5ab02f8038" prot="protected" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>swap_only</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a35bbce2298652d30ce01f75cbca440db" prot="private" virt="virtual"><scope>entt::basic_sparse_set</scope><name>swap_or_move</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ac995f4b61b0190718b1960ae5dea5cd5" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>to_iterator</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ac1f56bb6b949b338ddad09977c631706" prot="private" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>traits_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a1c62d9615acde55f57fcca92e44c747c" prot="protected" virt="virtual"><scope>entt::basic_sparse_set</scope><name>try_emplace</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ae37830b84f2801670927b8ae881d72b7" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ab3725f4fb86b9bb73f5f397884ff1680" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>value</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a319f3827fb68d33cddbdb5519723ea6f" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>value</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a14e627591924feaaad4f04d13c4f4b2d" prot="public" virt="non-virtual"><scope>entt::basic_sparse_set</scope><name>version_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ac56f048f614c38f14b19ba9cb27faa94" prot="public" virt="virtual"><scope>entt::basic_sparse_set</scope><name>~basic_sparse_set</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

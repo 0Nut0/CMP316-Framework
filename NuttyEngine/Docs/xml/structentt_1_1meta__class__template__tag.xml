@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1meta__class__template__tag" kind="struct" language="C++" prot="public">
+    <compoundname>entt::meta_class_template_tag</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>template&lt; typename... &gt;</type>
+        <declname>class</declname>
+        <defname>class</defname>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+<para>Utility class to disambiguate class templates. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="70250" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="70250" bodyend="70250"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1type__info" kind="struct" language="C++" prot="public" final="yes">
+    <compoundname>entt::type_info</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="structentt_1_1type__info_1a83bc9d3cad9514380c1e33af929aa022" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+        <definition>id_type entt::type_info::seq</definition>
+        <argsstring></argsstring>
+        <name>seq</name>
+        <qualifiedname>entt::type_info::seq</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6708" column="13" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6708" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structentt_1_1type__info_1a795f39ab47bea568f0ca480d6561425f" prot="private" static="no" mutable="no">
+        <type><ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+        <definition>id_type entt::type_info::identifier</definition>
+        <argsstring></argsstring>
+        <name>identifier</name>
+        <qualifiedname>entt::type_info::identifier</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6709" column="13" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6709" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structentt_1_1type__info_1a0640b367adcee291586fc397df3f1974" prot="private" static="no" mutable="no">
+        <type>std::string_view</type>
+        <definition>std::string_view entt::type_info::alias</definition>
+        <argsstring></argsstring>
+        <name>alias</name>
+        <qualifiedname>entt::type_info::alias</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6710" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6710" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1type__info_1aae30ac668182e952046a3e4f74a6d728" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>constexpr</type>
+        <definition>entt::type_info::type_info</definition>
+        <argsstring>(std::in_place_type_t&lt; Type &gt;) noexcept</argsstring>
+        <name>type_info</name>
+        <qualifiedname>entt::type_info::type_info</qualifiedname>
+        <param>
+          <type>std::in_place_type_t&lt; Type &gt;</type>
+        </param>
+        <briefdescription>
+<para>Constructs a type info object for a given type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type for which to construct a type info object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6677" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6677" bodyend="6680"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1type__info_1a3335aa54e69d9a63d5ccbcef8e994d3b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+        <definition>id_type entt::type_info::index</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>index</name>
+        <qualifiedname>entt::type_info::index</qualifiedname>
+        <briefdescription>
+<para>Type index. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Type index. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6687" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6687" bodyend="6689"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1type__info_1a7bbf926cc62b6441c5b64837cb5a52a3" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+        <definition>id_type entt::type_info::hash</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>hash</name>
+        <qualifiedname>entt::type_info::hash</qualifiedname>
+        <briefdescription>
+<para>Type hash. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Type hash. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6695" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6695" bodyend="6697"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1type__info_1a56102f0fe01990eb666e7829e402dbdb" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::string_view</type>
+        <definition>std::string_view entt::type_info::name</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>name</name>
+        <qualifiedname>entt::type_info::name</qualifiedname>
+        <briefdescription>
+<para>Type name. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Type name. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6703" column="33" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6703" bodyend="6705"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Implementation specific information about a type. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6670" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6670" bodyend="6711"/>
+    <listofallmembers>
+      <member refid="structentt_1_1type__info_1a0640b367adcee291586fc397df3f1974" prot="private" virt="non-virtual"><scope>entt::type_info</scope><name>alias</name></member>
+      <member refid="structentt_1_1type__info_1a7bbf926cc62b6441c5b64837cb5a52a3" prot="public" virt="non-virtual"><scope>entt::type_info</scope><name>hash</name></member>
+      <member refid="structentt_1_1type__info_1a795f39ab47bea568f0ca480d6561425f" prot="private" virt="non-virtual"><scope>entt::type_info</scope><name>identifier</name></member>
+      <member refid="structentt_1_1type__info_1a3335aa54e69d9a63d5ccbcef8e994d3b" prot="public" virt="non-virtual"><scope>entt::type_info</scope><name>index</name></member>
+      <member refid="structentt_1_1type__info_1a56102f0fe01990eb666e7829e402dbdb" prot="public" virt="non-virtual"><scope>entt::type_info</scope><name>name</name></member>
+      <member refid="structentt_1_1type__info_1a83bc9d3cad9514380c1e33af929aa022" prot="private" virt="non-virtual"><scope>entt::type_info</scope><name>seq</name></member>
+      <member refid="structentt_1_1type__info_1aae30ac668182e952046a3e4f74a6d728" prot="public" virt="non-virtual"><scope>entt::type_info</scope><name>type_info</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

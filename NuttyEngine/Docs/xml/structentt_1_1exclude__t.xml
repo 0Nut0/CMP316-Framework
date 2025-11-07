@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1exclude__t" kind="struct" language="C++" prot="public" final="yes">
+    <compoundname>entt::exclude_t</compoundname>
+    <basecompoundref refid="structentt_1_1type__list" prot="public" virt="non-virtual">entt::type_list&lt; Type... &gt;</basecompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename...</type>
+        <declname>Type</declname>
+        <defname>Type</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1exclude__t_1a3827a2fd7a0e27f2d84f9aa294bf094c" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>entt::exclude_t&lt; Type &gt;::exclude_t</definition>
+        <argsstring>()=default</argsstring>
+        <name>exclude_t</name>
+        <qualifiedname>entt::exclude_t::exclude_t</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="12716" column="24"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Alias for exclusion lists. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>List of types. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>entt::exclude_t&lt; Type &gt;</label>
+        <link refid="structentt_1_1exclude__t"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>entt::type_list&lt; Type... &gt;</label>
+        <link refid="structentt_1_1type__list"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>entt::exclude_t&lt; Type &gt;</label>
+        <link refid="structentt_1_1exclude__t"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>entt::type_list&lt; Type... &gt;</label>
+        <link refid="structentt_1_1type__list"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="12714" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="12714" bodyend="12717"/>
+    <listofallmembers>
+      <member refid="structentt_1_1exclude__t_1a3827a2fd7a0e27f2d84f9aa294bf094c" prot="public" virt="non-virtual"><scope>entt::exclude_t</scope><name>exclude_t</name></member>
+      <member refid="structentt_1_1type__list_1a430c0675bdbcbb40be9b8f13f7259484" prot="public" virt="non-virtual"><scope>entt::exclude_t</scope><name>size</name></member>
+      <member refid="structentt_1_1type__list_1ad39ae8961200964418fef5090f44cd00" prot="public" virt="non-virtual"><scope>entt::exclude_t</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

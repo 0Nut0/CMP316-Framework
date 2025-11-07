@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1process__adaptor" xml:lang="en-US">
+<title>entt::process_adaptor&lt; Func, Delta &gt; Struct Template Reference</title>
+<indexterm><primary>entt::process_adaptor&lt; Func, Delta &gt;</primary></indexterm>
+<para>
+
+<para>Adaptor for lambdas and functors to turn them into processes. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<para>Inheritance diagram for entt::process_adaptor&lt; Func, Delta &gt;:    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="structentt_1_1process__adaptor.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>template&lt;typename... Args&gt; </para><para><link linkend="_structentt_1_1process__adaptor_1af065d57ac7c645279e4a5033f326abd8">process_adaptor</link> (Args &amp;&amp;...args)</para>
+
+<para>Constructs a process adaptor from a lambda or a functor. </para>
+</listitem>
+            <listitem><para>void <link linkend="_structentt_1_1process__adaptor_1a7514fabbbda491742872bc0e52dde5c2">update</link> (const Delta delta, void *data)</para>
+
+<para>Updates a process and its internal state if required. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+Public Member Functions inherited from <link linkend="_classentt_1_1process">entt::process&lt; process_adaptor&lt; Func, Delta &gt;, Delta &gt;</link>        <itemizedlist>
+            <listitem><para>constexpr <emphasis role="strong">process</emphasis> ()=default</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9">process</link> &amp; <link linkend="_classentt_1_1process_1a72788a7962cf5001746c4714659f4630">operator=</link> (const <link linkend="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9">process</link> &amp;)=default</para>
+
+<para>Default copy assignment operator. </para>
+</listitem>
+            <listitem><para>virtual <emphasis role="strong">~process</emphasis> ()</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1process_1abdcca68a2cd65bbece91ca7b504dfe60">abort</link> (const bool immediate=false)</para>
+
+<para>Aborts a process if it&apos;s still alive. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1process_1aacb0108ddb7ee68eac145c092b4e4163">alive</link> () const noexcept</para>
+
+<para>Returns true if a process is either running or paused. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1process_1a0385aa714f8fe603a7d89c960b22751e">finished</link> () const noexcept</para>
+
+<para>Returns true if a process is already terminated. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1process_1ac7738f4e908293a072a89981a004669a">paused</link> () const noexcept</para>
+
+<para>Returns true if a process is currently paused. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1process_1a6c716b08baea91192512aeb14f26328b">rejected</link> () const noexcept</para>
+
+<para>Returns true if a process terminated with errors. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1process_1aacc7fe0ef3265113079c70ff8cd9478d">tick</link> (const Delta delta, void *data=nullptr)</para>
+
+<para>Updates a process and its internal state if required. </para>
+</listitem>
+        </itemizedlist>
+<simplesect>
+    <title>Additional Inherited Members    </title>
+Public Types inherited from <link linkend="_classentt_1_1process">entt::process&lt; process_adaptor&lt; Func, Delta &gt;, Delta &gt;</link>        <itemizedlist>
+            <listitem><para>using <emphasis role="strong">delta_type</emphasis></para>
+
+<para>Type used to provide elapsed time. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+Protected Member Functions inherited from <link linkend="_classentt_1_1process">entt::process&lt; process_adaptor&lt; Func, Delta &gt;, Delta &gt;</link>        <itemizedlist>
+            <listitem><para>void <link linkend="_classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db">succeed</link> () noexcept</para>
+
+<para>Terminates a process with success if it&apos;s still alive. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c">fail</link> () noexcept</para>
+
+<para>Terminates a process with errors if it&apos;s still alive. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1process_1a2bcdfd9f2ec24b591ba1fbf38f563023">pause</link> () noexcept</para>
+
+<para>Stops a process if it&apos;s in a running state. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1process_1a5b024d8b110a8ab631132acc6abfb9e1">unpause</link> () noexcept</para>
+
+<para>Restarts a process if it&apos;s paused. </para>
+</listitem>
+        </itemizedlist>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Func, typename Delta&gt;<?linebreak?>struct entt::process_adaptor&lt; Func, Delta &gt;</title></simplesect>
+
+<para>Adaptor for lambdas and functors to turn them into processes. </para>
+
+
+
+<para>Lambdas and functors can&apos;t be used directly with a scheduler for they are not properly defined processes with managed life cycles.<?linebreak?> This class helps in filling the gap and turning lambdas and functors into full featured processes usable by a scheduler.</para>
+
+<para>The signature of the function call operator should be equivalent to the following:</para>
+
+<para><literallayout><computeroutput>void(Delta&#32;delta,&#32;<emphasis role="keywordtype">void</emphasis>&#32;*data,&#32;<emphasis role="keyword">auto</emphasis>&#32;<link linkend="_classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db">succeed</link>,&#32;<emphasis role="keyword">auto</emphasis>&#32;<link linkend="_classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c">fail</link>);
+</computeroutput></literallayout></para>
+
+<para>Where:</para>
+
+<para><itemizedlist>
+<listitem>
+<para><computeroutput>delta</computeroutput> is the elapsed time.</para>
+</listitem><listitem>
+<para><computeroutput>data</computeroutput> is an opaque pointer to user data if any, <computeroutput>nullptr</computeroutput> otherwise.</para>
+</listitem><listitem>
+<para><computeroutput><link linkend="_classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db">succeed</link></computeroutput> is a function to call when a process terminates with success.</para>
+</listitem><listitem>
+<para><computeroutput><link linkend="_classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c">fail</link></computeroutput> is a function to call when a process terminates with errors.</para>
+</listitem></itemizedlist>
+</para>
+
+<para>The signature of the function call operator of both <computeroutput><link linkend="_classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db">succeed</link></computeroutput> and <computeroutput><link linkend="_classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c">fail</link></computeroutput> is equivalent to the following:</para>
+
+<para><literallayout><computeroutput>void();
+</computeroutput></literallayout></para>
+
+<para>Usually users shouldn&apos;t worry about creating adaptors. A scheduler will create them internally each and avery time a lambda or a functor is used as a process.</para>
+
+<para><formalpara><title>See also</title>
+
+<para><link linkend="_classentt_1_1process">process</link> </para>
+
+<para><link linkend="_namespaceentt_1afb4634a5b738455e0b6d35bb5444dbf4">scheduler</link></para>
+</formalpara>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Func</entry><entry>
+<para>Actual type of process. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Delta</entry><entry>
+<para>Type to use to provide elapsed time. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_structentt_1_1process__adaptor_1af065d57ac7c645279e4a5033f326abd8"/><section>
+    <title>process_adaptor()</title>
+<indexterm><primary>process_adaptor</primary><secondary>entt::process_adaptor&lt; Func, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process_adaptor&lt; Func, Delta &gt;</primary><secondary>process_adaptor</secondary></indexterm>
+<computeroutput>template&lt;typename Func, typename Delta&gt; </computeroutput><computeroutput>template&lt;typename... Args&gt; </computeroutput><para><computeroutput><link linkend="_structentt_1_1process__adaptor">entt::process_adaptor</link>&lt; Func, Delta &gt;::process_adaptor (Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a process adaptor from a lambda or a functor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to initialize the actual process. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to initialize the actual process. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1process__adaptor_1a7514fabbbda491742872bc0e52dde5c2"/><section>
+    <title>update()</title>
+<indexterm><primary>update</primary><secondary>entt::process_adaptor&lt; Func, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process_adaptor&lt; Func, Delta &gt;</primary><secondary>update</secondary></indexterm>
+<computeroutput>template&lt;typename Func, typename Delta&gt; </computeroutput><para><computeroutput>void <link linkend="_structentt_1_1process__adaptor">entt::process_adaptor</link>&lt; Func, Delta &gt;::update (const Delta delta, void * data)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Updates a process and its internal state if required. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>delta</entry><entry>
+<para>Elapsed time. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>data</entry><entry>
+<para>Optional data. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

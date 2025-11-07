@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1sigh" xml:lang="en-US">
+<title>entt::sigh&lt; Type, typename &gt; Class Template Reference</title>
+<indexterm><primary>entt::sigh&lt; Type, typename &gt;</primary></indexterm>
+<para>
+
+<para>Unmanaged signal handler. </para>
+ 
+</para>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type, typename = std::allocator&lt;void&gt;&gt;<?linebreak?>class entt::sigh&lt; Type, typename &gt;</title></simplesect>
+
+<para>Unmanaged signal handler. </para>
+
+
+
+<para>Primary template isn&apos;t defined on purpose. All the specializations give a compile-time error unless the template parameter is a function type.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>A valid function type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Allocator</entry><entry>
+<para>Type of allocator used to manage memory and elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

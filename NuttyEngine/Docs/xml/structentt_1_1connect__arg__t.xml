@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1connect__arg__t" kind="struct" language="C++" prot="public">
+    <compoundname>entt::connect_arg_t</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>auto</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1connect__arg__t_1a12a73ad585b91a695c130d132b8692cb" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::connect_arg_t&lt; auto &gt;::connect_arg_t</definition>
+        <argsstring>()=default</argsstring>
+        <name>connect_arg_t</name>
+        <qualifiedname>entt::connect_arg_t::connect_arg_t</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="24691" column="14"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Disambiguation tag for constructors and the like. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="24689" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="24689" bodyend="24692"/>
+    <listofallmembers>
+      <member refid="structentt_1_1connect__arg__t_1a12a73ad585b91a695c130d132b8692cb" prot="public" virt="non-virtual"><scope>entt::connect_arg_t</scope><name>connect_arg_t</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

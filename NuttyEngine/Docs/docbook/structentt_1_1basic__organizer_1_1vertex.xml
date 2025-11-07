@@ -1,0 +1,371 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1basic__organizer_1_1vertex" xml:lang="en-US">
+<title>entt::basic_organizer&lt; Registry &gt;::vertex Struct Reference</title>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary></indexterm>
+<para>
+
+<para>Vertex type of a task graph defined as an adjacency list. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><link linkend="_structentt_1_1basic__organizer_1_1vertex_1ae0c95bb3a80934bfefc52620324f57dd">vertex</link> (vertex_data <link linkend="_structentt_1_1basic__organizer_1_1vertex_1aca731d5248cacb0ac3e2fb4896feeb9c">data</link>, std::vector&lt; std::size_t &gt; from, std::vector&lt; std::size_t &gt; to)</para>
+
+<para>Constructs a vertex of the task graph. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48">size_type</link> <link linkend="_structentt_1_1basic__organizer_1_1vertex_1a04140fb94ba75c56fbbbf7db86ee4476">ro_dependency</link> (const <link linkend="_structentt_1_1type__info">type_info</link> **buffer, const std::size_t length) const noexcept</para>
+
+<para>Fills a buffer with the type info objects for the writable resources of a vertex. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48">size_type</link> <link linkend="_structentt_1_1basic__organizer_1_1vertex_1a8be845a0c46219101624ee8b115bf9ed">rw_dependency</link> (const <link linkend="_structentt_1_1type__info">type_info</link> **buffer, const std::size_t length) const noexcept</para>
+
+<para>Fills a buffer with the type info objects for the read-only resources of a vertex. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48">size_type</link> <link linkend="_structentt_1_1basic__organizer_1_1vertex_1a054127fbaefa93d8739fe8824b60b13c">ro_count</link> () const noexcept</para>
+
+<para>Returns the number of read-only resources of a vertex. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48">size_type</link> <link linkend="_structentt_1_1basic__organizer_1_1vertex_1ae2b4b3f69e4fa2012e53678165af5966">rw_count</link> () const noexcept</para>
+
+<para>Returns the number of writable resources of a vertex. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_structentt_1_1basic__organizer_1_1vertex_1af724e542a6237fb30cca554463c452c6">top_level</link> () const noexcept</para>
+
+<para>Checks if a vertex is also a top-level one. </para>
+</listitem>
+            <listitem><para>const <link linkend="_structentt_1_1type__info">type_info</link> &amp; <link linkend="_structentt_1_1basic__organizer_1_1vertex_1a1c373d102d50fc634f732f7c1e23e4c5">info</link> () const noexcept</para>
+
+<para>Returns a type info object associated with a vertex. </para>
+</listitem>
+            <listitem><para>const char * <link linkend="_structentt_1_1basic__organizer_1_1vertex_1ac26ad84921f8b3eb6a416b00918f51a3">name</link> () const noexcept</para>
+
+<para>Returns a user defined name associated with a vertex, if any. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__organizer_1ab4111ab706d0160d4bbf3a9223583d94">function_type</link> * <link linkend="_structentt_1_1basic__organizer_1_1vertex_1a3d604d4dd97f0fe1113b85bbb37a8ff8">callback</link> () const noexcept</para>
+
+<para>Returns the function associated with a vertex. </para>
+</listitem>
+            <listitem><para>const void * <link linkend="_structentt_1_1basic__organizer_1_1vertex_1aca731d5248cacb0ac3e2fb4896feeb9c">data</link> () const noexcept</para>
+
+<para>Returns the payload associated with a vertex, if any. </para>
+</listitem>
+            <listitem><para>const std::vector&lt; std::size_t &gt; &amp; <link linkend="_structentt_1_1basic__organizer_1_1vertex_1a4c2af4ab50517f9a67f30fa543033f9c">in_edges</link> () const noexcept</para>
+
+<para>Returns the list of in-edges of a vertex. </para>
+</listitem>
+            <listitem><para>const std::vector&lt; std::size_t &gt; &amp; <link linkend="_structentt_1_1basic__organizer_1_1vertex_1a5c72c137063f8006fcfadeddd35621a0">out_edges</link> () const noexcept</para>
+
+<para>Returns the list of out-edges of a vertex. </para>
+</listitem>
+            <listitem><para>void <link linkend="_structentt_1_1basic__organizer_1_1vertex_1a7af8e230d84a2a6210185126cbc23180">prepare</link> (<link linkend="_classentt_1_1basic__organizer_1a204c62d3d8111ed5e0d2c34fa816235c">registry_type</link> &amp;reg) const</para>
+
+<para>Prepares a registry and assures that all required resources are properly instantiated before using them. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Registry&gt;<?linebreak?>struct entt::basic_organizer&lt; Registry &gt;::vertex</title></simplesect>
+
+<para>Vertex type of a task graph defined as an adjacency list. </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1ae0c95bb3a80934bfefc52620324f57dd"/><section>
+    <title>vertex()</title>
+<indexterm><primary>vertex</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>vertex</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::vertex (vertex_data data, std::vector&lt; std::size_t &gt; from, std::vector&lt; std::size_t &gt; to)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a vertex of the task graph. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>data</entry><entry>
+<para>The data associated with the vertex. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>from</entry><entry>
+<para>List of in-edges of the vertex. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>to</entry><entry>
+<para>List of out-edges of the vertex. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1a3d604d4dd97f0fe1113b85bbb37a8ff8"/><section>
+    <title>callback()</title>
+<indexterm><primary>callback</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>callback</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__organizer_1ab4111ab706d0160d4bbf3a9223583d94">function_type</link> * <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::callback ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the function associated with a vertex. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The function associated with the vertex. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1aca731d5248cacb0ac3e2fb4896feeb9c"/><section>
+    <title>data()</title>
+<indexterm><primary>data</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>data</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput>const void * <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::data ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the payload associated with a vertex, if any. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The payload associated with the vertex, if any. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1a4c2af4ab50517f9a67f30fa543033f9c"/><section>
+    <title>in_edges()</title>
+<indexterm><primary>in_edges</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>in_edges</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput>const std::vector&lt; std::size_t &gt; &amp; <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::in_edges ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the list of in-edges of a vertex. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The list of in-edges of a vertex. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1a1c373d102d50fc634f732f7c1e23e4c5"/><section>
+    <title>info()</title>
+<indexterm><primary>info</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>info</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput>const <link linkend="_structentt_1_1type__info">type_info</link> &amp; <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::info ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a type info object associated with a vertex. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A properly initialized type info object. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1ac26ad84921f8b3eb6a416b00918f51a3"/><section>
+    <title>name()</title>
+<indexterm><primary>name</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>name</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput>const char * <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::name ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a user defined name associated with a vertex, if any. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The user defined name associated with the vertex, if any. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1a5c72c137063f8006fcfadeddd35621a0"/><section>
+    <title>out_edges()</title>
+<indexterm><primary>out_edges</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>out_edges</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput>const std::vector&lt; std::size_t &gt; &amp; <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::out_edges ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the list of out-edges of a vertex. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The list of out-edges of a vertex. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1a7af8e230d84a2a6210185126cbc23180"/><section>
+    <title>prepare()</title>
+<indexterm><primary>prepare</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>prepare</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::prepare (<link linkend="_classentt_1_1basic__organizer_1a204c62d3d8111ed5e0d2c34fa816235c">registry_type</link> &amp; reg) const<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Prepares a registry and assures that all required resources are properly instantiated before using them. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>reg</entry><entry>
+<para>A valid registry. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1a054127fbaefa93d8739fe8824b60b13c"/><section>
+    <title>ro_count()</title>
+<indexterm><primary>ro_count</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>ro_count</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48">size_type</link> <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::ro_count ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the number of read-only resources of a vertex. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The number of read-only resources of the vertex. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1a04140fb94ba75c56fbbbf7db86ee4476"/><section>
+    <title>ro_dependency()</title>
+<indexterm><primary>ro_dependency</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>ro_dependency</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48">size_type</link> <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::ro_dependency (const <link linkend="_structentt_1_1type__info">type_info</link> ** buffer, const std::size_t length) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Fills a buffer with the type info objects for the writable resources of a vertex. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>buffer</entry><entry>
+<para>A buffer pre-allocated by the user. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>length</entry><entry>
+<para>The length of the user-supplied buffer. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The number of type info objects written to the buffer. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1ae2b4b3f69e4fa2012e53678165af5966"/><section>
+    <title>rw_count()</title>
+<indexterm><primary>rw_count</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>rw_count</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48">size_type</link> <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::rw_count ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the number of writable resources of a vertex. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The number of writable resources of the vertex. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1a8be845a0c46219101624ee8b115bf9ed"/><section>
+    <title>rw_dependency()</title>
+<indexterm><primary>rw_dependency</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>rw_dependency</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48">size_type</link> <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::rw_dependency (const <link linkend="_structentt_1_1type__info">type_info</link> ** buffer, const std::size_t length) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Fills a buffer with the type info objects for the read-only resources of a vertex. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>buffer</entry><entry>
+<para>A buffer pre-allocated by the user. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>length</entry><entry>
+<para>The length of the user-supplied buffer. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The number of type info objects written to the buffer. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1basic__organizer_1_1vertex_1af724e542a6237fb30cca554463c452c6"/><section>
+    <title>top_level()</title>
+<indexterm><primary>top_level</primary><secondary>entt::basic_organizer&lt; Registry &gt;::vertex</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;::vertex</primary><secondary>top_level</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::vertex::top_level ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks if a vertex is also a top-level one. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the vertex is a top-level one, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

@@ -1,0 +1,530 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1locator" kind="class" language="C++" prot="public" final="yes">
+    <compoundname>entt::locator</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <innerclass refid="classentt_1_1locator_1_1service__handle" prot="private">entt::locator::service_handle</innerclass>
+    <templateparamlist>
+      <param>
+        <type>typename Service</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1locator_1aa1b4b856f4d36f39bbbecfd79cb380ee" prot="public" static="no">
+        <type>Service</type>
+        <definition>using entt::locator&lt; Service &gt;::type =  Service</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>entt::locator::type</qualifiedname>
+        <briefdescription>
+<para>Service type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53425" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53425" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1locator_1a7e3d9c6d4d882e69720e9fc20d34f08d" prot="public" static="no">
+        <type>service_handle</type>
+        <definition>using entt::locator&lt; Service &gt;::node_type =  service_handle</definition>
+        <argsstring></argsstring>
+        <name>node_type</name>
+        <qualifiedname>entt::locator::node_type</qualifiedname>
+        <briefdescription>
+<para>Service node type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53427" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53427" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classentt_1_1locator_1a40de7095933d2a6083c5d88e242dbedb" prot="private" static="yes" mutable="no">
+        <type>std::shared_ptr&lt; Service &gt;</type>
+        <definition>std::shared_ptr&lt;Service&gt; entt::locator&lt; Service &gt;::service</definition>
+        <argsstring></argsstring>
+        <name>service</name>
+        <qualifiedname>entt::locator::service</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53543" column="35" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53543" bodyend="53543"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1locator_1af0226a1ca179eba7e3b63ee47c1d668c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::locator&lt; Service &gt;::locator</definition>
+        <argsstring>()=delete</argsstring>
+        <name>locator</name>
+        <qualifiedname>entt::locator::locator</qualifiedname>
+        <briefdescription>
+<para>Default constructor, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53430" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1locator_1a82dc46a7f4d405b674e487236fea8a2f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::locator&lt; Service &gt;::locator</definition>
+        <argsstring>(const locator &amp;)=delete</argsstring>
+        <name>locator</name>
+        <qualifiedname>entt::locator::locator</qualifiedname>
+        <param>
+          <type>const locator &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53433" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1locator_1a9f224d476bcb081004089f419a1ddde5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::locator&lt; Service &gt;::~locator</definition>
+        <argsstring>()=delete</argsstring>
+        <name>~locator</name>
+        <qualifiedname>entt::locator::~locator</qualifiedname>
+        <briefdescription>
+<para>Default destructor, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53436" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1locator_1a0a8dc9e782cce49d16fe39cfbd94f70b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1locator_1af0226a1ca179eba7e3b63ee47c1d668c" kindref="member">locator</ref> &amp;</type>
+        <definition>locator &amp; entt::locator&lt; Service &gt;::operator=</definition>
+        <argsstring>(const locator &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::locator::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1locator_1af0226a1ca179eba7e3b63ee47c1d668c" kindref="member">locator</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This locator. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53442" column="13"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classentt_1_1locator_1a7b01ea26c3def3465fb0223034a8fc72" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool entt::locator&lt; Service &gt;::has_value</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>has_value</name>
+        <qualifiedname>entt::locator::has_value</qualifiedname>
+        <briefdescription>
+<para>Checks whether a service locator contains a value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the service locator contains a value, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53448" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53448" bodyend="53450"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1locator_1a5f2beb12925d1cfac5c55d5aca65e47e" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>Service &amp;</type>
+        <definition>static Service &amp; entt::locator&lt; Service &gt;::value</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>value</name>
+        <qualifiedname>entt::locator::value</qualifiedname>
+        <briefdescription>
+<para>Returns a reference to a valid service, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Invoking this function can result in undefined behavior if the service hasn&apos;t been set yet.</para>
+</simplesect>
+<simplesect kind="return"><para>A reference to the service currently set, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53461" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53461" bodyend="53464"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1locator_1ad7a9c3555e6ff2b67f9ad3af7f99a728" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+            <defval>Service</defval>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>Service &amp;</type>
+        <definition>static Service &amp; entt::locator&lt; Service &gt;::value_or</definition>
+        <argsstring>(Args &amp;&amp;...args)</argsstring>
+        <name>value_or</name>
+        <qualifiedname>entt::locator::value_or</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Returns a service if available or sets it from a fallback type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Arguments are used only if a service doesn&apos;t already exist. In all other cases, they are discarded.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the fallback service. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Fallback service type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to construct the fallback service. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to a valid service. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53478" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53478" bodyend="53480"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1locator_1afb27544514506214a6adaf563ca7862b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+            <defval>Service</defval>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>Service &amp;</type>
+        <definition>static Service &amp; entt::locator&lt; Service &gt;::emplace</definition>
+        <argsstring>(Args &amp;&amp;...args)</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::locator::emplace</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Sets or replaces a service. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Service type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the service. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to construct the service. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to a valid service. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53490" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53490" bodyend="53493"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1locator_1a3695e31fe7e6ae073ac6a3555a43b425" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+            <defval>Service</defval>
+          </param>
+          <param>
+            <type>typename Allocator</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>Service &amp;</type>
+        <definition>static Service &amp; entt::locator&lt; Service &gt;::emplace</definition>
+        <argsstring>(std::allocator_arg_t, Allocator alloc, Args &amp;&amp;...args)</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::locator::emplace</qualifiedname>
+        <param>
+          <type>std::allocator_arg_t</type>
+        </param>
+        <param>
+          <type>Allocator</type>
+          <declname>alloc</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Sets or replaces a service using a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Service type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the service. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>alloc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to construct the service. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to a valid service. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53505" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53505" bodyend="53508"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1locator_1a09b8c4659e08c600c113ce9e5b8fa7d3" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1locator_1a7e3d9c6d4d882e69720e9fc20d34f08d" kindref="member">node_type</ref></type>
+        <definition>static node_type entt::locator&lt; Service &gt;::handle</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>handle</name>
+        <qualifiedname>entt::locator::handle</qualifiedname>
+        <briefdescription>
+<para>Returns a handle to the underlying service. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A handle to the underlying service. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53514" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53514" bodyend="53518"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1locator_1a51c0f72339094183a1779da8bf01ee22" prot="public" static="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void entt::locator&lt; Service &gt;::reset</definition>
+        <argsstring>(const node_type &amp;other={}) noexcept</argsstring>
+        <name>reset</name>
+        <qualifiedname>entt::locator::reset</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1locator_1a7e3d9c6d4d882e69720e9fc20d34f08d" kindref="member">node_type</ref> &amp;</type>
+          <declname>other</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Resets or replaces a service. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional handle with which to replace the service. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53524" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53524" bodyend="53526"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1locator_1a319183a62597f0c5f58470e98eb2a2a3" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename Deleter</type>
+            <defval>std::default_delete&lt;Type&gt;</defval>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>static void entt::locator&lt; Service &gt;::reset</definition>
+        <argsstring>(Type *elem, Deleter deleter={})</argsstring>
+        <name>reset</name>
+        <qualifiedname>entt::locator::reset</qualifiedname>
+        <param>
+          <type>Type *</type>
+          <declname>elem</declname>
+        </param>
+        <param>
+          <type>Deleter</type>
+          <declname>deleter</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Resets or replaces a service. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Service type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Deleter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Deleter type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A pointer to a service to manage. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>deleter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A deleter to use to destroy the service. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53536" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53536" bodyend="53538"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Service locator, nothing more. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A service locator is used to do what it promises: locate services.<linebreak/>
+ Usually service locators are tightly bound to the services they expose and thus it&apos;s hard to define a general purpose class to do that. This tiny class tries to fill the gap and to get rid of the burden of defining a different specific locator for each application.</para>
+<para><simplesect kind="note"><para>Users shouldn&apos;t retain references to a service. The recommended way is to retrieve the service implementation currently set each and every time the need for it arises. The risk is to incur in unexpected behaviors otherwise.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Service</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Service type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53417" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53417" bodyend="53544"/>
+    <listofallmembers>
+      <member refid="classentt_1_1locator_1afb27544514506214a6adaf563ca7862b" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>emplace</name></member>
+      <member refid="classentt_1_1locator_1a3695e31fe7e6ae073ac6a3555a43b425" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>emplace</name></member>
+      <member refid="classentt_1_1locator_1a09b8c4659e08c600c113ce9e5b8fa7d3" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>handle</name></member>
+      <member refid="classentt_1_1locator_1a7b01ea26c3def3465fb0223034a8fc72" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>has_value</name></member>
+      <member refid="classentt_1_1locator_1af0226a1ca179eba7e3b63ee47c1d668c" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>locator</name></member>
+      <member refid="classentt_1_1locator_1a82dc46a7f4d405b674e487236fea8a2f" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>locator</name></member>
+      <member refid="classentt_1_1locator_1a7e3d9c6d4d882e69720e9fc20d34f08d" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>node_type</name></member>
+      <member refid="classentt_1_1locator_1a0a8dc9e782cce49d16fe39cfbd94f70b" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>operator=</name></member>
+      <member refid="classentt_1_1locator_1a51c0f72339094183a1779da8bf01ee22" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>reset</name></member>
+      <member refid="classentt_1_1locator_1a319183a62597f0c5f58470e98eb2a2a3" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>reset</name></member>
+      <member refid="classentt_1_1locator_1a40de7095933d2a6083c5d88e242dbedb" prot="private" virt="non-virtual"><scope>entt::locator</scope><name>service</name></member>
+      <member refid="classentt_1_1locator_1aa1b4b856f4d36f39bbbecfd79cb380ee" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>type</name></member>
+      <member refid="classentt_1_1locator_1a5f2beb12925d1cfac5c55d5aca65e47e" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>value</name></member>
+      <member refid="classentt_1_1locator_1ad7a9c3555e6ff2b67f9ad3af7f99a728" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>value_or</name></member>
+      <member refid="classentt_1_1locator_1a9f224d476bcb081004089f419a1ddde5" prot="public" virt="non-virtual"><scope>entt::locator</scope><name>~locator</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

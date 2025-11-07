@@ -1,0 +1,1030 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</compoundname>
+    <basecompoundref refid="classentt_1_1basic__common__view" prot="public" virt="non-virtual">entt::basic_common_view&lt; std::common_type_t&lt; Get::base_type... &gt;, internal::tombstone_check_v&lt; Get... &gt;, sizeof...(Get), sizeof...(Exclude)&gt;</basecompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename...</type>
+        <declname>Get</declname>
+        <defname>Get</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Exclude</declname>
+        <defname>Exclude</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ae03b02005921b170142a05ceda2c50a2" prot="private" static="no">
+        <type><ref refid="classentt_1_1basic__common__view" kindref="compound">basic_common_view</ref>&lt; std::common_type_t&lt; typename Get::base_type... &gt;, internal::tombstone_check_v&lt; Get... &gt;, sizeof...(Get), sizeof...(Exclude)&gt;</type>
+        <definition>using entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::base_type =  basic_common_view&lt;std::common_type_t&lt;typename Get::base_type...&gt;, internal::tombstone_check_v&lt;Get...&gt;, sizeof...(Get), sizeof...(Exclude)&gt;</definition>
+        <argsstring></argsstring>
+        <name>base_type</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::base_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22421" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22421" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ac4dd7ea91d9c21114342b4a5193686c2" prot="private" static="no">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="namespaceentt_1a9ac8221f536d5ecb512dc433ec7a4fd1" kindref="member">type_list_element_t</ref>&lt; Index, <ref refid="structentt_1_1type__list" kindref="compound">type_list</ref>&lt; Get..., Exclude... &gt; &gt;</type>
+        <definition>using entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::element_at =  type_list_element_t&lt;Index, type_list&lt;Get..., Exclude...&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>element_at</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::element_at</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22424" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22424" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a0ff2cde1a50fddc6d0ea89f3afe9a1cb" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1basic__common__view_1ad2a9d4a491583d833ffc421a3913f982" kindref="member">base_type::common_type</ref></type>
+        <definition>using entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::common_type =  typename base_type::common_type</definition>
+        <argsstring></argsstring>
+        <name>common_type</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::common_type</qualifiedname>
+        <briefdescription>
+<para>Common type among all storage types. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22465" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22465" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a05ec937d47504bda347069c6330000c2" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1basic__common__view_1a2a004edc23118d54d2074fe8a1a1cdd7" kindref="member">base_type::entity_type</ref></type>
+        <definition>using entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::entity_type =  typename base_type::entity_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22467" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22467" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1afc8e7c18025093c344df42af5aff77aa" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1basic__common__view_1af8a47cbe23041f655e46986cd82f7e39" kindref="member">base_type::size_type</ref></type>
+        <definition>using entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::size_type =  typename base_type::size_type</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22469" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22469" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a7eb05a1abede44b13203a2fe4f7a91d6" prot="public" static="no">
+        <type>std::ptrdiff_t</type>
+        <definition>using entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::difference_type =  std::ptrdiff_t</definition>
+        <argsstring></argsstring>
+        <name>difference_type</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::difference_type</qualifiedname>
+        <briefdescription>
+<para>Signed integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22471" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22471" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a572ec90eb0a60a1de9f801d3b9c3a448" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1basic__common__view_1ac1779f77c4f07bd1db2479b9557be325" kindref="member">base_type::iterator</ref></type>
+        <definition>using entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::iterator =  typename base_type::iterator</definition>
+        <argsstring></argsstring>
+        <name>iterator</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::iterator</qualifiedname>
+        <briefdescription>
+<para>Forward iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22473" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22473" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ad2bf640daad08eec4206cd7fd0442f9a" prot="public" static="no">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; internal::extended_view_iterator&lt; <ref refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a572ec90eb0a60a1de9f801d3b9c3a448" kindref="member">iterator</ref>, Get... &gt; &gt;</type>
+        <definition>using entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::iterable =  iterable_adaptor&lt;internal::extended_view_iterator&lt;iterator, Get...&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterable</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::iterable</qualifiedname>
+        <briefdescription>
+<para>Iterable view type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22475" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22475" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a33f2aa08972641bbeb1fba38c621ef39" prot="private" static="yes" constexpr="yes" mutable="no">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>std::size_t</type>
+        <definition>std::size_t entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::index_of</definition>
+        <argsstring></argsstring>
+        <name>index_of</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::index_of</qualifiedname>
+        <initializer>= <ref refid="namespaceentt_1a3a9e46d106b526d281a35901da1edea6" kindref="member">type_list_index_v</ref>&lt;std::remove_const_t&lt;Type&gt;, <ref refid="structentt_1_1type__list" kindref="compound">type_list</ref>&lt;typename Get::element_type..., typename Exclude::element_type...&gt;&gt;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22427" column="34" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22427" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a06991f5992f6bf3a0769c5f2ceb5d47e" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t...</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::get</definition>
+        <argsstring>(const typename base_type::entity_type entt, std::index_sequence&lt; Index... &gt;) const noexcept</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::get</qualifiedname>
+        <param>
+          <type>const typename <ref refid="classentt_1_1basic__common__view_1a2a004edc23118d54d2074fe8a1a1cdd7" kindref="member">base_type::entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>std::index_sequence&lt; Index... &gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22430" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22430" bodyend="22432"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1aa18802877443db32e111441e5c80d087" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>Curr</declname>
+            <defname>Curr</defname>
+          </param>
+          <param>
+            <type>std::size_t</type>
+            <declname>Other</declname>
+            <defname>Other</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::dispatch_get</definition>
+        <argsstring>(const std::tuple&lt; typename base_type::entity_type, Args... &gt; &amp;curr) const</argsstring>
+        <name>dispatch_get</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::dispatch_get</qualifiedname>
+        <param>
+          <type>const std::tuple&lt; typename <ref refid="classentt_1_1basic__common__view_1a2a004edc23118d54d2074fe8a1a1cdd7" kindref="member">base_type::entity_type</ref>, Args... &gt; &amp;</type>
+          <declname>curr</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22435" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22435" bodyend="22441"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a42f702109a1b80e40fd5d40257b7f298" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>Curr</declname>
+            <defname>Curr</defname>
+          </param>
+          <param>
+            <type>typename Func</type>
+          </param>
+          <param>
+            <type>std::size_t...</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::each</definition>
+        <argsstring>(Func &amp;func, std::index_sequence&lt; Index... &gt;) const</argsstring>
+        <name>each</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::each</qualifiedname>
+        <param>
+          <type>Func &amp;</type>
+          <declname>func</declname>
+        </param>
+        <param>
+          <type>std::index_sequence&lt; Index... &gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22444" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22444" bodyend="22454"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ac926da3686080809c3da220c7bf34f9c" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+          <param>
+            <type>std::size_t...</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::pick_and_each</definition>
+        <argsstring>(Func &amp;func, std::index_sequence&lt; Index... &gt; seq) const</argsstring>
+        <name>pick_and_each</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::pick_and_each</qualifiedname>
+        <param>
+          <type>Func &amp;</type>
+          <declname>func</declname>
+        </param>
+        <param>
+          <type>std::index_sequence&lt; Index... &gt;</type>
+          <declname>seq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22457" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22457" bodyend="22461"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a18e806e619209655ef00a44fb984dc91" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::basic_view</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>basic_view</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::basic_view</qualifiedname>
+        <briefdescription>
+<para>Default constructor to use to create empty, invalid views. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22478" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22478" bodyend="22479"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1af11033bff1be4277cd98aea2645cb90f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::basic_view</definition>
+        <argsstring>(Get &amp;...value, Exclude &amp;...excl) noexcept</argsstring>
+        <name>basic_view</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::basic_view</qualifiedname>
+        <param>
+          <type>Get &amp;...</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>Exclude &amp;...</type>
+          <declname>excl</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a view from a set of storage classes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The storage for the types to iterate. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>excl</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The storage for the types used to filter the view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22486" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22486" bodyend="22488"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ae6e5af07e9553705cdb58386e4fa499d" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::basic_view</definition>
+        <argsstring>(std::tuple&lt; Get &amp;... &gt; value, std::tuple&lt; Exclude &amp;... &gt; excl={}) noexcept</argsstring>
+        <name>basic_view</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::basic_view</qualifiedname>
+        <param>
+          <type>std::tuple&lt; Get &amp;... &gt;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>std::tuple&lt; Exclude &amp;... &gt;</type>
+          <declname>excl</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Constructs a view from a set of storage classes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The storage for the types to iterate. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>excl</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The storage for the types used to filter the view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22495" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22495" bodyend="22496"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ad9ef674ebaedbf8c8d2db1bd885a71d5" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::use</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>use</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::use</qualifiedname>
+        <briefdescription>
+<para>Forces a view to use a given element to drive iterations. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to use to drive iterations. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22503" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22503" bodyend="22505"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ad9ef674ebaedbf8c8d2db1bd885a71d5" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::use</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>use</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::use</qualifiedname>
+        <briefdescription>
+<para>Forces a view to use a given element to drive iterations. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Index of the element to use to drive iterations. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22512" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22512" bodyend="22514"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1afa5d580bf040d966091f63d2dcc8e771" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>auto *</type>
+        <definition>auto * entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::storage</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::storage</qualifiedname>
+        <briefdescription>
+<para>Returns the storage for a given element type, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element of which to return the storage. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The storage for the given element type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22522" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22522" bodyend="22524"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1afa5d580bf040d966091f63d2dcc8e771" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type>auto *</type>
+        <definition>auto * entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::storage</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::storage</qualifiedname>
+        <briefdescription>
+<para>Returns the storage for a given index, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Index of the storage to return. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The storage for the given index. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22532" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22532" bodyend="22538"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a2f653721035d75ee1353e2e9ee553bcb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::storage</definition>
+        <argsstring>(Type &amp;elem) noexcept</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::storage</qualifiedname>
+        <param>
+          <type>Type &amp;</type>
+          <declname>elem</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a storage to a view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of storage to assign to the view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A storage to assign to the view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22546" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22546" bodyend="22548"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a3195ed2211e4013883ab9dad6306c9da" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::storage</definition>
+        <argsstring>(Type &amp;elem) noexcept</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::storage</qualifiedname>
+        <param>
+          <type>Type &amp;</type>
+          <declname>elem</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a storage to a view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Index of the storage to assign to the view. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of storage to assign to the view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>elem</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A storage to assign to the view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22557" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22557" bodyend="22565"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ab0ba88c753f7b489eaa6a01ada6a35c2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::operator[]</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::operator[]</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a05ec937d47504bda347069c6330000c2" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the elements assigned to the given entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The elements assigned to the given entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22572" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22572" bodyend="22574"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1aab5ab7ecb196e9ed26312af6b284d5af" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Other</declname>
+            <defname>Other</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::get</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::get</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a05ec937d47504bda347069c6330000c2" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the elements assigned to the given entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the element to get. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other types of elements to get. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The elements assigned to the entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22584" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22584" bodyend="22586"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a2774600071b22c8b8507f425ab346df3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t...</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::get</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::get</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a05ec937d47504bda347069c6330000c2" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the elements assigned to the given entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Indexes of the elements to get. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The elements assigned to the entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22595" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22595" bodyend="22603"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a201c77165fbb557c7f82023fb6cdeb30" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::each</definition>
+        <argsstring>(Func func) const</argsstring>
+        <name>each</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::each</qualifiedname>
+        <param>
+          <type>Func</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>Iterates entities and elements and applies the given function object to them. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The signature of the function must be equivalent to one of the following (non-empty types only, constness as requested):</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="classentt_1_1basic__view" kindref="compound">void</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a05ec937d47504bda347069c6330000c2" kindref="member">entity_type</ref>,<sp/><ref refid="classentt_1_1basic__view" kindref="compound">Type</ref><sp/>&amp;...);</highlight></codeline>
+<codeline><highlight class="normal"><ref refid="classentt_1_1basic__view" kindref="compound">void</ref>(<ref refid="classentt_1_1basic__view" kindref="compound">Type</ref><sp/>&amp;...);</highlight></codeline>
+</programlisting></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the function object to invoke. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22621" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22621" bodyend="22623"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a9638fe48b3b3dd15d69eccd8ac88c7e1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ad2bf640daad08eec4206cd7fd0442f9a" kindref="member">iterable</ref></type>
+        <definition>iterable entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::each</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>each</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::each</qualifiedname>
+        <briefdescription>
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The iterable object returns a tuple that contains the current entity and a set of references to its non-empty elements. The <emphasis>constness</emphasis> of the elements is as requested.</para>
+<para><simplesect kind="return"><para>An iterable object to use to <emphasis>visit</emphasis> the view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22634" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22634" bodyend="22636"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a3db3419fce2bcc22d9f0e87e5dc8931b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename OGet</type>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; std::is_base_of_v&lt; <ref refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a0ff2cde1a50fddc6d0ea89f3afe9a1cb" kindref="member">common_type</ref>, OGet &gt;, <ref refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a18e806e619209655ef00a44fb984dc91" kindref="member">basic_view</ref>&lt; <ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>&lt; Get..., OGet &gt;, <ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>&lt; Exclude... &gt; &gt; &gt;</type>
+        <definition>std::enable_if_t&lt; std::is_base_of_v&lt; common_type, OGet &gt;, basic_view&lt; get_t&lt; Get..., OGet &gt;, exclude_t&lt; Exclude... &gt; &gt; &gt; entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::operator|</definition>
+        <argsstring>(OGet &amp;other) const noexcept</argsstring>
+        <name>operator|</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::operator|</qualifiedname>
+        <param>
+          <type>OGet &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Combines a view and a storage in <emphasis>more specific</emphasis> view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>OGet</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of storage to combine the view with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The storage for the type to combine the view with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A more specific view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22645" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22645" bodyend="22647"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a461907e002f095b23398cff58bc88f03" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>OGet</declname>
+            <defname>OGet</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>OExclude</declname>
+            <defname>OExclude</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::operator|</definition>
+        <argsstring>(const basic_view&lt; get_t&lt; OGet... &gt;, exclude_t&lt; OExclude... &gt; &gt; &amp;other) const noexcept</argsstring>
+        <name>operator|</name>
+        <qualifiedname>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;::operator|</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a18e806e619209655ef00a44fb984dc91" kindref="member">basic_view</ref>&lt; <ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>&lt; OGet... &gt;, <ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>&lt; OExclude... &gt; &gt; &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Combines two views in a <emphasis>more specific</emphasis> one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>OGet</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Element list of the view to combine with. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>OExclude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Filter list of the view to combine with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The view to combine with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A more specific view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22657" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22657" bodyend="22660"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>General purpose view. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>This view visits all entities that are at least in the given storage. During initialization, it also looks at the number of elements available for each storage and uses the smallest set in order to get a performance boost.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__view" kindref="compound">basic_view</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Get</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of storage iterated by the view. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Exclude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of storage used to filter the view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>entt::basic_common_view&lt; std::common_type_t&lt; Get::base_type... &gt;, internal::tombstone_check_v&lt; Get... &gt;, sizeof...(Get), sizeof...(Exclude)&gt;</label>
+        <link refid="classentt_1_1basic__common__view"/>
+      </node>
+      <node id="1">
+        <label>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</label>
+        <link refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>entt::basic_common_view&lt; std::common_type_t&lt; Get::base_type... &gt;, internal::tombstone_check_v&lt; Get... &gt;, sizeof...(Get), sizeof...(Exclude)&gt;</label>
+        <link refid="classentt_1_1basic__common__view"/>
+      </node>
+      <node id="1">
+        <label>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</label>
+        <link refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="22419" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="22420" bodyend="22661"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__common__view_1a63c2d833d41810b5a5b28ecf653dc056" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>back</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ae03b02005921b170142a05ceda2c50a2" prot="private" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>base_type</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a18e806e619209655ef00a44fb984dc91" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>basic_view</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1af11033bff1be4277cd98aea2645cb90f" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>basic_view</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ae6e5af07e9553705cdb58386e4fa499d" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>basic_view</name></member>
+      <member refid="classentt_1_1basic__common__view_1a2007dc390b50ccc73a6d1ef6557d762b" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>begin</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a0ff2cde1a50fddc6d0ea89f3afe9a1cb" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>common_type</name></member>
+      <member refid="classentt_1_1basic__common__view_1a5639cffd5495c9dd1a94cc2a4839fe9f" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>contains</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a7eb05a1abede44b13203a2fe4f7a91d6" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>difference_type</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1aa18802877443db32e111441e5c80d087" prot="private" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>dispatch_get</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a42f702109a1b80e40fd5d40257b7f298" prot="private" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>each</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a201c77165fbb557c7f82023fb6cdeb30" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>each</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a9638fe48b3b3dd15d69eccd8ac88c7e1" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>each</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ac4dd7ea91d9c21114342b4a5193686c2" prot="private" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>element_at</name></member>
+      <member refid="classentt_1_1basic__common__view_1acf2805f088e1f44931e00a4548782dce" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>end</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a05ec937d47504bda347069c6330000c2" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__common__view_1a206be195c1f69d1a06894af690b3f768" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>find</name></member>
+      <member refid="classentt_1_1basic__common__view_1a94855cfbd9b0c88fdfb2161b0c5753bc" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>front</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a06991f5992f6bf3a0769c5f2ceb5d47e" prot="private" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1aab5ab7ecb196e9ed26312af6b284d5af" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a2774600071b22c8b8507f425ab346df3" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__common__view_1a2aff92b331b0ca09fc2dc6006261fa2f" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>handle</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a33f2aa08972641bbeb1fba38c621ef39" prot="private" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>index_of</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ad2bf640daad08eec4206cd7fd0442f9a" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>iterable</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a572ec90eb0a60a1de9f801d3b9c3a448" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>iterator</name></member>
+      <member refid="classentt_1_1basic__common__view_1ae300d448aaf4ef7330fb7b635e5877a4" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>operator bool</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ab0ba88c753f7b489eaa6a01ada6a35c2" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>operator[]</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a3db3419fce2bcc22d9f0e87e5dc8931b" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>operator|</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a461907e002f095b23398cff58bc88f03" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>operator|</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ac926da3686080809c3da220c7bf34f9c" prot="private" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>pick_and_each</name></member>
+      <member refid="classentt_1_1basic__common__view_1a6455db81193b2e9ce830e2ed95ae0795" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>refresh</name></member>
+      <member refid="classentt_1_1basic__common__view_1a4f4d649b5d2a9d823f93125450d38fc8" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>size_hint</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1afc8e7c18025093c344df42af5aff77aa" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1afa5d580bf040d966091f63d2dcc8e771" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1afa5d580bf040d966091f63d2dcc8e771" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a2f653721035d75ee1353e2e9ee553bcb" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1a3195ed2211e4013883ab9dad6306c9da" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ad9ef674ebaedbf8c8d2db1bd885a71d5" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>use</name></member>
+      <member refid="classentt_1_1basic__view_3_01get__t_3_01_get_8_8_8_01_4_00_01exclude__t_3_01_exclude_8_8_8_01_4_8d2249b74379e14d5f32ab1b5149550b_1ad9ef674ebaedbf8c8d2db1bd885a71d5" prot="public" virt="non-virtual"><scope>entt::basic_view&lt; get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt;, std::enable_if_t&lt;(sizeof...(Get) !=0u)&gt; &gt;</scope><name>use</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1reactive" xml:lang="en-US">
+<title>entt::reactive Struct Reference</title>
+<indexterm><primary>entt::reactive</primary></indexterm>
+<para>
+
+<para>Empty value type for reactive storage types. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<section>
+<title>Detailed Description</title>
+
+<para>Empty value type for reactive storage types. </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

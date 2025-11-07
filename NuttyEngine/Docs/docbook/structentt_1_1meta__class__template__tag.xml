@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1meta__class__template__tag" xml:lang="en-US">
+<title>entt::meta_class_template_tag&lt; class &gt; Struct Template Reference</title>
+<indexterm><primary>entt::meta_class_template_tag&lt; class &gt;</primary></indexterm>
+<para>
+
+<para>Utility class to disambiguate class templates. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;template&lt; typename... &gt; class&gt;<?linebreak?>struct entt::meta_class_template_tag&lt; class &gt;</title></simplesect>
+
+<para>Utility class to disambiguate class templates. </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

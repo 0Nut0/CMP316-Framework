@@ -1,0 +1,522 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__hashed__string" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_hashed_string</compoundname>
+    <basecompoundref prot="private" virt="non-virtual">internal::basic_hashed_string&lt; Char &gt;</basecompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <innerclass refid="structentt_1_1basic__hashed__string_1_1const__wrapper" prot="private">entt::basic_hashed_string::const_wrapper</innerclass>
+    <templateparamlist>
+      <param>
+        <type>typename Char</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__hashed__string_1a6178689d75d5bb0720008d0d0a8934a6" prot="private" static="no">
+        <type>internal::basic_hashed_string&lt; Char &gt;</type>
+        <definition>using entt::basic_hashed_string&lt; Char &gt;::base_type =  internal::basic_hashed_string&lt;Char&gt;</definition>
+        <argsstring></argsstring>
+        <name>base_type</name>
+        <qualifiedname>entt::basic_hashed_string::base_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6295" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6295" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__hashed__string_1a2b6af2a6327951697df037be913f3430" prot="private" static="no">
+        <type>internal::fnv_1a_params&lt;&gt;</type>
+        <definition>using entt::basic_hashed_string&lt; Char &gt;::params =  internal::fnv_1a_params&lt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>params</name>
+        <qualifiedname>entt::basic_hashed_string::params</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6296" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6296" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__hashed__string_1a0fa6c444b2d97cc14506cc509daef9b0" prot="public" static="no">
+        <type>typename base_type::value_type</type>
+        <definition>using entt::basic_hashed_string&lt; Char &gt;::value_type =  typename base_type::value_type</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>entt::basic_hashed_string::value_type</qualifiedname>
+        <briefdescription>
+<para>Character type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6319" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6319" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__hashed__string_1a4550e2c6eb3ec63c72d6d831182bd015" prot="public" static="no">
+        <type>typename base_type::size_type</type>
+        <definition>using entt::basic_hashed_string&lt; Char &gt;::size_type =  typename base_type::size_type</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_hashed_string::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6321" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6321" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__hashed__string_1a7b625799426407d8083f7d418e2c6a9e" prot="public" static="no">
+        <type>typename base_type::hash_type</type>
+        <definition>using entt::basic_hashed_string&lt; Char &gt;::hash_type =  typename base_type::hash_type</definition>
+        <argsstring></argsstring>
+        <name>hash_type</name>
+        <qualifiedname>entt::basic_hashed_string::hash_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6323" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6323" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1af3eb7dcc831d97f95090a29361dd2b5a" prot="private" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>static constexpr auto entt::basic_hashed_string&lt; Char &gt;::helper</definition>
+        <argsstring>(const std::basic_string_view&lt; Char &gt; view) noexcept</argsstring>
+        <name>helper</name>
+        <qualifiedname>entt::basic_hashed_string::helper</qualifiedname>
+        <param>
+          <type>const std::basic_string_view&lt; Char &gt;</type>
+          <declname>view</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6307" column="28" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6307" bodyend="6315"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1aee4121972ffa798e2cb755ae278c3d4e" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__hashed__string_1a7b625799426407d8083f7d418e2c6a9e" kindref="member">hash_type</ref></type>
+        <definition>static constexpr hash_type entt::basic_hashed_string&lt; Char &gt;::value</definition>
+        <argsstring>(const value_type *str, const size_type len) noexcept</argsstring>
+        <name>value</name>
+        <qualifiedname>entt::basic_hashed_string::value</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__hashed__string_1a0fa6c444b2d97cc14506cc509daef9b0" kindref="member">value_type</ref> *</type>
+          <declname>str</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__hashed__string_1a4550e2c6eb3ec63c72d6d831182bd015" kindref="member">size_type</ref></type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+<para>Returns directly the numeric representation of a string view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Human-readable identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Length of the string to hash. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The numeric representation of the string. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6331" column="33" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6331" bodyend="6333"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1a428e0849f651ff8a3d72564430a6b36f" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>N</declname>
+            <defname>N</defname>
+          </param>
+        </templateparamlist>
+        <type>ENTT_CONSTEVAL <ref refid="classentt_1_1basic__hashed__string_1a7b625799426407d8083f7d418e2c6a9e" kindref="member">hash_type</ref></type>
+        <definition>static ENTT_CONSTEVAL hash_type entt::basic_hashed_string&lt; Char &gt;::value</definition>
+        <argsstring>(const value_type(&amp;str)[N]) noexcept</argsstring>
+        <name>value</name>
+        <qualifiedname>entt::basic_hashed_string::value</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__hashed__string_1a0fa6c444b2d97cc14506cc509daef9b0" kindref="member">value_type</ref>(&amp;)</type>
+          <declname>str</declname>
+          <array>[N]</array>
+        </param>
+        <briefdescription>
+<para>Returns directly the numeric representation of a string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of characters of the identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Human-readable identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The numeric representation of the string. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6343" column="38" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6343" bodyend="6345"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1a6309ed49417ab2c62b3190e5917f7fbb" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__hashed__string_1a7b625799426407d8083f7d418e2c6a9e" kindref="member">hash_type</ref></type>
+        <definition>static constexpr hash_type entt::basic_hashed_string&lt; Char &gt;::value</definition>
+        <argsstring>(const_wrapper wrapper) noexcept</argsstring>
+        <name>value</name>
+        <qualifiedname>entt::basic_hashed_string::value</qualifiedname>
+        <param>
+          <type>const_wrapper</type>
+          <declname>wrapper</declname>
+        </param>
+        <briefdescription>
+<para>Returns directly the numeric representation of a string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>wrapper</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Helps achieving the purpose by relying on overloading. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The numeric representation of the string. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6352" column="33" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6352" bodyend="6354"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1ad293de7f68f028a3e5bd8c5928cd2595" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>entt::basic_hashed_string&lt; Char &gt;::basic_hashed_string</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>basic_hashed_string</name>
+        <qualifiedname>entt::basic_hashed_string::basic_hashed_string</qualifiedname>
+        <briefdescription>
+<para>Constructs an empty hashed string. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6357" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6357" bodyend="6358"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1aa4eb4386f94b4669624f7b404a6beb9e" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>entt::basic_hashed_string&lt; Char &gt;::basic_hashed_string</definition>
+        <argsstring>(const value_type *str, const size_type len) noexcept</argsstring>
+        <name>basic_hashed_string</name>
+        <qualifiedname>entt::basic_hashed_string::basic_hashed_string</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__hashed__string_1a0fa6c444b2d97cc14506cc509daef9b0" kindref="member">value_type</ref> *</type>
+          <declname>str</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__hashed__string_1a4550e2c6eb3ec63c72d6d831182bd015" kindref="member">size_type</ref></type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a hashed string from a string view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Human-readable identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>len</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Length of the string to hash. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6365" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6365" bodyend="6366"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1a3a2a7b99b559e38bc0adb5c8430f2d79" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>std::size_t</type>
+            <declname>N</declname>
+            <defname>N</defname>
+          </param>
+        </templateparamlist>
+        <type>ENTT_CONSTEVAL</type>
+        <definition>ENTT_CONSTEVAL entt::basic_hashed_string&lt; Char &gt;::basic_hashed_string</definition>
+        <argsstring>(const value_type(&amp;str)[N]) noexcept</argsstring>
+        <name>basic_hashed_string</name>
+        <qualifiedname>entt::basic_hashed_string::basic_hashed_string</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__hashed__string_1a0fa6c444b2d97cc14506cc509daef9b0" kindref="member">value_type</ref>(&amp;)</type>
+          <declname>str</declname>
+          <array>[N]</array>
+        </param>
+        <briefdescription>
+<para>Constructs a hashed string from an array of const characters. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Number of characters of the identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>str</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Human-readable identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6375" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6375" bodyend="6376"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1af73ccc8ea097392a5ca14d1d8dfc13f0" prot="public" static="no" constexpr="yes" const="no" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>entt::basic_hashed_string&lt; Char &gt;::basic_hashed_string</definition>
+        <argsstring>(const_wrapper wrapper) noexcept</argsstring>
+        <name>basic_hashed_string</name>
+        <qualifiedname>entt::basic_hashed_string::basic_hashed_string</qualifiedname>
+        <param>
+          <type>const_wrapper</type>
+          <declname>wrapper</declname>
+        </param>
+        <briefdescription>
+<para>Explicit constructor on purpose to avoid constructing a hashed string directly from a <computeroutput>const <ref refid="classentt_1_1basic__hashed__string_1a0fa6c444b2d97cc14506cc509daef9b0" kindref="member">value_type</ref> *</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>The lifetime of the string is not extended nor is it copied.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>wrapper</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Helps achieving the purpose by relying on overloading. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6387" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6387" bodyend="6388"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1ab91d2397b34deea041dd8bff77bc8824" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__hashed__string_1a4550e2c6eb3ec63c72d6d831182bd015" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_hashed_string&lt; Char &gt;::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::basic_hashed_string::size</qualifiedname>
+        <briefdescription>
+<para>Returns the size a hashed string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The size of the hashed string. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6394" column="26" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6394" bodyend="6396"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1a212de28c36ed21bd3a2747ed0a62b4cc" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classentt_1_1basic__hashed__string_1a0fa6c444b2d97cc14506cc509daef9b0" kindref="member">value_type</ref> *</type>
+        <definition>const value_type * entt::basic_hashed_string&lt; Char &gt;::data</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>entt::basic_hashed_string::data</qualifiedname>
+        <briefdescription>
+<para>Returns the human-readable representation of a hashed string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The string used to initialize the hashed string. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6402" column="33" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6402" bodyend="6404"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1a3dfc8c9301c62d82add17de1cb4ffc7c" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__hashed__string_1a7b625799426407d8083f7d418e2c6a9e" kindref="member">hash_type</ref></type>
+        <definition>hash_type entt::basic_hashed_string&lt; Char &gt;::value</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>value</name>
+        <qualifiedname>entt::basic_hashed_string::value</qualifiedname>
+        <briefdescription>
+<para>Returns the numeric representation of a hashed string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The numeric representation of the hashed string. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6410" column="26" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6410" bodyend="6412"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1aea866875a9b05e5c01c9642766a5857f" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>entt::basic_hashed_string&lt; Char &gt;::operator const value_type *</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator const value_type *</name>
+        <qualifiedname>entt::basic_hashed_string::operator const value_type *</qualifiedname>
+        <briefdescription>
+<para>Returns the human-readable representation of a hashed string.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The string used to initialize the hashed string.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6415" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6415" bodyend="6417"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__hashed__string_1af0018b378b254991675acc20ba2c600d" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>entt::basic_hashed_string&lt; Char &gt;::operator hash_type</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator hash_type</name>
+        <qualifiedname>entt::basic_hashed_string::operator hash_type</qualifiedname>
+        <briefdescription>
+<para>Returns the numeric representation of a hashed string. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The numeric representation of the hashed string. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6423" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6423" bodyend="6425"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Zero overhead unique identifier. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A hashed string is a compile-time tool that allows users to use human-readable identifiers in the codebase while using their numeric counterparts at runtime.<linebreak/>
+ Because of that, a hashed string can also be used in constant expressions if required.</para>
+<para><simplesect kind="warning"><para>This class doesn&apos;t take ownership of user-supplied strings nor does it make a copy of them.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Char</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Character type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>entt::basic_hashed_string&lt; Char &gt;</label>
+        <link refid="classentt_1_1basic__hashed__string"/>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>internal::basic_hashed_string&lt; Char &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>entt::basic_hashed_string&lt; Char &gt;</label>
+        <link refid="classentt_1_1basic__hashed__string"/>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>internal::basic_hashed_string&lt; Char &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6294" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6294" bodyend="6426"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__hashed__string_1a6178689d75d5bb0720008d0d0a8934a6" prot="private" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>base_type</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1ad293de7f68f028a3e5bd8c5928cd2595" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>basic_hashed_string</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1aa4eb4386f94b4669624f7b404a6beb9e" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>basic_hashed_string</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1a3a2a7b99b559e38bc0adb5c8430f2d79" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>basic_hashed_string</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1af73ccc8ea097392a5ca14d1d8dfc13f0" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>basic_hashed_string</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1a212de28c36ed21bd3a2747ed0a62b4cc" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>data</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1a7b625799426407d8083f7d418e2c6a9e" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>hash_type</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1af3eb7dcc831d97f95090a29361dd2b5a" prot="private" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>helper</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1aea866875a9b05e5c01c9642766a5857f" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>operator const value_type *</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1af0018b378b254991675acc20ba2c600d" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>operator hash_type</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1a2b6af2a6327951697df037be913f3430" prot="private" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>params</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1ab91d2397b34deea041dd8bff77bc8824" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>size</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1a4550e2c6eb3ec63c72d6d831182bd015" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1aee4121972ffa798e2cb755ae278c3d4e" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>value</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1a428e0849f651ff8a3d72564430a6b36f" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>value</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1a6309ed49417ab2c62b3190e5917f7fbb" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>value</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1a3dfc8c9301c62d82add17de1cb4ffc7c" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>value</name></member>
+      <member refid="classentt_1_1basic__hashed__string_1a0fa6c444b2d97cc14506cc509daef9b0" prot="public" virt="non-virtual"><scope>entt::basic_hashed_string</scope><name>value_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,978 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__flow" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_flow</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Allocator</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__flow_1add5f893d523933b7dbcf88018ade8bf9" prot="private" static="no">
+        <type>std::allocator_traits&lt; Allocator &gt;</type>
+        <definition>using entt::basic_flow&lt; Allocator &gt;::alloc_traits =  std::allocator_traits&lt;Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>alloc_traits</name>
+        <qualifiedname>entt::basic_flow::alloc_traits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="33916" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="33916" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__flow_1a001b86e1668a05115b8d84b92f61d1f1" prot="private" static="no">
+        <type><ref refid="classentt_1_1dense__set" kindref="compound">dense_set</ref>&lt; <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref>, <ref refid="structentt_1_1identity" kindref="compound">identity</ref>, std::equal_to&lt;&gt;, typename alloc_traits::template rebind_alloc&lt; <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref> &gt; &gt;</type>
+        <definition>using entt::basic_flow&lt; Allocator &gt;::task_container_type =  dense_set&lt;id_type, identity, std::equal_to&lt;&gt;, typename alloc_traits::template rebind_alloc&lt;id_type&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>task_container_type</name>
+        <qualifiedname>entt::basic_flow::task_container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="33918" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="33918" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__flow_1a089d7d2545e286f2da0e3f2a905ddac7" prot="private" static="no">
+        <type>std::vector&lt; std::pair&lt; std::size_t, bool &gt;, typename alloc_traits::template rebind_alloc&lt; std::pair&lt; std::size_t, bool &gt; &gt; &gt;</type>
+        <definition>using entt::basic_flow&lt; Allocator &gt;::ro_rw_container_type =  std::vector&lt;std::pair&lt;std::size_t, bool&gt;, typename alloc_traits::template rebind_alloc&lt;std::pair&lt;std::size_t, bool&gt;&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>ro_rw_container_type</name>
+        <qualifiedname>entt::basic_flow::ro_rw_container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="33919" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="33919" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__flow_1a4a5a41767ddb5340c0753439f73f3f42" prot="private" static="no">
+        <type><ref refid="classentt_1_1dense__map" kindref="compound">dense_map</ref>&lt; <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref>, ro_rw_container_type, <ref refid="structentt_1_1identity" kindref="compound">identity</ref>, std::equal_to&lt;&gt;, typename alloc_traits::template rebind_alloc&lt; std::pair&lt; const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref>, ro_rw_container_type &gt; &gt; &gt;</type>
+        <definition>using entt::basic_flow&lt; Allocator &gt;::deps_container_type =  dense_map&lt;id_type, ro_rw_container_type, identity, std::equal_to&lt;&gt;, typename alloc_traits::template rebind_alloc&lt;std::pair&lt;const id_type, ro_rw_container_type&gt;&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>deps_container_type</name>
+        <qualifiedname>entt::basic_flow::deps_container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="33920" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="33920" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__flow_1a80216c254b28d34f0f94ff874c10f8da" prot="private" static="no">
+        <type><ref refid="classentt_1_1adjacency__matrix" kindref="compound">adjacency_matrix</ref>&lt; <ref refid="structentt_1_1directed__tag" kindref="compound">directed_tag</ref>, typename alloc_traits::template rebind_alloc&lt; std::size_t &gt; &gt;</type>
+        <definition>using entt::basic_flow&lt; Allocator &gt;::adjacency_matrix_type =  adjacency_matrix&lt;directed_tag, typename alloc_traits::template rebind_alloc&lt;std::size_t&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>adjacency_matrix_type</name>
+        <qualifiedname>entt::basic_flow::adjacency_matrix_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="33921" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="33921" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2" prot="public" static="no">
+        <type>Allocator</type>
+        <definition>using entt::basic_flow&lt; Allocator &gt;::allocator_type =  Allocator</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>entt::basic_flow::allocator_type</qualifiedname>
+        <briefdescription>
+<para>Allocator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34005" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34005" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::basic_flow&lt; Allocator &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_flow::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34007" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34007" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__flow_1a40ae2917753dbe694ccbd8a0b9d030e4" prot="public" static="no">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; typename <ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">task_container_type::const_iterator</ref> &gt;</type>
+        <definition>using entt::basic_flow&lt; Allocator &gt;::iterable =  iterable_adaptor&lt;typename task_container_type::const_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterable</name>
+        <qualifiedname>entt::basic_flow::iterable</qualifiedname>
+        <briefdescription>
+<para>Iterable task list. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34009" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34009" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__flow_1a552d8b3474416c8a9ce91377359b5bd0" prot="public" static="no">
+        <type>adjacency_matrix_type</type>
+        <definition>using entt::basic_flow&lt; Allocator &gt;::graph_type =  adjacency_matrix_type</definition>
+        <argsstring></argsstring>
+        <name>graph_type</name>
+        <qualifiedname>entt::basic_flow::graph_type</qualifiedname>
+        <briefdescription>
+<para>Adjacency matrix type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34011" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34011" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__flow_1a574196cc12ea906e263068b1d990cac5" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1compressed__pair" kindref="compound">compressed_pair</ref>&lt; <ref refid="classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543" kindref="member">size_type</ref>, <ref refid="classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2" kindref="member">allocator_type</ref> &gt;</type>
+        <definition>compressed_pair&lt;size_type, allocator_type&gt; entt::basic_flow&lt; Allocator &gt;::index</definition>
+        <argsstring></argsstring>
+        <name>index</name>
+        <qualifiedname>entt::basic_flow::index</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34229" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34229" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__flow_1af4b7e820807e87ef98ad6e0b73b5a43b" prot="private" static="no" mutable="no">
+        <type>task_container_type</type>
+        <definition>task_container_type entt::basic_flow&lt; Allocator &gt;::vertices</definition>
+        <argsstring></argsstring>
+        <name>vertices</name>
+        <qualifiedname>entt::basic_flow::vertices</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34230" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34230" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__flow_1ab0cdb5b03f9a361c1d882db75a802f66" prot="private" static="no" mutable="no">
+        <type>deps_container_type</type>
+        <definition>deps_container_type entt::basic_flow&lt; Allocator &gt;::deps</definition>
+        <argsstring></argsstring>
+        <name>deps</name>
+        <qualifiedname>entt::basic_flow::deps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34231" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34231" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__flow_1ae9d8477445067076e63288e307565408" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_flow&lt; Allocator &gt;::sync_on</definition>
+        <argsstring></argsstring>
+        <name>sync_on</name>
+        <qualifiedname>entt::basic_flow::sync_on</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34232" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34232" bodyend="34232"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a89fa3bad7273045fcb6325f04aa5c3af" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_flow&lt; Allocator &gt;::emplace</definition>
+        <argsstring>(const id_type res, const bool is_rw)</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::basic_flow::emplace</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>res</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>is_rw</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="33923" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="33923" bodyend="33931"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1abdf0c93ea8e40853cf647df5fbfa02cf" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_flow&lt; Allocator &gt;::setup_graph</definition>
+        <argsstring>(adjacency_matrix_type &amp;matrix) const</argsstring>
+        <name>setup_graph</name>
+        <qualifiedname>entt::basic_flow::setup_graph</qualifiedname>
+        <param>
+          <type>adjacency_matrix_type &amp;</type>
+          <declname>matrix</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="33933" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="33933" bodyend="33967"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1ad021b94995d471cffbf7cc36cbe605ac" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_flow&lt; Allocator &gt;::transitive_closure</definition>
+        <argsstring>(adjacency_matrix_type &amp;matrix) const</argsstring>
+        <name>transitive_closure</name>
+        <qualifiedname>entt::basic_flow::transitive_closure</qualifiedname>
+        <param>
+          <type>adjacency_matrix_type &amp;</type>
+          <declname>matrix</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="33969" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="33969" bodyend="33981"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a431d6a1d8f631418e5c9de65b5f4ccce" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_flow&lt; Allocator &gt;::transitive_reduction</definition>
+        <argsstring>(adjacency_matrix_type &amp;matrix) const</argsstring>
+        <name>transitive_reduction</name>
+        <qualifiedname>entt::basic_flow::transitive_reduction</qualifiedname>
+        <param>
+          <type>adjacency_matrix_type &amp;</type>
+          <declname>matrix</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="33983" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="33983" bodyend="34001"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_flow&lt; Allocator &gt;::basic_flow</definition>
+        <argsstring>()</argsstring>
+        <name>basic_flow</name>
+        <qualifiedname>entt::basic_flow::basic_flow</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34014" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34014" bodyend="34015"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a51a89fc2a993298d4a95f7b01381d094" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_flow&lt; Allocator &gt;::basic_flow</definition>
+        <argsstring>(const allocator_type &amp;allocator)</argsstring>
+        <name>basic_flow</name>
+        <qualifiedname>entt::basic_flow::basic_flow</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a flow builder with a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34021" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34021" bodyend="34024"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1afe89940ee2068832234ab76baa26d192" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_flow&lt; Allocator &gt;::basic_flow</definition>
+        <argsstring>(const basic_flow &amp;)=default</argsstring>
+        <name>basic_flow</name>
+        <qualifiedname>entt::basic_flow::basic_flow</qualifiedname>
+        <param>
+          <type>const basic_flow &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34027" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1acf8c4ee6fd75933eb7f1a6deae169c00" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_flow&lt; Allocator &gt;::basic_flow</definition>
+        <argsstring>(const basic_flow &amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>basic_flow</name>
+        <qualifiedname>entt::basic_flow::basic_flow</qualifiedname>
+        <param>
+          <type>const basic_flow &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to copy from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34034" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34034" bodyend="34038"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a77e9b92d33be504cca952abca68f8611" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_flow&lt; Allocator &gt;::basic_flow</definition>
+        <argsstring>(basic_flow &amp;&amp;) noexcept=default</argsstring>
+        <name>basic_flow</name>
+        <qualifiedname>entt::basic_flow::basic_flow</qualifiedname>
+        <param>
+          <type>basic_flow &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34041" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a7ade1aff980a5d137cdb746976702b40" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_flow&lt; Allocator &gt;::basic_flow</definition>
+        <argsstring>(basic_flow &amp;&amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>basic_flow</name>
+        <qualifiedname>entt::basic_flow::basic_flow</qualifiedname>
+        <param>
+          <type>basic_flow &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34048" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34048" bodyend="34052"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a5c3eb8689a39e6c8ce6d33b1ed21dd50" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_flow&lt; Allocator &gt;::~basic_flow</definition>
+        <argsstring>()=default</argsstring>
+        <name>~basic_flow</name>
+        <qualifiedname>entt::basic_flow::~basic_flow</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34055" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1aede173e1874fb7302bf87dc42ec3dfc8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp;</type>
+        <definition>basic_flow &amp; entt::basic_flow&lt; Allocator &gt;::operator=</definition>
+        <argsstring>(const basic_flow &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_flow::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This flow builder. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34061" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1abc4820f568a811f5c7f0557dc08d1233" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp;</type>
+        <definition>basic_flow &amp; entt::basic_flow&lt; Allocator &gt;::operator=</definition>
+        <argsstring>(basic_flow &amp;&amp;) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_flow::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This flow builder. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34067" column="16"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1adc54472d1ab42909e262b854d0920c3d" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_flow&lt; Allocator &gt;::swap</definition>
+        <argsstring>(basic_flow &amp;other) noexcept</argsstring>
+        <name>swap</name>
+        <qualifiedname>entt::basic_flow::swap</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Exchanges the contents with those of a given flow builder. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Flow builder to exchange the content with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34073" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34073" bodyend="34079"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a49e335a9671725195bfe923e6e39a413" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2" kindref="member">allocator_type</ref></type>
+        <definition>allocator_type entt::basic_flow&lt; Allocator &gt;::get_allocator</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_allocator</name>
+        <qualifiedname>entt::basic_flow::get_allocator</qualifiedname>
+        <briefdescription>
+<para>Returns the associated allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The associated allocator. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34085" column="31" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34085" bodyend="34087"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a12d419b34b81caf99d8e15e7fcb07316" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+        <definition>id_type entt::basic_flow&lt; Allocator &gt;::operator[]</definition>
+        <argsstring>(const size_type pos) const</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>entt::basic_flow::operator[]</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543" kindref="member">size_type</ref></type>
+          <declname>pos</declname>
+        </param>
+        <briefdescription>
+<para>Returns the identifier at specified location. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pos</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Position of the identifier to return. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The requested identifier. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34094" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34094" bodyend="34096"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a07719c4e2fa4e79f7381a7a3d30d75f2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_flow&lt; Allocator &gt;::clear</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::basic_flow::clear</qualifiedname>
+        <briefdescription>
+<para>Clears the flow builder. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34099" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34099" bodyend="34104"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1ae34f6cde54ad1b268a41a822adabdf84" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_flow&lt; Allocator &gt;::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>entt::basic_flow::empty</qualifiedname>
+        <briefdescription>
+<para>Returns true if a flow builder contains no tasks, false otherwise. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the flow builder contains no tasks, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34110" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34110" bodyend="34112"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a3cc2765c64e15d244a23b33bf45463e3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_flow&lt; Allocator &gt;::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::basic_flow::size</qualifiedname>
+        <briefdescription>
+<para>Returns the number of tasks. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The number of tasks. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34118" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34118" bodyend="34120"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a81236828df07e39e44a200debdd98a78" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp;</type>
+        <definition>basic_flow &amp; entt::basic_flow&lt; Allocator &gt;::bind</definition>
+        <argsstring>(const id_type value)</argsstring>
+        <name>bind</name>
+        <qualifiedname>entt::basic_flow::bind</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Binds a task to a flow builder. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Task identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This flow builder. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34127" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34127" bodyend="34132"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a43e28c91d03bb3ebcce6d3b171d75a98" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp;</type>
+        <definition>basic_flow &amp; entt::basic_flow&lt; Allocator &gt;::sync</definition>
+        <argsstring>()</argsstring>
+        <name>sync</name>
+        <qualifiedname>entt::basic_flow::sync</qualifiedname>
+        <briefdescription>
+<para>Turns the current task into a sync point. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This flow builder. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34138" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34138" bodyend="34147"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1aacd49b1f55957518b411e32cf77cf31b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp;</type>
+        <definition>basic_flow &amp; entt::basic_flow&lt; Allocator &gt;::set</definition>
+        <argsstring>(const id_type res, bool is_rw=false)</argsstring>
+        <name>set</name>
+        <qualifiedname>entt::basic_flow::set</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>res</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>is_rw</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Assigns a resource to the current task with a given access mode. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>res</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Resource identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>is_rw</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Access mode. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This flow builder. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34155" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34155" bodyend="34158"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a6dc864b3c520bd35b1ac981994e9fed6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp;</type>
+        <definition>basic_flow &amp; entt::basic_flow&lt; Allocator &gt;::ro</definition>
+        <argsstring>(const id_type res)</argsstring>
+        <name>ro</name>
+        <qualifiedname>entt::basic_flow::ro</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>res</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a read-only resource to the current task. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>res</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Resource identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This flow builder. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34165" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34165" bodyend="34168"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1ae99ad5bb02e38f1aa5f9ffcda69ec64c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; std::is_same_v&lt; std::remove_const_t&lt; typename std::iterator_traits&lt; It &gt;::value_type &gt;, <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref> &gt;, <ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp; &gt;</type>
+        <definition>std::enable_if_t&lt; std::is_same_v&lt; std::remove_const_t&lt; typename std::iterator_traits&lt; It &gt;::value_type &gt;, id_type &gt;, basic_flow &amp; &gt; entt::basic_flow&lt; Allocator &gt;::ro</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>ro</name>
+        <qualifiedname>entt::basic_flow::ro</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a range of read-only resources to the current task. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This flow builder. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34179" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34179" bodyend="34185"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a44a03612c6cc4437314c14bdda0fa5dd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp;</type>
+        <definition>basic_flow &amp; entt::basic_flow&lt; Allocator &gt;::rw</definition>
+        <argsstring>(const id_type res)</argsstring>
+        <name>rw</name>
+        <qualifiedname>entt::basic_flow::rw</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>res</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a writable resource to the current task. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>res</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Resource identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This flow builder. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34192" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34192" bodyend="34195"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a48ba1ecbcfbbd8c8eb97ed2a426fedfe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; std::is_same_v&lt; std::remove_const_t&lt; typename std::iterator_traits&lt; It &gt;::value_type &gt;, <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref> &gt;, <ref refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" kindref="member">basic_flow</ref> &amp; &gt;</type>
+        <definition>std::enable_if_t&lt; std::is_same_v&lt; std::remove_const_t&lt; typename std::iterator_traits&lt; It &gt;::value_type &gt;, id_type &gt;, basic_flow &amp; &gt; entt::basic_flow&lt; Allocator &gt;::rw</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>rw</name>
+        <qualifiedname>entt::basic_flow::rw</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a range of writable resources to the current task. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This flow builder. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34206" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34206" bodyend="34212"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__flow_1a5077f0aef10e4e9b898b6b7df36ccb39" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__flow_1a552d8b3474416c8a9ce91377359b5bd0" kindref="member">graph_type</ref></type>
+        <definition>graph_type entt::basic_flow&lt; Allocator &gt;::graph</definition>
+        <argsstring>() const</argsstring>
+        <name>graph</name>
+        <qualifiedname>entt::basic_flow::graph</qualifiedname>
+        <briefdescription>
+<para>Generates a task graph for the current content. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The adjacency matrix of the task graph. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34218" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34218" bodyend="34226"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Utility class for creating task graphs. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="33915" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="33915" bodyend="34233"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__flow_1a80216c254b28d34f0f94ff874c10f8da" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>adjacency_matrix_type</name></member>
+      <member refid="classentt_1_1basic__flow_1add5f893d523933b7dbcf88018ade8bf9" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>alloc_traits</name></member>
+      <member refid="classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>allocator_type</name></member>
+      <member refid="classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>basic_flow</name></member>
+      <member refid="classentt_1_1basic__flow_1a51a89fc2a993298d4a95f7b01381d094" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>basic_flow</name></member>
+      <member refid="classentt_1_1basic__flow_1afe89940ee2068832234ab76baa26d192" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>basic_flow</name></member>
+      <member refid="classentt_1_1basic__flow_1acf8c4ee6fd75933eb7f1a6deae169c00" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>basic_flow</name></member>
+      <member refid="classentt_1_1basic__flow_1a77e9b92d33be504cca952abca68f8611" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>basic_flow</name></member>
+      <member refid="classentt_1_1basic__flow_1a7ade1aff980a5d137cdb746976702b40" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>basic_flow</name></member>
+      <member refid="classentt_1_1basic__flow_1a81236828df07e39e44a200debdd98a78" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>bind</name></member>
+      <member refid="classentt_1_1basic__flow_1a07719c4e2fa4e79f7381a7a3d30d75f2" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>clear</name></member>
+      <member refid="classentt_1_1basic__flow_1ab0cdb5b03f9a361c1d882db75a802f66" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>deps</name></member>
+      <member refid="classentt_1_1basic__flow_1a4a5a41767ddb5340c0753439f73f3f42" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>deps_container_type</name></member>
+      <member refid="classentt_1_1basic__flow_1a89fa3bad7273045fcb6325f04aa5c3af" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>emplace</name></member>
+      <member refid="classentt_1_1basic__flow_1ae34f6cde54ad1b268a41a822adabdf84" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>empty</name></member>
+      <member refid="classentt_1_1basic__flow_1a49e335a9671725195bfe923e6e39a413" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>get_allocator</name></member>
+      <member refid="classentt_1_1basic__flow_1a5077f0aef10e4e9b898b6b7df36ccb39" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>graph</name></member>
+      <member refid="classentt_1_1basic__flow_1a552d8b3474416c8a9ce91377359b5bd0" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>graph_type</name></member>
+      <member refid="classentt_1_1basic__flow_1a574196cc12ea906e263068b1d990cac5" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>index</name></member>
+      <member refid="classentt_1_1basic__flow_1a40ae2917753dbe694ccbd8a0b9d030e4" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>iterable</name></member>
+      <member refid="classentt_1_1basic__flow_1aede173e1874fb7302bf87dc42ec3dfc8" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__flow_1abc4820f568a811f5c7f0557dc08d1233" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__flow_1a12d419b34b81caf99d8e15e7fcb07316" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>operator[]</name></member>
+      <member refid="classentt_1_1basic__flow_1a6dc864b3c520bd35b1ac981994e9fed6" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>ro</name></member>
+      <member refid="classentt_1_1basic__flow_1ae99ad5bb02e38f1aa5f9ffcda69ec64c" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>ro</name></member>
+      <member refid="classentt_1_1basic__flow_1a089d7d2545e286f2da0e3f2a905ddac7" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>ro_rw_container_type</name></member>
+      <member refid="classentt_1_1basic__flow_1a44a03612c6cc4437314c14bdda0fa5dd" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>rw</name></member>
+      <member refid="classentt_1_1basic__flow_1a48ba1ecbcfbbd8c8eb97ed2a426fedfe" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>rw</name></member>
+      <member refid="classentt_1_1basic__flow_1aacd49b1f55957518b411e32cf77cf31b" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>set</name></member>
+      <member refid="classentt_1_1basic__flow_1abdf0c93ea8e40853cf647df5fbfa02cf" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>setup_graph</name></member>
+      <member refid="classentt_1_1basic__flow_1a3cc2765c64e15d244a23b33bf45463e3" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>size</name></member>
+      <member refid="classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__flow_1adc54472d1ab42909e262b854d0920c3d" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>swap</name></member>
+      <member refid="classentt_1_1basic__flow_1a43e28c91d03bb3ebcce6d3b171d75a98" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>sync</name></member>
+      <member refid="classentt_1_1basic__flow_1ae9d8477445067076e63288e307565408" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>sync_on</name></member>
+      <member refid="classentt_1_1basic__flow_1a001b86e1668a05115b8d84b92f61d1f1" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>task_container_type</name></member>
+      <member refid="classentt_1_1basic__flow_1ad021b94995d471cffbf7cc36cbe605ac" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>transitive_closure</name></member>
+      <member refid="classentt_1_1basic__flow_1a431d6a1d8f631418e5c9de65b5f4ccce" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>transitive_reduction</name></member>
+      <member refid="classentt_1_1basic__flow_1af4b7e820807e87ef98ad6e0b73b5a43b" prot="private" virt="non-virtual"><scope>entt::basic_flow</scope><name>vertices</name></member>
+      <member refid="classentt_1_1basic__flow_1a5c3eb8689a39e6c8ce6d33b1ed21dd50" prot="public" virt="non-virtual"><scope>entt::basic_flow</scope><name>~basic_flow</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

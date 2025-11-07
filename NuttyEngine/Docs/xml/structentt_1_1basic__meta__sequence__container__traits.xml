@@ -1,0 +1,485 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1basic__meta__sequence__container__traits" kind="struct" language="C++" prot="public">
+    <compoundname>entt::basic_meta_sequence_container_traits</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1basic__meta__sequence__container__traits_1a0405a3e8a5f7ac240afefc1a8da7428a" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1meta__sequence__container_1aa24e9df149bccfada6257266e5d829b1" kindref="member">meta_sequence_container::size_type</ref></type>
+        <definition>using entt::basic_meta_sequence_container_traits&lt; Type &gt;::size_type =  typename meta_sequence_container::size_type</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65827" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65827" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="structentt_1_1basic__meta__sequence__container__traits_1a04287f0c1dc224c4625090a4040691f0" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928" kindref="member">meta_sequence_container::iterator</ref></type>
+        <definition>using entt::basic_meta_sequence_container_traits&lt; Type &gt;::iterator =  typename meta_sequence_container::iterator</definition>
+        <argsstring></argsstring>
+        <name>iterator</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::iterator</qualifiedname>
+        <briefdescription>
+<para>Meta iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65829" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65829" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structentt_1_1basic__meta__sequence__container__traits_1a969334a2ef3c5fb2503b3483b346c731" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool entt::basic_meta_sequence_container_traits&lt; Type &gt;::fixed_size</definition>
+        <argsstring></argsstring>
+        <name>fixed_size</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::fixed_size</qualifiedname>
+        <initializer>= internal::fixed_size_sequence_container_v&lt;Type&gt;</initializer>
+        <briefdescription>
+<para>True in case of key-only containers, false otherwise. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65832" column="27" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65832" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structentt_1_1basic__meta__sequence__container__traits_1a32190b7ee5cef442af74161cc671ede0" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1basic__meta__sequence__container__traits_1a0405a3e8a5f7ac240afefc1a8da7428a" kindref="member">size_type</ref></type>
+        <definition>static size_type entt::basic_meta_sequence_container_traits&lt; Type &gt;::size</definition>
+        <argsstring>(const void *container)</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::size</qualifiedname>
+        <param>
+          <type>const void *</type>
+          <declname>container</declname>
+        </param>
+        <briefdescription>
+<para>Returns the number of elements in a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Opaque pointer to a container of the given type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Number of elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65839" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65839" bodyend="65841"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1basic__meta__sequence__container__traits_1affb4a17eac2bdc76e5cb67a6c40695a7" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool entt::basic_meta_sequence_container_traits&lt; Type &gt;::clear</definition>
+        <argsstring>(void *container)</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::clear</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>container</declname>
+        </param>
+        <briefdescription>
+<para>Clears a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Opaque pointer to a container of the given type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True in case of success, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65848" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65848" bodyend="65855"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1basic__meta__sequence__container__traits_1a842bc739039a15323bbe223b3d1eadd5" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool entt::basic_meta_sequence_container_traits&lt; Type &gt;::reserve</definition>
+        <argsstring>(void *container, const size_type sz)</argsstring>
+        <name>reserve</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::reserve</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>container</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structentt_1_1basic__meta__sequence__container__traits_1a0405a3e8a5f7ac240afefc1a8da7428a" kindref="member">size_type</ref></type>
+          <declname>sz</declname>
+        </param>
+        <briefdescription>
+<para>Increases the capacity of a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Opaque pointer to a container of the given type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sz</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Desired capacity. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True in case of success, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65863" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65863" bodyend="65870"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1basic__meta__sequence__container__traits_1a8340365cc11eecb9f52f4740f1da5cd8" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool entt::basic_meta_sequence_container_traits&lt; Type &gt;::resize</definition>
+        <argsstring>(void *container, const size_type sz)</argsstring>
+        <name>resize</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::resize</qualifiedname>
+        <param>
+          <type>void *</type>
+          <declname>container</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structentt_1_1basic__meta__sequence__container__traits_1a0405a3e8a5f7ac240afefc1a8da7428a" kindref="member">size_type</ref></type>
+          <declname>sz</declname>
+        </param>
+        <briefdescription>
+<para>Resizes a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Opaque pointer to a container of the given type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>sz</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The new number of elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True in case of success, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65878" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65878" bodyend="65885"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1basic__meta__sequence__container__traits_1a28386fe73674349ccb626e287c6d4cc1" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1basic__meta__sequence__container__traits_1a04287f0c1dc224c4625090a4040691f0" kindref="member">iterator</ref></type>
+        <definition>static iterator entt::basic_meta_sequence_container_traits&lt; Type &gt;::begin</definition>
+        <argsstring>(const meta_ctx &amp;area, void *container, const void *as_const)</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::begin</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1meta__ctx" kindref="compound">meta_ctx</ref> &amp;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>container</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>as_const</declname>
+        </param>
+        <briefdescription>
+<para>Returns a possibly const iterator to the beginning. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The context to pass to the newly created iterator. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Opaque pointer to a container of the given type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>as_const</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Const opaque pointer fallback. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the first element of the container. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65894" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65894" bodyend="65897"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1basic__meta__sequence__container__traits_1a4505157dd3ad54f5c0b87a9b7393b4aa" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1basic__meta__sequence__container__traits_1a04287f0c1dc224c4625090a4040691f0" kindref="member">iterator</ref></type>
+        <definition>static iterator entt::basic_meta_sequence_container_traits&lt; Type &gt;::end</definition>
+        <argsstring>(const meta_ctx &amp;area, void *container, const void *as_const)</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::end</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1meta__ctx" kindref="compound">meta_ctx</ref> &amp;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>container</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>as_const</declname>
+        </param>
+        <briefdescription>
+<para>Returns a possibly const iterator to the end. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The context to pass to the newly created iterator. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Opaque pointer to a container of the given type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>as_const</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Const opaque pointer fallback. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator that is past the last element of the container. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65906" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65906" bodyend="65909"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1basic__meta__sequence__container__traits_1a7caf932772ff942247e61673d8c3df61" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1basic__meta__sequence__container__traits_1a04287f0c1dc224c4625090a4040691f0" kindref="member">iterator</ref></type>
+        <definition>static iterator entt::basic_meta_sequence_container_traits&lt; Type &gt;::insert</definition>
+        <argsstring>(const meta_ctx &amp;area, void *container, const void *value, const void *cref, const iterator &amp;it)</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::insert</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1meta__ctx" kindref="compound">meta_ctx</ref> &amp;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>container</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>cref</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structentt_1_1basic__meta__sequence__container__traits_1a04287f0c1dc224c4625090a4040691f0" kindref="member">iterator</ref> &amp;</type>
+          <declname>it</declname>
+        </param>
+        <briefdescription>
+<para>Assigns one element to a container and constructs its object from a given opaque instance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The context to pass to the newly created iterator. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Opaque pointer to a container of the given type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional opaque instance of the object to construct (as value type). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>cref</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional opaque instance of the object to construct (as decayed const reference type). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Iterator before which the element will be inserted. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A possibly invalid iterator to the inserted element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65923" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65923" bodyend="65932"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1basic__meta__sequence__container__traits_1a713961f32e3f23541b5d082ed6e6a6c2" prot="public" static="yes" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1basic__meta__sequence__container__traits_1a04287f0c1dc224c4625090a4040691f0" kindref="member">iterator</ref></type>
+        <definition>static iterator entt::basic_meta_sequence_container_traits&lt; Type &gt;::erase</definition>
+        <argsstring>(const meta_ctx &amp;area, void *container, const iterator &amp;it)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::basic_meta_sequence_container_traits::erase</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1meta__ctx" kindref="compound">meta_ctx</ref> &amp;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>container</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structentt_1_1basic__meta__sequence__container__traits_1a04287f0c1dc224c4625090a4040691f0" kindref="member">iterator</ref> &amp;</type>
+          <declname>it</declname>
+        </param>
+        <briefdescription>
+<para>Erases an element from a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The context to pass to the newly created iterator. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>container</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Opaque pointer to a container of the given type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>it</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An opaque iterator to the element to erase. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A possibly invalid iterator following the last removed element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65941" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65941" bodyend="65948"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>General purpose implementation of meta sequence container traits. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of underlying sequence container. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="65823" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65823" bodyend="65949"/>
+    <listofallmembers>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1a28386fe73674349ccb626e287c6d4cc1" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>begin</name></member>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1affb4a17eac2bdc76e5cb67a6c40695a7" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>clear</name></member>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1a4505157dd3ad54f5c0b87a9b7393b4aa" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>end</name></member>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1a713961f32e3f23541b5d082ed6e6a6c2" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>erase</name></member>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1a969334a2ef3c5fb2503b3483b346c731" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>fixed_size</name></member>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1a7caf932772ff942247e61673d8c3df61" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>insert</name></member>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1a04287f0c1dc224c4625090a4040691f0" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>iterator</name></member>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1a842bc739039a15323bbe223b3d1eadd5" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>reserve</name></member>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1a8340365cc11eecb9f52f4740f1da5cd8" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>resize</name></member>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1a32190b7ee5cef442af74161cc671ede0" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>size</name></member>
+      <member refid="structentt_1_1basic__meta__sequence__container__traits_1a0405a3e8a5f7ac240afefc1a8da7428a" prot="public" virt="non-virtual"><scope>entt::basic_meta_sequence_container_traits</scope><name>size_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

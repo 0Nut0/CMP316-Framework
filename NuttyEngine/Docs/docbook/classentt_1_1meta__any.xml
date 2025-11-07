@@ -1,0 +1,1802 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1meta__any" xml:lang="en-US">
+<title>entt::meta_any Class Reference</title>
+<indexterm><primary>entt::meta_any</primary></indexterm>
+<para>
+
+<para>Opaque wrapper for values of any type. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><link linkend="_classentt_1_1meta__any_1a2669cb479aa2c88729630efc277ef186">meta_any</link> ()=default</para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__any_1a72a627b0d0bd6d469dc372e435076b75">meta_any</link> (<link linkend="_classentt_1_1meta__ctx__arg__t">meta_ctx_arg_t</link>, const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area)</para>
+
+<para>Context aware constructor. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename... Args&gt; </para><para><link linkend="_classentt_1_1meta__any_1a327704bdb52c21b9ea8f221cdac11b20">meta_any</link> (std::in_place_type_t&lt; Type &gt;, Args &amp;&amp;...args)</para>
+
+<para>Constructs a wrapper by directly initializing the new object. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename... Args&gt; </para><para><link linkend="_classentt_1_1meta__any_1a612396f0d0c0acf9499d13450a8b2dde">meta_any</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area, std::in_place_type_t&lt; Type &gt;, Args &amp;&amp;...args)</para>
+
+<para>Constructs a wrapper by directly initializing the new object. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para><link linkend="_classentt_1_1meta__any_1a3fefd5ab2953a3ecffa34aae3cbd8f9f">meta_any</link> (std::in_place_t, Type *value)</para>
+
+<para>Constructs a wrapper taking ownership of the passed object. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para><link linkend="_classentt_1_1meta__any_1ad5a513235b06a51acde930b3e6f06b07">meta_any</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area, std::in_place_t, Type *value)</para>
+
+<para>Constructs a wrapper taking ownership of the passed object. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename = std::enable_if_t&lt;!std::is_same_v&lt;std::decay_t&lt;Type&gt;, meta_any&gt;&gt;&gt; </para><para><link linkend="_classentt_1_1meta__any_1a7e1dba79e26c96a353743a327d1c7b8e">meta_any</link> (Type &amp;&amp;value)</para>
+
+<para>Constructs a wrapper from a given value. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename = std::enable_if_t&lt;!std::is_same_v&lt;std::decay_t&lt;Type&gt;, meta_any&gt;&gt;&gt; </para><para><link linkend="_classentt_1_1meta__any_1a59650d3b6cd69d36c65830cd0a4e987a">meta_any</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area, Type &amp;&amp;value)</para>
+
+<para>Constructs a wrapper from a given value. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__any_1a25a7090663c345aa7a6d6fc3259ac404">meta_any</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area, const meta_any &amp;other)</para>
+
+<para>Context aware copy constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__any_1a4446871c0d4bbd77ca4fb3baa8b89820">meta_any</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area, meta_any &amp;&amp;other)</para>
+
+<para>Context aware move constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__any_1a51936bb6212a3bfc87b71afb2d6085c3">meta_any</link> (const meta_any &amp;other)=default</para>
+
+<para>Copy constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__any_1a30f860927336ca054fa561a7ae61a00b">meta_any</link> (meta_any &amp;&amp;other) noexcept</para>
+
+<para>Move constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1meta__any_1a816dae3d4ed3e41fcb376ec5ec9c38c1"/><emphasis role="strong">~meta_any</emphasis> ()</para>
+
+<para>Frees the internal storage, whatever it means. </para>
+</listitem>
+            <listitem><para>meta_any &amp; <link linkend="_classentt_1_1meta__any_1a0a9a19e8d19c2f86d53fb159d591364a">operator=</link> (const meta_any &amp;other)</para>
+
+<para>Copy assignment operator. </para>
+</listitem>
+            <listitem><para>meta_any &amp; <link linkend="_classentt_1_1meta__any_1af9a77fb222630d6e75d20a560a534d86">operator=</link> (meta_any &amp;&amp;other) noexcept</para>
+
+<para>Move assignment operator. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename = std::enable_if_t&lt;!std::is_same_v&lt;std::decay_t&lt;Type&gt;, meta_any&gt;&gt;&gt; </para><para>meta_any &amp; <link linkend="_classentt_1_1meta__any_1a9b068349a86008147c24a9811ae8f8aa">operator=</link> (Type &amp;&amp;value)</para>
+
+<para>Value assignment operator. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__type">meta_type</link> <link linkend="_classentt_1_1meta__any_1a2097e0bc8ec091807a1213052bc761c7">type</link> () const noexcept</para>
+
+<para>Returns the object type if any, <computeroutput><link linkend="_namespaceentt_1adb9682d476edbbe4434680363f9c0eb3">type_id</link>&lt;void&gt;()</computeroutput> otherwise.    </para>
+</listitem>
+            <listitem><para>const void * <link linkend="_classentt_1_1meta__any_1aebfabbc6c792a1aa66c9997435a21c66">data</link> () const noexcept</para>
+
+<para>Returns an opaque pointer to the contained instance.    </para>
+</listitem>
+            <listitem><para>void * <link linkend="_classentt_1_1meta__any_1a31f23326f36faa933ea4a1652d540a89">data</link> () noexcept</para>
+
+<para>Returns an opaque pointer to the contained instance.    </para>
+</listitem>
+            <listitem><para>template&lt;typename... Args&gt; </para><para>meta_any <link linkend="_classentt_1_1meta__any_1a27324d1a7a5ba142831623e43aed263d">invoke</link> (<link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id, Args &amp;&amp;...args) const</para>
+
+<para>Invokes the underlying function, if possible. </para>
+</listitem>
+            <listitem><para>template&lt;typename... Args&gt; </para><para>meta_any <link linkend="_classentt_1_1meta__any_1a6f42174cc6ddf8eb76089ee5ac552308">invoke</link> (<link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id, Args &amp;&amp;...args)</para>
+
+<para>Invokes the underlying function, if possible.    </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para>bool <link linkend="_classentt_1_1meta__any_1aedf1f728b60246bd35911ea9ac5512c9">set</link> (<link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id, Type &amp;&amp;value)</para>
+
+<para>Sets the value of a given variable. </para>
+</listitem>
+            <listitem><para>meta_any <link linkend="_classentt_1_1meta__any_1af4248edb9b372270a6c0d2e914a17c7d">get</link> (<link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) const</para>
+
+<para>Gets the value of a given variable. </para>
+</listitem>
+            <listitem><para>meta_any <link linkend="_classentt_1_1meta__any_1a7cf7b8163435bd7ca9e9d5cf8c7d910d">get</link> (<link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)</para>
+
+<para>Gets the value of a given variable.    </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para>const Type * <link linkend="_classentt_1_1meta__any_1a36163818889d714deea373c268526b54">try_cast</link> () const</para>
+
+<para>Tries to cast an instance to a given type. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para>Type * <link linkend="_classentt_1_1meta__any_1a4b275ec91a940ffc2c67b4e0a065c693">try_cast</link> ()</para>
+
+<para>Tries to cast an instance to a given type.    </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para>std::remove_const_t&lt; Type &gt; <link linkend="_classentt_1_1meta__any_1a33fefbf899923477ca1f803dd43f9921">cast</link> () const</para>
+
+<para>Tries to cast an instance to a given type. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para>std::remove_const_t&lt; Type &gt; <link linkend="_classentt_1_1meta__any_1a2806db144d87feccbb5cdc1aaafd5af1">cast</link> ()</para>
+
+<para>Tries to cast an instance to a given type.    </para>
+</listitem>
+            <listitem><para>meta_any <link linkend="_classentt_1_1meta__any_1a522ea5757c3eb8bd33ad3e1816141b5d">allow_cast</link> (const <link linkend="_classentt_1_1meta__type">meta_type</link> &amp;<link linkend="_classentt_1_1meta__any_1a2097e0bc8ec091807a1213052bc761c7">type</link>) const</para>
+
+<para>Converts an object in such a way that a given cast becomes viable. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__any_1af80f94605c72c5c2ff30fd857b73010f">allow_cast</link> (const <link linkend="_classentt_1_1meta__type">meta_type</link> &amp;<link linkend="_classentt_1_1meta__any_1a2097e0bc8ec091807a1213052bc761c7">type</link>)</para>
+
+<para>Converts an object in such a way that a given cast becomes viable. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para>meta_any <link linkend="_classentt_1_1meta__any_1a66606e3abbe512e064a0e1440a069594">allow_cast</link> () const</para>
+
+<para>Converts an object in such a way that a given cast becomes viable. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para>bool <link linkend="_classentt_1_1meta__any_1af3bf7b2771fc6a67c2a26b19d364e85a">allow_cast</link> ()</para>
+
+<para>Converts an object in such a way that a given cast becomes viable. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename... Args&gt; </para><para>void <link linkend="_classentt_1_1meta__any_1a3bb2e8e8a5eeb1cfaf1710b43382fef4">emplace</link> (Args &amp;&amp;...args)</para>
+
+<para>Replaces the contained object by creating a new instance directly.    </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__any_1a022362d5bb8ee42e3637e3d64a22027a">assign</link> (const meta_any &amp;other)</para>
+
+<para>Assigns a value to the contained object without replacing it.    </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__any_1a77e67e73023b213a5fe46f88820f571f">assign</link> (meta_any &amp;&amp;other)</para>
+
+<para>Assigns a value to the contained object without replacing it.    </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1meta__any_1a92cb99988bdeb9453f2470b02c5249fb">reset</link> ()</para>
+
+<para>Destroys contained object.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__sequence__container">meta_sequence_container</link> <link linkend="_classentt_1_1meta__any_1a466877798f1f160a929b03f0e3146f0b">as_sequence_container</link> () noexcept</para>
+
+<para>Returns a sequence container proxy. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__sequence__container">meta_sequence_container</link> <link linkend="_classentt_1_1meta__any_1adf9565cacb9c6c824a47766dcaed2e34">as_sequence_container</link> () const noexcept</para>
+
+<para>Returns a sequence container proxy.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__associative__container">meta_associative_container</link> <link linkend="_classentt_1_1meta__any_1a11bc40bc571d2aa5df17de278948ff59">as_associative_container</link> () noexcept</para>
+
+<para>Returns an associative container proxy. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__associative__container">meta_associative_container</link> <link linkend="_classentt_1_1meta__any_1a4c53157029df7a461aa48aaab5484a5c">as_associative_container</link> () const noexcept</para>
+
+<para>Returns an associative container proxy.    </para>
+</listitem>
+            <listitem><para>meta_any <link linkend="_classentt_1_1meta__any_1a51f864d385388b5c9144a10bb4215424">operator*</link> () const noexcept</para>
+
+<para>Indirection operator for dereferencing opaque objects. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__any_1a0aec8274019fc0727cf96c91866707e5">operator bool</link> () const noexcept</para>
+
+<para>Returns false if a wrapper is invalid, true otherwise. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__any_1ae2fc0c5e7414152fa8d0cf821005dc5c">operator==</link> (const meta_any &amp;other) const noexcept</para>
+
+<para>Checks if two wrappers differ in their content.    </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__any_1aec29c7df7a409e920594e0d34f3f71e0">operator!=</link> (const meta_any &amp;other) const noexcept</para>
+
+<para>Checks if two wrappers differ in their content.    </para>
+</listitem>
+            <listitem><para>meta_any <link linkend="_classentt_1_1meta__any_1a3400ab82cb8ab4c489c210dd43707036">as_ref</link> () noexcept</para>
+
+<para>Aliasing constructor.    </para>
+</listitem>
+            <listitem><para>meta_any <link linkend="_classentt_1_1meta__any_1a6532f908884d751a9ea382c93fdcc79f">as_ref</link> () const noexcept</para>
+
+<para>Aliasing constructor.    </para>
+</listitem>
+            <listitem><para><link linkend="_namespaceentt_1add777bc22ff30abfbf52abd37d4e1549">any_policy</link> <link linkend="_classentt_1_1meta__any_1a042c1518c41a31a282941cac1d40fa46">policy</link> () const noexcept</para>
+
+<para>Returns the current mode of a meta any object. </para>
+</listitem>
+            <listitem><para>const <link linkend="_namespaceentt_1a74619fe0ddf5ff5ea9cf98812a3d70ce">any</link> &amp; <link linkend="_classentt_1_1meta__any_1a64583a70475eae75c17c05670be1083b">base</link> () const noexcept</para>
+
+<para>Returns the underlying storage. </para>
+</listitem>
+            <listitem><para>const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; <link linkend="_classentt_1_1meta__any_1af9f2d87f697d3e78b5bf2100e4cf8cae">context</link> () const noexcept</para>
+
+<para>Returns the underlying meta context. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+
+<para>Opaque wrapper for values of any type. </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1meta__any_1a2669cb479aa2c88729630efc277ef186"/><section>
+    <title>meta_any()<computeroutput>[1/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<para><computeroutput>entt::meta_any::meta_any ( )<computeroutput>[default]</computeroutput></computeroutput></para>
+<para>Default constructor. </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a72a627b0d0bd6d469dc372e435076b75"/><section>
+    <title>meta_any()<computeroutput>[2/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<para><computeroutput>entt::meta_any::meta_any (<link linkend="_classentt_1_1meta__ctx__arg__t">meta_ctx_arg_t</link> , const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Context aware constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a327704bdb52c21b9ea8f221cdac11b20"/><section>
+    <title>meta_any()<computeroutput>[3/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename... Args&gt; </computeroutput><para><computeroutput>entt::meta_any::meta_any (std::in_place_type_t&lt; Type &gt; , Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a wrapper by directly initializing the new object. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to construct the new instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to construct the instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a612396f0d0c0acf9499d13450a8b2dde"/><section>
+    <title>meta_any()<computeroutput>[4/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename... Args&gt; </computeroutput><para><computeroutput>entt::meta_any::meta_any (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area, std::in_place_type_t&lt; Type &gt; , Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a wrapper by directly initializing the new object. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to construct the new instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to construct the instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a3fefd5ab2953a3ecffa34aae3cbd8f9f"/><section>
+    <title>meta_any()<computeroutput>[5/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>entt::meta_any::meta_any (std::in_place_t , Type * value)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a wrapper taking ownership of the passed object. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>value</entry><entry>
+<para>A pointer to an object to take ownership of. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1ad5a513235b06a51acde930b3e6f06b07"/><section>
+    <title>meta_any()<computeroutput>[6/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>entt::meta_any::meta_any (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area, std::in_place_t , Type * value)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a wrapper taking ownership of the passed object. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>value</entry><entry>
+<para>A pointer to an object to take ownership of. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a7e1dba79e26c96a353743a327d1c7b8e"/><section>
+    <title>meta_any()<computeroutput>[7/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename = std::enable_if_t&lt;!std::is_same_v&lt;std::decay_t&lt;Type&gt;, meta_any&gt;&gt;&gt; </computeroutput><para><computeroutput>entt::meta_any::meta_any (Type &amp;&amp; value)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a wrapper from a given value. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>value</entry><entry>
+<para>An instance of an object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a59650d3b6cd69d36c65830cd0a4e987a"/><section>
+    <title>meta_any()<computeroutput>[8/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename = std::enable_if_t&lt;!std::is_same_v&lt;std::decay_t&lt;Type&gt;, meta_any&gt;&gt;&gt; </computeroutput><para><computeroutput>entt::meta_any::meta_any (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area, Type &amp;&amp; value)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a wrapper from a given value. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>value</entry><entry>
+<para>An instance of an object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a25a7090663c345aa7a6d6fc3259ac404"/><section>
+    <title>meta_any()<computeroutput>[9/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<para><computeroutput>entt::meta_any::meta_any (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area, const meta_any &amp; other)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Context aware copy constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to copy from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a4446871c0d4bbd77ca4fb3baa8b89820"/><section>
+    <title>meta_any()<computeroutput>[10/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<para><computeroutput>entt::meta_any::meta_any (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area, meta_any &amp;&amp; other)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Context aware move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a51936bb6212a3bfc87b71afb2d6085c3"/><section>
+    <title>meta_any()<computeroutput>[11/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<para><computeroutput>entt::meta_any::meta_any (const meta_any &amp; other)<computeroutput>[default]</computeroutput></computeroutput></para><para>
+
+<para>Copy constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to copy from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a30f860927336ca054fa561a7ae61a00b"/><section>
+    <title>meta_any()<computeroutput>[12/12]</computeroutput></title>
+<indexterm><primary>meta_any</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>meta_any</secondary></indexterm>
+<para><computeroutput>entt::meta_any::meta_any (meta_any &amp;&amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1meta__any_1af3bf7b2771fc6a67c2a26b19d364e85a"/><section>
+    <title>allow_cast()<computeroutput>[1/4]</computeroutput></title>
+<indexterm><primary>allow_cast</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>allow_cast</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>bool entt::meta_any::allow_cast ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Converts an object in such a way that a given cast becomes viable. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type to which the cast is requested. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True if there exists a viable conversion, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a66606e3abbe512e064a0e1440a069594"/><section>
+    <title>allow_cast()<computeroutput>[2/4]</computeroutput></title>
+<indexterm><primary>allow_cast</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>allow_cast</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>meta_any entt::meta_any::allow_cast ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Converts an object in such a way that a given cast becomes viable. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type to which the cast is requested. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A valid meta any object if there exists a viable conversion, an invalid one otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1af80f94605c72c5c2ff30fd857b73010f"/><section>
+    <title>allow_cast()<computeroutput>[3/4]</computeroutput></title>
+<indexterm><primary>allow_cast</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>allow_cast</secondary></indexterm>
+<para><computeroutput>bool entt::meta_any::allow_cast (const <link linkend="_classentt_1_1meta__type">meta_type</link> &amp; type)<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Converts an object in such a way that a given cast becomes viable. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>type</entry><entry>
+<para>Meta type to which the cast is requested. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True if there exists a viable conversion, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a522ea5757c3eb8bd33ad3e1816141b5d"/><section>
+    <title>allow_cast()<computeroutput>[4/4]</computeroutput></title>
+<indexterm><primary>allow_cast</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>allow_cast</secondary></indexterm>
+<para><computeroutput>meta_any entt::meta_any::allow_cast (const <link linkend="_classentt_1_1meta__type">meta_type</link> &amp; type) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Converts an object in such a way that a given cast becomes viable. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>type</entry><entry>
+<para>Meta type to which the cast is requested. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A valid meta any object if there exists a viable conversion, an invalid one otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a4c53157029df7a461aa48aaab5484a5c"/><section>
+    <title>as_associative_container()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>as_associative_container</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>as_associative_container</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__associative__container">meta_associative_container</link> entt::meta_any::as_associative_container ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an associative container proxy.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An associative container proxy for the underlying object.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a11bc40bc571d2aa5df17de278948ff59"/><section>
+    <title>as_associative_container()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>as_associative_container</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>as_associative_container</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__associative__container">meta_associative_container</link> entt::meta_any::as_associative_container ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an associative container proxy. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An associative container proxy for the underlying object. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a6532f908884d751a9ea382c93fdcc79f"/><section>
+    <title>as_ref()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>as_ref</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>as_ref</secondary></indexterm>
+<para><computeroutput>meta_any entt::meta_any::as_ref ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Aliasing constructor.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A wrapper that shares a reference to an unmanaged object.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a3400ab82cb8ab4c489c210dd43707036"/><section>
+    <title>as_ref()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>as_ref</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>as_ref</secondary></indexterm>
+<para><computeroutput>meta_any entt::meta_any::as_ref ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Aliasing constructor.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A wrapper that shares a reference to an unmanaged object.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1adf9565cacb9c6c824a47766dcaed2e34"/><section>
+    <title>as_sequence_container()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>as_sequence_container</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>as_sequence_container</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__sequence__container">meta_sequence_container</link> entt::meta_any::as_sequence_container ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a sequence container proxy.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A sequence container proxy for the underlying object.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a466877798f1f160a929b03f0e3146f0b"/><section>
+    <title>as_sequence_container()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>as_sequence_container</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>as_sequence_container</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__sequence__container">meta_sequence_container</link> entt::meta_any::as_sequence_container ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a sequence container proxy. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A sequence container proxy for the underlying object. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a022362d5bb8ee42e3637e3d64a22027a"/><section>
+    <title>assign()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>assign</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>assign</secondary></indexterm>
+<para><computeroutput>bool entt::meta_any::assign (const meta_any &amp; other)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a value to the contained object without replacing it.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The value to assign to the contained object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True in case of success, false otherwise.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a77e67e73023b213a5fe46f88820f571f"/><section>
+    <title>assign()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>assign</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>assign</secondary></indexterm>
+<para><computeroutput>bool entt::meta_any::assign (meta_any &amp;&amp; other)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a value to the contained object without replacing it.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The value to assign to the contained object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True in case of success, false otherwise.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a64583a70475eae75c17c05670be1083b"/><section>
+    <title>base()</title>
+<indexterm><primary>base</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>base</secondary></indexterm>
+<para><computeroutput>const <link linkend="_namespaceentt_1a74619fe0ddf5ff5ea9cf98812a3d70ce">any</link> &amp; entt::meta_any::base ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the underlying storage. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The underlyig storage. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a2806db144d87feccbb5cdc1aaafd5af1"/><section>
+    <title>cast()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>cast</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>cast</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>std::remove_const_t&lt; Type &gt; entt::meta_any::cast ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Tries to cast an instance to a given type.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type to which to cast the instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A reference to the contained instance.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a33fefbf899923477ca1f803dd43f9921"/><section>
+    <title>cast()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>cast</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>cast</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>std::remove_const_t&lt; Type &gt; entt::meta_any::cast ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Tries to cast an instance to a given type. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type to which to cast the instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A reference to the contained instance. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1af9f2d87f697d3e78b5bf2100e4cf8cae"/><section>
+    <title>context()</title>
+<indexterm><primary>context</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>context</secondary></indexterm>
+<para><computeroutput>const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; entt::meta_any::context ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the underlying meta context. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The underlying meta context. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1aebfabbc6c792a1aa66c9997435a21c66"/><section>
+    <title>data()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>data</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>data</secondary></indexterm>
+<para><computeroutput>const void * entt::meta_any::data ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an opaque pointer to the contained instance.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An opaque pointer the contained instance, if any.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a31f23326f36faa933ea4a1652d540a89"/><section>
+    <title>data()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>data</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>data</secondary></indexterm>
+<para><computeroutput>void * entt::meta_any::data ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an opaque pointer to the contained instance.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An opaque pointer the contained instance, if any.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a3bb2e8e8a5eeb1cfaf1710b43382fef4"/><section>
+    <title>emplace()</title>
+<indexterm><primary>emplace</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>emplace</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename... Args&gt; </computeroutput><para><computeroutput>void entt::meta_any::emplace (Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Replaces the contained object by creating a new instance directly.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to construct the new instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to construct the instance.    </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a7cf7b8163435bd7ca9e9d5cf8c7d910d"/><section>
+    <title>get()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>get</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>get</secondary></indexterm>
+<para><computeroutput>meta_any entt::meta_any::get (<link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Gets the value of a given variable.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A wrapper containing the value of the underlying variable.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1af4248edb9b372270a6c0d2e914a17c7d"/><section>
+    <title>get()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>get</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>get</secondary></indexterm>
+<para><computeroutput>meta_any entt::meta_any::get (<link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Gets the value of a given variable. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A wrapper containing the value of the underlying variable. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a6f42174cc6ddf8eb76089ee5ac552308"/><section>
+    <title>invoke()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>invoke</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>invoke</secondary></indexterm>
+<computeroutput>template&lt;typename... Args&gt; </computeroutput><para><computeroutput>meta_any entt::meta_any::invoke (<link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id, Args &amp;&amp;... args)</computeroutput></para><para>
+
+<para>Invokes the underlying function, if possible.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to invoke the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique identifier. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to invoke the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A wrapper containing the returned value, if any.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a27324d1a7a5ba142831623e43aed263d"/><section>
+    <title>invoke()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>invoke</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>invoke</secondary></indexterm>
+<computeroutput>template&lt;typename... Args&gt; </computeroutput><para><computeroutput>meta_any entt::meta_any::invoke (<link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id, Args &amp;&amp;... args) const</computeroutput></para><para>
+
+<para>Invokes the underlying function, if possible. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to invoke the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique identifier. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to invoke the function. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A wrapper containing the returned value, if any. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a0aec8274019fc0727cf96c91866707e5"/><section>
+    <title>operator bool()</title>
+<indexterm><primary>operator bool</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>operator bool</secondary></indexterm>
+<para><computeroutput>entt::meta_any::operator bool ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns false if a wrapper is invalid, true otherwise. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>False if the wrapper is invalid, true otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1aec29c7df7a409e920594e0d34f3f71e0"/><section>
+    <title>operator!=()</title>
+<indexterm><primary>operator!=</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>operator!=</secondary></indexterm>
+<para><computeroutput>bool entt::meta_any::operator!= (const meta_any &amp; other) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks if two wrappers differ in their content.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>Wrapper with which to compare. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True if the two objects differ in their content, false otherwise.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a51f864d385388b5c9144a10bb4215424"/><section>
+    <title>operator*()</title>
+<indexterm><primary>operator*</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>operator*</secondary></indexterm>
+<para><computeroutput>meta_any entt::meta_any::operator* ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Indirection operator for dereferencing opaque objects. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A wrapper that shares a reference to an unmanaged object if the wrapped element is dereferenceable, an invalid meta any otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a0a9a19e8d19c2f86d53fb159d591364a"/><section>
+    <title>operator=()<computeroutput>[1/3]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>operator=</secondary></indexterm>
+<para><computeroutput>meta_any &amp; entt::meta_any::operator= (const meta_any &amp; other)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Copy assignment operator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to copy from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This meta any object. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1af9a77fb222630d6e75d20a560a534d86"/><section>
+    <title>operator=()<computeroutput>[2/3]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>operator=</secondary></indexterm>
+<para><computeroutput>meta_any &amp; entt::meta_any::operator= (meta_any &amp;&amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Move assignment operator. </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>Self-moving puts objects in a safe but unspecified state.</para>
+</warning>
+
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This meta any object. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a9b068349a86008147c24a9811ae8f8aa"/><section>
+    <title>operator=()<computeroutput>[3/3]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename = std::enable_if_t&lt;!std::is_same_v&lt;std::decay_t&lt;Type&gt;, meta_any&gt;&gt;&gt; </computeroutput><para><computeroutput>meta_any &amp; entt::meta_any::operator= (Type &amp;&amp; value)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Value assignment operator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>value</entry><entry>
+<para>An instance of an object to use to initialize the wrapper. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This meta any object. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1ae2fc0c5e7414152fa8d0cf821005dc5c"/><section>
+    <title>operator==()</title>
+<indexterm><primary>operator==</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>operator==</secondary></indexterm>
+<para><computeroutput>bool entt::meta_any::operator== (const meta_any &amp; other) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks if two wrappers differ in their content.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>Wrapper with which to compare. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>False if the two objects differ in their content, true otherwise.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a042c1518c41a31a282941cac1d40fa46"/><section>
+    <title>policy()</title>
+<indexterm><primary>policy</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>policy</secondary></indexterm>
+<para><computeroutput><link linkend="_namespaceentt_1add777bc22ff30abfbf52abd37d4e1549">any_policy</link> entt::meta_any::policy ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the current mode of a meta any object. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The current mode of the meta any object. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a92cb99988bdeb9453f2470b02c5249fb"/><section>
+    <title>reset()</title>
+<indexterm><primary>reset</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>reset</secondary></indexterm>
+<para><computeroutput>void entt::meta_any::reset ( )<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Destroys contained object.    </para>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1aedf1f728b60246bd35911ea9ac5512c9"/><section>
+    <title>set()</title>
+<indexterm><primary>set</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>set</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>bool entt::meta_any::set (<link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id, Type &amp;&amp; value)</computeroutput></para><para>
+
+<para>Sets the value of a given variable. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of value to assign. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique identifier. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>value</entry><entry>
+<para>Parameter to use to set the underlying variable. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True in case of success, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a4b275ec91a940ffc2c67b4e0a065c693"/><section>
+    <title>try_cast()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>try_cast</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>try_cast</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>Type * entt::meta_any::try_cast ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Tries to cast an instance to a given type.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type to which to cast the instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A (possibly null) pointer to the contained instance.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a36163818889d714deea373c268526b54"/><section>
+    <title>try_cast()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>try_cast</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>try_cast</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>const Type * entt::meta_any::try_cast ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Tries to cast an instance to a given type. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type to which to cast the instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A (possibly null) pointer to the contained instance. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__any_1a2097e0bc8ec091807a1213052bc761c7"/><section>
+    <title>type()</title>
+<indexterm><primary>type</primary><secondary>entt::meta_any</secondary></indexterm>
+<indexterm><primary>entt::meta_any</primary><secondary>type</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__type">meta_type</link> entt::meta_any::type ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the object type if any, <computeroutput><link linkend="_namespaceentt_1adb9682d476edbbe4434680363f9c0eb3">type_id</link>&lt;void&gt;()</computeroutput> otherwise.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The object type if any, <computeroutput><link linkend="_namespaceentt_1adb9682d476edbbe4434680363f9c0eb3">type_id</link>&lt;void&gt;()</computeroutput> otherwise.    </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

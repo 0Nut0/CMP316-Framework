@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1type__list__transform" xml:lang="en-US">
+<title>entt::type_list_transform&lt; typename, class &gt; Struct Template Reference</title>
+<indexterm><primary>entt::type_list_transform&lt; typename, class &gt;</primary></indexterm>
+<para>
+
+<para>Primary template isn&apos;t defined on purpose. </para>
+ 
+</para>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename, template&lt; typename... &gt; class&gt;<?linebreak?>struct entt::type_list_transform&lt; typename, class &gt;</title></simplesect>
+
+<para>Primary template isn&apos;t defined on purpose. </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

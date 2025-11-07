@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1type__list__transform_3_01exclude__t_3_01_type_8_8_8_01_4_00_01_op_01_4" xml:lang="en-US">
+<title>entt::type_list_transform&lt; exclude_t&lt; Type... &gt;, Op &gt; Struct Template Reference</title>
+<indexterm><primary>entt::type_list_transform&lt; exclude_t&lt; Type... &gt;, Op &gt;</primary></indexterm>
+<para>
+
+<para>Applies a given <emphasis>function</emphasis> to an exclude list and generate a new list. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_structentt_1_1type__list__transform_3_01exclude__t_3_01_type_8_8_8_01_4_00_01_op_01_4_1af74896fcec10258a516f10f21a141408"/>using <emphasis role="strong">type</emphasis> = <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt;typename Op&lt;Type&gt;::type...&gt;</para>
+
+<para>Resulting exclude list after applying the transform function. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename... Type, template&lt; typename... &gt; class Op&gt;<?linebreak?>struct entt::type_list_transform&lt; exclude_t&lt; Type... &gt;, Op &gt;</title></simplesect>
+
+<para>Applies a given <emphasis>function</emphasis> to an exclude list and generate a new list. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Types provided by the exclude list. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Op</entry><entry>
+<para>Unary operation as template class with a type member named <computeroutput><link linkend="_structentt_1_1type__list__transform_3_01exclude__t_3_01_type_8_8_8_01_4_00_01_op_01_4_1af74896fcec10258a516f10f21a141408">type</link></computeroutput>. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

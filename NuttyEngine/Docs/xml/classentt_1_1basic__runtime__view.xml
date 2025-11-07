@@ -1,0 +1,713 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__runtime__view" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_runtime_view</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__runtime__view_1a33dd36b35f4b0f21e16c3cdde2b17602" prot="private" static="no">
+        <type>std::allocator_traits&lt; Allocator &gt;</type>
+        <definition>using entt::basic_runtime_view&lt; Type, Allocator &gt;::alloc_traits =  std::allocator_traits&lt;Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>alloc_traits</name>
+        <qualifiedname>entt::basic_runtime_view::alloc_traits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40983" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40983" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__runtime__view_1a0a119f7ebce81568922ead00a7f22d05" prot="private" static="no">
+        <type>std::vector&lt; Type *, Allocator &gt;</type>
+        <definition>using entt::basic_runtime_view&lt; Type, Allocator &gt;::container_type =  std::vector&lt;Type *, Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>container_type</name>
+        <qualifiedname>entt::basic_runtime_view::container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40985" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40985" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__runtime__view_1ab1a56d98d4a7c875fe7a6fa8d12dec1f" prot="public" static="no">
+        <type>Allocator</type>
+        <definition>using entt::basic_runtime_view&lt; Type, Allocator &gt;::allocator_type =  Allocator</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>entt::basic_runtime_view::allocator_type</qualifiedname>
+        <briefdescription>
+<para>Allocator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40989" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40989" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__runtime__view_1abb7738cda0849f733d0eab14831b7809" prot="public" static="no">
+        <type>typename Type::entity_type</type>
+        <definition>using entt::basic_runtime_view&lt; Type, Allocator &gt;::entity_type =  typename Type::entity_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_runtime_view::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40991" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40991" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__runtime__view_1af1b166605a31e752ec85b4a5ddf29e64" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::basic_runtime_view&lt; Type, Allocator &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_runtime_view::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40993" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40993" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__runtime__view_1acc80c6c7de3e3020edeb51296050eb43" prot="public" static="no">
+        <type>Type</type>
+        <definition>using entt::basic_runtime_view&lt; Type, Allocator &gt;::common_type =  Type</definition>
+        <argsstring></argsstring>
+        <name>common_type</name>
+        <qualifiedname>entt::basic_runtime_view::common_type</qualifiedname>
+        <briefdescription>
+<para>Common type among all storage types. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40995" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40995" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__runtime__view_1a46936cbc64be35947bf709b67cef5f3f" prot="public" static="no">
+        <type>internal::runtime_view_iterator&lt; <ref refid="classentt_1_1basic__runtime__view_1acc80c6c7de3e3020edeb51296050eb43" kindref="member">common_type</ref> &gt;</type>
+        <definition>using entt::basic_runtime_view&lt; Type, Allocator &gt;::iterator =  internal::runtime_view_iterator&lt;common_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterator</name>
+        <qualifiedname>entt::basic_runtime_view::iterator</qualifiedname>
+        <briefdescription>
+<para>Bidirectional iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40997" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40997" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__runtime__view_1a4f52707e6e62cfcc7b71627153a54e3b" prot="private" static="no" mutable="no">
+        <type>container_type</type>
+        <definition>container_type entt::basic_runtime_view&lt; Type, Allocator &gt;::pools</definition>
+        <argsstring></argsstring>
+        <name>pools</name>
+        <qualifiedname>entt::basic_runtime_view::pools</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41170" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41170" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__runtime__view_1a3a74b18ee11c34f3434c238fdafafa7c" prot="private" static="no" mutable="no">
+        <type>container_type</type>
+        <definition>container_type entt::basic_runtime_view&lt; Type, Allocator &gt;::filter</definition>
+        <argsstring></argsstring>
+        <name>filter</name>
+        <qualifiedname>entt::basic_runtime_view::filter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41171" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41171" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1a14c8cb432c8ddbf865f79d2765f02400" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_runtime_view&lt; Type, Allocator &gt;::basic_runtime_view</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>basic_runtime_view</name>
+        <qualifiedname>entt::basic_runtime_view::basic_runtime_view</qualifiedname>
+        <briefdescription>
+<para>Default constructor to use to create empty, invalid views. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41000" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41000" bodyend="41001"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1a262d2b09f30d57e67a6e8028c016b637" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_runtime_view&lt; Type, Allocator &gt;::basic_runtime_view</definition>
+        <argsstring>(const allocator_type &amp;allocator)</argsstring>
+        <name>basic_runtime_view</name>
+        <qualifiedname>entt::basic_runtime_view::basic_runtime_view</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__runtime__view_1ab1a56d98d4a7c875fe7a6fa8d12dec1f" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an empty, invalid view with a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41007" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41007" bodyend="41009"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1a0f89fdc9d23992e1c86c3306ad012292" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_runtime_view&lt; Type, Allocator &gt;::basic_runtime_view</definition>
+        <argsstring>(const basic_runtime_view &amp;)=default</argsstring>
+        <name>basic_runtime_view</name>
+        <qualifiedname>entt::basic_runtime_view::basic_runtime_view</qualifiedname>
+        <param>
+          <type>const basic_runtime_view &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41012" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1ad96d2f1aaa57c82c9330e8f64f0e83fb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_runtime_view&lt; Type, Allocator &gt;::basic_runtime_view</definition>
+        <argsstring>(const basic_runtime_view &amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>basic_runtime_view</name>
+        <qualifiedname>entt::basic_runtime_view::basic_runtime_view</qualifiedname>
+        <param>
+          <type>const basic_runtime_view &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__runtime__view_1ab1a56d98d4a7c875fe7a6fa8d12dec1f" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to copy from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41019" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41019" bodyend="41021"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1afef04d25b27c5226bb2b0bbf073501cf" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_runtime_view&lt; Type, Allocator &gt;::basic_runtime_view</definition>
+        <argsstring>(basic_runtime_view &amp;&amp;) noexcept=default</argsstring>
+        <name>basic_runtime_view</name>
+        <qualifiedname>entt::basic_runtime_view::basic_runtime_view</qualifiedname>
+        <param>
+          <type>basic_runtime_view &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41024" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1ae977102b64bd4eff2e1c903bddf58492" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_runtime_view&lt; Type, Allocator &gt;::basic_runtime_view</definition>
+        <argsstring>(basic_runtime_view &amp;&amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>basic_runtime_view</name>
+        <qualifiedname>entt::basic_runtime_view::basic_runtime_view</qualifiedname>
+        <param>
+          <type>basic_runtime_view &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__runtime__view_1ab1a56d98d4a7c875fe7a6fa8d12dec1f" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41031" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41031" bodyend="41033"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1a8f374ce6d3122f0ddf71db2f8f8083a8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_runtime_view&lt; Type, Allocator &gt;::~basic_runtime_view</definition>
+        <argsstring>()=default</argsstring>
+        <name>~basic_runtime_view</name>
+        <qualifiedname>entt::basic_runtime_view::~basic_runtime_view</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41036" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1a554579a85e4c40fd1506949c01706c27" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__runtime__view_1a14c8cb432c8ddbf865f79d2765f02400" kindref="member">basic_runtime_view</ref> &amp;</type>
+        <definition>basic_runtime_view &amp; entt::basic_runtime_view&lt; Type, Allocator &gt;::operator=</definition>
+        <argsstring>(const basic_runtime_view &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_runtime_view::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__runtime__view_1a14c8cb432c8ddbf865f79d2765f02400" kindref="member">basic_runtime_view</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This runtime view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41042" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1abf9d409908a25e0eb7123a52f803c43b" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__runtime__view_1a14c8cb432c8ddbf865f79d2765f02400" kindref="member">basic_runtime_view</ref> &amp;</type>
+        <definition>basic_runtime_view &amp; entt::basic_runtime_view&lt; Type, Allocator &gt;::operator=</definition>
+        <argsstring>(basic_runtime_view &amp;&amp;) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_runtime_view::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__runtime__view_1a14c8cb432c8ddbf865f79d2765f02400" kindref="member">basic_runtime_view</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This runtime view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41048" column="24"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1adfcdaca31934517a51d1993f0a4f6cfd" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_runtime_view&lt; Type, Allocator &gt;::swap</definition>
+        <argsstring>(basic_runtime_view &amp;other) noexcept</argsstring>
+        <name>swap</name>
+        <qualifiedname>entt::basic_runtime_view::swap</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__runtime__view_1a14c8cb432c8ddbf865f79d2765f02400" kindref="member">basic_runtime_view</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Exchanges the contents with those of a given view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>View to exchange the content with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41054" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41054" bodyend="41058"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1a7461d8fe5d56fa8d1c5ec997f2b086c6" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__runtime__view_1ab1a56d98d4a7c875fe7a6fa8d12dec1f" kindref="member">allocator_type</ref></type>
+        <definition>allocator_type entt::basic_runtime_view&lt; Type, Allocator &gt;::get_allocator</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_allocator</name>
+        <qualifiedname>entt::basic_runtime_view::get_allocator</qualifiedname>
+        <briefdescription>
+<para>Returns the associated allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The associated allocator. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41064" column="31" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41064" bodyend="41066"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1aba28ae42bd739ad6ffe2951f9213c7cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_runtime_view&lt; Type, Allocator &gt;::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::basic_runtime_view::clear</qualifiedname>
+        <briefdescription>
+<para>Clears the view. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41069" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41069" bodyend="41072"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1ae3d9cd9d4afe45ab70b76902ff600e20" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__runtime__view_1a14c8cb432c8ddbf865f79d2765f02400" kindref="member">basic_runtime_view</ref> &amp;</type>
+        <definition>basic_runtime_view &amp; entt::basic_runtime_view&lt; Type, Allocator &gt;::iterate</definition>
+        <argsstring>(common_type &amp;base)</argsstring>
+        <name>iterate</name>
+        <qualifiedname>entt::basic_runtime_view::iterate</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__runtime__view_1acc80c6c7de3e3020edeb51296050eb43" kindref="member">common_type</ref> &amp;</type>
+          <declname>base</declname>
+        </param>
+        <briefdescription>
+<para>Appends an opaque storage object to a runtime view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>base</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An opaque reference to a storage object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This runtime view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41079" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41079" bodyend="41087"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1a96aac4e03af23f9c49900f43a8b6d6b8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__runtime__view_1a14c8cb432c8ddbf865f79d2765f02400" kindref="member">basic_runtime_view</ref> &amp;</type>
+        <definition>basic_runtime_view &amp; entt::basic_runtime_view&lt; Type, Allocator &gt;::exclude</definition>
+        <argsstring>(common_type &amp;base)</argsstring>
+        <name>exclude</name>
+        <qualifiedname>entt::basic_runtime_view::exclude</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__runtime__view_1acc80c6c7de3e3020edeb51296050eb43" kindref="member">common_type</ref> &amp;</type>
+          <declname>base</declname>
+        </param>
+        <briefdescription>
+<para>Adds an opaque storage object as a filter of a runtime view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>base</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An opaque reference to a storage object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This runtime view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41094" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41094" bodyend="41097"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1acc18bd1f09d3df3e0373e8024601e2b2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__runtime__view_1af1b166605a31e752ec85b4a5ddf29e64" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_runtime_view&lt; Type, Allocator &gt;::size_hint</definition>
+        <argsstring>() const</argsstring>
+        <name>size_hint</name>
+        <qualifiedname>entt::basic_runtime_view::size_hint</qualifiedname>
+        <briefdescription>
+<para>Estimates the number of entities iterated by the view. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Estimated number of entities iterated by the view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41103" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41103" bodyend="41105"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1a140fca2ae84d1dcb861f4b106cd75f29" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__runtime__view_1a46936cbc64be35947bf709b67cef5f3f" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_runtime_view&lt; Type, Allocator &gt;::begin</definition>
+        <argsstring>() const</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::basic_runtime_view::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the first entity that has the given elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the view is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__runtime__view_1abd8f3fcaf66b7ee4cb033aa9ba13b807" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first entity that has the given elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41115" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41115" bodyend="41117"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1abd8f3fcaf66b7ee4cb033aa9ba13b807" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__runtime__view_1a46936cbc64be35947bf709b67cef5f3f" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_runtime_view&lt; Type, Allocator &gt;::end</definition>
+        <argsstring>() const</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::basic_runtime_view::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator that is past the last entity that has the given elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the entity following the last entity that has the given elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41125" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41125" bodyend="41127"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1ae60420edc7a111866fd4164d060cc513" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_runtime_view&lt; Type, Allocator &gt;::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>entt::basic_runtime_view::operator bool</qualifiedname>
+        <briefdescription>
+<para>Checks whether a view is initialized or not. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the view is initialized, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41133" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41133" bodyend="41135"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1a8ff8f51d9d329fd39633960e1f79994f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_runtime_view&lt; Type, Allocator &gt;::contains</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>entt::basic_runtime_view::contains</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__runtime__view_1abb7738cda0849f733d0eab14831b7809" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Checks if a view contains an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the view contains the given entity, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41142" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41142" bodyend="41146"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__runtime__view_1a9477a9767c87dee34b144b687dfa66ae" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_runtime_view&lt; Type, Allocator &gt;::each</definition>
+        <argsstring>(Func func) const</argsstring>
+        <name>each</name>
+        <qualifiedname>entt::basic_runtime_view::each</qualifiedname>
+        <param>
+          <type>Func</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>Iterates entities and applies the given function object to them. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The function object is invoked for each entity. It is provided only with the entity itself.<linebreak/>
+ The signature of the function should be equivalent to the following:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classentt_1_1basic__runtime__view_1abb7738cda0849f733d0eab14831b7809" kindref="member">entity_type</ref>);</highlight></codeline>
+</programlisting></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the function object to invoke. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="41163" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="41163" bodyend="41167"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Generic runtime view. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Runtime views iterate over those entities that are at least in the given storage. During initialization, a runtime view looks at the number of entities available for each element and uses the smallest set in order to get a performance boost when iterating.</para>
+<para><bold>Important</bold> </para>
+<para>Iterators aren&apos;t invalidated if:</para>
+<para><itemizedlist>
+<listitem><para>New elements are added to the storage.</para>
+</listitem><listitem><para>The entity currently pointed is modified (for example, elements are added or removed from it).</para>
+</listitem><listitem><para>The entity currently pointed is destroyed.</para>
+</listitem></itemizedlist>
+</para>
+<para>In all other cases, modifying the storage iterated by the view in any way invalidates all the iterators.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Common base type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40982" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40982" bodyend="41172"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__runtime__view_1a33dd36b35f4b0f21e16c3cdde2b17602" prot="private" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>alloc_traits</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1ab1a56d98d4a7c875fe7a6fa8d12dec1f" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>allocator_type</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a14c8cb432c8ddbf865f79d2765f02400" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>basic_runtime_view</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a262d2b09f30d57e67a6e8028c016b637" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>basic_runtime_view</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a0f89fdc9d23992e1c86c3306ad012292" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>basic_runtime_view</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1ad96d2f1aaa57c82c9330e8f64f0e83fb" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>basic_runtime_view</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1afef04d25b27c5226bb2b0bbf073501cf" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>basic_runtime_view</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1ae977102b64bd4eff2e1c903bddf58492" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>basic_runtime_view</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a140fca2ae84d1dcb861f4b106cd75f29" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>begin</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1aba28ae42bd739ad6ffe2951f9213c7cd" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>clear</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1acc80c6c7de3e3020edeb51296050eb43" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>common_type</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a0a119f7ebce81568922ead00a7f22d05" prot="private" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>container_type</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a8ff8f51d9d329fd39633960e1f79994f" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>contains</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a9477a9767c87dee34b144b687dfa66ae" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>each</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1abd8f3fcaf66b7ee4cb033aa9ba13b807" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>end</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1abb7738cda0849f733d0eab14831b7809" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a96aac4e03af23f9c49900f43a8b6d6b8" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>exclude</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a3a74b18ee11c34f3434c238fdafafa7c" prot="private" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>filter</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a7461d8fe5d56fa8d1c5ec997f2b086c6" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>get_allocator</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1ae3d9cd9d4afe45ab70b76902ff600e20" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>iterate</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a46936cbc64be35947bf709b67cef5f3f" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>iterator</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1ae60420edc7a111866fd4164d060cc513" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>operator bool</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a554579a85e4c40fd1506949c01706c27" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1abf9d409908a25e0eb7123a52f803c43b" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a4f52707e6e62cfcc7b71627153a54e3b" prot="private" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>pools</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1acc18bd1f09d3df3e0373e8024601e2b2" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>size_hint</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1af1b166605a31e752ec85b4a5ddf29e64" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1adfcdaca31934517a51d1993f0a4f6cfd" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>swap</name></member>
+      <member refid="classentt_1_1basic__runtime__view_1a8f374ce6d3122f0ddf71db2f8f8083a8" prot="public" virt="non-virtual"><scope>entt::basic_runtime_view</scope><name>~basic_runtime_view</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

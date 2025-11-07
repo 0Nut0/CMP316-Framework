@@ -1,0 +1,269 @@
+\doxysection{entt\+::locator\texorpdfstring{$<$}{<} Service \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1locator}{}\label{classentt_1_1locator}\index{entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}}
+
+
+Service locator, nothing more.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1locator_aa1b4b856f4d36f39bbbecfd79cb380ee}\label{classentt_1_1locator_aa1b4b856f4d36f39bbbecfd79cb380ee} 
+using {\bfseries type} = Service
+\begin{DoxyCompactList}\small\item\em Service type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1locator_a7e3d9c6d4d882e69720e9fc20d34f08d}\label{classentt_1_1locator_a7e3d9c6d4d882e69720e9fc20d34f08d} 
+using {\bfseries node\+\_\+type} = service\+\_\+handle
+\begin{DoxyCompactList}\small\item\em Service node type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1locator_af0226a1ca179eba7e3b63ee47c1d668c}\label{classentt_1_1locator_af0226a1ca179eba7e3b63ee47c1d668c} 
+{\bfseries locator} ()=delete
+\begin{DoxyCompactList}\small\item\em Default constructor, deleted on purpose. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1locator_a82dc46a7f4d405b674e487236fea8a2f}\label{classentt_1_1locator_a82dc46a7f4d405b674e487236fea8a2f} 
+{\bfseries locator} (const locator \&)=delete
+\begin{DoxyCompactList}\small\item\em Default copy constructor, deleted on purpose. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1locator_a9f224d476bcb081004089f419a1ddde5}\label{classentt_1_1locator_a9f224d476bcb081004089f419a1ddde5} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}locator} ()=delete
+\begin{DoxyCompactList}\small\item\em Default destructor, deleted on purpose. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1locator_af0226a1ca179eba7e3b63ee47c1d668c}{locator}} \& \mbox{\hyperlink{classentt_1_1locator_a0a8dc9e782cce49d16fe39cfbd94f70b}{operator=}} (const \mbox{\hyperlink{classentt_1_1locator_af0226a1ca179eba7e3b63ee47c1d668c}{locator}} \&)=delete
+\begin{DoxyCompactList}\small\item\em Default copy assignment operator, deleted on purpose. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{classentt_1_1locator_a7b01ea26c3def3465fb0223034a8fc72}{has\+\_\+value}} () noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a service locator contains a value. \end{DoxyCompactList}\item 
+static Service \& \mbox{\hyperlink{classentt_1_1locator_a5f2beb12925d1cfac5c55d5aca65e47e}{value}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reference to a valid service, if any. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type = Service, typename... Args$>$ }\\static Service \& \mbox{\hyperlink{classentt_1_1locator_ad7a9c3555e6ff2b67f9ad3af7f99a728}{value\+\_\+or}} (Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Returns a service if available or sets it from a fallback type. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type = Service, typename... Args$>$ }\\static Service \& \mbox{\hyperlink{classentt_1_1locator_afb27544514506214a6adaf563ca7862b}{emplace}} (Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Sets or replaces a service. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type = Service, typename Allocator, typename... Args$>$ }\\static Service \& \mbox{\hyperlink{classentt_1_1locator_a3695e31fe7e6ae073ac6a3555a43b425}{emplace}} (std\+::allocator\+\_\+arg\+\_\+t, Allocator alloc, Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Sets or replaces a service using a given allocator. \end{DoxyCompactList}\item 
+static \mbox{\hyperlink{classentt_1_1locator_a7e3d9c6d4d882e69720e9fc20d34f08d}{node\+\_\+type}} \mbox{\hyperlink{classentt_1_1locator_a09b8c4659e08c600c113ce9e5b8fa7d3}{handle}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns a handle to the underlying service. \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{classentt_1_1locator_a51c0f72339094183a1779da8bf01ee22}{reset}} (const \mbox{\hyperlink{classentt_1_1locator_a7e3d9c6d4d882e69720e9fc20d34f08d}{node\+\_\+type}} \&other=\{\}) noexcept
+\begin{DoxyCompactList}\small\item\em Resets or replaces a service. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type, typename Deleter = std\+::default\+\_\+delete$<$\+Type$>$$>$ }\\static void \mbox{\hyperlink{classentt_1_1locator_a319183a62597f0c5f58470e98eb2a2a3}{reset}} (Type \texorpdfstring{$\ast$}{*}elem, Deleter deleter=\{\})
+\begin{DoxyCompactList}\small\item\em Resets or replaces a service. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Service$>$\newline
+class entt\+::locator$<$ Service $>$}
+Service locator, nothing more. 
+
+A service locator is used to do what it promises\+: locate services.~\newline
+ Usually service locators are tightly bound to the services they expose and thus it\textquotesingle{}s hard to define a general purpose class to do that. This tiny class tries to fill the gap and to get rid of the burden of defining a different specific locator for each application.
+
+\begin{DoxyNote}{Note}
+Users shouldn\textquotesingle{}t retain references to a service. The recommended way is to retrieve the service implementation currently set each and every time the need for it arises. The risk is to incur in unexpected behaviors otherwise.
+\end{DoxyNote}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Service} & Service type. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1locator_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1locator_afb27544514506214a6adaf563ca7862b}\index{entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}!emplace@{emplace}}
+\index{emplace@{emplace}!entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}}
+\doxysubsubsection{\texorpdfstring{emplace()}{emplace()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1locator_afb27544514506214a6adaf563ca7862b} 
+template$<$typename Service$>$ \\
+template$<$typename Type = Service, typename... Args$>$ \\
+Service \& \mbox{\hyperlink{classentt_1_1locator}{entt\+::locator}}$<$ Service $>$\+::emplace (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Sets or replaces a service. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Service type. \\
+\hline
+{\em Args} & Types of arguments to use to construct the service. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the service. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A reference to a valid service. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1locator_a3695e31fe7e6ae073ac6a3555a43b425}\index{entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}!emplace@{emplace}}
+\index{emplace@{emplace}!entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}}
+\doxysubsubsection{\texorpdfstring{emplace()}{emplace()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1locator_a3695e31fe7e6ae073ac6a3555a43b425} 
+template$<$typename Service$>$ \\
+template$<$typename Type = Service, typename Allocator, typename... Args$>$ \\
+Service \& \mbox{\hyperlink{classentt_1_1locator}{entt\+::locator}}$<$ Service $>$\+::emplace (\begin{DoxyParamCaption}\item[{std\+::allocator\+\_\+arg\+\_\+t}]{}{, }\item[{Allocator$<$ Service $>$}]{alloc}{, }\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Sets or replaces a service using a given allocator. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Service type. \\
+\hline
+{\em Allocator} & Type of allocator used to manage memory and elements. \\
+\hline
+{\em Args} & Types of arguments to use to construct the service. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em alloc} & The allocator to use. \\
+\hline
+{\em args} & Parameters to use to construct the service. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A reference to a valid service. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1locator_a09b8c4659e08c600c113ce9e5b8fa7d3}\index{entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}!handle@{handle}}
+\index{handle@{handle}!entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}}
+\doxysubsubsection{\texorpdfstring{handle()}{handle()}}
+{\footnotesize\ttfamily \label{classentt_1_1locator_a09b8c4659e08c600c113ce9e5b8fa7d3} 
+template$<$typename Service$>$ \\
+\mbox{\hyperlink{classentt_1_1locator_a7e3d9c6d4d882e69720e9fc20d34f08d}{node\+\_\+type}} \mbox{\hyperlink{classentt_1_1locator}{entt\+::locator}}$<$ Service $>$\+::handle (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a handle to the underlying service. 
+
+\begin{DoxyReturn}{Returns}
+A handle to the underlying service. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1locator_a7b01ea26c3def3465fb0223034a8fc72}\index{entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}!has\_value@{has\_value}}
+\index{has\_value@{has\_value}!entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}}
+\doxysubsubsection{\texorpdfstring{has\_value()}{has\_value()}}
+{\footnotesize\ttfamily \label{classentt_1_1locator_a7b01ea26c3def3465fb0223034a8fc72} 
+template$<$typename Service$>$ \\
+bool \mbox{\hyperlink{classentt_1_1locator}{entt\+::locator}}$<$ Service $>$\+::has\+\_\+value (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a service locator contains a value. 
+
+\begin{DoxyReturn}{Returns}
+True if the service locator contains a value, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1locator_a0a8dc9e782cce49d16fe39cfbd94f70b}\index{entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classentt_1_1locator_a0a8dc9e782cce49d16fe39cfbd94f70b} 
+template$<$typename Service$>$ \\
+\mbox{\hyperlink{classentt_1_1locator_af0226a1ca179eba7e3b63ee47c1d668c}{locator}} \& \mbox{\hyperlink{classentt_1_1locator}{entt\+::locator}}$<$ Service $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1locator_af0226a1ca179eba7e3b63ee47c1d668c}{locator}}$<$ Service $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Default copy assignment operator, deleted on purpose. 
+
+\begin{DoxyReturn}{Returns}
+This locator. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1locator_a51c0f72339094183a1779da8bf01ee22}\index{entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}!reset@{reset}}
+\index{reset@{reset}!entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1locator_a51c0f72339094183a1779da8bf01ee22} 
+template$<$typename Service$>$ \\
+void \mbox{\hyperlink{classentt_1_1locator}{entt\+::locator}}$<$ Service $>$\+::reset (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1locator_a7e3d9c6d4d882e69720e9fc20d34f08d}{node\+\_\+type}} \&}]{other}{ = {\ttfamily \{\}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [noexcept]}}
+
+
+
+Resets or replaces a service. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Optional handle with which to replace the service. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1locator_a319183a62597f0c5f58470e98eb2a2a3}\index{entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}!reset@{reset}}
+\index{reset@{reset}!entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}}
+\doxysubsubsection{\texorpdfstring{reset()}{reset()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1locator_a319183a62597f0c5f58470e98eb2a2a3} 
+template$<$typename Service$>$ \\
+template$<$typename Type, typename Deleter = std\+::default\+\_\+delete$<$\+Type$>$$>$ \\
+void \mbox{\hyperlink{classentt_1_1locator}{entt\+::locator}}$<$ Service $>$\+::reset (\begin{DoxyParamCaption}\item[{Type \texorpdfstring{$\ast$}{*}}]{elem}{, }\item[{Deleter}]{deleter}{ = {\ttfamily \{\}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Resets or replaces a service. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Service type. \\
+\hline
+{\em Deleter} & Deleter type. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em elem} & A pointer to a service to manage. \\
+\hline
+{\em deleter} & A deleter to use to destroy the service. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1locator_a5f2beb12925d1cfac5c55d5aca65e47e}\index{entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}!value@{value}}
+\index{value@{value}!entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}}
+\doxysubsubsection{\texorpdfstring{value()}{value()}}
+{\footnotesize\ttfamily \label{classentt_1_1locator_a5f2beb12925d1cfac5c55d5aca65e47e} 
+template$<$typename Service$>$ \\
+Service \& \mbox{\hyperlink{classentt_1_1locator}{entt\+::locator}}$<$ Service $>$\+::value (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reference to a valid service, if any. 
+
+\begin{DoxyWarning}{Warning}
+Invoking this function can result in undefined behavior if the service hasn\textquotesingle{}t been set yet.
+\end{DoxyWarning}
+\begin{DoxyReturn}{Returns}
+A reference to the service currently set, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1locator_ad7a9c3555e6ff2b67f9ad3af7f99a728}\index{entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}!value\_or@{value\_or}}
+\index{value\_or@{value\_or}!entt::locator$<$ Service $>$@{entt::locator$<$ Service $>$}}
+\doxysubsubsection{\texorpdfstring{value\_or()}{value\_or()}}
+{\footnotesize\ttfamily \label{classentt_1_1locator_ad7a9c3555e6ff2b67f9ad3af7f99a728} 
+template$<$typename Service$>$ \\
+template$<$typename Type = Service, typename... Args$>$ \\
+Service \& \mbox{\hyperlink{classentt_1_1locator}{entt\+::locator}}$<$ Service $>$\+::value\+\_\+or (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns a service if available or sets it from a fallback type. 
+
+Arguments are used only if a service doesn\textquotesingle{}t already exist. In all other cases, they are discarded.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to use to construct the fallback service. \\
+\hline
+{\em Type} & Fallback service type. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the fallback service. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A reference to a valid service. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

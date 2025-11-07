@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1meta__ctx__arg__t" xml:lang="en-US">
+<title>entt::meta_ctx_arg_t Class Reference</title>
+<indexterm><primary>entt::meta_ctx_arg_t</primary></indexterm>
+<para>
+
+<para>Disambiguation tag for constructors and the like. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<section>
+<title>Detailed Description</title>
+
+<para>Disambiguation tag for constructors and the like. </para>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

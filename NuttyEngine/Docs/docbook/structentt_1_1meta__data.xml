@@ -1,0 +1,418 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1meta__data" xml:lang="en-US">
+<title>entt::meta_data Struct Reference</title>
+<indexterm><primary>entt::meta_data</primary></indexterm>
+<para>
+
+<para>Opaque wrapper for data members. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_structentt_1_1meta__data_1a312216483707bb667c8bf833eee0dff9"/>using <emphasis role="strong">size_type</emphasis> = typename internal::meta_data_node::size_type</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_structentt_1_1meta__data_1ad6c58a93321a1201867f5d9934439326"/><emphasis role="strong">meta_data</emphasis> () noexcept=default</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__data_1ac771dc050a78143f1672bfe32bf81ad6">meta_data</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area, internal::meta_data_node curr) noexcept</para>
+
+<para>Context aware constructor for meta objects. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__data_1a312216483707bb667c8bf833eee0dff9">size_type</link> <link linkend="_structentt_1_1meta__data_1a898b9be5e2a435fb3f9e4d5243275451">arity</link> () const noexcept</para>
+
+<para>Returns the number of setters available. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_structentt_1_1meta__data_1a148f106584bfdd2bb33591d790c4a1c1">is_const</link> () const noexcept</para>
+
+<para>Indicates whether a data member is constant or not. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_structentt_1_1meta__data_1adeddff29e0b47f621f1bc77cb9d2be80">is_static</link> () const noexcept</para>
+
+<para>Indicates whether a data member is static or not. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__type">meta_type</link> <link linkend="_structentt_1_1meta__data_1aa81980c2d202f511ec8afcb8b324afb4">type</link> () const noexcept</para>
+
+<para>Returns the object type if any, <computeroutput><link linkend="_namespaceentt_1adb9682d476edbbe4434680363f9c0eb3">type_id</link>&lt;void&gt;()</computeroutput> otherwise.       </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para>bool <link linkend="_structentt_1_1meta__data_1a9cec301b83378b11ad316663e8ece835">set</link> (<link linkend="_structentt_1_1meta__handle">meta_handle</link> instance, Type &amp;&amp;value) const</para>
+
+<para>Sets the value of a given variable. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__any">meta_any</link> <link linkend="_structentt_1_1meta__data_1a754da41b4c8057f7c9a3ff4738935d04">get</link> (<link linkend="_structentt_1_1meta__handle">meta_handle</link> instance) const</para>
+
+<para>Gets the value of a given variable. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__type">meta_type</link> <link linkend="_structentt_1_1meta__data_1a17b5f0106970b5cbd61bce69627a28c1">arg</link> (<link linkend="_structentt_1_1meta__data_1a312216483707bb667c8bf833eee0dff9">size_type</link> index) const noexcept</para>
+
+<para>Returns the type accepted by the i-th setter. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para>Type <link linkend="_structentt_1_1meta__data_1af438ace0d6f9a93f8c07657d3b621cdd">traits</link> () const noexcept</para>
+
+<para>Returns all meta traits for a given meta object. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__custom">meta_custom</link> <link linkend="_structentt_1_1meta__data_1aa7116efed3b5ed7c707d21e6cf55bbfd">custom</link> () const noexcept</para>
+
+<para>Returns user defined data for a given meta object. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1meta__data_1a1127923d5d2f1c59af5e739c95f4798a">operator bool</link> () const noexcept</para>
+
+<para>Returns true if an object is valid, false otherwise. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_structentt_1_1meta__data_1a9316b0562ce25724c72a271344d856ca">operator==</link> (const <link linkend="_structentt_1_1meta__data_1ad6c58a93321a1201867f5d9934439326">meta_data</link> &amp;other) const noexcept</para>
+
+<para>Checks if two objects refer to the same type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+
+<para>Opaque wrapper for data members. </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_structentt_1_1meta__data_1ac771dc050a78143f1672bfe32bf81ad6"/><section>
+    <title>meta_data()</title>
+<indexterm><primary>meta_data</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>meta_data</secondary></indexterm>
+<para><computeroutput>entt::meta_data::meta_data (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area, internal::meta_data_node curr)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Context aware constructor for meta objects. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>curr</entry><entry>
+<para>The underlying node with which to construct the instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1meta__data_1a17b5f0106970b5cbd61bce69627a28c1"/><section>
+    <title>arg()</title>
+<indexterm><primary>arg</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>arg</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__type">meta_type</link> entt::meta_data::arg (<link linkend="_structentt_1_1meta__data_1a312216483707bb667c8bf833eee0dff9">size_type</link> index) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the type accepted by the i-th setter. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>index</entry><entry>
+<para>Index of the setter of which to return the accepted type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The type accepted by the i-th setter. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__data_1a898b9be5e2a435fb3f9e4d5243275451"/><section>
+    <title>arity()</title>
+<indexterm><primary>arity</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>arity</secondary></indexterm>
+<para><computeroutput><link linkend="_structentt_1_1meta__data_1a312216483707bb667c8bf833eee0dff9">size_type</link> entt::meta_data::arity ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the number of setters available. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The number of setters available. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__data_1aa7116efed3b5ed7c707d21e6cf55bbfd"/><section>
+    <title>custom()</title>
+<indexterm><primary>custom</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>custom</secondary></indexterm>
+<para><computeroutput><link linkend="_structentt_1_1meta__custom">meta_custom</link> entt::meta_data::custom ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns user defined data for a given meta object. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>User defined arbitrary data. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__data_1a754da41b4c8057f7c9a3ff4738935d04"/><section>
+    <title>get()</title>
+<indexterm><primary>get</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>get</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__any">meta_any</link> entt::meta_data::get (<link linkend="_structentt_1_1meta__handle">meta_handle</link> instance) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Gets the value of a given variable. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>instance</entry><entry>
+<para>An opaque instance of the underlying type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A wrapper containing the value of the underlying variable. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__data_1a148f106584bfdd2bb33591d790c4a1c1"/><section>
+    <title>is_const()</title>
+<indexterm><primary>is_const</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>is_const</secondary></indexterm>
+<para><computeroutput>bool entt::meta_data::is_const ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Indicates whether a data member is constant or not. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the data member is constant, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__data_1adeddff29e0b47f621f1bc77cb9d2be80"/><section>
+    <title>is_static()</title>
+<indexterm><primary>is_static</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>is_static</secondary></indexterm>
+<para><computeroutput>bool entt::meta_data::is_static ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Indicates whether a data member is static or not. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the data member is static, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__data_1a1127923d5d2f1c59af5e739c95f4798a"/><section>
+    <title>operator bool()</title>
+<indexterm><primary>operator bool</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>operator bool</secondary></indexterm>
+<para><computeroutput>entt::meta_data::operator bool ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns true if an object is valid, false otherwise. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the object is valid, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__data_1a9316b0562ce25724c72a271344d856ca"/><section>
+    <title>operator==()</title>
+<indexterm><primary>operator==</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>operator==</secondary></indexterm>
+<para><computeroutput>bool entt::meta_data::operator== (const <link linkend="_structentt_1_1meta__data_1ad6c58a93321a1201867f5d9934439326">meta_data</link> &amp; other) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks if two objects refer to the same type. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The object with which to compare. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True if the objects refer to the same type, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__data_1a9cec301b83378b11ad316663e8ece835"/><section>
+    <title>set()</title>
+<indexterm><primary>set</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>set</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>bool entt::meta_data::set (<link linkend="_structentt_1_1meta__handle">meta_handle</link> instance, Type &amp;&amp; value) const<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Sets the value of a given variable. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of value to assign. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>instance</entry><entry>
+<para>An opaque instance of the underlying type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>value</entry><entry>
+<para>Parameter to use to set the underlying variable. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True in case of success, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__data_1af438ace0d6f9a93f8c07657d3b621cdd"/><section>
+    <title>traits()</title>
+<indexterm><primary>traits</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>traits</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>Type entt::meta_data::traits ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns all meta traits for a given meta object. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>The type to convert the meta traits to. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The registered meta traits, if any. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1meta__data_1aa81980c2d202f511ec8afcb8b324afb4"/><section>
+    <title>type()</title>
+<indexterm><primary>type</primary><secondary>entt::meta_data</secondary></indexterm>
+<indexterm><primary>entt::meta_data</primary><secondary>type</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__type">meta_type</link> entt::meta_data::type ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the object type if any, <computeroutput><link linkend="_namespaceentt_1adb9682d476edbbe4434680363f9c0eb3">type_id</link>&lt;void&gt;()</computeroutput> otherwise.       </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The object type if any, <computeroutput><link linkend="_namespaceentt_1adb9682d476edbbe4434680363f9c0eb3">type_id</link>&lt;void&gt;()</computeroutput> otherwise.       </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

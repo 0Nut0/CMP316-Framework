@@ -1,0 +1,428 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1meta__data" kind="struct" language="C++" prot="public">
+    <compoundname>entt::meta_data</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1meta__data_1a312216483707bb667c8bf833eee0dff9" prot="public" static="no">
+        <type>typename internal::meta_data_node::size_type</type>
+        <definition>using entt::meta_data::size_type =  typename internal::meta_data_node::size_type</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::meta_data::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64664" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64664" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="structentt_1_1meta__data_1aabfabd9675b23ba484f3410cbf705718" prot="private" static="no" mutable="no">
+        <type>internal::meta_data_node</type>
+        <definition>internal::meta_data_node entt::meta_data::node</definition>
+        <argsstring></argsstring>
+        <name>node</name>
+        <qualifiedname>entt::meta_data::node</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64770" column="30" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64770" bodyend="64770"/>
+      </memberdef>
+      <memberdef kind="variable" id="structentt_1_1meta__data_1a1cb9cc0de3a5d0d5f68ce5ee52baad41" prot="private" static="no" mutable="no">
+        <type>const <ref refid="classentt_1_1meta__ctx" kindref="compound">meta_ctx</ref> *</type>
+        <definition>const meta_ctx* entt::meta_data::ctx</definition>
+        <argsstring></argsstring>
+        <name>ctx</name>
+        <qualifiedname>entt::meta_data::ctx</qualifiedname>
+        <initializer>{&amp;<ref refid="classentt_1_1locator" kindref="compound">locator</ref>&lt;<ref refid="classentt_1_1meta__ctx" kindref="compound">meta_ctx</ref>&gt;::value_or()}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64771" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64771" bodyend="64771"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1meta__data_1ad6c58a93321a1201867f5d9934439326" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::meta_data::meta_data</definition>
+        <argsstring>() noexcept=default</argsstring>
+        <name>meta_data</name>
+        <qualifiedname>entt::meta_data::meta_data</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64667" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1ac771dc050a78143f1672bfe32bf81ad6" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::meta_data::meta_data</definition>
+        <argsstring>(const meta_ctx &amp;area, internal::meta_data_node curr) noexcept</argsstring>
+        <name>meta_data</name>
+        <qualifiedname>entt::meta_data::meta_data</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1meta__ctx" kindref="compound">meta_ctx</ref> &amp;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>internal::meta_data_node</type>
+          <declname>curr</declname>
+        </param>
+        <briefdescription>
+<para>Context aware constructor for meta objects. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The context from which to search for meta types. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>curr</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The underlying node with which to construct the instance. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64674" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64674" bodyend="64676"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1a898b9be5e2a435fb3f9e4d5243275451" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1meta__data_1a312216483707bb667c8bf833eee0dff9" kindref="member">size_type</ref></type>
+        <definition>size_type entt::meta_data::arity</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>arity</name>
+        <qualifiedname>entt::meta_data::arity</qualifiedname>
+        <briefdescription>
+<para>Returns the number of setters available. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The number of setters available. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64682" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64682" bodyend="64684"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1a148f106584bfdd2bb33591d790c4a1c1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::meta_data::is_const</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_const</name>
+        <qualifiedname>entt::meta_data::is_const</qualifiedname>
+        <briefdescription>
+<para>Indicates whether a data member is constant or not. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the data member is constant, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64690" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64690" bodyend="64692"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1adeddff29e0b47f621f1bc77cb9d2be80" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::meta_data::is_static</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>is_static</name>
+        <qualifiedname>entt::meta_data::is_static</qualifiedname>
+        <briefdescription>
+<para>Indicates whether a data member is static or not. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the data member is static, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64698" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64698" bodyend="64700"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1aa81980c2d202f511ec8afcb8b324afb4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__type" kindref="compound">meta_type</ref></type>
+        <definition>meta_type entt::meta_data::type</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>type</name>
+        <qualifiedname>entt::meta_data::type</qualifiedname>
+        <briefdescription>
+<para>Returns the object type if any, <computeroutput><ref refid="namespaceentt_1adb9682d476edbbe4434680363f9c0eb3" kindref="member">type_id</ref>&lt;void&gt;()</computeroutput> otherwise.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The object type if any, <computeroutput><ref refid="namespaceentt_1adb9682d476edbbe4434680363f9c0eb3" kindref="member">type_id</ref>&lt;void&gt;()</computeroutput> otherwise.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64703" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65421" bodyend="65423"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1a9cec301b83378b11ad316663e8ece835" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool entt::meta_data::set</definition>
+        <argsstring>(meta_handle instance, Type &amp;&amp;value) const</argsstring>
+        <name>set</name>
+        <qualifiedname>entt::meta_data::set</qualifiedname>
+        <param>
+          <type><ref refid="structentt_1_1meta__handle" kindref="compound">meta_handle</ref></type>
+          <declname>instance</declname>
+        </param>
+        <param>
+          <type>Type &amp;&amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets the value of a given variable. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of value to assign. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>instance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An opaque instance of the underlying type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameter to use to set the underlying variable. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True in case of success, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64714" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64714" bodyend="64716"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1a754da41b4c8057f7c9a3ff4738935d04" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__any" kindref="compound">meta_any</ref></type>
+        <definition>meta_any entt::meta_data::get</definition>
+        <argsstring>(meta_handle instance) const</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::meta_data::get</qualifiedname>
+        <param>
+          <type><ref refid="structentt_1_1meta__handle" kindref="compound">meta_handle</ref></type>
+          <declname>instance</declname>
+        </param>
+        <briefdescription>
+<para>Gets the value of a given variable. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>instance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An opaque instance of the underlying type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A wrapper containing the value of the underlying variable. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64723" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64723" bodyend="64725"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1a17b5f0106970b5cbd61bce69627a28c1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__type" kindref="compound">meta_type</ref></type>
+        <definition>meta_type entt::meta_data::arg</definition>
+        <argsstring>(size_type index) const noexcept</argsstring>
+        <name>arg</name>
+        <qualifiedname>entt::meta_data::arg</qualifiedname>
+        <param>
+          <type><ref refid="structentt_1_1meta__data_1a312216483707bb667c8bf833eee0dff9" kindref="member">size_type</ref></type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns the type accepted by the i-th setter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Index of the setter of which to return the accepted type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The type accepted by the i-th setter. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64732" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65425" bodyend="65427"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1af438ace0d6f9a93f8c07657d3b621cdd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>Type</type>
+        <definition>Type entt::meta_data::traits</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>traits</name>
+        <qualifiedname>entt::meta_data::traits</qualifiedname>
+        <briefdescription>
+<para>Returns all meta traits for a given meta object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type to convert the meta traits to. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The registered meta traits, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64740" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64740" bodyend="64742"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1aa7116efed3b5ed7c707d21e6cf55bbfd" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1meta__custom" kindref="compound">meta_custom</ref></type>
+        <definition>meta_custom entt::meta_data::custom</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>custom</name>
+        <qualifiedname>entt::meta_data::custom</qualifiedname>
+        <briefdescription>
+<para>Returns user defined data for a given meta object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>User defined arbitrary data. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64748" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64748" bodyend="64750"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1a1127923d5d2f1c59af5e739c95f4798a" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::meta_data::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>entt::meta_data::operator bool</qualifiedname>
+        <briefdescription>
+<para>Returns true if an object is valid, false otherwise. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the object is valid, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64756" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64756" bodyend="64758"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1meta__data_1a9316b0562ce25724c72a271344d856ca" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::meta_data::operator==</definition>
+        <argsstring>(const meta_data &amp;other) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>entt::meta_data::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="structentt_1_1meta__data_1ad6c58a93321a1201867f5d9934439326" kindref="member">meta_data</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Checks if two objects refer to the same type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The object with which to compare. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the objects refer to the same type, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64765" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64765" bodyend="64767"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Opaque wrapper for data members. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="64662" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="64662" bodyend="64772"/>
+    <listofallmembers>
+      <member refid="structentt_1_1meta__data_1a17b5f0106970b5cbd61bce69627a28c1" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>arg</name></member>
+      <member refid="structentt_1_1meta__data_1a898b9be5e2a435fb3f9e4d5243275451" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>arity</name></member>
+      <member refid="structentt_1_1meta__data_1a1cb9cc0de3a5d0d5f68ce5ee52baad41" prot="private" virt="non-virtual"><scope>entt::meta_data</scope><name>ctx</name></member>
+      <member refid="structentt_1_1meta__data_1aa7116efed3b5ed7c707d21e6cf55bbfd" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>custom</name></member>
+      <member refid="structentt_1_1meta__data_1a754da41b4c8057f7c9a3ff4738935d04" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>get</name></member>
+      <member refid="structentt_1_1meta__data_1a148f106584bfdd2bb33591d790c4a1c1" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>is_const</name></member>
+      <member refid="structentt_1_1meta__data_1adeddff29e0b47f621f1bc77cb9d2be80" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>is_static</name></member>
+      <member refid="structentt_1_1meta__data_1ad6c58a93321a1201867f5d9934439326" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>meta_data</name></member>
+      <member refid="structentt_1_1meta__data_1ac771dc050a78143f1672bfe32bf81ad6" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>meta_data</name></member>
+      <member refid="structentt_1_1meta__data_1aabfabd9675b23ba484f3410cbf705718" prot="private" virt="non-virtual"><scope>entt::meta_data</scope><name>node</name></member>
+      <member refid="structentt_1_1meta__data_1a1127923d5d2f1c59af5e739c95f4798a" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>operator bool</name></member>
+      <member refid="structentt_1_1meta__data_1a9316b0562ce25724c72a271344d856ca" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>operator==</name></member>
+      <member refid="structentt_1_1meta__data_1a9cec301b83378b11ad316663e8ece835" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>set</name></member>
+      <member refid="structentt_1_1meta__data_1a312216483707bb667c8bf833eee0dff9" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>size_type</name></member>
+      <member refid="structentt_1_1meta__data_1af438ace0d6f9a93f8c07657d3b621cdd" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>traits</name></member>
+      <member refid="structentt_1_1meta__data_1aa81980c2d202f511ec8afcb8b324afb4" prot="public" virt="non-virtual"><scope>entt::meta_data</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

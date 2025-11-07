@@ -1,0 +1,128 @@
+\doxysection{entt\+::iota\+\_\+iterator\texorpdfstring{$<$}{<} Type \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1iota__iterator}{}\label{classentt_1_1iota__iterator}\index{entt::iota\_iterator$<$ Type $>$@{entt::iota\_iterator$<$ Type $>$}}
+
+
+Plain iota iterator (waiting for C++20).  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1iota__iterator_ae77062c710cf05c7d9a29f130cddc074}\label{classentt_1_1iota__iterator_ae77062c710cf05c7d9a29f130cddc074} 
+using {\bfseries value\+\_\+type} = Type
+\begin{DoxyCompactList}\small\item\em Value type, likely an integral one. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1iota__iterator_ad41ace26ec6af78a2da98e01053e7578}\label{classentt_1_1iota__iterator_ad41ace26ec6af78a2da98e01053e7578} 
+using {\bfseries pointer} = void
+\begin{DoxyCompactList}\small\item\em Invalid pointer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1iota__iterator_aa112a5d5894b92b38f7b13368ba34556}\label{classentt_1_1iota__iterator_aa112a5d5894b92b38f7b13368ba34556} 
+using {\bfseries reference} = \mbox{\hyperlink{classentt_1_1iota__iterator_ae77062c710cf05c7d9a29f130cddc074}{value\+\_\+type}}
+\begin{DoxyCompactList}\small\item\em Non-\/reference type, same as value type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1iota__iterator_a18384d6f3528a0bf0cd952668deb0eeb}\label{classentt_1_1iota__iterator_a18384d6f3528a0bf0cd952668deb0eeb} 
+using {\bfseries difference\+\_\+type} = std\+::ptrdiff\+\_\+t
+\begin{DoxyCompactList}\small\item\em Difference type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1iota__iterator_aa3fa6540a202f4434a1326a7f0ebba8e}\label{classentt_1_1iota__iterator_aa3fa6540a202f4434a1326a7f0ebba8e} 
+using {\bfseries iterator\+\_\+category} = std\+::input\+\_\+iterator\+\_\+tag
+\begin{DoxyCompactList}\small\item\em Iterator category. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1iota__iterator_ae28c3ba9c14922bdfdab9514ef2092a2}\label{classentt_1_1iota__iterator_ae28c3ba9c14922bdfdab9514ef2092a2} 
+constexpr {\bfseries iota\+\_\+iterator} () noexcept
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1iota__iterator_a01de893e18176972ea441644a1792efe}{iota\+\_\+iterator}} (const \mbox{\hyperlink{classentt_1_1iota__iterator_ae77062c710cf05c7d9a29f130cddc074}{value\+\_\+type}} init) noexcept
+\begin{DoxyCompactList}\small\item\em Constructs an iota iterator from a given value. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1iota__iterator_ae28c3ba9c14922bdfdab9514ef2092a2}{iota\+\_\+iterator}} \& \mbox{\hyperlink{classentt_1_1iota__iterator_ab19a713e192ed574e22011a409c053c8}{operator++}} () noexcept
+\begin{DoxyCompactList}\small\item\em Pre-\/increment operator. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1iota__iterator_ae28c3ba9c14922bdfdab9514ef2092a2}{iota\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1iota__iterator_a1e2be9d5b3c2726542524b3275a1617d}{operator++}} (int) noexcept
+\begin{DoxyCompactList}\small\item\em Post-\/increment operator. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1iota__iterator_aa112a5d5894b92b38f7b13368ba34556}{reference}} \mbox{\hyperlink{classentt_1_1iota__iterator_a6bfaf493a4c0f62e2f80efbcddb38b00}{operator\texorpdfstring{$\ast$}{*}}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Dereference operator. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Type$>$\newline
+class entt\+::iota\+\_\+iterator$<$ Type $>$}
+Plain iota iterator (waiting for C++20). 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Value type. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1iota__iterator_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1iota__iterator_a01de893e18176972ea441644a1792efe}\index{entt::iota\_iterator$<$ Type $>$@{entt::iota\_iterator$<$ Type $>$}!iota\_iterator@{iota\_iterator}}
+\index{iota\_iterator@{iota\_iterator}!entt::iota\_iterator$<$ Type $>$@{entt::iota\_iterator$<$ Type $>$}}
+\doxysubsubsection{\texorpdfstring{iota\_iterator()}{iota\_iterator()}}
+{\footnotesize\ttfamily \label{classentt_1_1iota__iterator_a01de893e18176972ea441644a1792efe} 
+template$<$typename Type$>$ \\
+\mbox{\hyperlink{classentt_1_1iota__iterator}{entt\+::iota\+\_\+iterator}}$<$ Type $>$\+::iota\+\_\+iterator (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1iota__iterator_ae77062c710cf05c7d9a29f130cddc074}{value\+\_\+type}}}]{init}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Constructs an iota iterator from a given value. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em init} & The initial value assigned to the iota iterator. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1iota__iterator_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1iota__iterator_a6bfaf493a4c0f62e2f80efbcddb38b00}\index{entt::iota\_iterator$<$ Type $>$@{entt::iota\_iterator$<$ Type $>$}!operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}}
+\index{operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}!entt::iota\_iterator$<$ Type $>$@{entt::iota\_iterator$<$ Type $>$}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}()}{operator*()}}
+{\footnotesize\ttfamily \label{classentt_1_1iota__iterator_a6bfaf493a4c0f62e2f80efbcddb38b00} 
+template$<$typename Type$>$ \\
+\mbox{\hyperlink{classentt_1_1iota__iterator_aa112a5d5894b92b38f7b13368ba34556}{reference}} \mbox{\hyperlink{classentt_1_1iota__iterator}{entt\+::iota\+\_\+iterator}}$<$ Type $>$\+::operator\texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Dereference operator. 
+
+\begin{DoxyReturn}{Returns}
+The underlying value. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1iota__iterator_ab19a713e192ed574e22011a409c053c8}\index{entt::iota\_iterator$<$ Type $>$@{entt::iota\_iterator$<$ Type $>$}!operator++@{operator++}}
+\index{operator++@{operator++}!entt::iota\_iterator$<$ Type $>$@{entt::iota\_iterator$<$ Type $>$}}
+\doxysubsubsection{\texorpdfstring{operator++()}{operator++()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1iota__iterator_ab19a713e192ed574e22011a409c053c8} 
+template$<$typename Type$>$ \\
+\mbox{\hyperlink{classentt_1_1iota__iterator_ae28c3ba9c14922bdfdab9514ef2092a2}{iota\+\_\+iterator}} \& \mbox{\hyperlink{classentt_1_1iota__iterator}{entt\+::iota\+\_\+iterator}}$<$ Type $>$\+::operator++ (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Pre-\/increment operator. 
+
+\begin{DoxyReturn}{Returns}
+This iota iterator. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1iota__iterator_a1e2be9d5b3c2726542524b3275a1617d}\index{entt::iota\_iterator$<$ Type $>$@{entt::iota\_iterator$<$ Type $>$}!operator++@{operator++}}
+\index{operator++@{operator++}!entt::iota\_iterator$<$ Type $>$@{entt::iota\_iterator$<$ Type $>$}}
+\doxysubsubsection{\texorpdfstring{operator++()}{operator++()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1iota__iterator_a1e2be9d5b3c2726542524b3275a1617d} 
+template$<$typename Type$>$ \\
+\mbox{\hyperlink{classentt_1_1iota__iterator_ae28c3ba9c14922bdfdab9514ef2092a2}{iota\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1iota__iterator}{entt\+::iota\+\_\+iterator}}$<$ Type $>$\+::operator++ (\begin{DoxyParamCaption}\item[{int}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Post-\/increment operator. 
+
+\begin{DoxyReturn}{Returns}
+This iota iterator. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

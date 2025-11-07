@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1type__name" xml:lang="en-US">
+<title>entt::type_name&lt; Type, typename &gt; Struct Template Reference</title>
+<indexterm><primary>entt::type_name&lt; Type, typename &gt;</primary></indexterm>
+<para>
+
+<para>Type name. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>constexpr <link linkend="_structentt_1_1type__name_1aa5ff3bff84b5b96fc77e63a7af1e3d7a">operator std::string_view</link> () const noexcept</para>
+
+<para>Returns the name of a given type.    </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Static Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>static constexpr std::string_view <link linkend="_structentt_1_1type__name_1a25bf087449089be106e33b64430bcbd4">value</link> () noexcept</para>
+
+<para>Returns the name of a given type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type, typename = void&gt;<?linebreak?>struct entt::type_name&lt; Type, typename &gt;</title></simplesect>
+
+<para>Type name. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type for which to generate a name. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1type__name_1aa5ff3bff84b5b96fc77e63a7af1e3d7a"/><section>
+    <title>operator std::string_view()</title>
+<indexterm><primary>operator std::string_view</primary><secondary>entt::type_name&lt; Type, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::type_name&lt; Type, typename &gt;</primary><secondary>operator std::string_view</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename = void&gt; </computeroutput><para><computeroutput><link linkend="_structentt_1_1type__name">entt::type_name</link>&lt; Type, typename &gt;::operator std::string_view ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the name of a given type.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The name of the given type.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_structentt_1_1type__name_1a25bf087449089be106e33b64430bcbd4"/><section>
+    <title>value()</title>
+<indexterm><primary>value</primary><secondary>entt::type_name&lt; Type, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::type_name&lt; Type, typename &gt;</primary><secondary>value</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename = void&gt; </computeroutput><para><computeroutput>constexpr std::string_view <link linkend="_structentt_1_1type__name">entt::type_name</link>&lt; Type, typename &gt;::value ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the name of a given type. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The name of the given type. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

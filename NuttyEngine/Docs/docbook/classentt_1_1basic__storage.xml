@@ -1,0 +1,1613 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1basic__storage" xml:lang="en-US">
+<title>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt; Class Template Reference</title>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary></indexterm>
+<para>
+
+<para>Storage implementation. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<para>Inheritance diagram for entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;:    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="classentt_1_1basic__storage.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe"/>using <emphasis role="strong">allocator_type</emphasis> = Allocator</para>
+
+<para>Allocator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1a828dbbb03ff1e390dfdac396a0abc59f"/>using <emphasis role="strong">base_type</emphasis> = underlying_type</para>
+
+<para>Base type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1ad4d0afe56ddfbed03d8ca62a766b176b"/>using <emphasis role="strong">element_type</emphasis> = Type</para>
+
+<para>Element type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b"/>using <emphasis role="strong">value_type</emphasis> = <link linkend="_classentt_1_1basic__storage_1ad4d0afe56ddfbed03d8ca62a766b176b">element_type</link></para>
+
+<para>Type of the objects assigned to entities. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3"/>using <emphasis role="strong">entity_type</emphasis> = Entity</para>
+
+<para>Underlying entity identifier. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1aaef5c215ade183d00b9f568d249c86d9"/>using <emphasis role="strong">size_type</emphasis> = std::size_t</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1ac5c79e1a8d9f8f898e2d102c1906a2f2"/>using <emphasis role="strong">difference_type</emphasis> = std::ptrdiff_t</para>
+
+<para>Signed integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1ab7a786a114c38b8ee8de18315ec7f7e5"/>using <emphasis role="strong">pointer</emphasis> = typename container_type::pointer</para>
+
+<para>Pointer type to contained elements. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1a5d8cb6743d7ffa4c83631ec13786b4fe"/>using <emphasis role="strong">const_pointer</emphasis> = typename alloc_traits::template rebind_traits&lt;typename alloc_traits::const_pointer&gt;::const_pointer</para>
+
+<para>Constant pointer type to contained elements. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43"/>using <emphasis role="strong">iterator</emphasis> = internal::storage_iterator&lt;container_type, <link linkend="_structentt_1_1component__traits_1ae37a0cf9d057ff1ae12261be2abde7b3">traits_type::page_size</link>&gt;</para>
+
+<para>Random access iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22"/>using <emphasis role="strong">const_iterator</emphasis> = internal::storage_iterator&lt;const container_type, <link linkend="_structentt_1_1component__traits_1ae37a0cf9d057ff1ae12261be2abde7b3">traits_type::page_size</link>&gt;</para>
+
+<para>Constant random access iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485"/>using <emphasis role="strong">reverse_iterator</emphasis> = std::reverse_iterator&lt;<link linkend="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43">iterator</link>&gt;</para>
+
+<para>Reverse iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484"/>using <emphasis role="strong">const_reverse_iterator</emphasis> = std::reverse_iterator&lt;<link linkend="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22">const_iterator</link>&gt;</para>
+
+<para>Constant reverse iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1ac23311c6fa44244eaf8140b0fff6787e"/>using <emphasis role="strong">iterable</emphasis> = <link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt;internal::extended_storage_iterator&lt;typename <link linkend="_classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0">base_type::iterator</link>, <link linkend="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43">iterator</link>&gt;&gt;</para>
+
+<para>Extended iterable storage proxy. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1ae9a7c7e35258d679ba9f2f1f49e8eef4"/>using <emphasis role="strong">const_iterable</emphasis> = <link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt;internal::extended_storage_iterator&lt;typename <link linkend="_classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f">base_type::const_iterator</link>, <link linkend="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22">const_iterator</link>&gt;&gt;</para>
+
+<para>Constant extended iterable storage proxy. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1ac0b087048aeab81f0c34f9934d55fa0a"/>using <emphasis role="strong">reverse_iterable</emphasis> = <link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt;internal::extended_storage_iterator&lt;typename <link linkend="_classentt_1_1basic__sparse__set_1afe62c143e816cf5e12078a607966c003">base_type::reverse_iterator</link>, <link linkend="_classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485">reverse_iterator</link>&gt;&gt;</para>
+
+<para>Extended reverse iterable storage proxy. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1a4ef56d090bf30c5722e9c83350c8f4c0"/>using <emphasis role="strong">const_reverse_iterable</emphasis> = <link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt;internal::extended_storage_iterator&lt;typename <link linkend="_classentt_1_1basic__sparse__set_1a27d66fda0fba1587a5f61e9c16f742f7">base_type::const_reverse_iterator</link>, <link linkend="_classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484">const_reverse_iterator</link>&gt;&gt;</para>
+
+<para>Constant extended reverse iterable storage proxy. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+Public Types inherited from <link linkend="_classentt_1_1basic__sparse__set">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</link>        <itemizedlist>
+            <listitem><para>using <emphasis role="strong">allocator_type</emphasis></para>
+
+<para>Allocator type. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">entity_type</emphasis></para>
+
+<para>Underlying entity identifier. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">version_type</emphasis></para>
+
+<para>Underlying version type. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">size_type</emphasis></para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">difference_type</emphasis></para>
+
+<para>Signed integer type. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">pointer</emphasis></para>
+
+<para>Pointer type to contained entities. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">iterator</emphasis></para>
+
+<para>Random access iterator type. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">const_iterator</emphasis></para>
+
+<para>Constant random access iterator type. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">reverse_iterator</emphasis></para>
+
+<para>Reverse iterator type. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">const_reverse_iterator</emphasis></para>
+
+<para>Constant reverse iterator type. </para>
+</listitem>
+        </itemizedlist>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4"/><emphasis role="strong">basic_storage</emphasis> ()</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1ad520f17e1c3fa8a9c370ce86dd36e15f">basic_storage</link> (const <link linkend="_classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe">allocator_type</link> &amp;allocator)</para>
+
+<para>Constructs an empty storage with a given allocator. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1aeef5fab52ef7e9fe4904959b38a85f42"/><emphasis role="strong">basic_storage</emphasis> (const basic_storage &amp;)=delete</para>
+
+<para>Default copy constructor, deleted on purpose. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a3d01c331994076d8d4983b94165c20ac">basic_storage</link> (basic_storage &amp;&amp;other) noexcept</para>
+
+<para>Move constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1ae359b1aa54b4f09e86230caf89d84df4">basic_storage</link> (basic_storage &amp;&amp;other, const <link linkend="_classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe">allocator_type</link> &amp;allocator)</para>
+
+<para>Allocator-extended move constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1a0e445caa667814ee1132fe312d650ce8"/><emphasis role="strong">~basic_storage</emphasis> () override</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4">basic_storage</link> &amp; <link linkend="_classentt_1_1basic__storage_1ad3797487dadd407f1542d4405f49d81b">operator=</link> (const <link linkend="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4">basic_storage</link> &amp;)=delete</para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4">basic_storage</link> &amp; <link linkend="_classentt_1_1basic__storage_1a8507e607a4f0e571f0d85637030a86c5">operator=</link> (<link linkend="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4">basic_storage</link> &amp;&amp;other) noexcept</para>
+
+<para>Move assignment operator. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__storage_1a630a15d8b585a288e2b37af3af9ebdfe">swap</link> (<link linkend="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4">basic_storage</link> &amp;other) noexcept</para>
+
+<para>Exchanges the contents with those of a given storage. </para>
+</listitem>
+            <listitem><para>constexpr <link linkend="_classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe">allocator_type</link> <link linkend="_classentt_1_1basic__storage_1a52b98ea4450fcc9ab83d33cfd43ce45c">get_allocator</link> () const noexcept</para>
+
+<para>Returns the associated allocator. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__storage_1ad51850043e05582865e5c93fa06421be">reserve</link> (const <link linkend="_classentt_1_1basic__storage_1aaef5c215ade183d00b9f568d249c86d9">size_type</link> cap) override</para>
+
+<para>Increases the capacity of a storage. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1aaef5c215ade183d00b9f568d249c86d9">size_type</link> <link linkend="_classentt_1_1basic__storage_1a45d9ea8409804572c0ec705c2bc8c293">capacity</link> () const noexcept override</para>
+
+<para>Returns the number of elements that a storage has currently allocated space for. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__storage_1ad569287dadaa314c700f0e904ef71409">shrink_to_fit</link> () override</para>
+
+<para>Requests the removal of unused capacity. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a5d8cb6743d7ffa4c83631ec13786b4fe">const_pointer</link> <link linkend="_classentt_1_1basic__storage_1a2f4c9502dc518929c71b55f38906d382">raw</link> () const noexcept</para>
+
+<para>Direct access to the array of objects. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1ab7a786a114c38b8ee8de18315ec7f7e5">pointer</link> <link linkend="_classentt_1_1basic__storage_1ac5408c2657df1787649494bff983db37">raw</link> () noexcept</para>
+
+<para>Direct access to the array of objects.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22">const_iterator</link> <link linkend="_classentt_1_1basic__storage_1a9ab3e6177006330420d5590d280a3f33">cbegin</link> () const noexcept</para>
+
+<para>Returns an iterator to the beginning. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22">const_iterator</link> <link linkend="_classentt_1_1basic__storage_1a826c6603fc4f3ed07b2453ff477f1fee">begin</link> () const noexcept</para>
+
+<para>Returns an iterator to the beginning.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43">iterator</link> <link linkend="_classentt_1_1basic__storage_1aef0e68f7f95a21629c8051aecc703ab0">begin</link> () noexcept</para>
+
+<para>Returns an iterator to the beginning.       </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22">const_iterator</link> <link linkend="_classentt_1_1basic__storage_1a4429fb49d4f32d6d553150b44951a406">cend</link> () const noexcept</para>
+
+<para>Returns an iterator to the end. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22">const_iterator</link> <link linkend="_classentt_1_1basic__storage_1a28c6c2fb6e1c840a014656568249efc1">end</link> () const noexcept</para>
+
+<para>Returns an iterator to the end.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43">iterator</link> <link linkend="_classentt_1_1basic__storage_1a0087fa4285dd7f5c0ae3bf930a3447e5">end</link> () noexcept</para>
+
+<para>Returns an iterator to the end.       </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484">const_reverse_iterator</link> <link linkend="_classentt_1_1basic__storage_1ada8f048f0df07217eb94bd61f2cec729">crbegin</link> () const noexcept</para>
+
+<para>Returns a reverse iterator to the beginning. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484">const_reverse_iterator</link> <link linkend="_classentt_1_1basic__storage_1a24ef007aa48f17ac553a93caae35b748">rbegin</link> () const noexcept</para>
+
+<para>Returns a reverse iterator to the beginning.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485">reverse_iterator</link> <link linkend="_classentt_1_1basic__storage_1a6afc921b176288925f31cc7c72878cf4">rbegin</link> () noexcept</para>
+
+<para>Returns a reverse iterator to the beginning.       </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484">const_reverse_iterator</link> <link linkend="_classentt_1_1basic__storage_1accad70b92b1e1667be5ce183928a3d02">crend</link> () const noexcept</para>
+
+<para>Returns a reverse iterator to the end. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484">const_reverse_iterator</link> <link linkend="_classentt_1_1basic__storage_1a8cdc33df100e1ffed0daff4b590a7537">rend</link> () const noexcept</para>
+
+<para>Returns a reverse iterator to the end.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485">reverse_iterator</link> <link linkend="_classentt_1_1basic__storage_1a83ea309d2fb6b6fdebea70fa2ca1e0d7">rend</link> () noexcept</para>
+
+<para>Returns a reverse iterator to the end.       </para>
+</listitem>
+            <listitem><para>const <link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; <link linkend="_classentt_1_1basic__storage_1a3d5a1009a9e86a3bb051eaaf01864574">get</link> (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> <link linkend="_namespaceentt">entt</link>) const noexcept</para>
+
+<para>Returns the object assigned to an entity. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; <link linkend="_classentt_1_1basic__storage_1ac6f638341f2c99608bb5c6ddbf47f6eb">get</link> (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> <link linkend="_namespaceentt">entt</link>) noexcept</para>
+
+<para>Returns the object assigned to an entity.    </para>
+</listitem>
+            <listitem><para>std::tuple&lt; const <link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; &gt; <link linkend="_classentt_1_1basic__storage_1ad54c710b9ee32ecf963e30760bb06976">get_as_tuple</link> (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> <link linkend="_namespaceentt">entt</link>) const noexcept</para>
+
+<para>Returns the object assigned to an entity as a tuple. </para>
+</listitem>
+            <listitem><para>std::tuple&lt; <link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; &gt; <link linkend="_classentt_1_1basic__storage_1ac5557c54e1634c2e796b0a8e5ffe3ab3">get_as_tuple</link> (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> <link linkend="_namespaceentt">entt</link>) noexcept</para>
+
+<para>Returns the object assigned to an entity as a tuple.    </para>
+</listitem>
+            <listitem><para>template&lt;typename... Args&gt; </para><para><link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; <link linkend="_classentt_1_1basic__storage_1ad53a7224b938b57f633b34af6d6c4621">emplace</link> (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> <link linkend="_namespaceentt">entt</link>, Args &amp;&amp;...args)</para>
+
+<para>Assigns an entity to a storage and constructs its object. </para>
+</listitem>
+            <listitem><para>template&lt;typename... Func&gt; </para><para><link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; <link linkend="_classentt_1_1basic__storage_1aac5dc88bd5698b4fbf9aa873bdbd0d42">patch</link> (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> <link linkend="_namespaceentt">entt</link>, Func &amp;&amp;...func)</para>
+
+<para>Updates the instance assigned to a given entity in-place. </para>
+</listitem>
+            <listitem><para>template&lt;typename It&gt; </para><para><link linkend="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43">iterator</link> <link linkend="_classentt_1_1basic__storage_1aafe2e98bca923f7069fc231f8250e4ee">insert</link> (It first, It last, const <link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp;<link linkend="_classentt_1_1basic__sparse__set_1ab3725f4fb86b9bb73f5f397884ff1680">value</link>={})</para>
+
+<para>Assigns one or more entities to a storage and constructs their objects from a given instance. </para>
+</listitem>
+            <listitem><para>template&lt;typename EIt, typename CIt, typename = std::enable_if_t&lt;std::is_same_v&lt;typename std::iterator_traits&lt;CIt&gt;::value_type, value_type&gt;&gt;&gt; </para><para><link linkend="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43">iterator</link> <link linkend="_classentt_1_1basic__storage_1a226b7e547c4b4f24580c041a6b9bc163">insert</link> (EIt first, EIt last, CIt from)</para>
+
+<para>Assigns one or more entities to a storage and constructs their objects from a given range. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1ac23311c6fa44244eaf8140b0fff6787e">iterable</link> <link linkend="_classentt_1_1basic__storage_1acfe669358e8c68240dcc617c9d624d4c">each</link> () noexcept</para>
+
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a storage. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1ae9a7c7e35258d679ba9f2f1f49e8eef4">const_iterable</link> <link linkend="_classentt_1_1basic__storage_1a5e021893afba0e3b7e7d515bec3dd85b">each</link> () const noexcept</para>
+
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a storage.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1ac0b087048aeab81f0c34f9934d55fa0a">reverse_iterable</link> <link linkend="_classentt_1_1basic__storage_1abaf0ee2aa0eedc73f2783f25a0d0ff73">reach</link> () noexcept</para>
+
+<para>Returns a reverse iterable object to use to <emphasis>visit</emphasis> a storage. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__storage_1a4ef56d090bf30c5722e9c83350c8f4c0">const_reverse_iterable</link> <link linkend="_classentt_1_1basic__storage_1ace65bb1e5bd8c99b5ed37c810667872e">reach</link> () const noexcept</para>
+
+<para>Returns a reverse iterable object to use to <emphasis>visit</emphasis> a storage.    </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+Public Member Functions inherited from <link linkend="_classentt_1_1basic__sparse__set">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</link>        <itemizedlist>
+            <listitem><para><emphasis role="strong">basic_sparse_set</emphasis> ()</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para>virtual <emphasis role="strong">~basic_sparse_set</emphasis> ()</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3">basic_sparse_set</link> &amp; <link linkend="_classentt_1_1basic__sparse__set_1a71e7865957db2ed2243c77eac979c8ee">operator=</link> (const <link linkend="_classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3">basic_sparse_set</link> &amp;)=delete</para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__sparse__set_1a85505b5556cc61ab5557cd311442ad42">swap</link> (<link linkend="_classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3">basic_sparse_set</link> &amp;other) noexcept</para>
+
+<para>Exchanges the contents with those of a given sparse set. </para>
+</listitem>
+            <listitem><para>constexpr <link linkend="_classentt_1_1basic__sparse__set_1af6faaccfb0c465afb6173b0fb8a37069">allocator_type</link> <link linkend="_classentt_1_1basic__sparse__set_1ab292b60dd8782739701906aec8f381ab">get_allocator</link> () const noexcept</para>
+
+<para>Returns the associated allocator. </para>
+</listitem>
+            <listitem><para><link linkend="_namespaceentt_1abc4d0fa77fae26e7c01793990996c581">deletion_policy</link> <link linkend="_classentt_1_1basic__sparse__set_1a91f80e4333c16c6c3786b041c8a7e8a2">policy</link> () const noexcept</para>
+
+<para>Returns the deletion policy of a sparse set. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb">size_type</link> <link linkend="_classentt_1_1basic__sparse__set_1abc26c3d5467a929c2b88d7ad915c1fa9">free_list</link> () const noexcept</para>
+
+<para>Returns data on the free list whose meaning depends on the mode. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb">size_type</link> <link linkend="_classentt_1_1basic__sparse__set_1a7e51c3904b0581866f8791a04435fc5f">extent</link> () const noexcept</para>
+
+<para>Returns the extent of a sparse set. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb">size_type</link> <link linkend="_classentt_1_1basic__sparse__set_1a69ad0662838fd351985a51ee3017fb6c">size</link> () const noexcept</para>
+
+<para>Returns the number of elements in a sparse set. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1basic__sparse__set_1ad8936d80c3656449118a7a7a08be6258">empty</link> () const noexcept</para>
+
+<para>Checks whether a sparse set is empty. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1basic__sparse__set_1a736ba15d734ea65f18e3c1fd5d748e5e">contiguous</link> () const noexcept</para>
+
+<para>Checks whether a sparse set is fully packed. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a8b18963e68d4f003e19389fd342f90cc">pointer</link> <link linkend="_classentt_1_1basic__sparse__set_1a4c540ff32bca204b1adbd9e4f4a0240b">data</link> () const noexcept</para>
+
+<para>Direct access to the internal packed array. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0">iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1a11b72852c0ae4f7f0dc5f27ba6001f42">begin</link> () const noexcept</para>
+
+<para>Returns an iterator to the beginning. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f">const_iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1a1934fc85ed01c3528c45ab9a76712fa7">cbegin</link> () const noexcept</para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0">iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1a3187a76bdb963346a715e0ebd833bfd7">end</link> () const noexcept</para>
+
+<para>Returns an iterator to the end. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f">const_iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1a9f0cc6e746fd49b0c7a0b8e5d8504fef">cend</link> () const noexcept</para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1afe62c143e816cf5e12078a607966c003">reverse_iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1aba067d644dcb69d8d11f6d5dc48b9c9b">rbegin</link> () const noexcept</para>
+
+<para>Returns a reverse iterator to the beginning. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a27d66fda0fba1587a5f61e9c16f742f7">const_reverse_iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1ad57b82c12d92837a14d8904e82eb49a9">crbegin</link> () const noexcept</para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1afe62c143e816cf5e12078a607966c003">reverse_iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1a408ae201025279196f63ef32cf58da9a">rend</link> () const noexcept</para>
+
+<para>Returns a reverse iterator to the end. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a27d66fda0fba1587a5f61e9c16f742f7">const_reverse_iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1ab28f2f1c7bbf2861f4a3e7602a317b96">crend</link> () const noexcept</para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f">const_iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1a8b9656b9f037aede492f66e87e57a6ca">find</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> <link linkend="_namespaceentt">entt</link>) const noexcept</para>
+
+<para>Finds an entity. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1basic__sparse__set_1a97b47cbaea3fc30442fa3e6366766c86">contains</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> <link linkend="_namespaceentt">entt</link>) const noexcept</para>
+
+<para>Checks if a sparse set contains an entity. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a14e627591924feaaad4f04d13c4f4b2d">version_type</link> <link linkend="_classentt_1_1basic__sparse__set_1a96cf0ed9f37ededbd40f6a8c38c1940b">current</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> <link linkend="_namespaceentt">entt</link>) const noexcept</para>
+
+<para>Returns the contained version for an identifier. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb">size_type</link> <link linkend="_classentt_1_1basic__sparse__set_1ad8a8fc74771c26b36fce8234f5e1d1fa">index</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> <link linkend="_namespaceentt">entt</link>) const noexcept</para>
+
+<para>Returns the position of an entity in a sparse set. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> <link linkend="_classentt_1_1basic__sparse__set_1aba848e5d30f1f8fadce544d7bba7296a">operator[]</link> (const <link linkend="_classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb">size_type</link> pos) const noexcept</para>
+
+<para>Returns the entity at specified location. </para>
+</listitem>
+            <listitem><para>const void * <link linkend="_classentt_1_1basic__sparse__set_1ab3725f4fb86b9bb73f5f397884ff1680">value</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> <link linkend="_namespaceentt">entt</link>) const noexcept</para>
+
+<para>Returns the element assigned to an entity, if any. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0">iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1a8cf01b2a8d20329ec1c1d5d3b5708969">push</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> <link linkend="_namespaceentt">entt</link>, const void *elem=nullptr)</para>
+
+<para>Assigns an entity to a sparse set. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a14e627591924feaaad4f04d13c4f4b2d">version_type</link> <link linkend="_classentt_1_1basic__sparse__set_1a777ecee811e5fa5567bc462dba476771">bump</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> <link linkend="_namespaceentt">entt</link>)</para>
+
+<para>Bump the version number of an entity. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__sparse__set_1a0a41589e81003ca86b8a6104842680cb">erase</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> <link linkend="_namespaceentt">entt</link>)</para>
+
+<para>Erases an entity from a sparse set. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1basic__sparse__set_1af02e5833d5edb2450303bd1c029213b8">remove</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> <link linkend="_namespaceentt">entt</link>)</para>
+
+<para>Removes an entity from a sparse set if it exists. </para>
+</listitem>
+            <listitem><para>void <emphasis role="strong">compact</emphasis> ()</para>
+
+<para>Removes all tombstones from a sparse set. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__sparse__set_1a2b82af720eca37261f3230c654d7fe1f">swap_elements</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> lhs, const <link linkend="_classentt_1_1basic__sparse__set_1ae90adeddf9bab1f9c8b4b1fff95980f0">entity_type</link> rhs)</para>
+
+<para>Swaps two entities in a sparse set. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__sparse__set_1a43c1c0aa0fa525e12cee0791cd945915">sort_n</link> (const <link linkend="_classentt_1_1basic__sparse__set_1a2ec9530d8aa9ac94d421b27eb6998edb">size_type</link> length, Compare compare, Sort algo=Sort{}, Args &amp;&amp;...args)</para>
+
+<para>Sort the first count elements according to the given comparison function. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__sparse__set_1ae7ceed81905adc0d65291eb9f4072f08">sort</link> (Compare compare, Sort algo=Sort{}, Args &amp;&amp;...args)</para>
+
+<para>Sort all elements according to the given comparison function. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0">iterator</link> <link linkend="_classentt_1_1basic__sparse__set_1a9e5bf6f1953740446496b834099c3de1">sort_as</link> (It first, It last)</para>
+
+<para>Sort entities according to their order in a range. </para>
+</listitem>
+            <listitem><para>void <emphasis role="strong">clear</emphasis> ()</para>
+
+<para>Clears a sparse set. </para>
+</listitem>
+            <listitem><para>const <link linkend="_structentt_1_1type__info">type_info</link> &amp; <link linkend="_classentt_1_1basic__sparse__set_1ae37830b84f2801670927b8ae881d72b7">type</link> () const noexcept</para>
+
+<para>Returned value type, if any. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__sparse__set_1a67b8e3f7cb0144bf663bcd6b9c6e131f">bind</link> (Type &amp;&amp;<link linkend="_classentt_1_1basic__sparse__set_1ab3725f4fb86b9bb73f5f397884ff1680">value</link>) noexcept</para>
+
+<para>Forwards variables to derived classes, if any. </para>
+</listitem>
+        </itemizedlist>
+<simplesect>
+    <title>Static Public Attributes    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__storage_1af42a17a8061be4805ac46ac0a37e915f"/>static constexpr <link linkend="_namespaceentt_1abc4d0fa77fae26e7c01793990996c581">deletion_policy</link> <emphasis role="strong">storage_policy</emphasis> {<link linkend="_structentt_1_1component__traits_1a1c3296904a082d8ca44d77344ad002ec">traits_type::in_place_delete</link>}</para>
+
+<para>Storage deletion policy. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Protected Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>void <link linkend="_classentt_1_1basic__storage_1ab2d0f02c4c0a88d6fe42b95e9c2b8226">pop</link> (underlying_iterator first, underlying_iterator last) override</para>
+
+<para>Erases entities from a storage. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__storage_1a343212f5eacd1e124fb85be1a6841b60">pop_all</link> () override</para>
+
+<para>Erases all entities of a storage. </para>
+</listitem>
+            <listitem><para>underlying_iterator <link linkend="_classentt_1_1basic__storage_1a96a10490c949af09275a303e7d352f9a">try_emplace</link> (const Entity <link linkend="_namespaceentt">entt</link>, const bool force_back, const void *<link linkend="_classentt_1_1basic__sparse__set_1ab3725f4fb86b9bb73f5f397884ff1680">value</link>) override</para>
+
+<para>Assigns an entity to a storage. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+Protected Member Functions inherited from <link linkend="_classentt_1_1basic__sparse__set">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</link>        <itemizedlist>
+            <listitem><para>void <link linkend="_classentt_1_1basic__sparse__set_1abde0af92d2d8eade7b5acf5ab02f8038">swap_only</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a">basic_iterator</link> it)</para>
+
+<para>Erases an entity from a sparse set. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__sparse__set_1a2b95c0acd8af718e712362d1177dbc1e">swap_and_pop</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a">basic_iterator</link> it)</para>
+
+<para>Erases an entity from a sparse set. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__sparse__set_1aa45b7ab945ade01c286a35cba5376d7f">in_place_pop</link> (const <link linkend="_classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a">basic_iterator</link> it)</para>
+
+<para>Erases an entity from a sparse set. </para>
+</listitem>
+            <listitem><para>virtual void <emphasis role="strong">bind_any</emphasis> (<link linkend="_namespaceentt_1a74619fe0ddf5ff5ea9cf98812a3d70ce">any</link>) noexcept</para>
+
+<para>Forwards variables to derived classes, if any. </para>
+</listitem>
+        </itemizedlist>
+<simplesect>
+    <title>Additional Inherited Members    </title>
+Protected Types inherited from <link linkend="_classentt_1_1basic__sparse__set">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</link>        <itemizedlist>
+            <listitem><para>using <emphasis role="strong">basic_iterator</emphasis></para>
+
+<para>Random access iterator type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type, typename Entity, typename Allocator, typename&gt;<?linebreak?>class entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</title></simplesect>
+
+<para>Storage implementation. </para>
+
+
+
+<para>Internal data structures arrange elements to maximize performance. There are no guarantees that objects are returned in the insertion order when iterate a storage. Do not make assumption on the order in any case.</para>
+
+<para><warning><title>Warning</title>
+
+<para>Empty types aren&apos;t explicitly instantiated. Therefore, many of the functions normally available for non-empty types will not be available for empty ones.</para>
+</warning>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Element type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Entity</entry><entry>
+<para>A valid entity type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Allocator</entry><entry>
+<para>Type of allocator used to manage memory and elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1basic__storage_1ad520f17e1c3fa8a9c370ce86dd36e15f"/><section>
+    <title>basic_storage()<computeroutput>[1/3]</computeroutput></title>
+<indexterm><primary>basic_storage</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>basic_storage</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::basic_storage (const <link linkend="_classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput></computeroutput></para><para>
+
+<para>Constructs an empty storage with a given allocator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a3d01c331994076d8d4983b94165c20ac"/><section>
+    <title>basic_storage()<computeroutput>[2/3]</computeroutput></title>
+<indexterm><primary>basic_storage</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>basic_storage</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::basic_storage (basic_storage&lt; Type, Entity, Allocator, typename &gt; &amp;&amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ae359b1aa54b4f09e86230caf89d84df4"/><section>
+    <title>basic_storage()<computeroutput>[3/3]</computeroutput></title>
+<indexterm><primary>basic_storage</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>basic_storage</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::basic_storage (basic_storage&lt; Type, Entity, Allocator, typename &gt; &amp;&amp; other, const <link linkend="_classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Allocator-extended move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1basic__storage_1a826c6603fc4f3ed07b2453ff477f1fee"/><section>
+    <title>begin()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>begin</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>begin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22">const_iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::begin ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the beginning.    </para>
+</para>
+
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1basic__storage_1a28c6c2fb6e1c840a014656568249efc1">end()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first instance of the internal array.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1aef0e68f7f95a21629c8051aecc703ab0"/><section>
+    <title>begin()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>begin</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>begin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43">iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::begin ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the beginning.       </para>
+</para>
+
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1basic__storage_1a28c6c2fb6e1c840a014656568249efc1">end()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first instance of the internal array.       </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a45d9ea8409804572c0ec705c2bc8c293"/><section>
+    <title>capacity()</title>
+<indexterm><primary>capacity</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>capacity</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1aaef5c215ade183d00b9f568d249c86d9">size_type</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::capacity ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[override]</computeroutput>, <computeroutput>[virtual]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the number of elements that a storage has currently allocated space for. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>Capacity of the storage. </para>
+</formalpara>
+</para>
+<para>
+Reimplemented from <link linkend="_classentt_1_1basic__sparse__set_1a17b25baaceb061cd93da56f1ec24ee98">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</link>.</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a9ab3e6177006330420d5590d280a3f33"/><section>
+    <title>cbegin()</title>
+<indexterm><primary>cbegin</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>cbegin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22">const_iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::cbegin ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the beginning. </para>
+</para>
+
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1basic__storage_1a28c6c2fb6e1c840a014656568249efc1">end()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first instance of the internal array. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a4429fb49d4f32d6d553150b44951a406"/><section>
+    <title>cend()</title>
+<indexterm><primary>cend</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>cend</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22">const_iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::cend ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the end. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the element following the last instance of the internal array. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ada8f048f0df07217eb94bd61f2cec729"/><section>
+    <title>crbegin()</title>
+<indexterm><primary>crbegin</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>crbegin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484">const_reverse_iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::crbegin ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reverse iterator to the beginning. </para>
+</para>
+
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1basic__storage_1a8cdc33df100e1ffed0daff4b590a7537">rend()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first instance of the reversed internal array. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1accad70b92b1e1667be5ce183928a3d02"/><section>
+    <title>crend()</title>
+<indexterm><primary>crend</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>crend</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484">const_reverse_iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::crend ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reverse iterator to the end. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the element following the last instance of the reversed internal array. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a5e021893afba0e3b7e7d515bec3dd85b"/><section>
+    <title>each()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>each</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>each</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1ae9a7c7e35258d679ba9f2f1f49e8eef4">const_iterable</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::each ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a storage.    </para>
+</para>
+
+<para>The iterable object returns a tuple that contains the current entity and a reference to its element.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterable object to use to <emphasis>visit</emphasis> the storage.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1acfe669358e8c68240dcc617c9d624d4c"/><section>
+    <title>each()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>each</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>each</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1ac23311c6fa44244eaf8140b0fff6787e">iterable</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::each ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a storage. </para>
+</para>
+
+<para>The iterable object returns a tuple that contains the current entity and a reference to its element.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterable object to use to <emphasis>visit</emphasis> the storage. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ad53a7224b938b57f633b34af6d6c4621"/><section>
+    <title>emplace()</title>
+<indexterm><primary>emplace</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>emplace</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><computeroutput>template&lt;typename... Args&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::emplace (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> entt, Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Assigns an entity to a storage and constructs its object. </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>Attempting to use an entity that already belongs to the storage results in undefined behavior.</para>
+</warning>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to construct the object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to construct an object for the entity. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A reference to the newly created object. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a28c6c2fb6e1c840a014656568249efc1"/><section>
+    <title>end()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>end</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>end</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22">const_iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::end ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the end.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the element following the last instance of the internal array.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a0087fa4285dd7f5c0ae3bf930a3447e5"/><section>
+    <title>end()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>end</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>end</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43">iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::end ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the end.       </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the element following the last instance of the internal array.       </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a3d5a1009a9e86a3bb051eaaf01864574"/><section>
+    <title>get()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>get</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>get</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput>const <link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::get (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> entt) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the object assigned to an entity. </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>Attempting to use an entity that doesn&apos;t belong to the storage results in undefined behavior.</para>
+</warning>
+
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The object assigned to the entity. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ac6f638341f2c99608bb5c6ddbf47f6eb"/><section>
+    <title>get()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>get</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>get</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::get (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> entt)<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the object assigned to an entity.    </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>Attempting to use an entity that doesn&apos;t belong to the storage results in undefined behavior.</para>
+</warning>
+
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The object assigned to the entity.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a52b98ea4450fcc9ab83d33cfd43ce45c"/><section>
+    <title>get_allocator()</title>
+<indexterm><primary>get_allocator</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>get_allocator</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe">allocator_type</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::get_allocator ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the associated allocator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The associated allocator. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ad54c710b9ee32ecf963e30760bb06976"/><section>
+    <title>get_as_tuple()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>get_as_tuple</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>get_as_tuple</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput>std::tuple&lt; const <link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; &gt; <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::get_as_tuple (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> entt) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the object assigned to an entity as a tuple. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The object assigned to the entity as a tuple. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ac5557c54e1634c2e796b0a8e5ffe3ab3"/><section>
+    <title>get_as_tuple()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>get_as_tuple</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>get_as_tuple</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput>std::tuple&lt; <link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; &gt; <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::get_as_tuple (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> entt)<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the object assigned to an entity as a tuple.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The object assigned to the entity as a tuple.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a226b7e547c4b4f24580c041a6b9bc163"/><section>
+    <title>insert()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>insert</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>insert</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><computeroutput>template&lt;typename EIt, typename CIt, typename = std::enable_if_t&lt;std::is_same_v&lt;typename std::iterator_traits&lt;CIt&gt;::value_type, value_type&gt;&gt;&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43">iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::insert (EIt first, EIt last, CIt from)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Assigns one or more entities to a storage and constructs their objects from a given range. </para>
+</para>
+
+<para><formalpara><title>See also</title>
+
+<para>construct</para>
+</formalpara>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>EIt</entry><entry>
+<para>Type of input iterator. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>CIt</entry><entry>
+<para>Type of input iterator. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>first</entry><entry>
+<para>An iterator to the first element of the range of entities. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>last</entry><entry>
+<para>An iterator past the last element of the range of entities. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>from</entry><entry>
+<para>An iterator to the first element of the range of objects. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>Iterator pointing to the first element inserted, if any. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1aafe2e98bca923f7069fc231f8250e4ee"/><section>
+    <title>insert()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>insert</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>insert</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><computeroutput>template&lt;typename It&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43">iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::insert (It first, It last, const <link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; value = <computeroutput>{}</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Assigns one or more entities to a storage and constructs their objects from a given instance. </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>Attempting to assign an entity that already belongs to the storage results in undefined behavior.</para>
+</warning>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>It</entry><entry>
+<para>Type of input iterator. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>first</entry><entry>
+<para>An iterator to the first element of the range of entities. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>last</entry><entry>
+<para>An iterator past the last element of the range of entities. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>value</entry><entry>
+<para>An instance of the object to construct. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>Iterator pointing to the first element inserted, if any. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a8507e607a4f0e571f0d85637030a86c5"/><section>
+    <title>operator=()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4">basic_storage</link> &amp; <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::operator= (<link linkend="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4">basic_storage</link>&lt; Type, Entity, Allocator, typename &gt; &amp;&amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Move assignment operator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This storage. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ad3797487dadd407f1542d4405f49d81b"/><section>
+    <title>operator=()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4">basic_storage</link> &amp; <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::operator= (const <link linkend="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4">basic_storage</link>&lt; Type, Entity, Allocator, typename &gt; &amp; )<computeroutput>[delete]</computeroutput></computeroutput></para><para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This storage. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1aac5dc88bd5698b4fbf9aa873bdbd0d42"/><section>
+    <title>patch()</title>
+<indexterm><primary>patch</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>patch</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><computeroutput>template&lt;typename... Func&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b">value_type</link> &amp; <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::patch (const <link linkend="_classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3">entity_type</link> entt, Func &amp;&amp;... func)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Updates the instance assigned to a given entity in-place. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Func</entry><entry>
+<para>Types of the function objects to invoke. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>func</entry><entry>
+<para>Valid function objects. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A reference to the updated instance. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ab2d0f02c4c0a88d6fe42b95e9c2b8226"/><section>
+    <title>pop()</title>
+<indexterm><primary>pop</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>pop</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::pop (underlying_iterator first, underlying_iterator last)<computeroutput>[inline]</computeroutput>, <computeroutput>[override]</computeroutput>, <computeroutput>[protected]</computeroutput>, <computeroutput>[virtual]</computeroutput></computeroutput></para><para>
+
+<para>Erases entities from a storage. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>first</entry><entry>
+<para>An iterator to the first element of the range of entities. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>last</entry><entry>
+<para>An iterator past the last element of the range of entities. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+Reimplemented from <link linkend="_classentt_1_1basic__sparse__set_1a8f66cbcaa360286d296dcb7a33c7e1ce">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</link>.</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a343212f5eacd1e124fb85be1a6841b60"/><section>
+    <title>pop_all()</title>
+<indexterm><primary>pop_all</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>pop_all</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::pop_all ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[override]</computeroutput>, <computeroutput>[protected]</computeroutput>, <computeroutput>[virtual]</computeroutput></computeroutput></para><para>
+
+<para>Erases all entities of a storage. </para>
+</para>
+<para>
+Reimplemented from <link linkend="_classentt_1_1basic__sparse__set_1a1e8e00e8bfa75311482f2fa071e244e6">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</link>.</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a2f4c9502dc518929c71b55f38906d382"/><section>
+    <title>raw()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>raw</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>raw</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a5d8cb6743d7ffa4c83631ec13786b4fe">const_pointer</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::raw ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Direct access to the array of objects. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A pointer to the array of objects. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ac5408c2657df1787649494bff983db37"/><section>
+    <title>raw()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>raw</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>raw</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1ab7a786a114c38b8ee8de18315ec7f7e5">pointer</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::raw ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Direct access to the array of objects.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A pointer to the array of objects.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a24ef007aa48f17ac553a93caae35b748"/><section>
+    <title>rbegin()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>rbegin</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>rbegin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484">const_reverse_iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::rbegin ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reverse iterator to the beginning.    </para>
+</para>
+
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1basic__storage_1a8cdc33df100e1ffed0daff4b590a7537">rend()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first instance of the reversed internal array.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a6afc921b176288925f31cc7c72878cf4"/><section>
+    <title>rbegin()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>rbegin</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>rbegin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485">reverse_iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::rbegin ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reverse iterator to the beginning.       </para>
+</para>
+
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1basic__storage_1a8cdc33df100e1ffed0daff4b590a7537">rend()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first instance of the reversed internal array.       </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ace65bb1e5bd8c99b5ed37c810667872e"/><section>
+    <title>reach()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>reach</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>reach</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a4ef56d090bf30c5722e9c83350c8f4c0">const_reverse_iterable</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::reach ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reverse iterable object to use to <emphasis>visit</emphasis> a storage.    </para>
+</para>
+
+<para><formalpara><title>See also</title>
+
+<para><link linkend="_classentt_1_1basic__storage_1acfe669358e8c68240dcc617c9d624d4c">each</link></para>
+</formalpara>
+<formalpara><title>Returns</title>
+
+<para>A reverse iterable object to use to <emphasis>visit</emphasis> the storage.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1abaf0ee2aa0eedc73f2783f25a0d0ff73"/><section>
+    <title>reach()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>reach</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>reach</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1ac0b087048aeab81f0c34f9934d55fa0a">reverse_iterable</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::reach ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reverse iterable object to use to <emphasis>visit</emphasis> a storage. </para>
+</para>
+
+<para><formalpara><title>See also</title>
+
+<para><link linkend="_classentt_1_1basic__storage_1acfe669358e8c68240dcc617c9d624d4c">each</link></para>
+</formalpara>
+<formalpara><title>Returns</title>
+
+<para>A reverse iterable object to use to <emphasis>visit</emphasis> the storage. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a8cdc33df100e1ffed0daff4b590a7537"/><section>
+    <title>rend()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>rend</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>rend</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484">const_reverse_iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::rend ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reverse iterator to the end.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the element following the last instance of the reversed internal array.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a83ea309d2fb6b6fdebea70fa2ca1e0d7"/><section>
+    <title>rend()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>rend</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>rend</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485">reverse_iterator</link> <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::rend ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reverse iterator to the end.       </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the element following the last instance of the reversed internal array.       </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ad51850043e05582865e5c93fa06421be"/><section>
+    <title>reserve()</title>
+<indexterm><primary>reserve</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>reserve</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::reserve (const <link linkend="_classentt_1_1basic__storage_1aaef5c215ade183d00b9f568d249c86d9">size_type</link> cap)<computeroutput>[inline]</computeroutput>, <computeroutput>[override]</computeroutput>, <computeroutput>[virtual]</computeroutput></computeroutput></para><para>
+
+<para>Increases the capacity of a storage. </para>
+</para>
+
+<para>If the new capacity is greater than the current capacity, new storage is allocated, otherwise the method does nothing.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>cap</entry><entry>
+<para>Desired capacity. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+Reimplemented from <link linkend="_classentt_1_1basic__sparse__set_1a58d49df52ee3133a1347dc01131a4f1a">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</link>.</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1ad569287dadaa314c700f0e904ef71409"/><section>
+    <title>shrink_to_fit()</title>
+<indexterm><primary>shrink_to_fit</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>shrink_to_fit</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::shrink_to_fit ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[override]</computeroutput>, <computeroutput>[virtual]</computeroutput></computeroutput></para><para>
+
+<para>Requests the removal of unused capacity. </para>
+</para>
+<para>
+Reimplemented from <link linkend="_classentt_1_1basic__sparse__set_1a7e10cc6ddc7ef9c733aabdec849c5b79">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</link>.</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a630a15d8b585a288e2b37af3af9ebdfe"/><section>
+    <title>swap()</title>
+<indexterm><primary>swap</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>swap</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::swap (<link linkend="_classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4">basic_storage</link>&lt; Type, Entity, Allocator, typename &gt; &amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Exchanges the contents with those of a given storage. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>Storage to exchange the content with. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__storage_1a96a10490c949af09275a303e7d352f9a"/><section>
+    <title>try_emplace()</title>
+<indexterm><primary>try_emplace</primary><secondary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</primary><secondary>try_emplace</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Entity, typename Allocator, typename&gt; </computeroutput><para><computeroutput>underlying_iterator <link linkend="_classentt_1_1basic__storage">entt::basic_storage</link>&lt; Type, Entity, Allocator, typename &gt;::try_emplace (const Entity entt, const bool force_back, const void * value)<computeroutput>[inline]</computeroutput>, <computeroutput>[override]</computeroutput>, <computeroutput>[protected]</computeroutput>, <computeroutput>[virtual]</computeroutput></computeroutput></para><para>
+
+<para>Assigns an entity to a storage. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>value</entry><entry>
+<para>Optional opaque value. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>force_back</entry><entry>
+<para>Force back insertion. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>Iterator pointing to the emplaced element. </para>
+</formalpara>
+</para>
+<para>
+Reimplemented from <link linkend="_classentt_1_1basic__sparse__set_1a1c62d9615acde55f57fcca92e44c747c">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</link>.</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

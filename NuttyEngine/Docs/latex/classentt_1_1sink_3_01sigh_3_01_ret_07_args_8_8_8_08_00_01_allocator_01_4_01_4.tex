@@ -1,0 +1,290 @@
+\doxysection{entt\+::sink\texorpdfstring{$<$}{<} sigh\texorpdfstring{$<$}{<} Ret(Args...), Allocator \texorpdfstring{$>$}{>} \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4}{}\label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+
+
+Sink class.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a0dcd4b29f2046694829400690c05252c}\label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a0dcd4b29f2046694829400690c05252c} 
+{\bfseries sink} () noexcept
+\begin{DoxyCompactList}\small\item\em Constructs an invalid sink. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a1bd741165c67945b7bcb20c0ff3d7aca}{sink}} (\mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ \&ref) noexcept
+\begin{DoxyCompactList}\small\item\em Constructs a sink that is allowed to modify a given signal. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a32be15111a76ca5856cdbcf1c6ab73d0}{empty}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns false if at least a listener is connected to the sink. \end{DoxyCompactList}\item 
+{\footnotesize template$<$auto Candidate$>$ }\\\mbox{\hyperlink{classentt_1_1connection}{connection}} \mbox{\hyperlink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a567be37eb789e19d12106959c786f586}{connect}} ()
+\begin{DoxyCompactList}\small\item\em Connects a free function or an unbound member to a signal. \end{DoxyCompactList}\item 
+{\footnotesize template$<$auto Candidate, typename Type$>$ }\\\mbox{\hyperlink{classentt_1_1connection}{connection}} \mbox{\hyperlink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a2b3ffffa7d9f15802235a85a20726c46}{connect}} (Type \&value\+\_\+or\+\_\+instance)
+\begin{DoxyCompactList}\small\item\em Connects a free function with payload or a bound member to a signal. \end{DoxyCompactList}\item 
+{\footnotesize template$<$auto Candidate, typename Type$>$ }\\\mbox{\hyperlink{classentt_1_1connection}{connection}} \mbox{\hyperlink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_ac019d652c7ba3236adf225a8d24e8314}{connect}} (Type \texorpdfstring{$\ast$}{*}value\+\_\+or\+\_\+instance)
+\begin{DoxyCompactList}\small\item\em Connects a free function with payload or a bound member to a signal. \end{DoxyCompactList}\item 
+{\footnotesize template$<$auto Candidate$>$ }\\void \mbox{\hyperlink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a50114245dd8dfb4872f035f36603fc02}{disconnect}} ()
+\begin{DoxyCompactList}\small\item\em Disconnects a free function or an unbound member from a signal. \end{DoxyCompactList}\item 
+{\footnotesize template$<$auto Candidate, typename Type$>$ }\\void \mbox{\hyperlink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_acfcb65d9b7807cedcd7763f71beec4dd}{disconnect}} (Type \&value\+\_\+or\+\_\+instance)
+\begin{DoxyCompactList}\small\item\em Disconnects a free function with payload or a bound member from a signal. \end{DoxyCompactList}\item 
+{\footnotesize template$<$auto Candidate, typename Type$>$ }\\void \mbox{\hyperlink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_ae2b22b40af7189c25ad32bc992557eee}{disconnect}} (Type \texorpdfstring{$\ast$}{*}value\+\_\+or\+\_\+instance)
+\begin{DoxyCompactList}\small\item\em Disconnects a free function with payload or a bound member from a signal. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a0011e7774b6c725b2ab3745c31833bb1}{disconnect}} (const void \texorpdfstring{$\ast$}{*}value\+\_\+or\+\_\+instance)
+\begin{DoxyCompactList}\small\item\em Disconnects free functions with payload or bound members from a signal. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a43ac539a332574445dc674332bd0726d}\label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a43ac539a332574445dc674332bd0726d} 
+void {\bfseries disconnect} ()
+\begin{DoxyCompactList}\small\item\em Disconnects all the listeners from a signal. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a0201a6e3dbd2d34aa54fd7dcba1ed65a}{operator bool}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if a sink is correctly initialized, false otherwise. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Ret, typename... Args, typename Allocator$>$\newline
+class entt\+::sink$<$ sigh$<$ Ret(\+Args...), Allocator $>$ $>$}
+Sink class. 
+
+A sink is used to connect listeners to signals and to disconnect them.~\newline
+ The function type for a listener is the one of the signal to which it belongs.
+
+The clear separation between a signal and a sink permits to store the former as private data member without exposing the publish functionality to the users of the class.
+
+\begin{DoxyWarning}{Warning}
+Lifetime of a sink must not overcome that of the signal to which it refers. In any other case, attempting to use a sink results in undefined behavior.
+\end{DoxyWarning}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Ret} & Return type of a function type. \\
+\hline
+{\em Args} & Types of arguments of a function type. \\
+\hline
+{\em Allocator} & Type of allocator used to manage memory and elements. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a1bd741165c67945b7bcb20c0ff3d7aca}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}!sink@{sink}}
+\index{sink@{sink}!entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+\doxysubsubsection{\texorpdfstring{sink()}{sink()}}
+{\footnotesize\ttfamily \label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a1bd741165c67945b7bcb20c0ff3d7aca} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sink}{entt\+::sink}}$<$ \mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ $>$\+::sink (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ \&}]{ref}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Constructs a sink that is allowed to modify a given signal. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ref} & A valid reference to a signal object. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a567be37eb789e19d12106959c786f586}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}!connect@{connect}}
+\index{connect@{connect}!entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+\doxysubsubsection{\texorpdfstring{connect()}{connect()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a567be37eb789e19d12106959c786f586} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+template$<$auto Candidate$>$ \\
+\mbox{\hyperlink{classentt_1_1connection}{connection}} \mbox{\hyperlink{classentt_1_1sink}{entt\+::sink}}$<$ \mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ $>$\+::connect (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Connects a free function or an unbound member to a signal. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Candidate} & Function or member to connect to the signal. \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+A properly initialized connection object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a2b3ffffa7d9f15802235a85a20726c46}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}!connect@{connect}}
+\index{connect@{connect}!entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+\doxysubsubsection{\texorpdfstring{connect()}{connect()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a2b3ffffa7d9f15802235a85a20726c46} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+template$<$auto Candidate, typename Type$>$ \\
+\mbox{\hyperlink{classentt_1_1connection}{connection}} \mbox{\hyperlink{classentt_1_1sink}{entt\+::sink}}$<$ \mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ $>$\+::connect (\begin{DoxyParamCaption}\item[{Type \&}]{value\+\_\+or\+\_\+instance}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Connects a free function with payload or a bound member to a signal. 
+
+The signal isn\textquotesingle{}t responsible for the connected object or the payload. Users must always guarantee that the lifetime of the instance overcomes the one of the signal.~\newline
+ When used to connect a free function with payload, its signature must be such that the instance is the first argument before the ones used to define the signal itself.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Candidate} & Function or member to connect to the signal. \\
+\hline
+{\em Type} & Type of class or type of payload. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em value\+\_\+or\+\_\+instance} & A valid reference that fits the purpose. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A properly initialized connection object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_ac019d652c7ba3236adf225a8d24e8314}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}!connect@{connect}}
+\index{connect@{connect}!entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+\doxysubsubsection{\texorpdfstring{connect()}{connect()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_ac019d652c7ba3236adf225a8d24e8314} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+template$<$auto Candidate, typename Type$>$ \\
+\mbox{\hyperlink{classentt_1_1connection}{connection}} \mbox{\hyperlink{classentt_1_1sink}{entt\+::sink}}$<$ \mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ $>$\+::connect (\begin{DoxyParamCaption}\item[{Type \texorpdfstring{$\ast$}{*}}]{value\+\_\+or\+\_\+instance}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Connects a free function with payload or a bound member to a signal. 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a2b3ffffa7d9f15802235a85a20726c46}{connect(\+Type \&)}
+\end{DoxySeeAlso}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Candidate} & Function or member to connect to the signal. \\
+\hline
+{\em Type} & Type of class or type of payload. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em value\+\_\+or\+\_\+instance} & A valid pointer that fits the purpose. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A properly initialized connection object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a50114245dd8dfb4872f035f36603fc02}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}!disconnect@{disconnect}}
+\index{disconnect@{disconnect}!entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+\doxysubsubsection{\texorpdfstring{disconnect()}{disconnect()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a50114245dd8dfb4872f035f36603fc02} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+template$<$auto Candidate$>$ \\
+void \mbox{\hyperlink{classentt_1_1sink}{entt\+::sink}}$<$ \mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ $>$\+::disconnect (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Disconnects a free function or an unbound member from a signal. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Candidate} & Function or member to disconnect from the signal. \\
+\hline
+\end{DoxyTemplParams}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a0011e7774b6c725b2ab3745c31833bb1}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}!disconnect@{disconnect}}
+\index{disconnect@{disconnect}!entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+\doxysubsubsection{\texorpdfstring{disconnect()}{disconnect()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a0011e7774b6c725b2ab3745c31833bb1} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1sink}{entt\+::sink}}$<$ \mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ $>$\+::disconnect (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{value\+\_\+or\+\_\+instance}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Disconnects free functions with payload or bound members from a signal. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value\+\_\+or\+\_\+instance} & A valid object that fits the purpose. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_acfcb65d9b7807cedcd7763f71beec4dd}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}!disconnect@{disconnect}}
+\index{disconnect@{disconnect}!entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+\doxysubsubsection{\texorpdfstring{disconnect()}{disconnect()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_acfcb65d9b7807cedcd7763f71beec4dd} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+template$<$auto Candidate, typename Type$>$ \\
+void \mbox{\hyperlink{classentt_1_1sink}{entt\+::sink}}$<$ \mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ $>$\+::disconnect (\begin{DoxyParamCaption}\item[{Type \&}]{value\+\_\+or\+\_\+instance}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Disconnects a free function with payload or a bound member from a signal. 
+
+The signal isn\textquotesingle{}t responsible for the connected object or the payload. Users must always guarantee that the lifetime of the instance overcomes the one of the signal.~\newline
+ When used to connect a free function with payload, its signature must be such that the instance is the first argument before the ones used to define the signal itself.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Candidate} & Function or member to disconnect from the signal. \\
+\hline
+{\em Type} & Type of class or type of payload, if any. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em value\+\_\+or\+\_\+instance} & A valid reference that fits the purpose. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_ae2b22b40af7189c25ad32bc992557eee}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}!disconnect@{disconnect}}
+\index{disconnect@{disconnect}!entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+\doxysubsubsection{\texorpdfstring{disconnect()}{disconnect()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_ae2b22b40af7189c25ad32bc992557eee} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+template$<$auto Candidate, typename Type$>$ \\
+void \mbox{\hyperlink{classentt_1_1sink}{entt\+::sink}}$<$ \mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ $>$\+::disconnect (\begin{DoxyParamCaption}\item[{Type \texorpdfstring{$\ast$}{*}}]{value\+\_\+or\+\_\+instance}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Disconnects a free function with payload or a bound member from a signal. 
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_acfcb65d9b7807cedcd7763f71beec4dd}{disconnect(\+Type \&)}
+\end{DoxySeeAlso}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Candidate} & Function or member to disconnect from the signal. \\
+\hline
+{\em Type} & Type of class or type of payload, if any. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em value\+\_\+or\+\_\+instance} & A valid pointer that fits the purpose. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a32be15111a76ca5856cdbcf1c6ab73d0}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}!empty@{empty}}
+\index{empty@{empty}!entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a32be15111a76ca5856cdbcf1c6ab73d0} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+bool \mbox{\hyperlink{classentt_1_1sink}{entt\+::sink}}$<$ \mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ $>$\+::empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns false if at least a listener is connected to the sink. 
+
+\begin{DoxyReturn}{Returns}
+True if the sink has no listeners connected, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a0201a6e3dbd2d34aa54fd7dcba1ed65a}\index{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$@{entt::sink$<$ sigh$<$ Ret(Args...), Allocator $>$ $>$}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{classentt_1_1sink_3_01sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_01_4_a0201a6e3dbd2d34aa54fd7dcba1ed65a} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sink}{entt\+::sink}}$<$ \mbox{\hyperlink{classentt_1_1sigh}{sigh}}$<$ Ret(Args...), Allocator $>$ $>$\+::operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns true if a sink is correctly initialized, false otherwise. 
+
+\begin{DoxyReturn}{Returns}
+True if a sink is correctly initialized, false otherwise. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

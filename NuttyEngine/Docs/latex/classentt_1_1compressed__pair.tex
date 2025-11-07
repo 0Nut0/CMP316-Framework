@@ -1,0 +1,344 @@
+\doxysection{entt\+::compressed\+\_\+pair\texorpdfstring{$<$}{<} First, Second \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1compressed__pair}{}\label{classentt_1_1compressed__pair}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+
+
+A compressed pair.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+Inheritance diagram for entt\+::compressed\+\_\+pair\texorpdfstring{$<$}{<} First, Second \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=1.836066cm]{classentt_1_1compressed__pair}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1compressed__pair_a6db727eef0bb9927d0d299f6a620005a}\label{classentt_1_1compressed__pair_a6db727eef0bb9927d0d299f6a620005a} 
+using {\bfseries first\+\_\+type} = First
+\begin{DoxyCompactList}\small\item\em The type of the first element that the pair stores. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1compressed__pair_aeadab3815d52ed579a96cde92f15eeb6}\label{classentt_1_1compressed__pair_aeadab3815d52ed579a96cde92f15eeb6} 
+using {\bfseries second\+\_\+type} = Second
+\begin{DoxyCompactList}\small\item\em The type of the second element that the pair stores. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$bool Dummy = true, typename = std\+::enable\+\_\+if\+\_\+t$<$\+Dummy \&\& std\+::is\+\_\+default\+\_\+constructible\+\_\+v$<$first\+\_\+type$>$ \&\& std\+::is\+\_\+default\+\_\+constructible\+\_\+v$<$second\+\_\+type$>$$>$$>$ }\\constexpr \mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}} () noexcept(std\+::is\+\_\+nothrow\+\_\+default\+\_\+constructible\+\_\+v$<$ first\+\_\+base $>$ \&\&std\+::is\+\_\+nothrow\+\_\+default\+\_\+constructible\+\_\+v$<$ second\+\_\+base $>$)
+\begin{DoxyCompactList}\small\item\em Default constructor, conditionally enabled. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1compressed__pair_a2a25fcd5670e614428cbb8b929f02fca}{compressed\+\_\+pair}} (const compressed\+\_\+pair \&other)=default
+\begin{DoxyCompactList}\small\item\em Copy constructor. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1compressed__pair_a194a2b3c03cae823e6c98717ecbada50}{compressed\+\_\+pair}} (compressed\+\_\+pair \&\&other) noexcept=default
+\begin{DoxyCompactList}\small\item\em Move constructor. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Arg, typename Other$>$ }\\constexpr \mbox{\hyperlink{classentt_1_1compressed__pair_a422c707156810ef9670a6d571165ffcb}{compressed\+\_\+pair}} (Arg \&\&arg, Other \&\&other) noexcept(std\+::is\+\_\+nothrow\+\_\+constructible\+\_\+v$<$ first\+\_\+base, Arg $>$ \&\&std\+::is\+\_\+nothrow\+\_\+constructible\+\_\+v$<$ second\+\_\+base, Other $>$)
+\begin{DoxyCompactList}\small\item\em Constructs a pair from its values. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... Args, typename... Other$>$ }\\constexpr \mbox{\hyperlink{classentt_1_1compressed__pair_a6d41221d79b9040ba42a3d80fc5eb376}{compressed\+\_\+pair}} (std\+::piecewise\+\_\+construct\+\_\+t, std\+::tuple$<$ Args... $>$ args, std\+::tuple$<$ Other... $>$ other) noexcept(std\+::is\+\_\+nothrow\+\_\+constructible\+\_\+v$<$ first\+\_\+base, Args... $>$ \&\&std\+::is\+\_\+nothrow\+\_\+constructible\+\_\+v$<$ second\+\_\+base, Other... $>$)
+\begin{DoxyCompactList}\small\item\em Constructs a pair by forwarding the arguments to its parts. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1compressed__pair_a9831ac9ef2ffaebd79da3b1f40c36f23}\label{classentt_1_1compressed__pair_a9831ac9ef2ffaebd79da3b1f40c36f23} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}compressed\+\_\+pair} ()=default
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}} \& \mbox{\hyperlink{classentt_1_1compressed__pair_a7c76e9284458d874cf928a2145cdc86f}{operator=}} (const \mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}} \&other)=default
+\begin{DoxyCompactList}\small\item\em Copy assignment operator. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}} \& \mbox{\hyperlink{classentt_1_1compressed__pair_aee1613d2651cefe502ee86a759ce9d41}{operator=}} (\mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}} \&\&other) noexcept=default
+\begin{DoxyCompactList}\small\item\em Move assignment operator. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1compressed__pair_a6db727eef0bb9927d0d299f6a620005a}{first\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1compressed__pair_a6551d4795fa99d140d5c8eb8e55d9d38}{first}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns the first element that a pair stores. \end{DoxyCompactList}\item 
+constexpr const \mbox{\hyperlink{classentt_1_1compressed__pair_a6db727eef0bb9927d0d299f6a620005a}{first\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1compressed__pair_a1523a89c4f1e0fd5f1122d6322b7ce1a}{first}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the first element that a pair stores.    \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1compressed__pair_aeadab3815d52ed579a96cde92f15eeb6}{second\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1compressed__pair_a044cced5ce2cd85f4966814d991a54a7}{second}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns the second element that a pair stores. \end{DoxyCompactList}\item 
+constexpr const \mbox{\hyperlink{classentt_1_1compressed__pair_aeadab3815d52ed579a96cde92f15eeb6}{second\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1compressed__pair_ab032dd50c65e0563ae079aec43250409}{second}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the second element that a pair stores.    \end{DoxyCompactList}\item 
+constexpr void \mbox{\hyperlink{classentt_1_1compressed__pair_a0cfa66a668acfe78ec3a60e62c73babd}{swap}} (\mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}} \&other) noexcept
+\begin{DoxyCompactList}\small\item\em Swaps two compressed pair objects. \end{DoxyCompactList}\item 
+{\footnotesize template$<$std\+::size\+\_\+t Index$>$ }\\constexpr decltype(auto) \mbox{\hyperlink{classentt_1_1compressed__pair_a4b39321fd471de2bcf190e3ef21b6836}{get}} () noexcept
+\begin{DoxyCompactList}\small\item\em Extracts an element from the compressed pair. \end{DoxyCompactList}\item 
+{\footnotesize template$<$std\+::size\+\_\+t Index$>$ }\\constexpr decltype(auto) \mbox{\hyperlink{classentt_1_1compressed__pair_a496b3daad5244a40644fd8de519ef448}{get}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Extracts an element from the compressed pair.    \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename First, typename Second$>$\newline
+class entt\+::compressed\+\_\+pair$<$ First, Second $>$}
+A compressed pair. 
+
+A pair that exploits the {\itshape Empty Base Class Optimization} (or {\itshape EBCO}) to reduce its final size to a minimum.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em First} & The type of the first element that the pair stores. \\
+\hline
+{\em Second} & The type of the second element that the pair stores. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1compressed__pair_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!compressed\_pair@{compressed\_pair}}
+\index{compressed\_pair@{compressed\_pair}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{compressed\_pair()}{compressed\_pair()}\hspace{0.1cm}{\footnotesize\ttfamily [1/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0} 
+template$<$typename First, typename Second$>$ \\
+template$<$bool Dummy = true, typename = std\+::enable\+\_\+if\+\_\+t$<$\+Dummy \&\& std\+::is\+\_\+default\+\_\+constructible\+\_\+v$<$first\+\_\+type$>$ \&\& std\+::is\+\_\+default\+\_\+constructible\+\_\+v$<$second\+\_\+type$>$$>$$>$ \\
+\mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::compressed\+\_\+pair (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Default constructor, conditionally enabled. 
+
+This constructor is only available when the types that the pair stores are both at least default constructible.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Dummy} & Dummy template parameter used for internal purposes. \\
+\hline
+\end{DoxyTemplParams}
+\Hypertarget{classentt_1_1compressed__pair_a2a25fcd5670e614428cbb8b929f02fca}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!compressed\_pair@{compressed\_pair}}
+\index{compressed\_pair@{compressed\_pair}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{compressed\_pair()}{compressed\_pair()}\hspace{0.1cm}{\footnotesize\ttfamily [2/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a2a25fcd5670e614428cbb8b929f02fca} 
+template$<$typename First, typename Second$>$ \\
+\mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::compressed\+\_\+pair (\begin{DoxyParamCaption}\item[{const compressed\+\_\+pair$<$ First, Second $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}, {\ttfamily [default]}}
+
+
+
+Copy constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to copy from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1compressed__pair_a194a2b3c03cae823e6c98717ecbada50}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!compressed\_pair@{compressed\_pair}}
+\index{compressed\_pair@{compressed\_pair}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{compressed\_pair()}{compressed\_pair()}\hspace{0.1cm}{\footnotesize\ttfamily [3/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a194a2b3c03cae823e6c98717ecbada50} 
+template$<$typename First, typename Second$>$ \\
+\mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::compressed\+\_\+pair (\begin{DoxyParamCaption}\item[{compressed\+\_\+pair$<$ First, Second $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}, {\ttfamily [default]}, {\ttfamily [noexcept]}}
+
+
+
+Move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1compressed__pair_a422c707156810ef9670a6d571165ffcb}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!compressed\_pair@{compressed\_pair}}
+\index{compressed\_pair@{compressed\_pair}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{compressed\_pair()}{compressed\_pair()}\hspace{0.1cm}{\footnotesize\ttfamily [4/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a422c707156810ef9670a6d571165ffcb} 
+template$<$typename First, typename Second$>$ \\
+template$<$typename Arg, typename Other$>$ \\
+\mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::compressed\+\_\+pair (\begin{DoxyParamCaption}\item[{Arg \&\&}]{arg}{, }\item[{Other \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Constructs a pair from its values. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Arg} & Type of value to use to initialize the first element. \\
+\hline
+{\em Other} & Type of value to use to initialize the second element. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em arg} & Value to use to initialize the first element. \\
+\hline
+{\em other} & Value to use to initialize the second element. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1compressed__pair_a6d41221d79b9040ba42a3d80fc5eb376}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!compressed\_pair@{compressed\_pair}}
+\index{compressed\_pair@{compressed\_pair}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{compressed\_pair()}{compressed\_pair()}\hspace{0.1cm}{\footnotesize\ttfamily [5/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a6d41221d79b9040ba42a3d80fc5eb376} 
+template$<$typename First, typename Second$>$ \\
+template$<$typename... Args, typename... Other$>$ \\
+\mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::compressed\+\_\+pair (\begin{DoxyParamCaption}\item[{std\+::piecewise\+\_\+construct\+\_\+t}]{}{, }\item[{std\+::tuple$<$ Args... $>$}]{args}{, }\item[{std\+::tuple$<$ Other... $>$}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Constructs a pair by forwarding the arguments to its parts. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to use to initialize the first element. \\
+\hline
+{\em Other} & Types of arguments to use to initialize the second element. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Arguments to use to initialize the first element. \\
+\hline
+{\em other} & Arguments to use to initialize the second element. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1compressed__pair_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1compressed__pair_a1523a89c4f1e0fd5f1122d6322b7ce1a}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!first@{first}}
+\index{first@{first}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{first()}{first()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a1523a89c4f1e0fd5f1122d6322b7ce1a} 
+template$<$typename First, typename Second$>$ \\
+const \mbox{\hyperlink{classentt_1_1compressed__pair_a6db727eef0bb9927d0d299f6a620005a}{first\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::first (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the first element that a pair stores.    
+
+\begin{DoxyReturn}{Returns}
+The first element that a pair stores.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1compressed__pair_a6551d4795fa99d140d5c8eb8e55d9d38}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!first@{first}}
+\index{first@{first}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{first()}{first()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a6551d4795fa99d140d5c8eb8e55d9d38} 
+template$<$typename First, typename Second$>$ \\
+\mbox{\hyperlink{classentt_1_1compressed__pair_a6db727eef0bb9927d0d299f6a620005a}{first\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::first (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the first element that a pair stores. 
+
+\begin{DoxyReturn}{Returns}
+The first element that a pair stores. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1compressed__pair_a496b3daad5244a40644fd8de519ef448}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!get@{get}}
+\index{get@{get}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a496b3daad5244a40644fd8de519ef448} 
+template$<$typename First, typename Second$>$ \\
+template$<$std\+::size\+\_\+t Index$>$ \\
+decltype(auto) \mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::get (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Extracts an element from the compressed pair.    
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Index} & An integer value that is either 0 or 1. \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+Returns a reference to the first element if {\ttfamily Index} is 0 and a reference to the second element if {\ttfamily Index} is 1.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1compressed__pair_a4b39321fd471de2bcf190e3ef21b6836}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!get@{get}}
+\index{get@{get}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a4b39321fd471de2bcf190e3ef21b6836} 
+template$<$typename First, typename Second$>$ \\
+template$<$std\+::size\+\_\+t Index$>$ \\
+decltype(auto) \mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::get (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Extracts an element from the compressed pair. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Index} & An integer value that is either 0 or 1. \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+Returns a reference to the first element if {\ttfamily Index} is 0 and a reference to the second element if {\ttfamily Index} is 1. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1compressed__pair_aee1613d2651cefe502ee86a759ce9d41}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_aee1613d2651cefe502ee86a759ce9d41} 
+template$<$typename First, typename Second$>$ \\
+\mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}} \& \mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}}$<$ First, Second $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}, {\ttfamily [default]}, {\ttfamily [noexcept]}}
+
+
+
+Move assignment operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This compressed pair object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1compressed__pair_a7c76e9284458d874cf928a2145cdc86f}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a7c76e9284458d874cf928a2145cdc86f} 
+template$<$typename First, typename Second$>$ \\
+\mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}} \& \mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}}$<$ First, Second $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [constexpr]}, {\ttfamily [default]}}
+
+
+
+Copy assignment operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to copy from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This compressed pair object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1compressed__pair_ab032dd50c65e0563ae079aec43250409}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!second@{second}}
+\index{second@{second}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{second()}{second()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_ab032dd50c65e0563ae079aec43250409} 
+template$<$typename First, typename Second$>$ \\
+const \mbox{\hyperlink{classentt_1_1compressed__pair_aeadab3815d52ed579a96cde92f15eeb6}{second\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::second (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the second element that a pair stores.    
+
+\begin{DoxyReturn}{Returns}
+The second element that a pair stores.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1compressed__pair_a044cced5ce2cd85f4966814d991a54a7}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!second@{second}}
+\index{second@{second}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{second()}{second()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a044cced5ce2cd85f4966814d991a54a7} 
+template$<$typename First, typename Second$>$ \\
+\mbox{\hyperlink{classentt_1_1compressed__pair_aeadab3815d52ed579a96cde92f15eeb6}{second\+\_\+type}} \& \mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::second (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the second element that a pair stores. 
+
+\begin{DoxyReturn}{Returns}
+The second element that a pair stores. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1compressed__pair_a0cfa66a668acfe78ec3a60e62c73babd}\index{entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}!swap@{swap}}
+\index{swap@{swap}!entt::compressed\_pair$<$ First, Second $>$@{entt::compressed\_pair$<$ First, Second $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{classentt_1_1compressed__pair_a0cfa66a668acfe78ec3a60e62c73babd} 
+template$<$typename First, typename Second$>$ \\
+void \mbox{\hyperlink{classentt_1_1compressed__pair}{entt\+::compressed\+\_\+pair}}$<$ First, Second $>$\+::swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1compressed__pair_a7aa6f4b0acb48a7303db63282e6a7ef0}{compressed\+\_\+pair}}$<$ First, Second $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Swaps two compressed pair objects. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The compressed pair to swap with. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

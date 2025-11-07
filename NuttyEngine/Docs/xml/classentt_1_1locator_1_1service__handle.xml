@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1locator_1_1service__handle" kind="class" language="C++" prot="private">
+    <compoundname>entt::locator::service_handle</compoundname>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="classentt_1_1locator_1_1service__handle_1ac36e6d545f6b7a835364479ae8174a00" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class locator&lt; Service &gt;</definition>
+        <argsstring></argsstring>
+        <name>locator&lt; Service &gt;</name>
+        <qualifiedname>entt::locator::service_handle::locator&lt; Service &gt;</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1locator_1af0226a1ca179eba7e3b63ee47c1d668c" kindref="member">locator</ref>&lt; Service &gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53543" column="35" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53419" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1locator_1_1service__handle_1a377e1caa08dbea1cbb9356f7677871a1" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; Service &gt;</type>
+        <definition>std::shared_ptr&lt;Service&gt; entt::locator&lt; Service &gt;::service_handle::value</definition>
+        <argsstring></argsstring>
+        <name>value</name>
+        <qualifiedname>entt::locator::service_handle::value</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53420" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53420" bodyend="53420"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53418" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53418" bodyend="53421"/>
+    <listofallmembers>
+      <member refid="classentt_1_1locator_1_1service__handle_1ac36e6d545f6b7a835364479ae8174a00" prot="private" virt="non-virtual"><scope>entt::locator::service_handle</scope><name>locator&lt; Service &gt;</name></member>
+      <member refid="classentt_1_1locator_1_1service__handle_1a377e1caa08dbea1cbb9356f7677871a1" prot="private" virt="non-virtual"><scope>entt::locator::service_handle</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1sigh__helper_3_01_registry_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>entt::sigh_helper&lt; Registry &gt;</compoundname>
+    <derivedcompoundref refid="structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4" prot="public" virt="non-virtual">entt::sigh_helper&lt; Registry, Type &gt;</derivedcompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Registry</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1sigh__helper_3_01_registry_01_4_1a5dd4fa0484feea38dc6b464b98f2336a" prot="public" static="no">
+        <type>Registry</type>
+        <definition>using entt::sigh_helper&lt; Registry &gt;::registry_type =  Registry</definition>
+        <argsstring></argsstring>
+        <name>registry_type</name>
+        <qualifiedname>entt::sigh_helper&lt; Registry &gt;::registry_type</qualifiedname>
+        <briefdescription>
+<para>Registry type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="23267" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="23267" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="structentt_1_1sigh__helper_3_01_registry_01_4_1a0f1c23851f428ea926b0dfbdab1dbf99" prot="private" static="no" mutable="no">
+        <type><ref refid="structentt_1_1sigh__helper_3_01_registry_01_4_1a5dd4fa0484feea38dc6b464b98f2336a" kindref="member">registry_type</ref> *</type>
+        <definition>registry_type* entt::sigh_helper&lt; Registry &gt;::bucket</definition>
+        <argsstring></argsstring>
+        <name>bucket</name>
+        <qualifiedname>entt::sigh_helper&lt; Registry &gt;::bucket</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="23296" column="19" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="23296" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1sigh__helper_3_01_registry_01_4_1a4f25dc19d359844fead2611680294f93" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::sigh_helper&lt; Registry &gt;::sigh_helper</definition>
+        <argsstring>(registry_type &amp;ref)</argsstring>
+        <name>sigh_helper</name>
+        <qualifiedname>entt::sigh_helper&lt; Registry &gt;::sigh_helper</qualifiedname>
+        <param>
+          <type><ref refid="structentt_1_1sigh__helper_3_01_registry_01_4_1a5dd4fa0484feea38dc6b464b98f2336a" kindref="member">registry_type</ref> &amp;</type>
+          <declname>ref</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a helper for a given registry. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ref</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid reference to a registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="23273" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="23273" bodyend="23274"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1sigh__helper_3_01_registry_01_4_1a88c9f698912fac86d317762b2384aaf4" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::sigh_helper&lt; Registry &gt;::with</definition>
+        <argsstring>(const id_type id=type_hash&lt; Type &gt;::value()) noexcept</argsstring>
+        <name>with</name>
+        <qualifiedname>entt::sigh_helper&lt; Registry &gt;::with</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+          <defval><ref refid="structentt_1_1type__hash" kindref="compound">type_hash</ref>&lt; Type &gt;::value()</defval>
+        </param>
+        <briefdescription>
+<para>Binds a properly initialized helper to a given signal type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of signal to bind the helper to. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name for the underlying storage to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A helper for a given registry and signal type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="23283" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="23283" bodyend="23285"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1sigh__helper_3_01_registry_01_4_1a798580968dc076c501f84f939ef1badc" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="structentt_1_1sigh__helper_3_01_registry_01_4_1a5dd4fa0484feea38dc6b464b98f2336a" kindref="member">registry_type</ref> &amp;</type>
+        <definition>registry_type &amp; entt::sigh_helper&lt; Registry &gt;::registry</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>registry</name>
+        <qualifiedname>entt::sigh_helper&lt; Registry &gt;::registry</qualifiedname>
+        <briefdescription>
+<para>Returns a reference to the underlying registry. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A reference to the underlying registry. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="23291" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="23291" bodyend="23293"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Signal connection helper for registries. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Registry</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Basic registry type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>entt::sigh_helper&lt; Registry &gt;</label>
+        <link refid="structentt_1_1sigh__helper_3_01_registry_01_4"/>
+      </node>
+      <node id="2">
+        <label>entt::sigh_helper&lt; Registry, Type &gt;</label>
+        <link refid="structentt_1_1sigh__helper_3_01_registry_00_01_type_01_4"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="23265" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="23265" bodyend="23297"/>
+    <listofallmembers>
+      <member refid="structentt_1_1sigh__helper_3_01_registry_01_4_1a0f1c23851f428ea926b0dfbdab1dbf99" prot="private" virt="non-virtual"><scope>entt::sigh_helper&lt; Registry &gt;</scope><name>bucket</name></member>
+      <member refid="structentt_1_1sigh__helper_3_01_registry_01_4_1a798580968dc076c501f84f939ef1badc" prot="public" virt="non-virtual"><scope>entt::sigh_helper&lt; Registry &gt;</scope><name>registry</name></member>
+      <member refid="structentt_1_1sigh__helper_3_01_registry_01_4_1a5dd4fa0484feea38dc6b464b98f2336a" prot="public" virt="non-virtual"><scope>entt::sigh_helper&lt; Registry &gt;</scope><name>registry_type</name></member>
+      <member refid="structentt_1_1sigh__helper_3_01_registry_01_4_1a4f25dc19d359844fead2611680294f93" prot="public" virt="non-virtual"><scope>entt::sigh_helper&lt; Registry &gt;</scope><name>sigh_helper</name></member>
+      <member refid="structentt_1_1sigh__helper_3_01_registry_01_4_1a88c9f698912fac86d317762b2384aaf4" prot="public" virt="non-virtual"><scope>entt::sigh_helper&lt; Registry &gt;</scope><name>with</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1ident" xml:lang="en-US">
+<title>entt::ident&lt; Type &gt; Class Template Reference</title>
+<indexterm><primary>entt::ident&lt; Type &gt;</primary></indexterm>
+<para>
+
+<para>Type integral identifiers. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1ident_1ab876c8a72b42402e640b1438eed506c7"/>using <emphasis role="strong">value_type</emphasis> = <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link></para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Static Public Attributes    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1ident_1abbe6e44a907fc596f65ee29d3cb67b6d"/>template&lt;typename Curr&gt; </para><para>static constexpr <link linkend="_classentt_1_1ident_1ab876c8a72b42402e640b1438eed506c7">value_type</link> <emphasis role="strong">value</emphasis> = get&lt;std::decay_t&lt;Curr&gt;&gt;(std::index_sequence_for&lt;Type...&gt;{})</para>
+
+<para>Statically generated unique identifier for the given type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename... Type&gt;<?linebreak?>class entt::ident&lt; Type &gt;</title></simplesect>
+
+<para>Type integral identifiers. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>List of types for which to generate identifiers. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

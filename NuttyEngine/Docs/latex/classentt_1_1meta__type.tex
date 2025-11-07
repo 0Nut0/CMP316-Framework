@@ -1,0 +1,751 @@
+\doxysection{entt\+::meta\+\_\+type Class Reference}
+\hypertarget{classentt_1_1meta__type}{}\label{classentt_1_1meta__type}\index{entt::meta\_type@{entt::meta\_type}}
+
+
+Opaque wrapper for types.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}\label{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0} 
+using {\bfseries size\+\_\+type} = typename internal\+::meta\+\_\+type\+\_\+node\+::size\+\_\+type
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}\label{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb} 
+{\bfseries meta\+\_\+type} () noexcept=default
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__type_a7cde7474cc0892fe3b5928dc6fdd43a8}{meta\+\_\+type}} (const \mbox{\hyperlink{classentt_1_1meta__ctx}{meta\+\_\+ctx}} \&area, internal\+::meta\+\_\+type\+\_\+node curr) noexcept
+\begin{DoxyCompactList}\small\item\em Context aware constructor for meta objects. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__type_ad538c90f0dda2b2a5bf1b71392d124cd}{meta\+\_\+type}} (const \mbox{\hyperlink{classentt_1_1meta__ctx}{meta\+\_\+ctx}} \&area, const internal\+::meta\+\_\+base\+\_\+node \&curr) noexcept
+\begin{DoxyCompactList}\small\item\em Context aware constructor for meta objects. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \& \mbox{\hyperlink{classentt_1_1meta__type_ad743b3cf68435895e2ae35d685874793}{info}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the type info object of the underlying type. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_a36146bea036a793d7a4a677e9b98c575}{id}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the identifier assigned to a type. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_af81a79c939fa34a8a72a8c6db50e48d9}{size\+\_\+of}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the size of the underlying type if known. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_a0dbdf15b44d9ec06c0d5170a854d0bc7}{is\+\_\+arithmetic}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type refers to an arithmetic type or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_acd91251d1dcc3543eeefcbc3925e4988}{is\+\_\+integral}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type refers to an integral type or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_aab10d264659021c972536f82ad90116b}{is\+\_\+signed}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type refers to a signed type or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_a565960e80be7756e72f379f460df6bcb}{is\+\_\+array}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type refers to an array type or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_aadcf2f5ab500f7797274b4483434a5a3}{is\+\_\+enum}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type refers to an enum or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_a703a710385de2497b25a151d015df9cf}{is\+\_\+class}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type refers to a class or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_a0965cf555b14902e0564938926d47f48}{is\+\_\+pointer}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type refers to a pointer or not. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_a409ff9848597c588b3efec5d75fc9a60}{remove\+\_\+pointer}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Provides the type for which the pointer is defined. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_ab4b6f5e100febfa5cdbbcee6f9a20925}{is\+\_\+pointer\+\_\+like}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type is a pointer-\/like type or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_affc9102f4a0500da1ebdb732d46a0dba}{is\+\_\+sequence\+\_\+container}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type refers to a sequence container or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_adcacc3fd54583aa8d94efc7390b2a697}{is\+\_\+associative\+\_\+container}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type refers to an associative container or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_ad837ecee0d13f2291c715d62bf642353}{is\+\_\+template\+\_\+specialization}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a type refers to a recognized class template specialization or not. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_ae1ee3f6d02bd985ef20866881760ab9d}{template\+\_\+arity}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the number of template arguments. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_ad2fbca68ac466e8b6e4c4df8d6685b37}{template\+\_\+type}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a tag for the class template of the underlying type. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_a48a18fc15883bff5b1a264a3b4f38b81}{template\+\_\+arg}} (const \mbox{\hyperlink{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}{size\+\_\+type}} index) const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the type of the i-\/th template argument of a type. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_aae74bf7329f5e8a65b1b3ead750b71c9}{can\+\_\+cast}} (const \mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} \&other) const noexcept
+\begin{DoxyCompactList}\small\item\em Checks if a type supports direct casting to another type. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_a9bf733b0f229dc8803db6fac2fde94d7}{can\+\_\+convert}} (const \mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} \&other) const noexcept
+\begin{DoxyCompactList}\small\item\em Checks if a type supports conversion it to another type. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespaceentt_a7885dfa7d8e1307ff909f99182a64134}{meta\+\_\+range}}$<$ \mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}}, typename decltype(internal\+::meta\+\_\+type\+\_\+descriptor\+::base)\+::const\+\_\+iterator $>$ \mbox{\hyperlink{classentt_1_1meta__type_ab18bae88d915e2a5dd3890f91777e712}{base}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a range to visit registered top-\/level base meta types. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespaceentt_a7885dfa7d8e1307ff909f99182a64134}{meta\+\_\+range}}$<$ \mbox{\hyperlink{structentt_1_1meta__data}{meta\+\_\+data}}, typename decltype(internal\+::meta\+\_\+type\+\_\+descriptor\+::data)\+::const\+\_\+iterator $>$ \mbox{\hyperlink{classentt_1_1meta__type_a89e19eb9f844e4e730781db7613a7947}{data}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a range to visit registered top-\/level meta data. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structentt_1_1meta__data}{meta\+\_\+data}} \mbox{\hyperlink{classentt_1_1meta__type_a68a81b038954d1727a6bb051ed1e810c}{data}} (const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_a36146bea036a793d7a4a677e9b98c575}{id}}) const
+\begin{DoxyCompactList}\small\item\em Lookup utility for meta data (bases are also visited). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespaceentt_a7885dfa7d8e1307ff909f99182a64134}{meta\+\_\+range}}$<$ \mbox{\hyperlink{structentt_1_1meta__func}{meta\+\_\+func}}, typename decltype(internal\+::meta\+\_\+type\+\_\+descriptor\+::func)\+::const\+\_\+iterator $>$ \mbox{\hyperlink{classentt_1_1meta__type_a1210d053a37080ba86c3b8fef0fd63fa}{func}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a range to visit registered top-\/level functions. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structentt_1_1meta__func}{meta\+\_\+func}} \mbox{\hyperlink{classentt_1_1meta__type_a3e345e527b4f36c2146254e1ed9b6649}{func}} (const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_a36146bea036a793d7a4a677e9b98c575}{id}}) const
+\begin{DoxyCompactList}\small\item\em Lookup utility for meta functions (bases are also visited). \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \mbox{\hyperlink{classentt_1_1meta__type_acd24936afdaa36484a6e508d52f49663}{construct}} (\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \texorpdfstring{$\ast$}{*}const args, const \mbox{\hyperlink{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}{size\+\_\+type}} sz) const
+\begin{DoxyCompactList}\small\item\em Creates an instance of the underlying type, if possible. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... Args$>$ }\\\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \mbox{\hyperlink{classentt_1_1meta__type_a429d2a56a3aab671a76f87828e7f10f6}{construct}} (Args \&\&...args) const
+\begin{DoxyCompactList}\small\item\em Creates an instance of the underlying type, if possible.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \mbox{\hyperlink{classentt_1_1meta__type_a2569a34e9e39c158a10412eff1065004}{from\+\_\+void}} (void \texorpdfstring{$\ast$}{*}elem, bool transfer\+\_\+ownership=false) const
+\begin{DoxyCompactList}\small\item\em Wraps an opaque element of the underlying type. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \mbox{\hyperlink{classentt_1_1meta__type_a7b6e4c538811516d5eeffa4a118836e0}{from\+\_\+void}} (const void \texorpdfstring{$\ast$}{*}elem) const
+\begin{DoxyCompactList}\small\item\em Wraps an opaque element of the underlying type. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \mbox{\hyperlink{classentt_1_1meta__type_ad846c918ce1e2f496b7464cc6a6d6d5e}{invoke}} (const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_a36146bea036a793d7a4a677e9b98c575}{id}}, \mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}} instance, \mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \texorpdfstring{$\ast$}{*}const args, const \mbox{\hyperlink{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}{size\+\_\+type}} sz) const
+\begin{DoxyCompactList}\small\item\em Invokes a function given an identifier, if possible. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... Args$>$ }\\\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \mbox{\hyperlink{classentt_1_1meta__type_a99a835b500d3aa1f4f25090d8bef3802}{invoke}} (const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_a36146bea036a793d7a4a677e9b98c575}{id}}, \mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}} instance, Args \&\&...args) const
+\begin{DoxyCompactList}\small\item\em Invokes a function given an identifier, if possible.    \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\bool \mbox{\hyperlink{classentt_1_1meta__type_a708bdf89918c3fdf2b3539454201f1e9}{set}} (const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_a36146bea036a793d7a4a677e9b98c575}{id}}, \mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}} instance, Type \&\&value) const
+\begin{DoxyCompactList}\small\item\em Sets the value of a given variable. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \mbox{\hyperlink{classentt_1_1meta__type_ab702cf8050c2625eaf9e4c82c8381117}{get}} (const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}} \mbox{\hyperlink{classentt_1_1meta__type_a36146bea036a793d7a4a677e9b98c575}{id}}, \mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}} instance) const
+\begin{DoxyCompactList}\small\item\em Gets the value of a given variable. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\Type \mbox{\hyperlink{classentt_1_1meta__type_abb570b19b8898376d9cc6806256f6253}{traits}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns all meta traits for a given meta object.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structentt_1_1meta__custom}{meta\+\_\+custom}} \mbox{\hyperlink{classentt_1_1meta__type_a22e8791761629cd5e027ccfa4bd4fa69}{custom}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns user defined data for a given meta object.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__type_aa982605bfed3124bca1cbd492683d5a5}{operator bool}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if an object is valid, false otherwise. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1meta__type_ab0d6c416d233c2ff0199f2c6c01d17b0}{operator==}} (const \mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} \&other) const noexcept
+\begin{DoxyCompactList}\small\item\em Checks if two objects refer to the same type.    \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Opaque wrapper for types. 
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1meta__type_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1meta__type_a7cde7474cc0892fe3b5928dc6fdd43a8}\index{entt::meta\_type@{entt::meta\_type}!meta\_type@{meta\_type}}
+\index{meta\_type@{meta\_type}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{meta\_type()}{meta\_type()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a7cde7474cc0892fe3b5928dc6fdd43a8} 
+entt\+::meta\+\_\+type\+::meta\+\_\+type (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1meta__ctx}{meta\+\_\+ctx}} \&}]{area}{, }\item[{internal\+::meta\+\_\+type\+\_\+node}]{curr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Context aware constructor for meta objects. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em area} & The context from which to search for meta types. \\
+\hline
+{\em curr} & The underlying node with which to construct the instance. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1meta__type_ad538c90f0dda2b2a5bf1b71392d124cd}\index{entt::meta\_type@{entt::meta\_type}!meta\_type@{meta\_type}}
+\index{meta\_type@{meta\_type}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{meta\_type()}{meta\_type()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_ad538c90f0dda2b2a5bf1b71392d124cd} 
+entt\+::meta\+\_\+type\+::meta\+\_\+type (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1meta__ctx}{meta\+\_\+ctx}} \&}]{area}{, }\item[{const internal\+::meta\+\_\+base\+\_\+node \&}]{curr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Context aware constructor for meta objects. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em area} & The context from which to search for meta types. \\
+\hline
+{\em curr} & The underlying node with which to construct the instance. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1meta__type_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1meta__type_ab18bae88d915e2a5dd3890f91777e712}\index{entt::meta\_type@{entt::meta\_type}!base@{base}}
+\index{base@{base}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{base()}{base()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_ab18bae88d915e2a5dd3890f91777e712} 
+\mbox{\hyperlink{namespaceentt_a7885dfa7d8e1307ff909f99182a64134}{meta\+\_\+range}}$<$ \mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}}, typename decltype(internal\+::meta\+\_\+type\+\_\+descriptor\+::base)\+::const\+\_\+iterator $>$ entt\+::meta\+\_\+type\+::base (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a range to visit registered top-\/level base meta types. 
+
+\begin{DoxyReturn}{Returns}
+An iterable range to visit registered top-\/level base meta types. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_aae74bf7329f5e8a65b1b3ead750b71c9}\index{entt::meta\_type@{entt::meta\_type}!can\_cast@{can\_cast}}
+\index{can\_cast@{can\_cast}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{can\_cast()}{can\_cast()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_aae74bf7329f5e8a65b1b3ead750b71c9} 
+bool entt\+::meta\+\_\+type\+::can\+\_\+cast (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} \&}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks if a type supports direct casting to another type. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The meta type to test for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if direct casting is allowed, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a9bf733b0f229dc8803db6fac2fde94d7}\index{entt::meta\_type@{entt::meta\_type}!can\_convert@{can\_convert}}
+\index{can\_convert@{can\_convert}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{can\_convert()}{can\_convert()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a9bf733b0f229dc8803db6fac2fde94d7} 
+bool entt\+::meta\+\_\+type\+::can\+\_\+convert (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} \&}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks if a type supports conversion it to another type. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The meta type to test for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the conversion is allowed, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a429d2a56a3aab671a76f87828e7f10f6}\index{entt::meta\_type@{entt::meta\_type}!construct@{construct}}
+\index{construct@{construct}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{construct()}{construct()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a429d2a56a3aab671a76f87828e7f10f6} 
+template$<$typename... Args$>$ \\
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} entt\+::meta\+\_\+type\+::construct (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Creates an instance of the underlying type, if possible.    
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to use to construct the instance. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the instance. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A wrapper containing the new instance, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_acd24936afdaa36484a6e508d52f49663}\index{entt::meta\_type@{entt::meta\_type}!construct@{construct}}
+\index{construct@{construct}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{construct()}{construct()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_acd24936afdaa36484a6e508d52f49663} 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} entt\+::meta\+\_\+type\+::construct (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \texorpdfstring{$\ast$}{*}const}]{args}{, }\item[{const \mbox{\hyperlink{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}{size\+\_\+type}}}]{sz}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Creates an instance of the underlying type, if possible. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the instance. \\
+\hline
+{\em sz} & Number of parameters to use to construct the instance. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A wrapper containing the new instance, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a22e8791761629cd5e027ccfa4bd4fa69}\index{entt::meta\_type@{entt::meta\_type}!custom@{custom}}
+\index{custom@{custom}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{custom()}{custom()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a22e8791761629cd5e027ccfa4bd4fa69} 
+\mbox{\hyperlink{structentt_1_1meta__custom}{meta\+\_\+custom}} entt\+::meta\+\_\+type\+::custom (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns user defined data for a given meta object.    
+
+\begin{DoxyReturn}{Returns}
+User defined arbitrary data.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a89e19eb9f844e4e730781db7613a7947}\index{entt::meta\_type@{entt::meta\_type}!data@{data}}
+\index{data@{data}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a89e19eb9f844e4e730781db7613a7947} 
+\mbox{\hyperlink{namespaceentt_a7885dfa7d8e1307ff909f99182a64134}{meta\+\_\+range}}$<$ \mbox{\hyperlink{structentt_1_1meta__data}{meta\+\_\+data}}, typename decltype(internal\+::meta\+\_\+type\+\_\+descriptor\+::data)\+::const\+\_\+iterator $>$ entt\+::meta\+\_\+type\+::data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a range to visit registered top-\/level meta data. 
+
+\begin{DoxyReturn}{Returns}
+An iterable range to visit registered top-\/level meta data. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a68a81b038954d1727a6bb051ed1e810c}\index{entt::meta\_type@{entt::meta\_type}!data@{data}}
+\index{data@{data}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a68a81b038954d1727a6bb051ed1e810c} 
+\mbox{\hyperlink{structentt_1_1meta__data}{meta\+\_\+data}} entt\+::meta\+\_\+type\+::data (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}}}]{id}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Lookup utility for meta data (bases are also visited). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Unique identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The registered meta data for the given identifier, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a7b6e4c538811516d5eeffa4a118836e0}\index{entt::meta\_type@{entt::meta\_type}!from\_void@{from\_void}}
+\index{from\_void@{from\_void}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{from\_void()}{from\_void()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a7b6e4c538811516d5eeffa4a118836e0} 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} entt\+::meta\+\_\+type\+::from\+\_\+void (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{elem}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Wraps an opaque element of the underlying type. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em elem} & A valid pointer to an element of the underlying type. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A wrapper that references the given instance. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a2569a34e9e39c158a10412eff1065004}\index{entt::meta\_type@{entt::meta\_type}!from\_void@{from\_void}}
+\index{from\_void@{from\_void}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{from\_void()}{from\_void()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a2569a34e9e39c158a10412eff1065004} 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} entt\+::meta\+\_\+type\+::from\+\_\+void (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{elem}{, }\item[{bool}]{transfer\+\_\+ownership}{ = {\ttfamily false}}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Wraps an opaque element of the underlying type. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em elem} & A valid pointer to an element of the underlying type. \\
+\hline
+{\em transfer\+\_\+ownership} & True to transfer ownership, false otherwise. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A wrapper that references the given instance. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a1210d053a37080ba86c3b8fef0fd63fa}\index{entt::meta\_type@{entt::meta\_type}!func@{func}}
+\index{func@{func}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{func()}{func()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a1210d053a37080ba86c3b8fef0fd63fa} 
+\mbox{\hyperlink{namespaceentt_a7885dfa7d8e1307ff909f99182a64134}{meta\+\_\+range}}$<$ \mbox{\hyperlink{structentt_1_1meta__func}{meta\+\_\+func}}, typename decltype(internal\+::meta\+\_\+type\+\_\+descriptor\+::func)\+::const\+\_\+iterator $>$ entt\+::meta\+\_\+type\+::func (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a range to visit registered top-\/level functions. 
+
+\begin{DoxyReturn}{Returns}
+An iterable range to visit registered top-\/level functions. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a3e345e527b4f36c2146254e1ed9b6649}\index{entt::meta\_type@{entt::meta\_type}!func@{func}}
+\index{func@{func}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{func()}{func()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a3e345e527b4f36c2146254e1ed9b6649} 
+\mbox{\hyperlink{structentt_1_1meta__func}{meta\+\_\+func}} entt\+::meta\+\_\+type\+::func (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}}}]{id}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Lookup utility for meta functions (bases are also visited). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Unique identifier. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The registered meta function for the given identifier, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_ab702cf8050c2625eaf9e4c82c8381117}\index{entt::meta\_type@{entt::meta\_type}!get@{get}}
+\index{get@{get}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_ab702cf8050c2625eaf9e4c82c8381117} 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} entt\+::meta\+\_\+type\+::get (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}}}]{id}{, }\item[{\mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}}}]{instance}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Gets the value of a given variable. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Unique identifier. \\
+\hline
+{\em instance} & An opaque instance of the underlying type. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A wrapper containing the value of the underlying variable. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a36146bea036a793d7a4a677e9b98c575}\index{entt::meta\_type@{entt::meta\_type}!id@{id}}
+\index{id@{id}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{id()}{id()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a36146bea036a793d7a4a677e9b98c575} 
+\mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}} entt\+::meta\+\_\+type\+::id (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the identifier assigned to a type. 
+
+\begin{DoxyReturn}{Returns}
+The identifier assigned to the type. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_ad743b3cf68435895e2ae35d685874793}\index{entt::meta\_type@{entt::meta\_type}!info@{info}}
+\index{info@{info}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{info()}{info()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_ad743b3cf68435895e2ae35d685874793} 
+const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \& entt\+::meta\+\_\+type\+::info (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the type info object of the underlying type. 
+
+\begin{DoxyReturn}{Returns}
+The type info object of the underlying type. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a99a835b500d3aa1f4f25090d8bef3802}\index{entt::meta\_type@{entt::meta\_type}!invoke@{invoke}}
+\index{invoke@{invoke}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{invoke()}{invoke()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a99a835b500d3aa1f4f25090d8bef3802} 
+template$<$typename... Args$>$ \\
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} entt\+::meta\+\_\+type\+::invoke (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}}}]{id}{, }\item[{\mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}}}]{instance}{, }\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Invokes a function given an identifier, if possible.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Unique identifier. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to use to invoke the function. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em instance} & An opaque instance of the underlying type. \\
+\hline
+{\em args} & Parameters to use to invoke the function. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A wrapper containing the returned value, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_ad846c918ce1e2f496b7464cc6a6d6d5e}\index{entt::meta\_type@{entt::meta\_type}!invoke@{invoke}}
+\index{invoke@{invoke}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{invoke()}{invoke()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_ad846c918ce1e2f496b7464cc6a6d6d5e} 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} entt\+::meta\+\_\+type\+::invoke (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}}}]{id}{, }\item[{\mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}}}]{instance}{, }\item[{\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \texorpdfstring{$\ast$}{*}const}]{args}{, }\item[{const \mbox{\hyperlink{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}{size\+\_\+type}}}]{sz}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Invokes a function given an identifier, if possible. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Unique identifier. \\
+\hline
+{\em instance} & An opaque instance of the underlying type. \\
+\hline
+{\em args} & Parameters to use to invoke the function. \\
+\hline
+{\em sz} & Number of parameters to use to invoke the function. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A wrapper containing the returned value, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a0dbdf15b44d9ec06c0d5170a854d0bc7}\index{entt::meta\_type@{entt::meta\_type}!is\_arithmetic@{is\_arithmetic}}
+\index{is\_arithmetic@{is\_arithmetic}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_arithmetic()}{is\_arithmetic()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a0dbdf15b44d9ec06c0d5170a854d0bc7} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+arithmetic (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type refers to an arithmetic type or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the underlying type is an arithmetic type, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a565960e80be7756e72f379f460df6bcb}\index{entt::meta\_type@{entt::meta\_type}!is\_array@{is\_array}}
+\index{is\_array@{is\_array}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_array()}{is\_array()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a565960e80be7756e72f379f460df6bcb} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+array (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type refers to an array type or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the underlying type is an array type, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_adcacc3fd54583aa8d94efc7390b2a697}\index{entt::meta\_type@{entt::meta\_type}!is\_associative\_container@{is\_associative\_container}}
+\index{is\_associative\_container@{is\_associative\_container}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_associative\_container()}{is\_associative\_container()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_adcacc3fd54583aa8d94efc7390b2a697} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+associative\+\_\+container (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type refers to an associative container or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the type is an associative container, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a703a710385de2497b25a151d015df9cf}\index{entt::meta\_type@{entt::meta\_type}!is\_class@{is\_class}}
+\index{is\_class@{is\_class}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_class()}{is\_class()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a703a710385de2497b25a151d015df9cf} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+class (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type refers to a class or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the underlying type is a class, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_aadcf2f5ab500f7797274b4483434a5a3}\index{entt::meta\_type@{entt::meta\_type}!is\_enum@{is\_enum}}
+\index{is\_enum@{is\_enum}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_enum()}{is\_enum()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_aadcf2f5ab500f7797274b4483434a5a3} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+enum (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type refers to an enum or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the underlying type is an enum, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_acd91251d1dcc3543eeefcbc3925e4988}\index{entt::meta\_type@{entt::meta\_type}!is\_integral@{is\_integral}}
+\index{is\_integral@{is\_integral}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_integral()}{is\_integral()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_acd91251d1dcc3543eeefcbc3925e4988} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+integral (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type refers to an integral type or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the underlying type is an integral type, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a0965cf555b14902e0564938926d47f48}\index{entt::meta\_type@{entt::meta\_type}!is\_pointer@{is\_pointer}}
+\index{is\_pointer@{is\_pointer}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_pointer()}{is\_pointer()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a0965cf555b14902e0564938926d47f48} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+pointer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type refers to a pointer or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the underlying type is a pointer, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_ab4b6f5e100febfa5cdbbcee6f9a20925}\index{entt::meta\_type@{entt::meta\_type}!is\_pointer\_like@{is\_pointer\_like}}
+\index{is\_pointer\_like@{is\_pointer\_like}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_pointer\_like()}{is\_pointer\_like()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_ab4b6f5e100febfa5cdbbcee6f9a20925} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+pointer\+\_\+like (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type is a pointer-\/like type or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the underlying type is pointer-\/like, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_affc9102f4a0500da1ebdb732d46a0dba}\index{entt::meta\_type@{entt::meta\_type}!is\_sequence\_container@{is\_sequence\_container}}
+\index{is\_sequence\_container@{is\_sequence\_container}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_sequence\_container()}{is\_sequence\_container()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_affc9102f4a0500da1ebdb732d46a0dba} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+sequence\+\_\+container (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type refers to a sequence container or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the type is a sequence container, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_aab10d264659021c972536f82ad90116b}\index{entt::meta\_type@{entt::meta\_type}!is\_signed@{is\_signed}}
+\index{is\_signed@{is\_signed}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_signed()}{is\_signed()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_aab10d264659021c972536f82ad90116b} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+signed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type refers to a signed type or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the underlying type is a signed type, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_ad837ecee0d13f2291c715d62bf642353}\index{entt::meta\_type@{entt::meta\_type}!is\_template\_specialization@{is\_template\_specialization}}
+\index{is\_template\_specialization@{is\_template\_specialization}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{is\_template\_specialization()}{is\_template\_specialization()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_ad837ecee0d13f2291c715d62bf642353} 
+bool entt\+::meta\+\_\+type\+::is\+\_\+template\+\_\+specialization (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a type refers to a recognized class template specialization or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the type is a recognized class template specialization, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_aa982605bfed3124bca1cbd492683d5a5}\index{entt::meta\_type@{entt::meta\_type}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_aa982605bfed3124bca1cbd492683d5a5} 
+entt\+::meta\+\_\+type\+::operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns true if an object is valid, false otherwise. 
+
+\begin{DoxyReturn}{Returns}
+True if the object is valid, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_ab0d6c416d233c2ff0199f2c6c01d17b0}\index{entt::meta\_type@{entt::meta\_type}!operator==@{operator==}}
+\index{operator==@{operator==}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_ab0d6c416d233c2ff0199f2c6c01d17b0} 
+bool entt\+::meta\+\_\+type\+::operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} \&}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks if two objects refer to the same type.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The object with which to compare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the objects refer to the same type, false otherwise.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a409ff9848597c588b3efec5d75fc9a60}\index{entt::meta\_type@{entt::meta\_type}!remove\_pointer@{remove\_pointer}}
+\index{remove\_pointer@{remove\_pointer}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{remove\_pointer()}{remove\_pointer()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a409ff9848597c588b3efec5d75fc9a60} 
+\mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} entt\+::meta\+\_\+type\+::remove\+\_\+pointer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Provides the type for which the pointer is defined. 
+
+\begin{DoxyReturn}{Returns}
+The type for which the pointer is defined or this type if it doesn\textquotesingle{}t refer to a pointer type. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a708bdf89918c3fdf2b3539454201f1e9}\index{entt::meta\_type@{entt::meta\_type}!set@{set}}
+\index{set@{set}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{set()}{set()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a708bdf89918c3fdf2b3539454201f1e9} 
+template$<$typename Type$>$ \\
+bool entt\+::meta\+\_\+type\+::set (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{namespaceentt_a0a0c3d8e983ee13f7e91ad6509ef1647}{id\+\_\+type}}}]{id}{, }\item[{\mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}}}]{instance}{, }\item[{Type \&\&}]{value}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sets the value of a given variable. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of value to assign. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em id} & Unique identifier. \\
+\hline
+{\em instance} & An opaque instance of the underlying type. \\
+\hline
+{\em value} & Parameter to use to set the underlying variable. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True in case of success, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_af81a79c939fa34a8a72a8c6db50e48d9}\index{entt::meta\_type@{entt::meta\_type}!size\_of@{size\_of}}
+\index{size\_of@{size\_of}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{size\_of()}{size\_of()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_af81a79c939fa34a8a72a8c6db50e48d9} 
+\mbox{\hyperlink{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}{size\+\_\+type}} entt\+::meta\+\_\+type\+::size\+\_\+of (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the size of the underlying type if known. 
+
+\begin{DoxyReturn}{Returns}
+The size of the underlying type if known, 0 otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_a48a18fc15883bff5b1a264a3b4f38b81}\index{entt::meta\_type@{entt::meta\_type}!template\_arg@{template\_arg}}
+\index{template\_arg@{template\_arg}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{template\_arg()}{template\_arg()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_a48a18fc15883bff5b1a264a3b4f38b81} 
+\mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} entt\+::meta\+\_\+type\+::template\+\_\+arg (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}{size\+\_\+type}}}]{index}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the type of the i-\/th template argument of a type. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & Index of the template argument of which to return the type. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The type of the i-\/th template argument of a type. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_ae1ee3f6d02bd985ef20866881760ab9d}\index{entt::meta\_type@{entt::meta\_type}!template\_arity@{template\_arity}}
+\index{template\_arity@{template\_arity}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{template\_arity()}{template\_arity()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_ae1ee3f6d02bd985ef20866881760ab9d} 
+\mbox{\hyperlink{classentt_1_1meta__type_a7362687fc89444507cded22f57be3ff0}{size\+\_\+type}} entt\+::meta\+\_\+type\+::template\+\_\+arity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the number of template arguments. 
+
+\begin{DoxyReturn}{Returns}
+The number of template arguments. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_ad2fbca68ac466e8b6e4c4df8d6685b37}\index{entt::meta\_type@{entt::meta\_type}!template\_type@{template\_type}}
+\index{template\_type@{template\_type}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{template\_type()}{template\_type()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_ad2fbca68ac466e8b6e4c4df8d6685b37} 
+\mbox{\hyperlink{classentt_1_1meta__type_aaf8c5816b1f47af7f7d1c3ca3af2c9eb}{meta\+\_\+type}} entt\+::meta\+\_\+type\+::template\+\_\+type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a tag for the class template of the underlying type. 
+
+\begin{DoxyReturn}{Returns}
+The tag for the class template of the underlying type. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1meta__type_abb570b19b8898376d9cc6806256f6253}\index{entt::meta\_type@{entt::meta\_type}!traits@{traits}}
+\index{traits@{traits}!entt::meta\_type@{entt::meta\_type}}
+\doxysubsubsection{\texorpdfstring{traits()}{traits()}}
+{\footnotesize\ttfamily \label{classentt_1_1meta__type_abb570b19b8898376d9cc6806256f6253} 
+template$<$typename Type$>$ \\
+Type entt\+::meta\+\_\+type\+::traits (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns all meta traits for a given meta object.    
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & The type to convert the meta traits to. \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+The registered meta traits, if any.    
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

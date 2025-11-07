@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1null__t" kind="struct" language="C++" prot="public">
+    <compoundname>entt::null_t</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1null__t_1a645f6d96cbb99f7b245058a05bf0e28b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Entity</type>
+          </param>
+        </templateparamlist>
+        <type>constexpr</type>
+        <definition>entt::null_t::operator Entity</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator Entity</name>
+        <qualifiedname>entt::null_t::operator Entity</qualifiedname>
+        <briefdescription>
+<para>Converts the null object to identifiers of any type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The null representation for the given type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13204" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13204" bodyend="13208"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1null__t_1aed9c63b072bec4c7c6c15dc110620a93" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::null_t::operator==</definition>
+        <argsstring>(const null_t other) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>entt::null_t::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="structentt_1_1null__t" kindref="compound">null_t</ref></type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Compares two null objects. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A null object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True in all cases. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13215" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13215" bodyend="13217"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1null__t_1a6736a78ac5ffa158b229fdf4fefcdc34" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::null_t::operator!=</definition>
+        <argsstring>(const null_t other) const noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>entt::null_t::operator!=</qualifiedname>
+        <param>
+          <type>const <ref refid="structentt_1_1null__t" kindref="compound">null_t</ref></type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Compares two null objects. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A null object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>False in all cases. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13224" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13224" bodyend="13226"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1null__t_1a1b143232fe50fc52fee376f4f8e23a76" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Entity</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool entt::null_t::operator==</definition>
+        <argsstring>(const Entity entity) const noexcept</argsstring>
+        <name>operator==</name>
+        <qualifiedname>entt::null_t::operator==</qualifiedname>
+        <param>
+          <type>const Entity</type>
+          <declname>entity</declname>
+        </param>
+        <briefdescription>
+<para>Compares a null object and an identifier of any type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier with which to compare. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>False if the two elements differ, true otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13235" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13235" bodyend="13238"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1null__t_1a2c8a4bdade66b7f7520d10b4bb4fc858" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Entity</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool entt::null_t::operator!=</definition>
+        <argsstring>(const Entity entity) const noexcept</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>entt::null_t::operator!=</qualifiedname>
+        <param>
+          <type>const Entity</type>
+          <declname>entity</declname>
+        </param>
+        <briefdescription>
+<para>Compares a null object and an identifier of any type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Identifier with which to compare. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the two elements differ, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13247" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13247" bodyend="13249"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Null object for all identifiers. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="13197" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="13197" bodyend="13250"/>
+    <listofallmembers>
+      <member refid="structentt_1_1null__t_1a645f6d96cbb99f7b245058a05bf0e28b" prot="public" virt="non-virtual"><scope>entt::null_t</scope><name>operator Entity</name></member>
+      <member refid="structentt_1_1null__t_1a6736a78ac5ffa158b229fdf4fefcdc34" prot="public" virt="non-virtual"><scope>entt::null_t</scope><name>operator!=</name></member>
+      <member refid="structentt_1_1null__t_1a2c8a4bdade66b7f7520d10b4bb4fc858" prot="public" virt="non-virtual"><scope>entt::null_t</scope><name>operator!=</name></member>
+      <member refid="structentt_1_1null__t_1aed9c63b072bec4c7c6c15dc110620a93" prot="public" virt="non-virtual"><scope>entt::null_t</scope><name>operator==</name></member>
+      <member refid="structentt_1_1null__t_1a1b143232fe50fc52fee376f4f8e23a76" prot="public" virt="non-virtual"><scope>entt::null_t</scope><name>operator==</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

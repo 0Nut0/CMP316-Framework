@@ -1,0 +1,299 @@
+\doxysection{entt\+::process\texorpdfstring{$<$}{<} Derived, Delta \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1process}{}\label{classentt_1_1process}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+
+
+Base class for processes.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1process_a625b574ea6d83e3a4933acc3d0279295}\label{classentt_1_1process_a625b574ea6d83e3a4933acc3d0279295} 
+using {\bfseries delta\+\_\+type} = Delta
+\begin{DoxyCompactList}\small\item\em Type used to provide elapsed time. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}\label{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9} 
+constexpr {\bfseries process} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1process_a23a46de31f2f5e8eeefcc07739b28038}\label{classentt_1_1process_a23a46de31f2f5e8eeefcc07739b28038} 
+{\bfseries process} (const process \&)=default
+\begin{DoxyCompactList}\small\item\em Default copy constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1process_a5bd3a2e2889ad05c3314367652bf3223}\label{classentt_1_1process_a5bd3a2e2889ad05c3314367652bf3223} 
+{\bfseries process} (process \&\&) noexcept=default
+\begin{DoxyCompactList}\small\item\em Default move constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}{process}} \& \mbox{\hyperlink{classentt_1_1process_a72788a7962cf5001746c4714659f4630}{operator=}} (const \mbox{\hyperlink{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}{process}} \&)=default
+\begin{DoxyCompactList}\small\item\em Default copy assignment operator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}{process}} \& \mbox{\hyperlink{classentt_1_1process_aa0bf8ba1041e6fccd9062dc113ede77e}{operator=}} (\mbox{\hyperlink{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}{process}} \&\&) noexcept=default
+\begin{DoxyCompactList}\small\item\em Default move assignment operator. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1process_a2baf1b6aef37c1420a77cd3f8eadcf79}\label{classentt_1_1process_a2baf1b6aef37c1420a77cd3f8eadcf79} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}process} ()
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1process_abdcca68a2cd65bbece91ca7b504dfe60}{abort}} (const bool immediate=false)
+\begin{DoxyCompactList}\small\item\em Aborts a process if it\textquotesingle{}s still alive. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1process_aacb0108ddb7ee68eac145c092b4e4163}{alive}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if a process is either running or paused. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1process_a0385aa714f8fe603a7d89c960b22751e}{finished}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if a process is already terminated. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1process_ac7738f4e908293a072a89981a004669a}{paused}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if a process is currently paused. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1process_a6c716b08baea91192512aeb14f26328b}{rejected}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if a process terminated with errors. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1process_aacc7fe0ef3265113079c70ff8cd9478d}{tick}} (const Delta delta, void \texorpdfstring{$\ast$}{*}data=nullptr)
+\begin{DoxyCompactList}\small\item\em Updates a process and its internal state if required. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classentt_1_1process_a4380dab12dc4c7559ada2182468aa1db}{succeed}} () noexcept
+\begin{DoxyCompactList}\small\item\em Terminates a process with success if it\textquotesingle{}s still alive. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1process_aac7438533f769e1d24836ca04f86ec7c}{fail}} () noexcept
+\begin{DoxyCompactList}\small\item\em Terminates a process with errors if it\textquotesingle{}s still alive. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1process_a2bcdfd9f2ec24b591ba1fbf38f563023}{pause}} () noexcept
+\begin{DoxyCompactList}\small\item\em Stops a process if it\textquotesingle{}s in a running state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1process_a5b024d8b110a8ab631132acc6abfb9e1}{unpause}} () noexcept
+\begin{DoxyCompactList}\small\item\em Restarts a process if it\textquotesingle{}s paused. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Derived, typename Delta$>$\newline
+class entt\+::process$<$ Derived, Delta $>$}
+Base class for processes. 
+
+This class stays true to the CRTP idiom. Derived classes must specify what\textquotesingle{}s the intended type for elapsed times.~\newline
+ A process should expose publicly the following member functions whether required\+:
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ update(Delta,\ \textcolor{keywordtype}{void}\ *);}
+
+\end{DoxyCode}
+
+
+It\textquotesingle{}s invoked once per tick until a process is explicitly aborted or it terminates either with or without errors. Even though it\textquotesingle{}s not mandatory to declare this member function, as a rule of thumb each process should at least define it to work properly. The {\ttfamily void \texorpdfstring{$\ast$}{*}} parameter is an opaque pointer to user data (if any) forwarded directly to the process during an update.
+\item 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ init();}
+
+\end{DoxyCode}
+
+
+It\textquotesingle{}s invoked when the process joins the running queue of a scheduler. This happens as soon as it\textquotesingle{}s attached to the scheduler if the process is a top level one, otherwise when it replaces its parent if the process is a continuation.
+\item 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ succeeded();}
+
+\end{DoxyCode}
+
+
+It\textquotesingle{}s invoked in case of success, immediately after an update and during the same tick.
+\item 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ failed();}
+
+\end{DoxyCode}
+
+
+It\textquotesingle{}s invoked in case of errors, immediately after an update and during the same tick.
+\item 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ aborted();}
+
+\end{DoxyCode}
+
+
+It\textquotesingle{}s invoked only if a process is explicitly aborted. There is no guarantee that it executes in the same tick, this depends solely on whether the process is aborted immediately or not.
+\end{DoxyItemize}
+
+Derived classes can change the internal state of a process by invoking the {\ttfamily \doxylink{classentt_1_1process_a4380dab12dc4c7559ada2182468aa1db}{succeed}} and {\ttfamily \doxylink{classentt_1_1process_aac7438533f769e1d24836ca04f86ec7c}{fail}} protected member functions and even pause or unpause the process itself.
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{namespaceentt_afb4634a5b738455e0b6d35bb5444dbf4}{scheduler}
+\end{DoxySeeAlso}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Derived} & Actual type of process that extends the class template. \\
+\hline
+{\em Delta} & Type to use to provide elapsed time. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1process_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1process_abdcca68a2cd65bbece91ca7b504dfe60}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!abort@{abort}}
+\index{abort@{abort}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{abort()}{abort()}}
+{\footnotesize\ttfamily \label{classentt_1_1process_abdcca68a2cd65bbece91ca7b504dfe60} 
+template$<$typename Derived, typename Delta$>$ \\
+void \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::abort (\begin{DoxyParamCaption}\item[{const bool}]{immediate}{ = {\ttfamily false}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Aborts a process if it\textquotesingle{}s still alive. 
+
+The function is idempotent and it does nothing if the process isn\textquotesingle{}t alive.
+
+
+\begin{DoxyParams}{Parameters}
+{\em immediate} & Requests an immediate operation. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1process_aacb0108ddb7ee68eac145c092b4e4163}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!alive@{alive}}
+\index{alive@{alive}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{alive()}{alive()}}
+{\footnotesize\ttfamily \label{classentt_1_1process_aacb0108ddb7ee68eac145c092b4e4163} 
+template$<$typename Derived, typename Delta$>$ \\
+bool \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::alive (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns true if a process is either running or paused. 
+
+\begin{DoxyReturn}{Returns}
+True if the process is still alive, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1process_aac7438533f769e1d24836ca04f86ec7c}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!fail@{fail}}
+\index{fail@{fail}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{fail()}{fail()}}
+{\footnotesize\ttfamily \label{classentt_1_1process_aac7438533f769e1d24836ca04f86ec7c} 
+template$<$typename Derived, typename Delta$>$ \\
+void \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::fail (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [noexcept]}}
+
+
+
+Terminates a process with errors if it\textquotesingle{}s still alive. 
+
+The function is idempotent and it does nothing if the process isn\textquotesingle{}t alive. \Hypertarget{classentt_1_1process_a0385aa714f8fe603a7d89c960b22751e}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!finished@{finished}}
+\index{finished@{finished}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{finished()}{finished()}}
+{\footnotesize\ttfamily \label{classentt_1_1process_a0385aa714f8fe603a7d89c960b22751e} 
+template$<$typename Derived, typename Delta$>$ \\
+bool \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::finished (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns true if a process is already terminated. 
+
+\begin{DoxyReturn}{Returns}
+True if the process is terminated, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1process_a72788a7962cf5001746c4714659f4630}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1process_a72788a7962cf5001746c4714659f4630} 
+template$<$typename Derived, typename Delta$>$ \\
+\mbox{\hyperlink{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}{process}} \& \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}{process}}$<$ Derived, Delta $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}}
+
+
+
+Default copy assignment operator. 
+
+\begin{DoxyReturn}{Returns}
+This process. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1process_aa0bf8ba1041e6fccd9062dc113ede77e}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1process_aa0bf8ba1041e6fccd9062dc113ede77e} 
+template$<$typename Derived, typename Delta$>$ \\
+\mbox{\hyperlink{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}{process}} \& \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}{process}}$<$ Derived, Delta $>$ \&\&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [default]}, {\ttfamily [noexcept]}}
+
+
+
+Default move assignment operator. 
+
+\begin{DoxyReturn}{Returns}
+This process. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1process_a2bcdfd9f2ec24b591ba1fbf38f563023}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!pause@{pause}}
+\index{pause@{pause}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{pause()}{pause()}}
+{\footnotesize\ttfamily \label{classentt_1_1process_a2bcdfd9f2ec24b591ba1fbf38f563023} 
+template$<$typename Derived, typename Delta$>$ \\
+void \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::pause (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [noexcept]}}
+
+
+
+Stops a process if it\textquotesingle{}s in a running state. 
+
+The function is idempotent and it does nothing if the process isn\textquotesingle{}t running. \Hypertarget{classentt_1_1process_ac7738f4e908293a072a89981a004669a}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!paused@{paused}}
+\index{paused@{paused}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{paused()}{paused()}}
+{\footnotesize\ttfamily \label{classentt_1_1process_ac7738f4e908293a072a89981a004669a} 
+template$<$typename Derived, typename Delta$>$ \\
+bool \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::paused (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns true if a process is currently paused. 
+
+\begin{DoxyReturn}{Returns}
+True if the process is paused, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1process_a6c716b08baea91192512aeb14f26328b}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!rejected@{rejected}}
+\index{rejected@{rejected}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{rejected()}{rejected()}}
+{\footnotesize\ttfamily \label{classentt_1_1process_a6c716b08baea91192512aeb14f26328b} 
+template$<$typename Derived, typename Delta$>$ \\
+bool \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::rejected (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns true if a process terminated with errors. 
+
+\begin{DoxyReturn}{Returns}
+True if the process terminated with errors, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1process_a4380dab12dc4c7559ada2182468aa1db}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!succeed@{succeed}}
+\index{succeed@{succeed}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{succeed()}{succeed()}}
+{\footnotesize\ttfamily \label{classentt_1_1process_a4380dab12dc4c7559ada2182468aa1db} 
+template$<$typename Derived, typename Delta$>$ \\
+void \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::succeed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [noexcept]}}
+
+
+
+Terminates a process with success if it\textquotesingle{}s still alive. 
+
+The function is idempotent and it does nothing if the process isn\textquotesingle{}t alive. \Hypertarget{classentt_1_1process_aacc7fe0ef3265113079c70ff8cd9478d}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!tick@{tick}}
+\index{tick@{tick}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{tick()}{tick()}}
+{\footnotesize\ttfamily \label{classentt_1_1process_aacc7fe0ef3265113079c70ff8cd9478d} 
+template$<$typename Derived, typename Delta$>$ \\
+void \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::tick (\begin{DoxyParamCaption}\item[{const Delta}]{delta}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Updates a process and its internal state if required. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em delta} & Elapsed time. \\
+\hline
+{\em data} & Optional data. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1process_a5b024d8b110a8ab631132acc6abfb9e1}\index{entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}!unpause@{unpause}}
+\index{unpause@{unpause}!entt::process$<$ Derived, Delta $>$@{entt::process$<$ Derived, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{unpause()}{unpause()}}
+{\footnotesize\ttfamily \label{classentt_1_1process_a5b024d8b110a8ab631132acc6abfb9e1} 
+template$<$typename Derived, typename Delta$>$ \\
+void \mbox{\hyperlink{classentt_1_1process}{entt\+::process}}$<$ Derived, Delta $>$\+::unpause (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [noexcept]}}
+
+
+
+Restarts a process if it\textquotesingle{}s paused. 
+
+The function is idempotent and it does nothing if the process isn\textquotesingle{}t paused. 
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

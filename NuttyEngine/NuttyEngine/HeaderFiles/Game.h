@@ -1,11 +1,12 @@
 #include "vector"
 #include "IGame.h"
 #include "IInput.h"
-#include "DefaultCam.h"
 #include <memory>
-#include "Cube.h"
-#include "IGameObject.h"
-class ID3D11Renderer;
+#include "ECS.h"
+#include "ID3D11Renderer.h"
+#include "TransformComponent.h"
+//class ID3D11Renderer;
+#include <iostream>
 namespace Nutty
 {
 	enum CurrentScene
@@ -13,10 +14,10 @@ namespace Nutty
 		SCENE_1
 	};
 	class Game : public IGame  
-	{
+	{ 
 	public:
 		
-		Game(ID3D11Renderer* renderer, ICamera* iCam, Nutty::ICube* cube, Nutty::IInput* input, IGameObject* _gameObjInt);
+		Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input, NuttyECS* _ecs);
 		~Game();
 
 		void HandleInput(float dt) override;
@@ -31,9 +32,9 @@ namespace Nutty
 	private:
 		//make container of scene objects and it can be indexed by the current scene
 		ID3D11Renderer* rInterface;
-		ICamera* cam;
-		ICube* cube;
 		IInput* input;
-		IGameObject* GameObjInt;
+		NuttyECS* ecs;
+
+		entt::registry world;
 	};
 };

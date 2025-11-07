@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1constness__as" kind="struct" language="C++" prot="public">
+    <compoundname>entt::constness_as</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename To</type>
+      </param>
+      <param>
+        <type>typename From</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1constness__as_1aa6f690652abf564093112ca29f55af2e" prot="public" static="no">
+        <type>std::remove_const_t&lt; To &gt;</type>
+        <definition>using entt::constness_as&lt; To, From &gt;::type =  std::remove_const_t&lt;To&gt;</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>entt::constness_as::type</qualifiedname>
+        <briefdescription>
+<para>The type resulting from the transcription of the constness. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1433" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1433" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Transcribes the constness of a type to another type. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>To</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type to which to transcribe the constness. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>From</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type from which to transcribe the constness. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1431" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1431" bodyend="1434"/>
+    <listofallmembers>
+      <member refid="structentt_1_1constness__as_1aa6f690652abf564093112ca29f55af2e" prot="public" virt="non-virtual"><scope>entt::constness_as</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

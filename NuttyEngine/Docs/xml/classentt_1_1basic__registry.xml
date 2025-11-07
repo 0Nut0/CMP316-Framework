@@ -1,0 +1,3164 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__registry" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_registry</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Entity</type>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1aef0a34c69292de8a8c699083c6d5406e" prot="private" static="no">
+        <type><ref refid="classentt_1_1basic__sparse__set" kindref="compound">basic_sparse_set</ref>&lt; Entity, Allocator &gt;</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::base_type =  basic_sparse_set&lt;Entity, Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>base_type</name>
+        <qualifiedname>entt::basic_registry::base_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39870" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39870" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1ad34b5f4b113fc483509a4c056c94bcea" prot="private" static="no">
+        <type>std::allocator_traits&lt; Allocator &gt;</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::alloc_traits =  std::allocator_traits&lt;Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>alloc_traits</name>
+        <qualifiedname>entt::basic_registry::alloc_traits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39871" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39871" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1a6732cbada16c801a2120eb84af9a61f6" prot="private" static="no">
+        <type><ref refid="classentt_1_1dense__map" kindref="compound">dense_map</ref>&lt; <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref>, std::shared_ptr&lt; base_type &gt;, <ref refid="structentt_1_1identity" kindref="compound">identity</ref>, std::equal_to&lt;&gt;, typename alloc_traits::template rebind_alloc&lt; std::pair&lt; const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref>, std::shared_ptr&lt; base_type &gt; &gt; &gt; &gt;</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::pool_container_type =  dense_map&lt;id_type, std::shared_ptr&lt;base_type&gt;, identity, std::equal_to&lt;&gt;, typename alloc_traits::template rebind_alloc&lt;std::pair&lt;const id_type, std::shared_ptr&lt;base_type&gt;&gt;&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>pool_container_type</name>
+        <qualifiedname>entt::basic_registry::pool_container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39874" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39874" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1aac7b7b7c20bceacebc1d867c183e32a1" prot="private" static="no">
+        <type><ref refid="classentt_1_1dense__map" kindref="compound">dense_map</ref>&lt; <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref>, std::shared_ptr&lt; internal::group_descriptor &gt;, <ref refid="structentt_1_1identity" kindref="compound">identity</ref>, std::equal_to&lt;&gt;, typename alloc_traits::template rebind_alloc&lt; std::pair&lt; const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref>, std::shared_ptr&lt; internal::group_descriptor &gt; &gt; &gt; &gt;</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::group_container_type =  dense_map&lt;id_type, std::shared_ptr&lt;internal::group_descriptor&gt;, identity, std::equal_to&lt;&gt;, typename alloc_traits::template rebind_alloc&lt;std::pair&lt;const id_type, std::shared_ptr&lt;internal::group_descriptor&gt;&gt;&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>group_container_type</name>
+        <qualifiedname>entt::basic_registry::group_container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39875" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39875" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1ac31de5901d065367ae0fef4222d038ba" prot="private" static="no">
+        <type><ref refid="structentt_1_1entt__traits" kindref="compound">entt_traits</ref>&lt; Entity &gt;</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::traits_type =  entt_traits&lt;Entity&gt;</definition>
+        <argsstring></argsstring>
+        <name>traits_type</name>
+        <qualifiedname>entt::basic_registry::traits_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39876" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39876" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1a9ce6e0e7aa3c23f3819290c41e78c023" prot="public" static="no">
+        <type>Allocator</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::allocator_type =  Allocator</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>entt::basic_registry::allocator_type</qualifiedname>
+        <briefdescription>
+<para>Allocator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39937" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39937" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" kindref="member">traits_type::value_type</ref></type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::entity_type =  typename traits_type::value_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_registry::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39939" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39939" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1a49c533b43c29fad4b52bc10e4f390107" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1basic__entt__traits_1aa3fe33d19b228d07c5560b907f910c10" kindref="member">traits_type::version_type</ref></type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::version_type =  typename traits_type::version_type</definition>
+        <argsstring></argsstring>
+        <name>version_type</name>
+        <qualifiedname>entt::basic_registry::version_type</qualifiedname>
+        <briefdescription>
+<para>Underlying version type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39941" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39941" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1abfa63598b862f2cb713db6f9779656c7" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_registry::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39943" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39943" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1a4d204691f73d602c9f46f3127caf8c81" prot="public" static="no">
+        <type>base_type</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::common_type =  base_type</definition>
+        <argsstring></argsstring>
+        <name>common_type</name>
+        <qualifiedname>entt::basic_registry::common_type</qualifiedname>
+        <briefdescription>
+<para>Common type among all storage types. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39945" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39945" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1af26a23d71ff7ba51457dc54021b41be7" prot="public" static="no">
+        <type>internal::registry_context&lt; <ref refid="classentt_1_1basic__registry_1a9ce6e0e7aa3c23f3819290c41e78c023" kindref="member">allocator_type</ref> &gt;</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::context =  internal::registry_context&lt;allocator_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>context</name>
+        <qualifiedname>entt::basic_registry::context</qualifiedname>
+        <briefdescription>
+<para>Context type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39947" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39947" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1a3b46298ebd98b1f89b3b8910838ea0eb" prot="public" static="no">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; internal::registry_storage_iterator&lt; typename <ref refid="classentt_1_1dense__map_1acc07b299f15a57db885089cc1a31322d" kindref="member">pool_container_type::iterator</ref> &gt; &gt;</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::iterable =  iterable_adaptor&lt;internal::registry_storage_iterator&lt;typename pool_container_type::iterator&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterable</name>
+        <qualifiedname>entt::basic_registry::iterable</qualifiedname>
+        <briefdescription>
+<para>Iterable registry type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39949" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39949" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1af28295b4eed2182fe6c7fd6287e98d8e" prot="public" static="no">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; internal::registry_storage_iterator&lt; typename <ref refid="classentt_1_1dense__map_1a5c236223418b9ef327397424e2df24f8" kindref="member">pool_container_type::const_iterator</ref> &gt; &gt;</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::const_iterable =  iterable_adaptor&lt;internal::registry_storage_iterator&lt;typename pool_container_type::const_iterator&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>const_iterable</name>
+        <qualifiedname>entt::basic_registry::const_iterable</qualifiedname>
+        <briefdescription>
+<para>Constant iterable registry type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39951" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39951" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" prot="public" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>typename <ref refid="structentt_1_1storage__for" kindref="compound">storage_for</ref>&lt; Type, Entity, typename alloc_traits::template rebind_alloc&lt; std::remove_const_t&lt; Type &gt; &gt; &gt;::type</type>
+        <definition>using entt::basic_registry&lt; Entity, Allocator &gt;::storage_for_type =  typename storage_for&lt;Type, Entity, typename alloc_traits::template rebind_alloc&lt;std::remove_const_t&lt;Type&gt;&gt;&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>storage_for_type</name>
+        <qualifiedname>entt::basic_registry::storage_for_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Storage value type, eventually const. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39958" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39958" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__registry_1a4209b55b2f1b1bb30777c6b7d8fd449b" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1basic__registry_1af26a23d71ff7ba51457dc54021b41be7" kindref="member">context</ref></type>
+        <definition>context entt::basic_registry&lt; Entity, Allocator &gt;::vars</definition>
+        <argsstring></argsstring>
+        <name>vars</name>
+        <qualifiedname>entt::basic_registry::vars</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40846" column="13" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40846" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__registry_1a22a044498a74ae250967a097f57b0ea2" prot="private" static="no" mutable="no">
+        <type>pool_container_type</type>
+        <definition>pool_container_type entt::basic_registry&lt; Entity, Allocator &gt;::pools</definition>
+        <argsstring></argsstring>
+        <name>pools</name>
+        <qualifiedname>entt::basic_registry::pools</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40847" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40847" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__registry_1a26aff9d36ccb030b36d8c5992da9b9dc" prot="private" static="no" mutable="no">
+        <type>group_container_type</type>
+        <definition>group_container_type entt::basic_registry&lt; Entity, Allocator &gt;::groups</definition>
+        <argsstring></argsstring>
+        <name>groups</name>
+        <qualifiedname>entt::basic_registry::groups</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40848" column="26" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40848" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__registry_1a2cceac6294455eb562da547ebee97273" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref> &gt;</type>
+        <definition>storage_for_type&lt;entity_type&gt; entt::basic_registry&lt; Entity, Allocator &gt;::entities</definition>
+        <argsstring></argsstring>
+        <name>entities</name>
+        <qualifiedname>entt::basic_registry::entities</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40849" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40849" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1basic__registry_1af6d87550b7f7119df9334f60eb7159d7" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>auto &amp;</type>
+        <definition>auto &amp; entt::basic_registry&lt; Entity, Allocator &gt;::assure</definition>
+        <argsstring>(const id_type id=type_hash&lt; Type &gt;::value())</argsstring>
+        <name>assure</name>
+        <qualifiedname>entt::basic_registry::assure</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+          <defval><ref refid="structentt_1_1type__hash" kindref="compound">type_hash</ref>&lt; Type &gt;::value()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39879" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39879" bodyend="39908"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1abde8475ab2838b893ab73b0b86bf3d02" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>const auto *</type>
+        <definition>const auto * entt::basic_registry&lt; Entity, Allocator &gt;::assure</definition>
+        <argsstring>(const id_type id=type_hash&lt; Type &gt;::value()) const</argsstring>
+        <name>assure</name>
+        <qualifiedname>entt::basic_registry::assure</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+          <defval><ref refid="structentt_1_1type__hash" kindref="compound">type_hash</ref>&lt; Type &gt;::value()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39911" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39911" bodyend="39925"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a5bfa8587ddfd2bdb8c99f7350bc43ae0" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::rebind</definition>
+        <argsstring>()</argsstring>
+        <name>rebind</name>
+        <qualifiedname>entt::basic_registry::rebind</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39927" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39927" bodyend="39933"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_registry&lt; Entity, Allocator &gt;::basic_registry</definition>
+        <argsstring>()</argsstring>
+        <name>basic_registry</name>
+        <qualifiedname>entt::basic_registry::basic_registry</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39961" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39961" bodyend="39962"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ab66e63c6c5398d5a0c9fc40d2fe8201f" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_registry&lt; Entity, Allocator &gt;::basic_registry</definition>
+        <argsstring>(const allocator_type &amp;allocator)</argsstring>
+        <name>basic_registry</name>
+        <qualifiedname>entt::basic_registry::basic_registry</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1a9ce6e0e7aa3c23f3819290c41e78c023" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an empty registry with a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39968" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39968" bodyend="39969"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a1b6c762063ff48a0f4ca8efa063ebd53" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_registry&lt; Entity, Allocator &gt;::basic_registry</definition>
+        <argsstring>(const size_type count, const allocator_type &amp;allocator=allocator_type{})</argsstring>
+        <name>basic_registry</name>
+        <qualifiedname>entt::basic_registry::basic_registry</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abfa63598b862f2cb713db6f9779656c7" kindref="member">size_type</ref></type>
+          <declname>count</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1a9ce6e0e7aa3c23f3819290c41e78c023" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+          <defval><ref refid="classentt_1_1basic__registry_1a9ce6e0e7aa3c23f3819290c41e78c023" kindref="member">allocator_type</ref>{}</defval>
+        </param>
+        <briefdescription>
+<para>Allocates enough memory upon construction to store <computeroutput>count</computeroutput> pools. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The number of pools to allocate memory for. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39976" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39976" bodyend="39983"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1af096d2149b6cc869875319aa22066e69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_registry&lt; Entity, Allocator &gt;::basic_registry</definition>
+        <argsstring>(const basic_registry &amp;)=delete</argsstring>
+        <name>basic_registry</name>
+        <qualifiedname>entt::basic_registry::basic_registry</qualifiedname>
+        <param>
+          <type>const basic_registry &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39986" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ac5cfdf43791119f4ab2d6976bec62644" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_registry&lt; Entity, Allocator &gt;::basic_registry</definition>
+        <argsstring>(basic_registry &amp;&amp;other) noexcept</argsstring>
+        <name>basic_registry</name>
+        <qualifiedname>entt::basic_registry::basic_registry</qualifiedname>
+        <param>
+          <type>basic_registry &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39992" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39992" bodyend="39998"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ad1a40bc7886d5e9382fc2d74d5c4574e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_registry&lt; Entity, Allocator &gt;::~basic_registry</definition>
+        <argsstring>()=default</argsstring>
+        <name>~basic_registry</name>
+        <qualifiedname>entt::basic_registry::~basic_registry</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40001" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1aaf838797891c1fe058679f96bd88f473" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" kindref="member">basic_registry</ref> &amp;</type>
+        <definition>basic_registry &amp; entt::basic_registry&lt; Entity, Allocator &gt;::operator=</definition>
+        <argsstring>(const basic_registry &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_registry::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" kindref="member">basic_registry</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This mixin. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40007" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a825a977af35627faca20c0ea388d10fa" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" kindref="member">basic_registry</ref> &amp;</type>
+        <definition>basic_registry &amp; entt::basic_registry&lt; Entity, Allocator &gt;::operator=</definition>
+        <argsstring>(basic_registry &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_registry::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" kindref="member">basic_registry</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This registry. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40014" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40014" bodyend="40017"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a394e38341a21d75194555e9ed57fe5ae" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::swap</definition>
+        <argsstring>(basic_registry &amp;other) noexcept</argsstring>
+        <name>swap</name>
+        <qualifiedname>entt::basic_registry::swap</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" kindref="member">basic_registry</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Exchanges the contents with those of a given registry. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Registry to exchange the content with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40023" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40023" bodyend="40033"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1aa0db3b1ef8738ee88b164f0f9530961b" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1a9ce6e0e7aa3c23f3819290c41e78c023" kindref="member">allocator_type</ref></type>
+        <definition>allocator_type entt::basic_registry&lt; Entity, Allocator &gt;::get_allocator</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_allocator</name>
+        <qualifiedname>entt::basic_registry::get_allocator</qualifiedname>
+        <briefdescription>
+<para>Returns the associated allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The associated allocator. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40039" column="31" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40039" bodyend="40041"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a3ffe409b0f7201456b1c1d32c0850474" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1a3b46298ebd98b1f89b3b8910838ea0eb" kindref="member">iterable</ref></type>
+        <definition>iterable entt::basic_registry&lt; Entity, Allocator &gt;::storage</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_registry::storage</qualifiedname>
+        <briefdescription>
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a registry. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The iterable object returns a pair that contains the name and a reference to the current storage.</para>
+<para><simplesect kind="return"><para>An iterable object to use to <emphasis>visit</emphasis> the registry. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40051" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40051" bodyend="40053"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ace5a18c1fe5b72dbdbf53cb981c00879" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1af28295b4eed2182fe6c7fd6287e98d8e" kindref="member">const_iterable</ref></type>
+        <definition>const_iterable entt::basic_registry&lt; Entity, Allocator &gt;::storage</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_registry::storage</qualifiedname>
+        <briefdescription>
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a registry.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The iterable object returns a pair that contains the name and a reference to the current storage.</para>
+<para><simplesect kind="return"><para>An iterable object to use to <emphasis>visit</emphasis> the registry.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40056" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40056" bodyend="40058"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a901e410db646d5318aa6ac7cabfe6218" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1a4d204691f73d602c9f46f3127caf8c81" kindref="member">common_type</ref> *</type>
+        <definition>common_type * entt::basic_registry&lt; Entity, Allocator &gt;::storage</definition>
+        <argsstring>(const id_type id)</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_registry::storage</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Finds the storage associated with a given name, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Name used to map the storage within the registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pointer to the storage if it exists, a null pointer otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40065" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40065" bodyend="40067"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a2bdc9d44e99459d93d2f43bdd1ca5df4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="classentt_1_1basic__registry_1a4d204691f73d602c9f46f3127caf8c81" kindref="member">common_type</ref> *</type>
+        <definition>const common_type * entt::basic_registry&lt; Entity, Allocator &gt;::storage</definition>
+        <argsstring>(const id_type id) const</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_registry::storage</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Finds the storage associated with a given name, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Name used to map the storage within the registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pointer to the storage if it exists, a null pointer otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40074" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40074" bodyend="40077"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1abb07bad50fa0f5bad0aabffe8ce24414" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; Type &gt; &amp;</type>
+        <definition>storage_for_type&lt; Type &gt; &amp; entt::basic_registry&lt; Entity, Allocator &gt;::storage</definition>
+        <argsstring>(const id_type id=type_hash&lt; Type &gt;::value())</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_registry::storage</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+          <defval><ref refid="structentt_1_1type__hash" kindref="compound">type_hash</ref>&lt; Type &gt;::value()</defval>
+        </param>
+        <briefdescription>
+<para>Returns the storage for a given element type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element of which to return the storage. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name used to map the storage within the registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The storage for the given element type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40086" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40086" bodyend="40088"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ae414ee7b5315313e9987525727f6320b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>const <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; Type &gt; *</type>
+        <definition>const storage_for_type&lt; Type &gt; * entt::basic_registry&lt; Entity, Allocator &gt;::storage</definition>
+        <argsstring>(const id_type id=type_hash&lt; Type &gt;::value()) const</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_registry::storage</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+          <defval><ref refid="structentt_1_1type__hash" kindref="compound">type_hash</ref>&lt; Type &gt;::value()</defval>
+        </param>
+        <briefdescription>
+<para>Returns the storage for a given element type, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element of which to return the storage. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name used to map the storage within the registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The storage for the given element type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40097" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40097" bodyend="40099"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a6f2548bae0c7a80e4adf8b8ad4e4cc11" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_registry&lt; Entity, Allocator &gt;::reset</definition>
+        <argsstring>(const id_type id)</argsstring>
+        <name>reset</name>
+        <qualifiedname>entt::basic_registry::reset</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Discards the storage associated with a given name, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Name used to map the storage within the registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True in case of success, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40106" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40106" bodyend="40109"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a40d41cd623d5bf7ad95d75aef5e70a65" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_registry&lt; Entity, Allocator &gt;::valid</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>valid</name>
+        <qualifiedname>entt::basic_registry::valid</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Checks if an identifier refers to a valid entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An identifier, either valid or not. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the identifier is valid, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40116" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40116" bodyend="40118"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ad953b537b28f0f8d590e77b81faa1941" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1a49c533b43c29fad4b52bc10e4f390107" kindref="member">version_type</ref></type>
+        <definition>version_type entt::basic_registry&lt; Entity, Allocator &gt;::current</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>current</name>
+        <qualifiedname>entt::basic_registry::current</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the actual version for an identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The version for the given identifier if valid, the tombstone version otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40126" column="19" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40126" bodyend="40128"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a4ab0e3ed31fb0c455c07d0541941108a" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_registry&lt; Entity, Allocator &gt;::create</definition>
+        <argsstring>()</argsstring>
+        <name>create</name>
+        <qualifiedname>entt::basic_registry::create</qualifiedname>
+        <briefdescription>
+<para>Creates a new entity or recycles a destroyed one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A valid identifier. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40134" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40134" bodyend="40136"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a6366705dc2f7db448434ce17e1403884" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_registry&lt; Entity, Allocator &gt;::create</definition>
+        <argsstring>(const entity_type hint)</argsstring>
+        <name>create</name>
+        <qualifiedname>entt::basic_registry::create</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>hint</declname>
+        </param>
+        <briefdescription>
+<para>Creates a new entity or recycles a destroyed one.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the requested entity isn&apos;t in use, the suggested identifier is used. Otherwise, a new identifier is generated.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>hint</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Required identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A valid identifier. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40147" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40147" bodyend="40149"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a5dee7d7c5329e5fd29bcfbe4a5a4842a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::create</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>create</name>
+        <qualifiedname>entt::basic_registry::create</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Assigns each element in a range an identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1a4ab0e3ed31fb0c455c07d0541941108a" kindref="member">create</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of forward iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range to generate. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range to generate. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40161" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40161" bodyend="40163"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a4849d0fe9d6008431239c93c57551d10" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1a49c533b43c29fad4b52bc10e4f390107" kindref="member">version_type</ref></type>
+        <definition>version_type entt::basic_registry&lt; Entity, Allocator &gt;::destroy</definition>
+        <argsstring>(const entity_type entt)</argsstring>
+        <name>destroy</name>
+        <qualifiedname>entt::basic_registry::destroy</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Destroys an entity and releases its identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Adding or removing elements to an entity that is being destroyed can result in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The version of the recycled entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40175" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40175" bodyend="40182"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a4e957182d72fd24e436afda55ec25e33" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1a49c533b43c29fad4b52bc10e4f390107" kindref="member">version_type</ref></type>
+        <definition>version_type entt::basic_registry&lt; Entity, Allocator &gt;::destroy</definition>
+        <argsstring>(const entity_type entt, const version_type version)</argsstring>
+        <name>destroy</name>
+        <qualifiedname>entt::basic_registry::destroy</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1a49c533b43c29fad4b52bc10e4f390107" kindref="member">version_type</ref></type>
+          <declname>version</declname>
+        </param>
+        <briefdescription>
+<para>Destroys an entity and releases its identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The suggested version or the valid version closest to the suggested one is used instead of the implicitly generated version.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1a4849d0fe9d6008431239c93c57551d10" kindref="member">destroy</ref></para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A desired version upon destruction. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The version actually assigned to the entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40196" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40196" bodyend="40200"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a90f87bda5906f0a26d118a4d058f376d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::destroy</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>destroy</name>
+        <qualifiedname>entt::basic_registry::destroy</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Destroys all entities in a range and releases their identifiers. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1a4849d0fe9d6008431239c93c57551d10" kindref="member">destroy</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40212" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40212" bodyend="40221"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1aa3cd5a28e32c30e5c69965c52781bf98" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_registry&lt; Entity, Allocator &gt;::emplace</definition>
+        <argsstring>(const entity_type entt, Args &amp;&amp;...args)</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::basic_registry::emplace</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Assigns the given element to an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The element must have a proper constructor or be of aggregate type.</para>
+<para><simplesect kind="warning"><para>Attempting to assign an element to an entity that already owns it results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to create. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the newly created element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40239" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40239" bodyend="40242"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ae299b32827f0667903d8564e10ca6774" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::insert</definition>
+        <argsstring>(It first, It last, const Type &amp;value={})</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::basic_registry::insert</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <param>
+          <type>const Type &amp;</type>
+          <declname>value</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Assigns each entity in a range the given element. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1aa3cd5a28e32c30e5c69965c52781bf98" kindref="member">emplace</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to create. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An instance of the element to assign. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40256" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40256" bodyend="40259"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ae4630a45e531d05669da84aa4a5e9778" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename EIt</type>
+          </param>
+          <param>
+            <type>typename CIt</type>
+          </param>
+          <param>
+            <type>typename</type>
+            <defval>std::enable_if_t&lt;std::is_same_v&lt;typename std::iterator_traits&lt;CIt&gt;::value_type, Type&gt;&gt;</defval>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::insert</definition>
+        <argsstring>(EIt first, EIt last, CIt from)</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::basic_registry::insert</qualifiedname>
+        <param>
+          <type>EIt</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>EIt</type>
+          <declname>last</declname>
+        </param>
+        <param>
+          <type>CIt</type>
+          <declname>from</declname>
+        </param>
+        <briefdescription>
+<para>Assigns each entity in a range the given elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1aa3cd5a28e32c30e5c69965c52781bf98" kindref="member">emplace</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to create. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>EIt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>CIt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>from</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40274" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40274" bodyend="40277"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a3ebfbe0d897e77cf0f24bc994a796b15" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_registry&lt; Entity, Allocator &gt;::emplace_or_replace</definition>
+        <argsstring>(const entity_type entt, Args &amp;&amp;...args)</argsstring>
+        <name>emplace_or_replace</name>
+        <qualifiedname>entt::basic_registry::emplace_or_replace</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Assigns or replaces the given element for an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1aa3cd5a28e32c30e5c69965c52781bf98" kindref="member">emplace</ref> </para>
+</simplesect>
+<simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1a1b4f1cccd495d17c550711fdc9606d4f" kindref="member">replace</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to assign or replace. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the newly created element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40292" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40292" bodyend="40296"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a77c108caf74d8fcce9f3fb94906cd4db" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Func</declname>
+            <defname>Func</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_registry&lt; Entity, Allocator &gt;::patch</definition>
+        <argsstring>(const entity_type entt, Func &amp;&amp;...func)</argsstring>
+        <name>patch</name>
+        <qualifiedname>entt::basic_registry::patch</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>Func &amp;&amp;...</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>Patches the given element for an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The signature of the function should be equivalent to the following:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void(Type<sp/>&amp;);</highlight></codeline>
+</programlisting></para>
+<para><simplesect kind="warning"><para>Attempting to patch an element of an entity that doesn&apos;t own it results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to patch. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of the function objects to invoke. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Valid function objects. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the patched element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40318" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40318" bodyend="40320"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a1b4f1cccd495d17c550711fdc9606d4f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_registry&lt; Entity, Allocator &gt;::replace</definition>
+        <argsstring>(const entity_type entt, Args &amp;&amp;...args)</argsstring>
+        <name>replace</name>
+        <qualifiedname>entt::basic_registry::replace</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the given element for an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The element must have a proper constructor or be of aggregate type.</para>
+<para><simplesect kind="warning"><para>Attempting to replace an element of an entity that doesn&apos;t own it results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to replace. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the element being replaced. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40338" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40338" bodyend="40340"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a7eb97ddee1a5ee98a722329fe39417ce" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Other</declname>
+            <defname>Other</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__registry_1abfa63598b862f2cb713db6f9779656c7" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_registry&lt; Entity, Allocator &gt;::remove</definition>
+        <argsstring>(const entity_type entt)</argsstring>
+        <name>remove</name>
+        <qualifiedname>entt::basic_registry::remove</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Removes the given elements from an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to remove. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other types of elements to remove. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of elements actually removed. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40350" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40350" bodyend="40352"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a5f458b3df51b800632c350961947a2bb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Other</declname>
+            <defname>Other</defname>
+          </param>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__registry_1abfa63598b862f2cb713db6f9779656c7" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_registry&lt; Entity, Allocator &gt;::remove</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>remove</name>
+        <qualifiedname>entt::basic_registry::remove</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Removes the given elements from all the entities in a range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1a7eb97ddee1a5ee98a722329fe39417ce" kindref="member">remove</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to remove. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other types of elements to remove. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of elements actually removed. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40367" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40367" bodyend="40390"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1afc89c98a7fdc0d6083b2ae23682bc4a9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Other</declname>
+            <defname>Other</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::erase</definition>
+        <argsstring>(const entity_type entt)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::basic_registry::erase</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Erases the given elements from an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to erase an element from an entity that doesn&apos;t own it results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to erase. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other types of elements to erase. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40404" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40404" bodyend="40406"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a9b66704f3f810bc45996802c9197b0d6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Other</declname>
+            <defname>Other</defname>
+          </param>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::erase</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::basic_registry::erase</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Erases the given elements from all the entities in a range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1afc89c98a7fdc0d6083b2ae23682bc4a9" kindref="member">erase</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to erase. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other types of elements to erase. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40420" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40420" bodyend="40438"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a477abaa59c9e8a9a965c3bcbae103341" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::erase_if</definition>
+        <argsstring>(const entity_type entt, Func func)</argsstring>
+        <name>erase_if</name>
+        <qualifiedname>entt::basic_registry::erase_if</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>Func</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>Erases elements satisfying specific criteria from an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The function type is equivalent to:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref>,<sp/></highlight><highlight class="keyword">typename</highlight><highlight class="normal"><sp/><ref refid="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" kindref="member">basic_registry&lt;Entity&gt;::common_type</ref><sp/>&amp;);</highlight></codeline>
+</programlisting></para>
+<para>Only storage where the entity exists are passed to the function.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the function object to invoke. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40456" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40456" bodyend="40462"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ac9008dbd303d18cccf1ef7f279637347" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::compact</definition>
+        <argsstring>()</argsstring>
+        <name>compact</name>
+        <qualifiedname>entt::basic_registry::compact</qualifiedname>
+        <briefdescription>
+<para>Removes all tombstones from a registry or only the pools for the given elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements for which to clear all tombstones. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40470" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40470" bodyend="40478"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a463b15da6bfe18744e595c082ef70bac" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool entt::basic_registry&lt; Entity, Allocator &gt;::all_of</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>all_of</name>
+        <qualifiedname>entt::basic_registry::all_of</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Check if an entity is part of all the given storage. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of storage to check for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the entity is part of all the storage, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40487" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40487" bodyend="40494"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a0bcc0d120d7bbe348242a1c3227af8fc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool entt::basic_registry&lt; Entity, Allocator &gt;::any_of</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>any_of</name>
+        <qualifiedname>entt::basic_registry::any_of</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Check if an entity is part of at least one given storage. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of storage to check for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the entity is part of at least one storage, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40504" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40504" bodyend="40506"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1abe347a879e04298df37c19b757f6ab08" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_registry&lt; Entity, Allocator &gt;::get</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_registry::get</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns references to the given elements for an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to get an element from an entity that doesn&apos;t own it results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to get. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>References to the elements owned by the entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40520" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40520" bodyend="40526"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a96d520486439b2017faef0c7c399ea11" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_registry&lt; Entity, Allocator &gt;::get</definition>
+        <argsstring>(const entity_type entt)</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_registry::get</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns references to the given elements for an entity.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to get an element from an entity that doesn&apos;t own it results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to get. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>References to the elements owned by the entity.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40530" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40530" bodyend="40536"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a13eee32008020e19e15ccc87f4025a2e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_registry&lt; Entity, Allocator &gt;::get_or_emplace</definition>
+        <argsstring>(const entity_type entt, Args &amp;&amp;...args)</argsstring>
+        <name>get_or_emplace</name>
+        <qualifiedname>entt::basic_registry::get_or_emplace</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Returns a reference to the given element for an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>In case the entity doesn&apos;t own the element, the parameters provided are used to construct it.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1abe347a879e04298df37c19b757f6ab08" kindref="member">get</ref> </para>
+</simplesect>
+<simplesect kind="see"><para><ref refid="classentt_1_1basic__registry_1aa3cd5a28e32c30e5c69965c52781bf98" kindref="member">emplace</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to get. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the element owned by the entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40554" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40554" bodyend="40558"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a2e423a67d88072b7e8126412d3ce41e5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_registry&lt; Entity, Allocator &gt;::try_get</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>try_get</name>
+        <qualifiedname>entt::basic_registry::try_get</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns pointers to the given elements for an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>The registry retains ownership of the pointed-to elements.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to get. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pointers to the elements owned by the entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40571" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40571" bodyend="40578"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a88615f35264fae0e05f25766eab624fb" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_registry&lt; Entity, Allocator &gt;::try_get</definition>
+        <argsstring>(const entity_type entt)</argsstring>
+        <name>try_get</name>
+        <qualifiedname>entt::basic_registry::try_get</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns pointers to the given elements for an entity.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="note"><para>The registry retains ownership of the pointed-to elements.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to get. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pointers to the elements owned by the entity.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40582" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40582" bodyend="40588"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a65ae6a29493a09a3c19e83748bae6a7e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::basic_registry::clear</qualifiedname>
+        <briefdescription>
+<para>Clears a whole registry or the pools for the given elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to remove from their entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40595" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40595" bodyend="40606"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a1b36843b380e02019ad88c455d6e6d17" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_registry&lt; Entity, Allocator &gt;::orphan</definition>
+        <argsstring>(const entity_type entt) const</argsstring>
+        <name>orphan</name>
+        <qualifiedname>entt::basic_registry::orphan</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Checks if an entity has elements assigned. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the entity has no elements assigned, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40613" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40613" bodyend="40615"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ab68c1ba5692d30350d30121663203aea" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_registry&lt; Entity, Allocator &gt;::on_construct</definition>
+        <argsstring>(const id_type id=type_hash&lt; Type &gt;::value())</argsstring>
+        <name>on_construct</name>
+        <qualifiedname>entt::basic_registry::on_construct</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+          <defval><ref refid="structentt_1_1type__hash" kindref="compound">type_hash</ref>&lt; Type &gt;::value()</defval>
+        </param>
+        <briefdescription>
+<para>Returns a sink object for the given element. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Use this function to receive notifications whenever a new instance of the given element is created and assigned to an entity.<linebreak/>
+ The function type for a listener is equivalent to:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void(<ref refid="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" kindref="member">basic_registry&lt;Entity&gt;</ref><sp/>&amp;,<sp/>Entity);</highlight></codeline>
+</programlisting></para>
+<para>Listeners are invoked <bold>after</bold> assigning the element to the entity.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1sink" kindref="compound">sink</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element of which to get the sink. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name used to map the storage within the registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A temporary sink object. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40637" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40637" bodyend="40639"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a1b83f8586cfb519b7b966751094c5381" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_registry&lt; Entity, Allocator &gt;::on_update</definition>
+        <argsstring>(const id_type id=type_hash&lt; Type &gt;::value())</argsstring>
+        <name>on_update</name>
+        <qualifiedname>entt::basic_registry::on_update</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+          <defval><ref refid="structentt_1_1type__hash" kindref="compound">type_hash</ref>&lt; Type &gt;::value()</defval>
+        </param>
+        <briefdescription>
+<para>Returns a sink object for the given element. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Use this function to receive notifications whenever an instance of the given element is explicitly updated.<linebreak/>
+ The function type for a listener is equivalent to:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void(<ref refid="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" kindref="member">basic_registry&lt;Entity&gt;</ref><sp/>&amp;,<sp/>Entity);</highlight></codeline>
+</programlisting></para>
+<para>Listeners are invoked <bold>after</bold> updating the element.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1sink" kindref="compound">sink</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element of which to get the sink. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name used to map the storage within the registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A temporary sink object. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40661" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40661" bodyend="40663"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a0984ffe101cfef78d7e755bbaed5842e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_registry&lt; Entity, Allocator &gt;::on_destroy</definition>
+        <argsstring>(const id_type id=type_hash&lt; Type &gt;::value())</argsstring>
+        <name>on_destroy</name>
+        <qualifiedname>entt::basic_registry::on_destroy</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+          <defval><ref refid="structentt_1_1type__hash" kindref="compound">type_hash</ref>&lt; Type &gt;::value()</defval>
+        </param>
+        <briefdescription>
+<para>Returns a sink object for the given element. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Use this function to receive notifications whenever an instance of the given element is removed from an entity and thus destroyed.<linebreak/>
+ The function type for a listener is equivalent to:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void(<ref refid="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" kindref="member">basic_registry&lt;Entity&gt;</ref><sp/>&amp;,<sp/>Entity);</highlight></codeline>
+</programlisting></para>
+<para>Listeners are invoked <bold>before</bold> removing the element from the entity.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1sink" kindref="compound">sink</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element of which to get the sink. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional name used to map the storage within the registry. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A temporary sink object. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40685" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40685" bodyend="40687"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a563374eb952f575470291d2a574176dc" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Other</declname>
+            <defname>Other</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Exclude</declname>
+            <defname>Exclude</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__view" kindref="compound">basic_view</ref>&lt; <ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>&lt; <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; const Type &gt;, <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; const Other &gt;... &gt;, <ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>&lt; <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; const Exclude &gt;... &gt; &gt;</type>
+        <definition>basic_view&lt; get_t&lt; storage_for_type&lt; const Type &gt;, storage_for_type&lt; const Other &gt;... &gt;, exclude_t&lt; storage_for_type&lt; const Exclude &gt;... &gt; &gt; entt::basic_registry&lt; Entity, Allocator &gt;::view</definition>
+        <argsstring>(exclude_t&lt; Exclude... &gt;=exclude_t{}) const</argsstring>
+        <name>view</name>
+        <qualifiedname>entt::basic_registry::view</qualifiedname>
+        <param>
+          <type><ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>&lt; Exclude... &gt;</type>
+          <defval><ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>{}</defval>
+        </param>
+        <briefdescription>
+<para>Returns a view for the given elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element used to construct the view. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other types of elements used to construct the view. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Exclude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements used to filter the view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A newly created view. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40698" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40698" bodyend="40702"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a8388faa0bbae4dc1b1c74e2dff4af17f" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Other</declname>
+            <defname>Other</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Exclude</declname>
+            <defname>Exclude</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__view" kindref="compound">basic_view</ref>&lt; <ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>&lt; <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; Type &gt;, <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; Other &gt;... &gt;, <ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>&lt; <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; Exclude &gt;... &gt; &gt;</type>
+        <definition>basic_view&lt; get_t&lt; storage_for_type&lt; Type &gt;, storage_for_type&lt; Other &gt;... &gt;, exclude_t&lt; storage_for_type&lt; Exclude &gt;... &gt; &gt; entt::basic_registry&lt; Entity, Allocator &gt;::view</definition>
+        <argsstring>(exclude_t&lt; Exclude... &gt;=exclude_t{})</argsstring>
+        <name>view</name>
+        <qualifiedname>entt::basic_registry::view</qualifiedname>
+        <param>
+          <type><ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>&lt; Exclude... &gt;</type>
+          <defval><ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>{}</defval>
+        </param>
+        <briefdescription>
+<para>Returns a view for the given elements.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element used to construct the view. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other types of elements used to construct the view. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Exclude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements used to filter the view. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A newly created view.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40707" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40707" bodyend="40709"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1ade9bff8409333c2e85c33411b09998f1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Owned</declname>
+            <defname>Owned</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Get</declname>
+            <defname>Get</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Exclude</declname>
+            <defname>Exclude</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__group" kindref="compound">basic_group</ref>&lt; <ref refid="structentt_1_1owned__t" kindref="compound">owned_t</ref>&lt; <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; Owned &gt;... &gt;, <ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>&lt; <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; Get &gt;... &gt;, <ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>&lt; <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; Exclude &gt;... &gt; &gt;</type>
+        <definition>basic_group&lt; owned_t&lt; storage_for_type&lt; Owned &gt;... &gt;, get_t&lt; storage_for_type&lt; Get &gt;... &gt;, exclude_t&lt; storage_for_type&lt; Exclude &gt;... &gt; &gt; entt::basic_registry&lt; Entity, Allocator &gt;::group</definition>
+        <argsstring>(get_t&lt; Get... &gt;=get_t{}, exclude_t&lt; Exclude... &gt;=exclude_t{})</argsstring>
+        <name>group</name>
+        <qualifiedname>entt::basic_registry::group</qualifiedname>
+        <param>
+          <type><ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>&lt; Get... &gt;</type>
+          <defval><ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>&lt; Exclude... &gt;</type>
+          <defval><ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>{}</defval>
+        </param>
+        <briefdescription>
+<para>Returns a group for the given elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Owned</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of storage <emphasis>owned</emphasis> by the group. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Get</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of storage <emphasis>observed</emphasis> by the group, if any. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Exclude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of storage used to filter the group, if any. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A newly created group. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40720" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40720" bodyend="40739"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a7e1bde3245d81f921be211cef7df5c7f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Owned</declname>
+            <defname>Owned</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Get</declname>
+            <defname>Get</defname>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Exclude</declname>
+            <defname>Exclude</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__group" kindref="compound">basic_group</ref>&lt; <ref refid="structentt_1_1owned__t" kindref="compound">owned_t</ref>&lt; <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; const Owned &gt;... &gt;, <ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>&lt; <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; const Get &gt;... &gt;, <ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>&lt; <ref refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" kindref="member">storage_for_type</ref>&lt; const Exclude &gt;... &gt; &gt;</type>
+        <definition>basic_group&lt; owned_t&lt; storage_for_type&lt; const Owned &gt;... &gt;, get_t&lt; storage_for_type&lt; const Get &gt;... &gt;, exclude_t&lt; storage_for_type&lt; const Exclude &gt;... &gt; &gt; entt::basic_registry&lt; Entity, Allocator &gt;::group_if_exists</definition>
+        <argsstring>(get_t&lt; Get... &gt;=get_t{}, exclude_t&lt; Exclude... &gt;=exclude_t{}) const</argsstring>
+        <name>group_if_exists</name>
+        <qualifiedname>entt::basic_registry::group_if_exists</qualifiedname>
+        <param>
+          <type><ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>&lt; Get... &gt;</type>
+          <defval><ref refid="structentt_1_1get__t" kindref="compound">get_t</ref>{}</defval>
+        </param>
+        <param>
+          <type><ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>&lt; Exclude... &gt;</type>
+          <defval><ref refid="structentt_1_1exclude__t" kindref="compound">exclude_t</ref>{}</defval>
+        </param>
+        <briefdescription>
+<para>Returns a group for the given elements.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Owned</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of storage <emphasis>owned</emphasis> by the group. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Get</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of storage <emphasis>observed</emphasis> by the group, if any. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Exclude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of storage used to filter the group, if any. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A newly created group.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40744" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40744" bodyend="40753"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a0da9b805673a9753a4c9f6f1609e0d87" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool entt::basic_registry&lt; Entity, Allocator &gt;::owned</definition>
+        <argsstring>() const</argsstring>
+        <name>owned</name>
+        <qualifiedname>entt::basic_registry::owned</qualifiedname>
+        <briefdescription>
+<para>Checks whether the given elements belong to any group. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements in which one is interested. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the pools of the given elements are <emphasis>free</emphasis>, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40762" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40762" bodyend="40764"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a9f8467476bc59f55a9297bd4e93f4914" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename Compare</type>
+          </param>
+          <param>
+            <type>typename Sort</type>
+            <defval><ref refid="structentt_1_1std__sort" kindref="compound">std_sort</ref></defval>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::sort</definition>
+        <argsstring>(Compare compare, Sort algo=Sort{}, Args &amp;&amp;...args)</argsstring>
+        <name>sort</name>
+        <qualifiedname>entt::basic_registry::sort</qualifiedname>
+        <param>
+          <type>Compare</type>
+          <declname>compare</declname>
+        </param>
+        <param>
+          <type>Sort</type>
+          <declname>algo</declname>
+          <defval>Sort{}</defval>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Sorts the elements of a given element. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The comparison function object returns <computeroutput>true</computeroutput> if the first element is <emphasis>less</emphasis> than the second one, <computeroutput>false</computeroutput> otherwise. Its signature is also equivalent to one of the following:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">bool(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Entity,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Entity);</highlight></codeline>
+<codeline><highlight class="normal">bool(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Type<sp/>&amp;,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Type<sp/>&amp;);</highlight></codeline>
+</programlisting></para>
+<para>Moreover, it shall induce a <emphasis>strict weak ordering</emphasis> on the values.<linebreak/>
+ The sort function object offers an <computeroutput>operator()</computeroutput> that accepts:</para>
+<para><itemizedlist>
+<listitem><para>An iterator to the first element of the range to sort.</para>
+</listitem><listitem><para>An iterator past the last element of the range to sort.</para>
+</listitem><listitem><para>A comparison function object to use to compare the elements.</para>
+</listitem></itemizedlist>
+</para>
+<para>The comparison function object hasn&apos;t necessarily the type of the one passed along with the other parameters to this member function.</para>
+<para><simplesect kind="warning"><para>Pools of elements owned by a group cannot be sorted.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of elements to sort. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Sort</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of sort function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to forward to the sort function object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>compare</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid comparison function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>algo</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid sort function object. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Arguments to forward to the sort function object, if any. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40800" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40800" bodyend="40810"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a4bf0e6bf722ed1eae4bd9f7777378ca6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename To</type>
+          </param>
+          <param>
+            <type>typename From</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_registry&lt; Entity, Allocator &gt;::sort</definition>
+        <argsstring>()</argsstring>
+        <name>sort</name>
+        <qualifiedname>entt::basic_registry::sort</qualifiedname>
+        <briefdescription>
+<para>Sorts two pools of elements in the same way. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Entities and elements in <computeroutput>To</computeroutput> which are part of both storage are sorted internally with the order they have in <computeroutput>From</computeroutput>. The others follow in no particular order.</para>
+<para><simplesect kind="warning"><para>Pools of elements owned by a group cannot be sorted.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>To</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of elements to sort. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>From</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of elements to use to sort. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40826" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40826" bodyend="40830"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a063e7f4879b50fcd332702bc8cc0fa61" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__registry_1af26a23d71ff7ba51457dc54021b41be7" kindref="member">context</ref> &amp;</type>
+        <definition>context &amp; entt::basic_registry&lt; Entity, Allocator &gt;::ctx</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>ctx</name>
+        <qualifiedname>entt::basic_registry::ctx</qualifiedname>
+        <briefdescription>
+<para>Returns the context object, that is, a general purpose container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The context object, that is, a general purpose container. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40836" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40836" bodyend="40838"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__registry_1a4ad88b333d9c2ac606b322532a921e40" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classentt_1_1basic__registry_1af26a23d71ff7ba51457dc54021b41be7" kindref="member">context</ref> &amp;</type>
+        <definition>const context &amp; entt::basic_registry&lt; Entity, Allocator &gt;::ctx</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>ctx</name>
+        <qualifiedname>entt::basic_registry::ctx</qualifiedname>
+        <briefdescription>
+<para>Returns the context object, that is, a general purpose container.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The context object, that is, a general purpose container.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="40841" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="40841" bodyend="40843"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Fast and reliable entity-component system. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid entity type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="39869" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="39869" bodyend="40850"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__registry_1a463b15da6bfe18744e595c082ef70bac" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>all_of</name></member>
+      <member refid="classentt_1_1basic__registry_1ad34b5f4b113fc483509a4c056c94bcea" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>alloc_traits</name></member>
+      <member refid="classentt_1_1basic__registry_1a9ce6e0e7aa3c23f3819290c41e78c023" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>allocator_type</name></member>
+      <member refid="classentt_1_1basic__registry_1a0bcc0d120d7bbe348242a1c3227af8fc" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>any_of</name></member>
+      <member refid="classentt_1_1basic__registry_1af6d87550b7f7119df9334f60eb7159d7" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>assure</name></member>
+      <member refid="classentt_1_1basic__registry_1abde8475ab2838b893ab73b0b86bf3d02" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>assure</name></member>
+      <member refid="classentt_1_1basic__registry_1aef0a34c69292de8a8c699083c6d5406e" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>base_type</name></member>
+      <member refid="classentt_1_1basic__registry_1afb2496f183300f9f9b7ae24617df0a3c" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>basic_registry</name></member>
+      <member refid="classentt_1_1basic__registry_1ab66e63c6c5398d5a0c9fc40d2fe8201f" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>basic_registry</name></member>
+      <member refid="classentt_1_1basic__registry_1a1b6c762063ff48a0f4ca8efa063ebd53" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>basic_registry</name></member>
+      <member refid="classentt_1_1basic__registry_1af096d2149b6cc869875319aa22066e69" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>basic_registry</name></member>
+      <member refid="classentt_1_1basic__registry_1ac5cfdf43791119f4ab2d6976bec62644" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>basic_registry</name></member>
+      <member refid="classentt_1_1basic__registry_1a65ae6a29493a09a3c19e83748bae6a7e" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>clear</name></member>
+      <member refid="classentt_1_1basic__registry_1a4d204691f73d602c9f46f3127caf8c81" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>common_type</name></member>
+      <member refid="classentt_1_1basic__registry_1ac9008dbd303d18cccf1ef7f279637347" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>compact</name></member>
+      <member refid="classentt_1_1basic__registry_1af28295b4eed2182fe6c7fd6287e98d8e" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>const_iterable</name></member>
+      <member refid="classentt_1_1basic__registry_1af26a23d71ff7ba51457dc54021b41be7" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>context</name></member>
+      <member refid="classentt_1_1basic__registry_1a4ab0e3ed31fb0c455c07d0541941108a" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>create</name></member>
+      <member refid="classentt_1_1basic__registry_1a6366705dc2f7db448434ce17e1403884" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>create</name></member>
+      <member refid="classentt_1_1basic__registry_1a5dee7d7c5329e5fd29bcfbe4a5a4842a" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>create</name></member>
+      <member refid="classentt_1_1basic__registry_1a063e7f4879b50fcd332702bc8cc0fa61" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>ctx</name></member>
+      <member refid="classentt_1_1basic__registry_1a4ad88b333d9c2ac606b322532a921e40" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>ctx</name></member>
+      <member refid="classentt_1_1basic__registry_1ad953b537b28f0f8d590e77b81faa1941" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>current</name></member>
+      <member refid="classentt_1_1basic__registry_1a4849d0fe9d6008431239c93c57551d10" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>destroy</name></member>
+      <member refid="classentt_1_1basic__registry_1a4e957182d72fd24e436afda55ec25e33" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>destroy</name></member>
+      <member refid="classentt_1_1basic__registry_1a90f87bda5906f0a26d118a4d058f376d" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>destroy</name></member>
+      <member refid="classentt_1_1basic__registry_1aa3cd5a28e32c30e5c69965c52781bf98" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>emplace</name></member>
+      <member refid="classentt_1_1basic__registry_1a3ebfbe0d897e77cf0f24bc994a796b15" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>emplace_or_replace</name></member>
+      <member refid="classentt_1_1basic__registry_1a2cceac6294455eb562da547ebee97273" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>entities</name></member>
+      <member refid="classentt_1_1basic__registry_1abdeb17d13b9834969282c5e8a930656d" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__registry_1afc89c98a7fdc0d6083b2ae23682bc4a9" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>erase</name></member>
+      <member refid="classentt_1_1basic__registry_1a9b66704f3f810bc45996802c9197b0d6" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>erase</name></member>
+      <member refid="classentt_1_1basic__registry_1a477abaa59c9e8a9a965c3bcbae103341" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>erase_if</name></member>
+      <member refid="classentt_1_1basic__registry_1abe347a879e04298df37c19b757f6ab08" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__registry_1a96d520486439b2017faef0c7c399ea11" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__registry_1aa0db3b1ef8738ee88b164f0f9530961b" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>get_allocator</name></member>
+      <member refid="classentt_1_1basic__registry_1a13eee32008020e19e15ccc87f4025a2e" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>get_or_emplace</name></member>
+      <member refid="classentt_1_1basic__registry_1ade9bff8409333c2e85c33411b09998f1" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>group</name></member>
+      <member refid="classentt_1_1basic__registry_1aac7b7b7c20bceacebc1d867c183e32a1" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>group_container_type</name></member>
+      <member refid="classentt_1_1basic__registry_1a7e1bde3245d81f921be211cef7df5c7f" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>group_if_exists</name></member>
+      <member refid="classentt_1_1basic__registry_1a26aff9d36ccb030b36d8c5992da9b9dc" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>groups</name></member>
+      <member refid="classentt_1_1basic__registry_1ae299b32827f0667903d8564e10ca6774" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>insert</name></member>
+      <member refid="classentt_1_1basic__registry_1ae4630a45e531d05669da84aa4a5e9778" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>insert</name></member>
+      <member refid="classentt_1_1basic__registry_1a3b46298ebd98b1f89b3b8910838ea0eb" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>iterable</name></member>
+      <member refid="classentt_1_1basic__registry_1ab68c1ba5692d30350d30121663203aea" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>on_construct</name></member>
+      <member refid="classentt_1_1basic__registry_1a0984ffe101cfef78d7e755bbaed5842e" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>on_destroy</name></member>
+      <member refid="classentt_1_1basic__registry_1a1b83f8586cfb519b7b966751094c5381" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>on_update</name></member>
+      <member refid="classentt_1_1basic__registry_1aaf838797891c1fe058679f96bd88f473" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__registry_1a825a977af35627faca20c0ea388d10fa" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__registry_1a1b36843b380e02019ad88c455d6e6d17" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>orphan</name></member>
+      <member refid="classentt_1_1basic__registry_1a0da9b805673a9753a4c9f6f1609e0d87" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>owned</name></member>
+      <member refid="classentt_1_1basic__registry_1a77c108caf74d8fcce9f3fb94906cd4db" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>patch</name></member>
+      <member refid="classentt_1_1basic__registry_1a6732cbada16c801a2120eb84af9a61f6" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>pool_container_type</name></member>
+      <member refid="classentt_1_1basic__registry_1a22a044498a74ae250967a097f57b0ea2" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>pools</name></member>
+      <member refid="classentt_1_1basic__registry_1a5bfa8587ddfd2bdb8c99f7350bc43ae0" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>rebind</name></member>
+      <member refid="classentt_1_1basic__registry_1a7eb97ddee1a5ee98a722329fe39417ce" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>remove</name></member>
+      <member refid="classentt_1_1basic__registry_1a5f458b3df51b800632c350961947a2bb" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>remove</name></member>
+      <member refid="classentt_1_1basic__registry_1a1b4f1cccd495d17c550711fdc9606d4f" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>replace</name></member>
+      <member refid="classentt_1_1basic__registry_1a6f2548bae0c7a80e4adf8b8ad4e4cc11" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>reset</name></member>
+      <member refid="classentt_1_1basic__registry_1abfa63598b862f2cb713db6f9779656c7" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__registry_1a9f8467476bc59f55a9297bd4e93f4914" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>sort</name></member>
+      <member refid="classentt_1_1basic__registry_1a4bf0e6bf722ed1eae4bd9f7777378ca6" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>sort</name></member>
+      <member refid="classentt_1_1basic__registry_1a3ffe409b0f7201456b1c1d32c0850474" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__registry_1ace5a18c1fe5b72dbdbf53cb981c00879" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__registry_1a901e410db646d5318aa6ac7cabfe6218" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__registry_1a2bdc9d44e99459d93d2f43bdd1ca5df4" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__registry_1abb07bad50fa0f5bad0aabffe8ce24414" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__registry_1ae414ee7b5315313e9987525727f6320b" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__registry_1a99e000856991d365d5a8a9e619b5fd03" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>storage_for_type</name></member>
+      <member refid="classentt_1_1basic__registry_1a394e38341a21d75194555e9ed57fe5ae" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>swap</name></member>
+      <member refid="classentt_1_1basic__registry_1ac31de5901d065367ae0fef4222d038ba" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>traits_type</name></member>
+      <member refid="classentt_1_1basic__registry_1a2e423a67d88072b7e8126412d3ce41e5" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>try_get</name></member>
+      <member refid="classentt_1_1basic__registry_1a88615f35264fae0e05f25766eab624fb" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>try_get</name></member>
+      <member refid="classentt_1_1basic__registry_1a40d41cd623d5bf7ad95d75aef5e70a65" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>valid</name></member>
+      <member refid="classentt_1_1basic__registry_1a4209b55b2f1b1bb30777c6b7d8fd449b" prot="private" virt="non-virtual"><scope>entt::basic_registry</scope><name>vars</name></member>
+      <member refid="classentt_1_1basic__registry_1a49c533b43c29fad4b52bc10e4f390107" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>version_type</name></member>
+      <member refid="classentt_1_1basic__registry_1a563374eb952f575470291d2a574176dc" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>view</name></member>
+      <member refid="classentt_1_1basic__registry_1a8388faa0bbae4dc1b1c74e2dff4af17f" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>view</name></member>
+      <member refid="classentt_1_1basic__registry_1ad1a40bc7886d5e9382fc2d74d5c4574e" prot="public" virt="non-virtual"><scope>entt::basic_registry</scope><name>~basic_registry</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

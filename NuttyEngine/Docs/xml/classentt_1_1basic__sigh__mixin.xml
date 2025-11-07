@@ -1,0 +1,1031 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__sigh__mixin" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_sigh_mixin</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">Type</basecompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+      <param>
+        <type>typename Registry</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__sigh__mixin_1ab59ad77af91fb01e57a7adc37e1f50fa" prot="private" static="no">
+        <type>Type</type>
+        <definition>using entt::basic_sigh_mixin&lt; Type, Registry &gt;::underlying_type =  Type</definition>
+        <argsstring></argsstring>
+        <name>underlying_type</name>
+        <qualifiedname>entt::basic_sigh_mixin::underlying_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25639" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25639" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sigh__mixin_1af91deab55c18e6f59b737057c1ab7513" prot="private" static="no">
+        <type>Registry</type>
+        <definition>using entt::basic_sigh_mixin&lt; Type, Registry &gt;::owner_type =  Registry</definition>
+        <argsstring></argsstring>
+        <name>owner_type</name>
+        <qualifiedname>entt::basic_sigh_mixin::owner_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25640" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25640" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sigh__mixin_1a1554fe2d75b0efb25511a5a57edff3cf" prot="private" static="no">
+        <type><ref refid="classentt_1_1basic__registry" kindref="compound">basic_registry</ref>&lt; typename owner_type::entity_type, typename owner_type::allocator_type &gt;</type>
+        <definition>using entt::basic_sigh_mixin&lt; Type, Registry &gt;::basic_registry_type =  basic_registry&lt;typename owner_type::entity_type, typename owner_type::allocator_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>basic_registry_type</name>
+        <qualifiedname>entt::basic_sigh_mixin::basic_registry_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25642" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25642" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sigh__mixin_1a7bea6b228706b41f662eaead54f0c223" prot="private" static="no">
+        <type><ref refid="classentt_1_1sigh" kindref="compound">sigh</ref>&lt; void(owner_type &amp;, const typename underlying_type::entity_type), typename underlying_type::allocator_type &gt;</type>
+        <definition>using entt::basic_sigh_mixin&lt; Type, Registry &gt;::sigh_type =  sigh&lt;void(owner_type &amp;, const typename underlying_type::entity_type), typename underlying_type::allocator_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>sigh_type</name>
+        <qualifiedname>entt::basic_sigh_mixin::sigh_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25643" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25643" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sigh__mixin_1a220f536e113cc61f4d5c4f6bd3ddec79" prot="private" static="no">
+        <type>typename underlying_type::base_type::basic_iterator</type>
+        <definition>using entt::basic_sigh_mixin&lt; Type, Registry &gt;::underlying_iterator =  typename underlying_type::base_type::basic_iterator</definition>
+        <argsstring></argsstring>
+        <name>underlying_iterator</name>
+        <qualifiedname>entt::basic_sigh_mixin::underlying_iterator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25644" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25644" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__sigh__mixin_1a3bfbe6206629d98c0e15d15798865c84" prot="public" static="no">
+        <type>typename underlying_type::allocator_type</type>
+        <definition>using entt::basic_sigh_mixin&lt; Type, Registry &gt;::allocator_type =  typename underlying_type::allocator_type</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>entt::basic_sigh_mixin::allocator_type</qualifiedname>
+        <briefdescription>
+<para>Allocator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25713" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25713" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sigh__mixin_1a0af7926221dcae3edc768c1b710de79f" prot="public" static="no">
+        <type>typename underlying_type::entity_type</type>
+        <definition>using entt::basic_sigh_mixin&lt; Type, Registry &gt;::entity_type =  typename underlying_type::entity_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_sigh_mixin::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25715" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25715" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__sigh__mixin_1a5eddc32c85c4c0e0d20d5288add24bc3" prot="public" static="no">
+        <type>owner_type</type>
+        <definition>using entt::basic_sigh_mixin&lt; Type, Registry &gt;::registry_type =  owner_type</definition>
+        <argsstring></argsstring>
+        <name>registry_type</name>
+        <qualifiedname>entt::basic_sigh_mixin::registry_type</qualifiedname>
+        <briefdescription>
+<para>Expected registry type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25717" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25717" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__sigh__mixin_1ab5477cf7758ab57a4bac78e7ccb8983c" prot="private" static="no" mutable="no">
+        <type>basic_registry_type *</type>
+        <definition>basic_registry_type* entt::basic_sigh_mixin&lt; Type, Registry &gt;::owner</definition>
+        <argsstring></argsstring>
+        <name>owner</name>
+        <qualifiedname>entt::basic_sigh_mixin::owner</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25963" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25963" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__sigh__mixin_1a26581fa0143d365553d76b6a8b3d6fb5" prot="private" static="no" mutable="no">
+        <type>sigh_type</type>
+        <definition>sigh_type entt::basic_sigh_mixin&lt; Type, Registry &gt;::construction</definition>
+        <argsstring></argsstring>
+        <name>construction</name>
+        <qualifiedname>entt::basic_sigh_mixin::construction</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25964" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25964" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__sigh__mixin_1a7628e1611fade974d50b3e398bd2c17d" prot="private" static="no" mutable="no">
+        <type>sigh_type</type>
+        <definition>sigh_type entt::basic_sigh_mixin&lt; Type, Registry &gt;::destruction</definition>
+        <argsstring></argsstring>
+        <name>destruction</name>
+        <qualifiedname>entt::basic_sigh_mixin::destruction</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25965" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25965" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__sigh__mixin_1a40a0c961c644df44eca1aa1fc703180f" prot="private" static="no" mutable="no">
+        <type>sigh_type</type>
+        <definition>sigh_type entt::basic_sigh_mixin&lt; Type, Registry &gt;::update</definition>
+        <argsstring></argsstring>
+        <name>update</name>
+        <qualifiedname>entt::basic_sigh_mixin::update</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25966" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25966" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a404bb611c385d124bd44731bd61ddb5a" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto &amp;</type>
+        <definition>auto &amp; entt::basic_sigh_mixin&lt; Type, Registry &gt;::owner_or_assert</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>owner_or_assert</name>
+        <qualifiedname>entt::basic_sigh_mixin::owner_or_assert</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25648" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25648" bodyend="25651"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a9116ffc39bccad6f355e1a6f7bb5a587" prot="private" static="no" const="no" explicit="no" inline="yes" final="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sigh_mixin&lt; Type, Registry &gt;::pop</definition>
+        <argsstring>(underlying_iterator first, underlying_iterator last) final</argsstring>
+        <name>pop</name>
+        <qualifiedname>entt::basic_sigh_mixin::pop</qualifiedname>
+        <param>
+          <type>underlying_iterator</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>underlying_iterator</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25654" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25654" bodyend="25665"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1ad6d2c31f5f5692952bded62f14977766" prot="private" static="no" const="no" explicit="no" inline="yes" final="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sigh_mixin&lt; Type, Registry &gt;::pop_all</definition>
+        <argsstring>() final</argsstring>
+        <name>pop_all</name>
+        <qualifiedname>entt::basic_sigh_mixin::pop_all</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25667" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25667" bodyend="25687"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a7ff51020b6ef6a61db70d968187b13ed" prot="private" static="no" const="no" explicit="no" inline="yes" final="yes" virt="non-virtual">
+        <type>underlying_iterator</type>
+        <definition>underlying_iterator entt::basic_sigh_mixin&lt; Type, Registry &gt;::try_emplace</definition>
+        <argsstring>(const typename underlying_type::entity_type entt, const bool force_back, const void *value) final</argsstring>
+        <name>try_emplace</name>
+        <qualifiedname>entt::basic_sigh_mixin::try_emplace</qualifiedname>
+        <param>
+          <type>const typename underlying_type::entity_type</type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>force_back</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25689" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25689" bodyend="25697"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a8c6994bd4f4dfdcb1f70b127d61a4323" prot="private" static="no" const="no" explicit="no" inline="yes" final="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sigh_mixin&lt; Type, Registry &gt;::bind_any</definition>
+        <argsstring>(any value) noexcept final</argsstring>
+        <name>bind_any</name>
+        <qualifiedname>entt::basic_sigh_mixin::bind_any</qualifiedname>
+        <param>
+          <type><ref refid="namespaceentt_1a74619fe0ddf5ff5ea9cf98812a3d70ce" kindref="member">any</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25699" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25699" bodyend="25709"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a6374b697a080abbbc826161799dad699" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sigh_mixin&lt; Type, Registry &gt;::basic_sigh_mixin</definition>
+        <argsstring>()</argsstring>
+        <name>basic_sigh_mixin</name>
+        <qualifiedname>entt::basic_sigh_mixin::basic_sigh_mixin</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25720" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25720" bodyend="25721"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a5e37835efeb7a49d40155e392722418a" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sigh_mixin&lt; Type, Registry &gt;::basic_sigh_mixin</definition>
+        <argsstring>(const allocator_type &amp;allocator)</argsstring>
+        <name>basic_sigh_mixin</name>
+        <qualifiedname>entt::basic_sigh_mixin::basic_sigh_mixin</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sigh__mixin_1a3bfbe6206629d98c0e15d15798865c84" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an empty storage with a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25727" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25727" bodyend="25744"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a8d78fa2f9dd8a7489a7306b75366e6bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sigh_mixin&lt; Type, Registry &gt;::basic_sigh_mixin</definition>
+        <argsstring>(const basic_sigh_mixin &amp;)=delete</argsstring>
+        <name>basic_sigh_mixin</name>
+        <qualifiedname>entt::basic_sigh_mixin::basic_sigh_mixin</qualifiedname>
+        <param>
+          <type>const basic_sigh_mixin &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25747" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a8924ad4c2e88eb1fd15ab585ca7505a8" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sigh_mixin&lt; Type, Registry &gt;::basic_sigh_mixin</definition>
+        <argsstring>(basic_sigh_mixin &amp;&amp;other) noexcept</argsstring>
+        <name>basic_sigh_mixin</name>
+        <qualifiedname>entt::basic_sigh_mixin::basic_sigh_mixin</qualifiedname>
+        <param>
+          <type>basic_sigh_mixin &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25754" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25754" bodyend="25759"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1ab367b15994cddc48d7cd1e34c419beb4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sigh_mixin&lt; Type, Registry &gt;::basic_sigh_mixin</definition>
+        <argsstring>(basic_sigh_mixin &amp;&amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>basic_sigh_mixin</name>
+        <qualifiedname>entt::basic_sigh_mixin::basic_sigh_mixin</qualifiedname>
+        <param>
+          <type>basic_sigh_mixin &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sigh__mixin_1a3bfbe6206629d98c0e15d15798865c84" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25768" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25768" bodyend="25773"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a8d4ca0355d2eb28044c0ba055f75d85b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sigh_mixin&lt; Type, Registry &gt;::~basic_sigh_mixin</definition>
+        <argsstring>() override=default</argsstring>
+        <name>~basic_sigh_mixin</name>
+        <qualifiedname>entt::basic_sigh_mixin::~basic_sigh_mixin</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25777" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1af44458bdfcc2084eed576af724383fdd" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sigh__mixin_1a6374b697a080abbbc826161799dad699" kindref="member">basic_sigh_mixin</ref> &amp;</type>
+        <definition>basic_sigh_mixin &amp; entt::basic_sigh_mixin&lt; Type, Registry &gt;::operator=</definition>
+        <argsstring>(const basic_sigh_mixin &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_sigh_mixin::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sigh__mixin_1a6374b697a080abbbc826161799dad699" kindref="member">basic_sigh_mixin</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This mixin. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25783" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a4c00f12e254af5e6b3ccd6ab89d79737" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sigh__mixin_1a6374b697a080abbbc826161799dad699" kindref="member">basic_sigh_mixin</ref> &amp;</type>
+        <definition>basic_sigh_mixin &amp; entt::basic_sigh_mixin&lt; Type, Registry &gt;::operator=</definition>
+        <argsstring>(basic_sigh_mixin &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_sigh_mixin::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__sigh__mixin_1a6374b697a080abbbc826161799dad699" kindref="member">basic_sigh_mixin</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This mixin. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25790" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25790" bodyend="25793"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a41f34b4216ba01ab99fd4c85f57d363a" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_sigh_mixin&lt; Type, Registry &gt;::swap</definition>
+        <argsstring>(basic_sigh_mixin &amp;other) noexcept</argsstring>
+        <name>swap</name>
+        <qualifiedname>entt::basic_sigh_mixin::swap</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__sigh__mixin_1a6374b697a080abbbc826161799dad699" kindref="member">basic_sigh_mixin</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Exchanges the contents with those of a given storage. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Storage to exchange the content with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25799" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25799" bodyend="25806"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a0c57f7ab639278e2445da4cd1ac32187" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto entt::basic_sigh_mixin&lt; Type, Registry &gt;::on_construct</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>on_construct</name>
+        <qualifiedname>entt::basic_sigh_mixin::on_construct</qualifiedname>
+        <briefdescription>
+<para>Returns a sink object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The sink returned by this function can be used to receive notifications whenever a new instance is created and assigned to an entity.<linebreak/>
+ Listeners are invoked after the object has been assigned to the entity.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1sink" kindref="compound">sink</ref></para>
+</simplesect>
+<simplesect kind="return"><para>A temporary sink object. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25819" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25819" bodyend="25821"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a0ac778697e4f09d34062415753b13f27" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto entt::basic_sigh_mixin&lt; Type, Registry &gt;::on_update</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>on_update</name>
+        <qualifiedname>entt::basic_sigh_mixin::on_update</qualifiedname>
+        <briefdescription>
+<para>Returns a sink object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The sink returned by this function can be used to receive notifications whenever an instance is explicitly updated.<linebreak/>
+ Listeners are invoked after the object has been updated.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1sink" kindref="compound">sink</ref></para>
+</simplesect>
+<simplesect kind="return"><para>A temporary sink object. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25834" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25834" bodyend="25836"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1ab95e47b07373502e551033b45fd79c74" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto entt::basic_sigh_mixin&lt; Type, Registry &gt;::on_destroy</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>on_destroy</name>
+        <qualifiedname>entt::basic_sigh_mixin::on_destroy</qualifiedname>
+        <briefdescription>
+<para>Returns a sink object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The sink returned by this function can be used to receive notifications whenever an instance is removed from an entity and thus destroyed.<linebreak/>
+ Listeners are invoked before the object has been removed from the entity.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1sink" kindref="compound">sink</ref></para>
+</simplesect>
+<simplesect kind="return"><para>A temporary sink object. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25849" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25849" bodyend="25851"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a1dc138f96dbb5d5ccb6668b812f80231" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_sigh_mixin&lt; Type, Registry &gt;::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>entt::basic_sigh_mixin::operator bool</qualifiedname>
+        <briefdescription>
+<para>Checks if a mixin refers to a valid registry. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the mixin refers to a valid registry, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25857" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25857" bodyend="25859"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a15bac16d552602c9d3b8069dc2c5421a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classentt_1_1basic__sigh__mixin_1a5eddc32c85c4c0e0d20d5288add24bc3" kindref="member">registry_type</ref> &amp;</type>
+        <definition>const registry_type &amp; entt::basic_sigh_mixin&lt; Type, Registry &gt;::registry</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>registry</name>
+        <qualifiedname>entt::basic_sigh_mixin::registry</qualifiedname>
+        <briefdescription>
+<para>Returns a pointer to the underlying registry, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A pointer to the underlying registry, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25865" column="26" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25865" bodyend="25867"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a77dc805c82973744114f33417337bb97" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sigh__mixin_1a5eddc32c85c4c0e0d20d5288add24bc3" kindref="member">registry_type</ref> &amp;</type>
+        <definition>registry_type &amp; entt::basic_sigh_mixin&lt; Type, Registry &gt;::registry</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>registry</name>
+        <qualifiedname>entt::basic_sigh_mixin::registry</qualifiedname>
+        <briefdescription>
+<para>Returns a pointer to the underlying registry, if any.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A pointer to the underlying registry, if any.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25870" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25870" bodyend="25872"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1aecb243e7869599f48e8acf9b21a380ca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto entt::basic_sigh_mixin&lt; Type, Registry &gt;::generate</definition>
+        <argsstring>()</argsstring>
+        <name>generate</name>
+        <qualifiedname>entt::basic_sigh_mixin::generate</qualifiedname>
+        <briefdescription>
+<para>Creates a new identifier or recycles a destroyed one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A valid identifier. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25878" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25878" bodyend="25882"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a3c5c054e7644149a58e88025aa607cce" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__sigh__mixin_1a0af7926221dcae3edc768c1b710de79f" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_sigh_mixin&lt; Type, Registry &gt;::generate</definition>
+        <argsstring>(const entity_type hint)</argsstring>
+        <name>generate</name>
+        <qualifiedname>entt::basic_sigh_mixin::generate</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sigh__mixin_1a0af7926221dcae3edc768c1b710de79f" kindref="member">entity_type</ref></type>
+          <declname>hint</declname>
+        </param>
+        <briefdescription>
+<para>Creates a new identifier or recycles a destroyed one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>hint</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Required identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A valid identifier. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25889" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25889" bodyend="25893"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a18f129c8b510408c7e697e5210dbcb6f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_sigh_mixin&lt; Type, Registry &gt;::generate</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>generate</name>
+        <qualifiedname>entt::basic_sigh_mixin::generate</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Assigns each element in a range an identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of mutable forward iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range to generate. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range to generate. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25902" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25902" bodyend="25910"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a78517b70c5f6dbf8cb1cdd94ea1b5890" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_sigh_mixin&lt; Type, Registry &gt;::emplace</definition>
+        <argsstring>(const entity_type entt, Args &amp;&amp;...args)</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::basic_sigh_mixin::emplace</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sigh__mixin_1a0af7926221dcae3edc768c1b710de79f" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Assigns an entity to a storage and constructs its object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to forward to the underlying storage. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to forward to the underlying storage. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the newly created object. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25920" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25920" bodyend="25924"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1a1825979313096feb7d59d09f2e821d77" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Func</declname>
+            <defname>Func</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_sigh_mixin&lt; Type, Registry &gt;::patch</definition>
+        <argsstring>(const entity_type entt, Func &amp;&amp;...func)</argsstring>
+        <name>patch</name>
+        <qualifiedname>entt::basic_sigh_mixin::patch</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__sigh__mixin_1a0af7926221dcae3edc768c1b710de79f" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>Func &amp;&amp;...</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>Updates the instance assigned to a given entity in-place. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of the function objects to invoke. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Valid function objects. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the patched instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25934" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25934" bodyend="25938"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__sigh__mixin_1aa53fc080eb084535f639efd1e67f3e3c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_sigh_mixin&lt; Type, Registry &gt;::insert</definition>
+        <argsstring>(It first, It last, Args &amp;&amp;...args)</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::basic_sigh_mixin::insert</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Assigns one or more entities to a storage and constructs their objects from a given instance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to forward to the underlying storage. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to forward to the underlying storage. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25950" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25950" bodyend="25960"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Mixin type used to add signal support to storage types. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The function type of a listener is equivalent to:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void(basic_registry&lt;entity_type&gt;<sp/>&amp;,<sp/><ref refid="classentt_1_1basic__sigh__mixin_1a0af7926221dcae3edc768c1b710de79f" kindref="member">entity_type</ref>);</highlight></codeline>
+</programlisting></para>
+<para>This applies to all signals made available.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Underlying storage type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Registry</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Basic registry type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Type</label>
+      </node>
+      <node id="1">
+        <label>entt::basic_sigh_mixin&lt; Type, Registry &gt;</label>
+        <link refid="classentt_1_1basic__sigh__mixin"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Type</label>
+      </node>
+      <node id="1">
+        <label>entt::basic_sigh_mixin&lt; Type, Registry &gt;</label>
+        <link refid="classentt_1_1basic__sigh__mixin"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="25638" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="25638" bodyend="25967"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__sigh__mixin_1a3bfbe6206629d98c0e15d15798865c84" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>allocator_type</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a1554fe2d75b0efb25511a5a57edff3cf" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>basic_registry_type</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a6374b697a080abbbc826161799dad699" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>basic_sigh_mixin</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a5e37835efeb7a49d40155e392722418a" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>basic_sigh_mixin</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a8d78fa2f9dd8a7489a7306b75366e6bf" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>basic_sigh_mixin</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a8924ad4c2e88eb1fd15ab585ca7505a8" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>basic_sigh_mixin</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1ab367b15994cddc48d7cd1e34c419beb4" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>basic_sigh_mixin</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a8c6994bd4f4dfdcb1f70b127d61a4323" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>bind_any</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a26581fa0143d365553d76b6a8b3d6fb5" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>construction</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a7628e1611fade974d50b3e398bd2c17d" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>destruction</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a78517b70c5f6dbf8cb1cdd94ea1b5890" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>emplace</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a0af7926221dcae3edc768c1b710de79f" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1aecb243e7869599f48e8acf9b21a380ca" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>generate</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a3c5c054e7644149a58e88025aa607cce" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>generate</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a18f129c8b510408c7e697e5210dbcb6f" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>generate</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1aa53fc080eb084535f639efd1e67f3e3c" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>insert</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a0c57f7ab639278e2445da4cd1ac32187" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>on_construct</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1ab95e47b07373502e551033b45fd79c74" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>on_destroy</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a0ac778697e4f09d34062415753b13f27" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>on_update</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a1dc138f96dbb5d5ccb6668b812f80231" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>operator bool</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1af44458bdfcc2084eed576af724383fdd" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a4c00f12e254af5e6b3ccd6ab89d79737" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1ab5477cf7758ab57a4bac78e7ccb8983c" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>owner</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a404bb611c385d124bd44731bd61ddb5a" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>owner_or_assert</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1af91deab55c18e6f59b737057c1ab7513" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>owner_type</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a1825979313096feb7d59d09f2e821d77" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>patch</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a9116ffc39bccad6f355e1a6f7bb5a587" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>pop</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1ad6d2c31f5f5692952bded62f14977766" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>pop_all</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a15bac16d552602c9d3b8069dc2c5421a" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>registry</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a77dc805c82973744114f33417337bb97" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>registry</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a5eddc32c85c4c0e0d20d5288add24bc3" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>registry_type</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a7bea6b228706b41f662eaead54f0c223" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>sigh_type</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a41f34b4216ba01ab99fd4c85f57d363a" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>swap</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a7ff51020b6ef6a61db70d968187b13ed" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>try_emplace</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a220f536e113cc61f4d5c4f6bd3ddec79" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>underlying_iterator</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1ab59ad77af91fb01e57a7adc37e1f50fa" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>underlying_type</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a40a0c961c644df44eca1aa1fc703180f" prot="private" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>update</name></member>
+      <member refid="classentt_1_1basic__sigh__mixin_1a8d4ca0355d2eb28044c0ba055f75d85b" prot="public" virt="non-virtual"><scope>entt::basic_sigh_mixin</scope><name>~basic_sigh_mixin</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

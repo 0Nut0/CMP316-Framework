@@ -1,19 +1,27 @@
 #include "Game.h"
-#include "ID3D11Renderer.h"
 
-Nutty::Game::Game(ID3D11Renderer* _renderer, ICamera* _iCam, Nutty::ICube* _cube, Nutty::IInput* _input, IGameObject* _gameObjInt)
+Nutty::Game::Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input,NuttyECS* _ecs)
 {
 	rInterface = _renderer;
-	cam = _iCam;
-	cube = _cube;
 	input = _input;
-	GameObjInt = _gameObjInt;
+	ecs = _ecs;
 
-	GameObjInt->CreatePlayer("Player");
-	auto temp = GameObjInt->Create("Temp1");
+	ecs->SetRegistry(&world);
 
+	NuttyEntity obj1 = ecs->create("GameObject1");
+	std::cout << obj1._name << " Has entity : " << static_cast<uint32_t>(obj1.ent);
 	
-	
+	if (ecs->AddComponent<Nutty::TransformComponent>(obj1)) 
+	{
+
+		std::cout << "Component Added to obj1" << std::endl;
+			
+	}
+
+
+
+
+
 }
 
 
@@ -30,14 +38,10 @@ void Nutty::Game::init()
 	D3D11_VIEWPORT vp = rInterface->GetViewport();
 
 
-	cam->Init(0.1f, 1000.f, 120, (vp.Width / vp.Height));
-	cam->SetPosition({ 0.f,0.f,-10.f });
-	cam->SetRotation({0.f,0.f,0.f});
 }
 
 void Nutty::Game::HandleInput(float _dt) 
 {
-	cam->HandleInput(_dt);
 }
 
 void Nutty::Game::update(float dt) 
@@ -45,27 +49,6 @@ void Nutty::Game::update(float dt)
 	//calls the run function for the current scene of the game	
 	rInterface->beginScene();
 	
-
-
-	cam->Update(dt);
-
-	InstanceData* dat = cube->GetInstanceData();
-	dat->position = { 0.f,0.f,0.f };
-	DirectX::XMMATRIX world,view,projection,scale,translation;
-	
-	view = cam->GetViewMat();
-	projection = cam->GetPerspectiveMat();
-	scale = DirectX::XMMatrixScaling(500.f, 500.f, 500.f);
-	world = DirectX::XMMatrixIdentity();
-	translation = DirectX::XMMatrixTranslation(dat->position.x, dat->position.y, dat->position.z);
-	world *=  translation * scale;
-
-	dat->OrthoMatrix = projection;
-	dat->WorldMatrix = world;
-	dat->viewMatrix = view;
-	rInterface->render(dat);
-
-
 	rInterface->endScene();
 }
 
@@ -75,9 +58,9 @@ void Nutty::Game::update(float dt)
 
 
 //create game on the DLL's heap
-extern "C" __declspec(dllexport) Nutty::Game* createGame(ID3D11Renderer* renderer ,ICamera* iCam, Nutty::ICube* cube,Nutty::IInput* input, Nutty::IGameObject* _gameObjInt)
+extern "C" __declspec(dllexport) Nutty::Game* createGame(Nutty::ID3D11Renderer* renderer ,Nutty::IInput* input, Nutty::NuttyECS* _ecs)
 {
-	return new Nutty::Game(renderer, iCam, cube,input,_gameObjInt);
+	return new Nutty::Game(renderer,input,_ecs);
 }
 //delete the Game in the DLL's heap
 extern "C" __declspec(dllexport) void destroyGame(Nutty::Game* game) 

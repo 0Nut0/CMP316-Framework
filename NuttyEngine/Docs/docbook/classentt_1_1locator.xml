@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1locator" xml:lang="en-US">
+<title>entt::locator&lt; Service &gt; Class Template Reference</title>
+<indexterm><primary>entt::locator&lt; Service &gt;</primary></indexterm>
+<para>
+
+<para>Service locator, nothing more. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1locator_1aa1b4b856f4d36f39bbbecfd79cb380ee"/>using <emphasis role="strong">type</emphasis> = Service</para>
+
+<para>Service type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1locator_1a7e3d9c6d4d882e69720e9fc20d34f08d"/>using <emphasis role="strong">node_type</emphasis> = service_handle</para>
+
+<para>Service node type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1locator_1af0226a1ca179eba7e3b63ee47c1d668c"/><emphasis role="strong">locator</emphasis> ()=delete</para>
+
+<para>Default constructor, deleted on purpose. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1locator_1a82dc46a7f4d405b674e487236fea8a2f"/><emphasis role="strong">locator</emphasis> (const locator &amp;)=delete</para>
+
+<para>Default copy constructor, deleted on purpose. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1locator_1a9f224d476bcb081004089f419a1ddde5"/><emphasis role="strong">~locator</emphasis> ()=delete</para>
+
+<para>Default destructor, deleted on purpose. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1locator_1af0226a1ca179eba7e3b63ee47c1d668c">locator</link> &amp; <link linkend="_classentt_1_1locator_1a0a8dc9e782cce49d16fe39cfbd94f70b">operator=</link> (const <link linkend="_classentt_1_1locator_1af0226a1ca179eba7e3b63ee47c1d668c">locator</link> &amp;)=delete</para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Static Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>static bool <link linkend="_classentt_1_1locator_1a7b01ea26c3def3465fb0223034a8fc72">has_value</link> () noexcept</para>
+
+<para>Checks whether a service locator contains a value. </para>
+</listitem>
+            <listitem><para>static Service &amp; <link linkend="_classentt_1_1locator_1a5f2beb12925d1cfac5c55d5aca65e47e">value</link> () noexcept</para>
+
+<para>Returns a reference to a valid service, if any. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type = Service, typename... Args&gt; </para><para>static Service &amp; <link linkend="_classentt_1_1locator_1ad7a9c3555e6ff2b67f9ad3af7f99a728">value_or</link> (Args &amp;&amp;...args)</para>
+
+<para>Returns a service if available or sets it from a fallback type. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type = Service, typename... Args&gt; </para><para>static Service &amp; <link linkend="_classentt_1_1locator_1afb27544514506214a6adaf563ca7862b">emplace</link> (Args &amp;&amp;...args)</para>
+
+<para>Sets or replaces a service. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type = Service, typename Allocator, typename... Args&gt; </para><para>static Service &amp; <link linkend="_classentt_1_1locator_1a3695e31fe7e6ae073ac6a3555a43b425">emplace</link> (std::allocator_arg_t, Allocator alloc, Args &amp;&amp;...args)</para>
+
+<para>Sets or replaces a service using a given allocator. </para>
+</listitem>
+            <listitem><para>static <link linkend="_classentt_1_1locator_1a7e3d9c6d4d882e69720e9fc20d34f08d">node_type</link> <link linkend="_classentt_1_1locator_1a09b8c4659e08c600c113ce9e5b8fa7d3">handle</link> () noexcept</para>
+
+<para>Returns a handle to the underlying service. </para>
+</listitem>
+            <listitem><para>static void <link linkend="_classentt_1_1locator_1a51c0f72339094183a1779da8bf01ee22">reset</link> (const <link linkend="_classentt_1_1locator_1a7e3d9c6d4d882e69720e9fc20d34f08d">node_type</link> &amp;other={}) noexcept</para>
+
+<para>Resets or replaces a service. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename Deleter = std::default_delete&lt;Type&gt;&gt; </para><para>static void <link linkend="_classentt_1_1locator_1a319183a62597f0c5f58470e98eb2a2a3">reset</link> (Type *elem, Deleter deleter={})</para>
+
+<para>Resets or replaces a service. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Service&gt;<?linebreak?>class entt::locator&lt; Service &gt;</title></simplesect>
+
+<para>Service locator, nothing more. </para>
+
+
+
+<para>A service locator is used to do what it promises: locate services.<?linebreak?> Usually service locators are tightly bound to the services they expose and thus it&apos;s hard to define a general purpose class to do that. This tiny class tries to fill the gap and to get rid of the burden of defining a different specific locator for each application.</para>
+
+<para><note><title>Note</title>
+
+<para>Users shouldn&apos;t retain references to a service. The recommended way is to retrieve the service implementation currently set each and every time the need for it arises. The risk is to incur in unexpected behaviors otherwise.</para>
+</note>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Service</entry><entry>
+<para>Service type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1locator_1afb27544514506214a6adaf563ca7862b"/><section>
+    <title>emplace()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>emplace</primary><secondary>entt::locator&lt; Service &gt;</secondary></indexterm>
+<indexterm><primary>entt::locator&lt; Service &gt;</primary><secondary>emplace</secondary></indexterm>
+<computeroutput>template&lt;typename Service&gt; </computeroutput><computeroutput>template&lt;typename Type = Service, typename... Args&gt; </computeroutput><para><computeroutput>Service &amp; <link linkend="_classentt_1_1locator">entt::locator</link>&lt; Service &gt;::emplace (Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput></computeroutput></para><para>
+
+<para>Sets or replaces a service. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Service type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to construct the service. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to construct the service. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A reference to a valid service. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1locator_1a3695e31fe7e6ae073ac6a3555a43b425"/><section>
+    <title>emplace()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>emplace</primary><secondary>entt::locator&lt; Service &gt;</secondary></indexterm>
+<indexterm><primary>entt::locator&lt; Service &gt;</primary><secondary>emplace</secondary></indexterm>
+<computeroutput>template&lt;typename Service&gt; </computeroutput><computeroutput>template&lt;typename Type = Service, typename Allocator, typename... Args&gt; </computeroutput><para><computeroutput>Service &amp; <link linkend="_classentt_1_1locator">entt::locator</link>&lt; Service &gt;::emplace (std::allocator_arg_t , Allocator&lt; Service &gt; alloc, Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput></computeroutput></para><para>
+
+<para>Sets or replaces a service using a given allocator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Service type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Allocator</entry><entry>
+<para>Type of allocator used to manage memory and elements. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to construct the service. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>alloc</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to construct the service. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A reference to a valid service. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1locator_1a09b8c4659e08c600c113ce9e5b8fa7d3"/><section>
+    <title>handle()</title>
+<indexterm><primary>handle</primary><secondary>entt::locator&lt; Service &gt;</secondary></indexterm>
+<indexterm><primary>entt::locator&lt; Service &gt;</primary><secondary>handle</secondary></indexterm>
+<computeroutput>template&lt;typename Service&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1locator_1a7e3d9c6d4d882e69720e9fc20d34f08d">node_type</link> <link linkend="_classentt_1_1locator">entt::locator</link>&lt; Service &gt;::handle ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a handle to the underlying service. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>A handle to the underlying service. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1locator_1a7b01ea26c3def3465fb0223034a8fc72"/><section>
+    <title>has_value()</title>
+<indexterm><primary>has_value</primary><secondary>entt::locator&lt; Service &gt;</secondary></indexterm>
+<indexterm><primary>entt::locator&lt; Service &gt;</primary><secondary>has_value</secondary></indexterm>
+<computeroutput>template&lt;typename Service&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1locator">entt::locator</link>&lt; Service &gt;::has_value ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks whether a service locator contains a value. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the service locator contains a value, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1locator_1a0a8dc9e782cce49d16fe39cfbd94f70b"/><section>
+    <title>operator=()</title>
+<indexterm><primary>operator=</primary><secondary>entt::locator&lt; Service &gt;</secondary></indexterm>
+<indexterm><primary>entt::locator&lt; Service &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Service&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1locator_1af0226a1ca179eba7e3b63ee47c1d668c">locator</link> &amp; <link linkend="_classentt_1_1locator">entt::locator</link>&lt; Service &gt;::operator= (const <link linkend="_classentt_1_1locator_1af0226a1ca179eba7e3b63ee47c1d668c">locator</link>&lt; Service &gt; &amp; )<computeroutput>[delete]</computeroutput></computeroutput></para><para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This locator. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1locator_1a51c0f72339094183a1779da8bf01ee22"/><section>
+    <title>reset()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>reset</primary><secondary>entt::locator&lt; Service &gt;</secondary></indexterm>
+<indexterm><primary>entt::locator&lt; Service &gt;</primary><secondary>reset</secondary></indexterm>
+<computeroutput>template&lt;typename Service&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1locator">entt::locator</link>&lt; Service &gt;::reset (const <link linkend="_classentt_1_1locator_1a7e3d9c6d4d882e69720e9fc20d34f08d">node_type</link> &amp; other = <computeroutput>{}</computeroutput>
+)<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Resets or replaces a service. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>Optional handle with which to replace the service. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1locator_1a319183a62597f0c5f58470e98eb2a2a3"/><section>
+    <title>reset()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>reset</primary><secondary>entt::locator&lt; Service &gt;</secondary></indexterm>
+<indexterm><primary>entt::locator&lt; Service &gt;</primary><secondary>reset</secondary></indexterm>
+<computeroutput>template&lt;typename Service&gt; </computeroutput><computeroutput>template&lt;typename Type, typename Deleter = std::default_delete&lt;Type&gt;&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1locator">entt::locator</link>&lt; Service &gt;::reset (Type * elem, Deleter deleter = <computeroutput>{}</computeroutput>
+)<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput></computeroutput></para><para>
+
+<para>Resets or replaces a service. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Service type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Deleter</entry><entry>
+<para>Deleter type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>elem</entry><entry>
+<para>A pointer to a service to manage. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>deleter</entry><entry>
+<para>A deleter to use to destroy the service. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1locator_1a5f2beb12925d1cfac5c55d5aca65e47e"/><section>
+    <title>value()</title>
+<indexterm><primary>value</primary><secondary>entt::locator&lt; Service &gt;</secondary></indexterm>
+<indexterm><primary>entt::locator&lt; Service &gt;</primary><secondary>value</secondary></indexterm>
+<computeroutput>template&lt;typename Service&gt; </computeroutput><para><computeroutput>Service &amp; <link linkend="_classentt_1_1locator">entt::locator</link>&lt; Service &gt;::value ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reference to a valid service, if any. </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>Invoking this function can result in undefined behavior if the service hasn&apos;t been set yet.</para>
+</warning>
+<formalpara><title>Returns</title>
+
+<para>A reference to the service currently set, if any. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1locator_1ad7a9c3555e6ff2b67f9ad3af7f99a728"/><section>
+    <title>value_or()</title>
+<indexterm><primary>value_or</primary><secondary>entt::locator&lt; Service &gt;</secondary></indexterm>
+<indexterm><primary>entt::locator&lt; Service &gt;</primary><secondary>value_or</secondary></indexterm>
+<computeroutput>template&lt;typename Service&gt; </computeroutput><computeroutput>template&lt;typename Type = Service, typename... Args&gt; </computeroutput><para><computeroutput>Service &amp; <link linkend="_classentt_1_1locator">entt::locator</link>&lt; Service &gt;::value_or (Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns a service if available or sets it from a fallback type. </para>
+</para>
+
+<para>Arguments are used only if a service doesn&apos;t already exist. In all other cases, they are discarded.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to construct the fallback service. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Type</entry><entry>
+<para>Fallback service type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to construct the fallback service. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A reference to a valid service. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

@@ -1,0 +1,670 @@
+\doxysection{entt\+::basic\+\_\+table\texorpdfstring{$<$}{<} Container \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1basic__table}{}\label{classentt_1_1basic__table}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+
+
+Basic table implementation.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}\label{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3} 
+using {\bfseries size\+\_\+type} = std\+::size\+\_\+t
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__table_a20f12f47432d750f97991ca1732ca836}\label{classentt_1_1basic__table_a20f12f47432d750f97991ca1732ca836} 
+using {\bfseries difference\+\_\+type} = std\+::ptrdiff\+\_\+t
+\begin{DoxyCompactList}\small\item\em Signed integer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__table_a5d47acc4b3df21d03434bf8caa34b8c3}\label{classentt_1_1basic__table_a5d47acc4b3df21d03434bf8caa34b8c3} 
+using {\bfseries iterator} = internal\+::table\+\_\+iterator$<$typename Container\+::iterator...$>$
+\begin{DoxyCompactList}\small\item\em Input iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}\label{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1} 
+using {\bfseries const\+\_\+iterator} = internal\+::table\+\_\+iterator$<$typename Container\+::const\+\_\+iterator...$>$
+\begin{DoxyCompactList}\small\item\em Constant input iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__table_aa8acbf75a4736d43d8d4e973ea0fe8dd}\label{classentt_1_1basic__table_aa8acbf75a4736d43d8d4e973ea0fe8dd} 
+using {\bfseries reverse\+\_\+iterator} = internal\+::table\+\_\+iterator$<$typename Container\+::reverse\+\_\+iterator...$>$
+\begin{DoxyCompactList}\small\item\em Reverse iterator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__table_afbb42c3edb4e02b4db223ef02c4868d7}\label{classentt_1_1basic__table_afbb42c3edb4e02b4db223ef02c4868d7} 
+using {\bfseries const\+\_\+reverse\+\_\+iterator} = internal\+::table\+\_\+iterator$<$typename Container\+::const\+\_\+reverse\+\_\+iterator...$>$
+\begin{DoxyCompactList}\small\item\em Constant reverse iterator type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}\label{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29} 
+{\bfseries basic\+\_\+table} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_abc9122218646b7cd2a95fd0b342314e7}{basic\+\_\+table}} (const Container \&...container) noexcept
+\begin{DoxyCompactList}\small\item\em Copy constructs the underlying containers. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_ac0c37dff3d1ec2acbd012b66d1d562d5}{basic\+\_\+table}} (Container \&\&...container) noexcept
+\begin{DoxyCompactList}\small\item\em Move constructs the underlying containers. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__table_aa0f55f4fe0d47a9cbdea81d2b840cf26}\label{classentt_1_1basic__table_aa0f55f4fe0d47a9cbdea81d2b840cf26} 
+{\bfseries basic\+\_\+table} (const basic\+\_\+table \&)=delete
+\begin{DoxyCompactList}\small\item\em Default copy constructor, deleted on purpose. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_ab985a1bccf6912a22b44175cbf3c0f6a}{basic\+\_\+table}} (basic\+\_\+table \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Move constructor. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Allocator$>$ }\\\mbox{\hyperlink{classentt_1_1basic__table_abea3cade520307e7f85409f56dac234a}{basic\+\_\+table}} (const Allocator \&allocator)
+\begin{DoxyCompactList}\small\item\em Constructs the underlying containers using a given allocator. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class Allocator$>$ }\\\mbox{\hyperlink{classentt_1_1basic__table_a8b314b853f72c53c42ef59d5d5fe1022}{basic\+\_\+table}} (const Container \&...container, const Allocator \&allocator) noexcept
+\begin{DoxyCompactList}\small\item\em Copy constructs the underlying containers using a given allocator. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class Allocator$>$ }\\\mbox{\hyperlink{classentt_1_1basic__table_a9ad461d2207abc89d152e67f3cc4b825}{basic\+\_\+table}} (Container \&\&...container, const Allocator \&allocator) noexcept
+\begin{DoxyCompactList}\small\item\em Move constructs the underlying containers using a given allocator. \end{DoxyCompactList}\item 
+{\footnotesize template$<$class Allocator$>$ }\\\mbox{\hyperlink{classentt_1_1basic__table_a3478658959fd02de4b503d42eec89467}{basic\+\_\+table}} (basic\+\_\+table \&\&other, const Allocator \&allocator)
+\begin{DoxyCompactList}\small\item\em Allocator-\/extended move constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__table_a609f8c87518ded045430421f53b4cdf7}\label{classentt_1_1basic__table_a609f8c87518ded045430421f53b4cdf7} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}basic\+\_\+table} ()=default
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}{basic\+\_\+table}} \& \mbox{\hyperlink{classentt_1_1basic__table_a3beaa90d9c3d99609c228c57edbdaf8f}{operator=}} (const \mbox{\hyperlink{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}{basic\+\_\+table}} \&)=delete
+\begin{DoxyCompactList}\small\item\em Default copy assignment operator, deleted on purpose. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}{basic\+\_\+table}} \& \mbox{\hyperlink{classentt_1_1basic__table_a91b0f7e8ac65129da41bbfe5aec7029b}{operator=}} (\mbox{\hyperlink{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}{basic\+\_\+table}} \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Move assignment operator. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__table_a56a22abcc5cad03257e146e55eceb31a}{swap}} (\mbox{\hyperlink{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}{basic\+\_\+table}} \&other) noexcept
+\begin{DoxyCompactList}\small\item\em Exchanges the contents with those of a given table. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__table_aa96762c66bb8e2e046464b6af7b745c8}{reserve}} (const \mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}} cap)
+\begin{DoxyCompactList}\small\item\em Increases the capacity of a table. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__table_a270b12a0f324ba7bf8e20d5748ff7a20}{capacity}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the number of rows that a table has currently allocated space for. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__table_a82621ec1f280c9208130a7337ed66c40}\label{classentt_1_1basic__table_a82621ec1f280c9208130a7337ed66c40} 
+void {\bfseries shrink\+\_\+to\+\_\+fit} ()
+\begin{DoxyCompactList}\small\item\em Requests the removal of unused capacity. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__table_a3a0b4df0c3a37a4a07b1cc8d1c69c7e2}{size}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the number of rows in a table. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__table_a6abcb24d672594848ac4e29b8b79d850}{empty}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Checks whether a table is empty. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table_ac94038f80b1af67d5c8123c939177e23}{cbegin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table_a56aeeb950b6d041741eec8e9688afee7}{begin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_a5d47acc4b3df21d03434bf8caa34b8c3}{iterator}} \mbox{\hyperlink{classentt_1_1basic__table_aaf620dac6a85efc2df8c6063e489e2b7}{begin}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the beginning.       \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table_aebb5d0af9329cd7de5ec9c5be1d04c77}{cend}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table_a4c4b2c75b3766f2c5236eedb9c4bcb77}{end}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_a5d47acc4b3df21d03434bf8caa34b8c3}{iterator}} \mbox{\hyperlink{classentt_1_1basic__table_a4dbeb89ba617c6ef65f4917d4b97f33f}{end}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns an iterator to the end.       \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_afbb42c3edb4e02b4db223ef02c4868d7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table_aa16ac55ee8d1274ad1e118d0d91102d0}{crbegin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reverse iterator to the beginning. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_afbb42c3edb4e02b4db223ef02c4868d7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table_a914c93d238b7da25b682e9244597189b}{rbegin}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reverse iterator to the beginning.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_aa8acbf75a4736d43d8d4e973ea0fe8dd}{reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table_a5da3dcc1a985a823781fc6dca5aedf1e}{rbegin}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reverse iterator to the beginning.       \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_afbb42c3edb4e02b4db223ef02c4868d7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table_a663ceb2e3cf385ba2bd34c98a8d8e13e}{crend}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reverse iterator to the end. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_afbb42c3edb4e02b4db223ef02c4868d7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table_a214d2963b9610d4b5dd6774cf6fa5d13}{rend}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reverse iterator to the end.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_aa8acbf75a4736d43d8d4e973ea0fe8dd}{reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table_a506f340a1cb2ea41a3aa23c37a99a051}{rend}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns a reverse iterator to the end.       \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... Args$>$ }\\std\+::tuple$<$ typename Container\+::value\+\_\+type \&... $>$ \mbox{\hyperlink{classentt_1_1basic__table_af2f360081ff38e4132134872caf20070}{emplace}} (Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Appends a row to the end of a table. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__table_a5d47acc4b3df21d03434bf8caa34b8c3}{iterator}} \mbox{\hyperlink{classentt_1_1basic__table_a6e97ec291e59bfa301989558f4b2aeb1}{erase}} (\mbox{\hyperlink{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}{const\+\_\+iterator}} pos)
+\begin{DoxyCompactList}\small\item\em Removes a row from a table. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1basic__table_a9bd606c0fa414aadc77af89087008dca}{erase}} (const \mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}} pos)
+\begin{DoxyCompactList}\small\item\em Removes a row from a table. \end{DoxyCompactList}\item 
+std\+::tuple$<$ const typename Container\+::value\+\_\+type \&... $>$ \mbox{\hyperlink{classentt_1_1basic__table_a45844694a4a21b1ce5440924d47688c4}{operator\mbox{[}$\,$\mbox{]}}} (const \mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}} pos) const
+\begin{DoxyCompactList}\small\item\em Returns the row data at specified location. \end{DoxyCompactList}\item 
+std\+::tuple$<$ typename Container\+::value\+\_\+type \&... $>$ \mbox{\hyperlink{classentt_1_1basic__table_ad1a66ffd9035e3cb8cb313747ae88263}{operator\mbox{[}$\,$\mbox{]}}} (const \mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}} pos)
+\begin{DoxyCompactList}\small\item\em Returns the row data at specified location.    \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__table_a9823766a45bf78902f7c884f43cfef25}\label{classentt_1_1basic__table_a9823766a45bf78902f7c884f43cfef25} 
+void {\bfseries clear} ()
+\begin{DoxyCompactList}\small\item\em Clears a table. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename... Container$>$\newline
+class entt\+::basic\+\_\+table$<$ Container $>$}
+Basic table implementation. 
+
+Internal data structures arrange elements to maximize performance. There are no guarantees that objects are returned in the insertion order when iterate a table. Do not make assumption on the order in any case.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Container} & Sequence container row types. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1basic__table_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1basic__table_abc9122218646b7cd2a95fd0b342314e7}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!basic\_table@{basic\_table}}
+\index{basic\_table@{basic\_table}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_table()}{basic\_table()}\hspace{0.1cm}{\footnotesize\ttfamily [1/7]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_abc9122218646b7cd2a95fd0b342314e7} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::basic\+\_\+table (\begin{DoxyParamCaption}\item[{const Container \&...}]{container}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}, {\ttfamily [noexcept]}}
+
+
+
+Copy constructs the underlying containers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em container} & The containers to copy from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__table_ac0c37dff3d1ec2acbd012b66d1d562d5}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!basic\_table@{basic\_table}}
+\index{basic\_table@{basic\_table}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_table()}{basic\_table()}\hspace{0.1cm}{\footnotesize\ttfamily [2/7]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_ac0c37dff3d1ec2acbd012b66d1d562d5} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::basic\+\_\+table (\begin{DoxyParamCaption}\item[{Container \&\&...}]{container}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}, {\ttfamily [noexcept]}}
+
+
+
+Move constructs the underlying containers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em container} & The containers to move from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__table_ab985a1bccf6912a22b44175cbf3c0f6a}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!basic\_table@{basic\_table}}
+\index{basic\_table@{basic\_table}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_table()}{basic\_table()}\hspace{0.1cm}{\footnotesize\ttfamily [3/7]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_ab985a1bccf6912a22b44175cbf3c0f6a} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::basic\+\_\+table (\begin{DoxyParamCaption}\item[{basic\+\_\+table$<$ Container $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__table_abea3cade520307e7f85409f56dac234a}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!basic\_table@{basic\_table}}
+\index{basic\_table@{basic\_table}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_table()}{basic\_table()}\hspace{0.1cm}{\footnotesize\ttfamily [4/7]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_abea3cade520307e7f85409f56dac234a} 
+template$<$typename... Container$>$ \\
+template$<$typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::basic\+\_\+table (\begin{DoxyParamCaption}\item[{const Allocator \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs the underlying containers using a given allocator. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Allocator} & Type of allocator. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em allocator} & A valid allocator. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__table_a8b314b853f72c53c42ef59d5d5fe1022}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!basic\_table@{basic\_table}}
+\index{basic\_table@{basic\_table}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_table()}{basic\_table()}\hspace{0.1cm}{\footnotesize\ttfamily [5/7]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a8b314b853f72c53c42ef59d5d5fe1022} 
+template$<$typename... Container$>$ \\
+template$<$class Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::basic\+\_\+table (\begin{DoxyParamCaption}\item[{const Container \&...}]{container}{, }\item[{const Allocator \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Copy constructs the underlying containers using a given allocator. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Allocator} & Type of allocator. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em container} & The containers to copy from. \\
+\hline
+{\em allocator} & A valid allocator. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__table_a9ad461d2207abc89d152e67f3cc4b825}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!basic\_table@{basic\_table}}
+\index{basic\_table@{basic\_table}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_table()}{basic\_table()}\hspace{0.1cm}{\footnotesize\ttfamily [6/7]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a9ad461d2207abc89d152e67f3cc4b825} 
+template$<$typename... Container$>$ \\
+template$<$class Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::basic\+\_\+table (\begin{DoxyParamCaption}\item[{Container \&\&...}]{container}{, }\item[{const Allocator \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move constructs the underlying containers using a given allocator. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Allocator} & Type of allocator. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em container} & The containers to move from. \\
+\hline
+{\em allocator} & A valid allocator. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__table_a3478658959fd02de4b503d42eec89467}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!basic\_table@{basic\_table}}
+\index{basic\_table@{basic\_table}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_table()}{basic\_table()}\hspace{0.1cm}{\footnotesize\ttfamily [7/7]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a3478658959fd02de4b503d42eec89467} 
+template$<$typename... Container$>$ \\
+template$<$class Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::basic\+\_\+table (\begin{DoxyParamCaption}\item[{basic\+\_\+table$<$ Container $>$ \&\&}]{other}{, }\item[{const Allocator \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Allocator-\/extended move constructor. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Allocator} & Type of allocator. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1basic__table_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1basic__table_a56aeeb950b6d041741eec8e9688afee7}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!begin@{begin}}
+\index{begin@{begin}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a56aeeb950b6d041741eec8e9688afee7} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the beginning.    
+
+If the table is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__table_a4dbeb89ba617c6ef65f4917d4b97f33f}{end()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first row of the table.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_aaf620dac6a85efc2df8c6063e489e2b7}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!begin@{begin}}
+\index{begin@{begin}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{begin()}{begin()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_aaf620dac6a85efc2df8c6063e489e2b7} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_a5d47acc4b3df21d03434bf8caa34b8c3}{iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::begin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the beginning.       
+
+If the table is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__table_a4dbeb89ba617c6ef65f4917d4b97f33f}{end()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first row of the table.       
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a270b12a0f324ba7bf8e20d5748ff7a20}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!capacity@{capacity}}
+\index{capacity@{capacity}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{capacity()}{capacity()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a270b12a0f324ba7bf8e20d5748ff7a20} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::capacity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the number of rows that a table has currently allocated space for. 
+
+\begin{DoxyReturn}{Returns}
+Capacity of the table. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_ac94038f80b1af67d5c8123c939177e23}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!cbegin@{cbegin}}
+\index{cbegin@{cbegin}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{cbegin()}{cbegin()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_ac94038f80b1af67d5c8123c939177e23} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::cbegin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the beginning. 
+
+If the table is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__table_a4dbeb89ba617c6ef65f4917d4b97f33f}{end()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first row of the table. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_aebb5d0af9329cd7de5ec9c5be1d04c77}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!cend@{cend}}
+\index{cend@{cend}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{cend()}{cend()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_aebb5d0af9329cd7de5ec9c5be1d04c77} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::cend (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the end. 
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last row of the table. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_aa16ac55ee8d1274ad1e118d0d91102d0}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!crbegin@{crbegin}}
+\index{crbegin@{crbegin}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{crbegin()}{crbegin()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_aa16ac55ee8d1274ad1e118d0d91102d0} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_afbb42c3edb4e02b4db223ef02c4868d7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::crbegin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reverse iterator to the beginning. 
+
+If the table is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__table_a506f340a1cb2ea41a3aa23c37a99a051}{rend()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first row of the reversed table. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a663ceb2e3cf385ba2bd34c98a8d8e13e}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!crend@{crend}}
+\index{crend@{crend}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{crend()}{crend()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a663ceb2e3cf385ba2bd34c98a8d8e13e} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_afbb42c3edb4e02b4db223ef02c4868d7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::crend (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reverse iterator to the end. 
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last row of the reversed table. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_af2f360081ff38e4132134872caf20070}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!emplace@{emplace}}
+\index{emplace@{emplace}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{emplace()}{emplace()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_af2f360081ff38e4132134872caf20070} 
+template$<$typename... Container$>$ \\
+template$<$typename... Args$>$ \\
+std\+::tuple$<$ typename Container\+::value\+\_\+type \&... $>$ \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::emplace (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Appends a row to the end of a table. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to use to construct the row data. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the row data. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A reference to the newly created row data. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a6abcb24d672594848ac4e29b8b79d850}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!empty@{empty}}
+\index{empty@{empty}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a6abcb24d672594848ac4e29b8b79d850} 
+template$<$typename... Container$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks whether a table is empty. 
+
+\begin{DoxyReturn}{Returns}
+True if the table is empty, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a4c4b2c75b3766f2c5236eedb9c4bcb77}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!end@{end}}
+\index{end@{end}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a4c4b2c75b3766f2c5236eedb9c4bcb77} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}{const\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the end.    
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last row of the table.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a4dbeb89ba617c6ef65f4917d4b97f33f}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!end@{end}}
+\index{end@{end}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{end()}{end()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a4dbeb89ba617c6ef65f4917d4b97f33f} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_a5d47acc4b3df21d03434bf8caa34b8c3}{iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an iterator to the end.       
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last row of the table.       
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a9bd606c0fa414aadc77af89087008dca}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!erase@{erase}}
+\index{erase@{erase}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a9bd606c0fa414aadc77af89087008dca} 
+template$<$typename... Container$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::erase (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}}}]{pos}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Removes a row from a table. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pos} & Index of the row to remove. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__table_a6e97ec291e59bfa301989558f4b2aeb1}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!erase@{erase}}
+\index{erase@{erase}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{erase()}{erase()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a6e97ec291e59bfa301989558f4b2aeb1} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_a5d47acc4b3df21d03434bf8caa34b8c3}{iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::erase (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1basic__table_ae1496cee0ba4c70880f412270c8d92b1}{const\+\_\+iterator}}}]{pos}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Removes a row from a table. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pos} & An iterator to the row to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An iterator following the removed row. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a91b0f7e8ac65129da41bbfe5aec7029b}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a91b0f7e8ac65129da41bbfe5aec7029b} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}{basic\+\_\+table}} \& \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}{basic\+\_\+table}}$<$ Container $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move assignment operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This container. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a3beaa90d9c3d99609c228c57edbdaf8f}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a3beaa90d9c3d99609c228c57edbdaf8f} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}{basic\+\_\+table}} \& \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}{basic\+\_\+table}}$<$ Container $>$ \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Default copy assignment operator, deleted on purpose. 
+
+\begin{DoxyReturn}{Returns}
+This container. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_ad1a66ffd9035e3cb8cb313747ae88263}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_ad1a66ffd9035e3cb8cb313747ae88263} 
+template$<$typename... Container$>$ \\
+std\+::tuple$<$ typename Container\+::value\+\_\+type \&... $>$ \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}}}]{pos}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the row data at specified location.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em pos} & The row for which to return the data. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The row data at specified location.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a45844694a4a21b1ce5440924d47688c4}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!operator\mbox{[}\mbox{]}@{operator[]}}
+\index{operator\mbox{[}\mbox{]}@{operator[]}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a45844694a4a21b1ce5440924d47688c4} 
+template$<$typename... Container$>$ \\
+std\+::tuple$<$ const typename Container\+::value\+\_\+type \&... $>$ \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::operator\mbox{[}$\,$\mbox{]} (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}}}]{pos}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the row data at specified location. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pos} & The row for which to return the data. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The row data at specified location. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a914c93d238b7da25b682e9244597189b}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!rbegin@{rbegin}}
+\index{rbegin@{rbegin}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{rbegin()}{rbegin()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a914c93d238b7da25b682e9244597189b} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_afbb42c3edb4e02b4db223ef02c4868d7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::rbegin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reverse iterator to the beginning.    
+
+If the table is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__table_a506f340a1cb2ea41a3aa23c37a99a051}{rend()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first row of the reversed table.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a5da3dcc1a985a823781fc6dca5aedf1e}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!rbegin@{rbegin}}
+\index{rbegin@{rbegin}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{rbegin()}{rbegin()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a5da3dcc1a985a823781fc6dca5aedf1e} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_aa8acbf75a4736d43d8d4e973ea0fe8dd}{reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::rbegin (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reverse iterator to the beginning.       
+
+If the table is empty, the returned iterator will be equal to {\ttfamily \doxylink{classentt_1_1basic__table_a506f340a1cb2ea41a3aa23c37a99a051}{rend()}}.
+
+\begin{DoxyReturn}{Returns}
+An iterator to the first row of the reversed table.       
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a214d2963b9610d4b5dd6774cf6fa5d13}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!rend@{rend}}
+\index{rend@{rend}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{rend()}{rend()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a214d2963b9610d4b5dd6774cf6fa5d13} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_afbb42c3edb4e02b4db223ef02c4868d7}{const\+\_\+reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::rend (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reverse iterator to the end.    
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last row of the reversed table.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a506f340a1cb2ea41a3aa23c37a99a051}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!rend@{rend}}
+\index{rend@{rend}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{rend()}{rend()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a506f340a1cb2ea41a3aa23c37a99a051} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_aa8acbf75a4736d43d8d4e973ea0fe8dd}{reverse\+\_\+iterator}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::rend (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns a reverse iterator to the end.       
+
+\begin{DoxyReturn}{Returns}
+An iterator to the element following the last row of the reversed table.       
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_aa96762c66bb8e2e046464b6af7b745c8}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!reserve@{reserve}}
+\index{reserve@{reserve}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{reserve()}{reserve()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_aa96762c66bb8e2e046464b6af7b745c8} 
+template$<$typename... Container$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::reserve (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}}}]{cap}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Increases the capacity of a table. 
+
+If the new capacity is greater than the current capacity, new storage is allocated, otherwise the method does nothing.
+
+
+\begin{DoxyParams}{Parameters}
+{\em cap} & Desired capacity. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__table_a3a0b4df0c3a37a4a07b1cc8d1c69c7e2}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!size@{size}}
+\index{size@{size}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a3a0b4df0c3a37a4a07b1cc8d1c69c7e2} 
+template$<$typename... Container$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__table_a0ed34cf727b8936c5f01470ac8f8dca3}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the number of rows in a table. 
+
+\begin{DoxyReturn}{Returns}
+Number of rows. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__table_a56a22abcc5cad03257e146e55eceb31a}\index{entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}!swap@{swap}}
+\index{swap@{swap}!entt::basic\_table$<$ Container $>$@{entt::basic\_table$<$ Container $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__table_a56a22abcc5cad03257e146e55eceb31a} 
+template$<$typename... Container$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__table}{entt\+::basic\+\_\+table}}$<$ Container $>$\+::swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1basic__table_a6abef9631c552b00a7520bf7e9070f29}{basic\+\_\+table}}$<$ Container $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Exchanges the contents with those of a given table. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Table to exchange the content with. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1adl__meta__pointer__like" kind="struct" language="C++" prot="public">
+    <compoundname>entt::adl_meta_pointer_like</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structentt_1_1adl__meta__pointer__like_1afa27f416e32b351d85ab1a061c4597bd" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>decltype(auto)</type>
+        <definition>static decltype(auto) entt::adl_meta_pointer_like&lt; Type &gt;::dereference</definition>
+        <argsstring>(const Type &amp;value)</argsstring>
+        <name>dereference</name>
+        <qualifiedname>entt::adl_meta_pointer_like::dereference</qualifiedname>
+        <param>
+          <type>const Type &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Uses the default ADL based lookup method to resolve the call. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A pointer-like object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The value returned from the dereferenced pointer. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53578" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53578" bodyend="53580"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Fake ADL based lookup function for meta pointer-like types. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Element type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="53572" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="53572" bodyend="53581"/>
+    <listofallmembers>
+      <member refid="structentt_1_1adl__meta__pointer__like_1afa27f416e32b351d85ab1a061c4597bd" prot="public" virt="non-virtual"><scope>entt::adl_meta_pointer_like</scope><name>dereference</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

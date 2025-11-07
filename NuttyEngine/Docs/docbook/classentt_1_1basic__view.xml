@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1basic__view" xml:lang="en-US">
+<title>entt::basic_view&lt; typename, typename, typename &gt; Class Template Reference</title>
+<indexterm><primary>entt::basic_view&lt; typename, typename, typename &gt;</primary></indexterm>
+<para>
+
+<para>View implementation. </para>
+ 
+</para>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename, typename, typename = void&gt;<?linebreak?>class entt::basic_view&lt; typename, typename, typename &gt;</title></simplesect>
+
+<para>View implementation. </para>
+
+
+
+<para>Primary template isn&apos;t defined on purpose. All the specializations give a compile-time error, but for a few reasonable cases.</para>
+
+<para><emphasis role="bold">Important</emphasis> </para>
+
+<para>View iterators aren&apos;t invalidated if:</para>
+
+<para><itemizedlist>
+<listitem>
+<para>New elements are added to the storage iterated by the view.</para>
+</listitem><listitem>
+<para>The entity currently returned is modified (for example, elements are added or removed from it).</para>
+</listitem><listitem>
+<para>The entity currently returned is destroyed.</para>
+</listitem></itemizedlist>
+</para>
+
+<para>In all other cases, modifying the storage iterated by a view in any way can invalidate all iterators. </para>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

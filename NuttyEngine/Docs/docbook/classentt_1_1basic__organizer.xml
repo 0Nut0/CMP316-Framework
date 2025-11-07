@@ -1,0 +1,315 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1basic__organizer" xml:lang="en-US">
+<title>entt::basic_organizer&lt; Registry &gt; Class Template Reference</title>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;</primary></indexterm>
+<para>
+
+<para>Utility class for creating a static task graph. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Classes    </title>
+        <itemizedlist>
+            <listitem><para>struct <link linkend="_structentt_1_1basic__organizer_1_1vertex">vertex</link></para>
+
+<para>Vertex type of a task graph defined as an adjacency list. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para>using <link linkend="_classentt_1_1basic__organizer_1a204c62d3d8111ed5e0d2c34fa816235c">registry_type</link> = Registry</para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__organizer_1adca9a9f4e7676507c10ecd0c46fb7757"/>using <emphasis role="strong">entity_type</emphasis> = typename registry_type::entity_type</para>
+
+<para>Underlying entity identifier. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__organizer_1af6daba0d6d0fd3e253ae6969a07a1e48"/>using <emphasis role="strong">size_type</emphasis> = std::size_t</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__organizer_1ab4111ab706d0160d4bbf3a9223583d94"/>using <emphasis role="strong">function_type</emphasis> = callback_type</para>
+
+<para>Raw task function type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>template&lt;auto Candidate, typename... Req&gt; </para><para>void <link linkend="_classentt_1_1basic__organizer_1a813786d2c24e14f9f14d4a9c8799d868">emplace</link> (const char *name=nullptr)</para>
+
+<para>Adds a free function to the task list. </para>
+</listitem>
+            <listitem><para>template&lt;auto Candidate, typename... Req, typename Type&gt; </para><para>void <link linkend="_classentt_1_1basic__organizer_1ac40558158f729efc26c7787cdc451e11">emplace</link> (Type &amp;value_or_instance, const char *name=nullptr)</para>
+
+<para>Adds a free function with payload or a member function with an instance to the task list. </para>
+</listitem>
+            <listitem><para>template&lt;typename... Req&gt; </para><para>void <link linkend="_classentt_1_1basic__organizer_1ab902bd0bc4dd15f0ac1e02ac5517a8e8">emplace</link> (<link linkend="_classentt_1_1basic__organizer_1ab4111ab706d0160d4bbf3a9223583d94">function_type</link> *func, const void *payload=nullptr, const char *name=nullptr)</para>
+
+<para>Adds an user defined function with optional payload to the task list. </para>
+</listitem>
+            <listitem><para>std::vector&lt; <link linkend="_structentt_1_1basic__organizer_1_1vertex">vertex</link> &gt; <link linkend="_classentt_1_1basic__organizer_1a540973737740605acac4c35d1176abde">graph</link> ()</para>
+
+<para>Generates a task graph for the current content. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__organizer_1a755aaa8b355f58aff645bd54d5674317"/>void <emphasis role="strong">clear</emphasis> ()</para>
+
+<para>Erases all elements from a container. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Registry&gt;<?linebreak?>class entt::basic_organizer&lt; Registry &gt;</title></simplesect>
+
+<para>Utility class for creating a static task graph. </para>
+
+
+
+<para>This class offers minimal support (but sufficient in many cases) for creating an execution graph from functions and their requirements on resources.<?linebreak?> Note that the resulting tasks aren&apos;t executed in any case. This isn&apos;t the goal of the tool. Instead, they are returned to the user in the form of a graph that allows for safe execution.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Registry</entry><entry>
+<para>Basic registry type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Member Typedef Documentation</title>
+<anchor xml:id="_classentt_1_1basic__organizer_1a204c62d3d8111ed5e0d2c34fa816235c"/><section>
+    <title>registry_type</title>
+<indexterm><primary>registry_type</primary><secondary>entt::basic_organizer&lt; Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;</primary><secondary>registry_type</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput>using <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::registry_type = Registry</computeroutput></para>
+<para>Basic registry type. </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1basic__organizer_1a813786d2c24e14f9f14d4a9c8799d868"/><section>
+    <title>emplace()<computeroutput>[1/3]</computeroutput></title>
+<indexterm><primary>emplace</primary><secondary>entt::basic_organizer&lt; Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;</primary><secondary>emplace</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><computeroutput>template&lt;auto Candidate, typename... Req&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::emplace (const char * name = <computeroutput>nullptr</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Adds a free function to the task list. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Candidate</entry><entry>
+<para>Function to add to the task list. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Req</entry><entry>
+<para>Additional requirements and/or override resource access mode. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>name</entry><entry>
+<para>Optional name to associate with the task. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__organizer_1ab902bd0bc4dd15f0ac1e02ac5517a8e8"/><section>
+    <title>emplace()<computeroutput>[2/3]</computeroutput></title>
+<indexterm><primary>emplace</primary><secondary>entt::basic_organizer&lt; Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;</primary><secondary>emplace</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><computeroutput>template&lt;typename... Req&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::emplace (<link linkend="_classentt_1_1basic__organizer_1ab4111ab706d0160d4bbf3a9223583d94">function_type</link> * func, const void * payload = <computeroutput>nullptr</computeroutput>
+, const char * name = <computeroutput>nullptr</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Adds an user defined function with optional payload to the task list. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Req</entry><entry>
+<para>Additional requirements and/or override resource access mode. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>func</entry><entry>
+<para>Function to add to the task list. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>payload</entry><entry>
+<para>User defined arbitrary data. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>name</entry><entry>
+<para>Optional name to associate with the task. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__organizer_1ac40558158f729efc26c7787cdc451e11"/><section>
+    <title>emplace()<computeroutput>[3/3]</computeroutput></title>
+<indexterm><primary>emplace</primary><secondary>entt::basic_organizer&lt; Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;</primary><secondary>emplace</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><computeroutput>template&lt;auto Candidate, typename... Req, typename Type&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::emplace (Type &amp; value_or_instance, const char * name = <computeroutput>nullptr</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Adds a free function with payload or a member function with an instance to the task list. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Candidate</entry><entry>
+<para>Function or member to add to the task list. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Req</entry><entry>
+<para>Additional requirements and/or override resource access mode. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of class or type of payload. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>value_or_instance</entry><entry>
+<para>A valid object that fits the purpose. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>name</entry><entry>
+<para>Optional name to associate with the task. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__organizer_1a540973737740605acac4c35d1176abde"/><section>
+    <title>graph()</title>
+<indexterm><primary>graph</primary><secondary>entt::basic_organizer&lt; Registry &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_organizer&lt; Registry &gt;</primary><secondary>graph</secondary></indexterm>
+<computeroutput>template&lt;typename Registry&gt; </computeroutput><para><computeroutput>std::vector&lt; <link linkend="_structentt_1_1basic__organizer_1_1vertex">vertex</link> &gt; <link linkend="_classentt_1_1basic__organizer">entt::basic_organizer</link>&lt; Registry &gt;::graph ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Generates a task graph for the current content. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The adjacency list of the task graph. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

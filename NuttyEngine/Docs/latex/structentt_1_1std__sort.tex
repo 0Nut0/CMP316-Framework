@@ -1,0 +1,65 @@
+\doxysection{entt\+::std\+\_\+sort Struct Reference}
+\hypertarget{structentt_1_1std__sort}{}\label{structentt_1_1std__sort}\index{entt::std\_sort@{entt::std\_sort}}
+
+
+Function object to wrap {\ttfamily std\+::sort} in a class type.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename It, typename Compare = std\+::less$<$$>$, typename... Args$>$ }\\void \mbox{\hyperlink{structentt_1_1std__sort_a8895e4acd1677a60e07d7e28748fe667}{operator()}} (It first, It last, Compare compare=Compare\{\}, Args \&\&...args) const
+\begin{DoxyCompactList}\small\item\em Sorts the elements in a range. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Function object to wrap {\ttfamily std\+::sort} in a class type. 
+
+Unfortunately, {\ttfamily std\+::sort} cannot be passed as template argument to a class template or a function template.~\newline
+ This class fills the gap by wrapping some flavors of {\ttfamily std\+::sort} in a function object. 
+
+\label{doc-func-members}
+\Hypertarget{structentt_1_1std__sort_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structentt_1_1std__sort_a8895e4acd1677a60e07d7e28748fe667}\index{entt::std\_sort@{entt::std\_sort}!operator()@{operator()}}
+\index{operator()@{operator()}!entt::std\_sort@{entt::std\_sort}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{structentt_1_1std__sort_a8895e4acd1677a60e07d7e28748fe667} 
+template$<$typename It, typename Compare = std\+::less$<$$>$, typename... Args$>$ \\
+void entt\+::std\+\_\+sort\+::operator() (\begin{DoxyParamCaption}\item[{It}]{first}{, }\item[{It}]{last}{, }\item[{Compare}]{compare}{ = {\ttfamily Compare\{\}}, }\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sorts the elements in a range. 
+
+Sorts the elements in a range using the given binary comparison function.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em It} & Type of random access iterator. \\
+\hline
+{\em Compare} & Type of comparison function object. \\
+\hline
+{\em Args} & Types of arguments to forward to the sort function. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em first} & An iterator to the first element of the range to sort. \\
+\hline
+{\em last} & An iterator past the last element of the range to sort. \\
+\hline
+{\em compare} & A valid comparison function object. \\
+\hline
+{\em args} & Arguments to forward to the sort function, if any. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

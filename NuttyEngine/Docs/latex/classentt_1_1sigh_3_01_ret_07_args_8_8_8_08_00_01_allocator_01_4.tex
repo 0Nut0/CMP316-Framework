@@ -1,0 +1,335 @@
+\doxysection{entt\+::sigh\texorpdfstring{$<$}{<} Ret(Args...), Allocator \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4}{}\label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+
+
+Unmanaged signal handler.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba}\label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba} 
+using {\bfseries allocator\+\_\+type} = Allocator
+\begin{DoxyCompactList}\small\item\em Allocator type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ac4da86f239ecc0eddc6c5d99350fbe91}\label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ac4da86f239ecc0eddc6c5d99350fbe91} 
+using {\bfseries size\+\_\+type} = std\+::size\+\_\+t
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a368bdb14996f2e4497990f400d2aab35}\label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a368bdb14996f2e4497990f400d2aab35} 
+using {\bfseries sink\+\_\+type} = \mbox{\hyperlink{classentt_1_1sink}{sink}}$<$\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}}$<$Ret(Args...), Allocator$>$$>$
+\begin{DoxyCompactList}\small\item\em Sink type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}\label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d} 
+{\bfseries sigh} () noexcept(noexcept(\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba}{allocator\+\_\+type}}\{\}))
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a8fb195bd159c47a7eceb54efd019c7f2}{sigh}} (const \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba}{allocator\+\_\+type}} \&allocator) noexcept
+\begin{DoxyCompactList}\small\item\em Constructs a signal handler with a given allocator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3d281bf1e8e9aebc3b21f1b76412664f}{sigh}} (const sigh \&other)
+\begin{DoxyCompactList}\small\item\em Copy constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_adbcac376ce96c2750282754724f3d418}{sigh}} (const sigh \&other, const \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Allocator-\/extended copy constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a73eeeed8c7f6ab94b922142074efb4e2}{sigh}} (sigh \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Move constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a5c257082ad2bbbd6134012360a0c7373}{sigh}} (sigh \&\&other, const \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba}{allocator\+\_\+type}} \&allocator)
+\begin{DoxyCompactList}\small\item\em Allocator-\/extended move constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a4082f9bf79371005dfb42069eb96a436}\label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a4082f9bf79371005dfb42069eb96a436} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}sigh} ()=default
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}} \& \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ad92f4541d506af1081b0506a7c02192f}{operator=}} (const \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}} \&other)
+\begin{DoxyCompactList}\small\item\em Copy assignment operator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}} \& \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a43953819af6fc464c71b7cea5cf4657e}{operator=}} (\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}} \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Move assignment operator. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a4cfb9278301a9c0fd9cd46a2dd21aa38}{swap}} (\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}} \&other) noexcept
+\begin{DoxyCompactList}\small\item\em Exchanges the contents with those of a given signal handler. \end{DoxyCompactList}\item 
+constexpr \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba}{allocator\+\_\+type}} \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a824b29db11cab30390cff4d87da199eb}{get\+\_\+allocator}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the associated allocator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ac4da86f239ecc0eddc6c5d99350fbe91}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a534ccbead45c3edce6e34ba32e3bd238}{size}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Number of listeners connected to the signal. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ab595707dcd32d5e7b7fda51a5209b68b}{empty}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns false if at least a listener is connected to the signal. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a0893ef46dac20781070826fb93c50fb4}{publish}} (Args... args) const
+\begin{DoxyCompactList}\small\item\em Triggers a signal. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Func$>$ }\\void \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_af48a9fae33221a696db874e00516a7e1}{collect}} (Func func, Args... args) const
+\begin{DoxyCompactList}\small\item\em Collects return values from the listeners. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ac4b39de26549c75a8c7b66e2ada43c37}\label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ac4b39de26549c75a8c7b66e2ada43c37} 
+class {\bfseries sink$<$ sigh$<$ Ret(\+Args...), Allocator $>$ $>$}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Ret, typename... Args, typename Allocator$>$\newline
+class entt\+::sigh$<$ Ret(\+Args...), Allocator $>$}
+Unmanaged signal handler. 
+
+It works directly with references to classes and pointers to member functions as well as pointers to free functions. Users of this class are in charge of disconnecting instances before deleting them.
+
+This class serves mainly two purposes\+:
+
+
+\begin{DoxyItemize}
+\item Creating signals to use later to notify a bunch of listeners.
+\item Collecting results from a set of functions like in a voting system.
+\end{DoxyItemize}
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Ret} & Return type of a function type. \\
+\hline
+{\em Args} & Types of arguments of a function type. \\
+\hline
+{\em Allocator} & Type of allocator used to manage memory and elements. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a8fb195bd159c47a7eceb54efd019c7f2}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!sigh@{sigh}}
+\index{sigh@{sigh}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{sigh()}{sigh()}\hspace{0.1cm}{\footnotesize\ttfamily [1/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a8fb195bd159c47a7eceb54efd019c7f2} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::sigh (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}, {\ttfamily [noexcept]}}
+
+
+
+Constructs a signal handler with a given allocator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3d281bf1e8e9aebc3b21f1b76412664f}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!sigh@{sigh}}
+\index{sigh@{sigh}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{sigh()}{sigh()}\hspace{0.1cm}{\footnotesize\ttfamily [2/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3d281bf1e8e9aebc3b21f1b76412664f} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::sigh (\begin{DoxyParamCaption}\item[{const sigh$<$ Ret(Args...), Allocator $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Copy constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to copy from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_adbcac376ce96c2750282754724f3d418}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!sigh@{sigh}}
+\index{sigh@{sigh}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{sigh()}{sigh()}\hspace{0.1cm}{\footnotesize\ttfamily [3/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_adbcac376ce96c2750282754724f3d418} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::sigh (\begin{DoxyParamCaption}\item[{const sigh$<$ Ret(Args...), Allocator $>$ \&}]{other}{, }\item[{const \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Allocator-\/extended copy constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to copy from. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a73eeeed8c7f6ab94b922142074efb4e2}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!sigh@{sigh}}
+\index{sigh@{sigh}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{sigh()}{sigh()}\hspace{0.1cm}{\footnotesize\ttfamily [4/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a73eeeed8c7f6ab94b922142074efb4e2} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::sigh (\begin{DoxyParamCaption}\item[{sigh$<$ Ret(Args...), Allocator $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a5c257082ad2bbbd6134012360a0c7373}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!sigh@{sigh}}
+\index{sigh@{sigh}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{sigh()}{sigh()}\hspace{0.1cm}{\footnotesize\ttfamily [5/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a5c257082ad2bbbd6134012360a0c7373} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::sigh (\begin{DoxyParamCaption}\item[{sigh$<$ Ret(Args...), Allocator $>$ \&\&}]{other}{, }\item[{const \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba}{allocator\+\_\+type}} \&}]{allocator}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Allocator-\/extended move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+{\em allocator} & The allocator to use. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_af48a9fae33221a696db874e00516a7e1}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!collect@{collect}}
+\index{collect@{collect}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{collect()}{collect()}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_af48a9fae33221a696db874e00516a7e1} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+template$<$typename Func$>$ \\
+void \mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::collect (\begin{DoxyParamCaption}\item[{Func}]{func}{, }\item[{Args...}]{args}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Collects return values from the listeners. 
+
+The collector must expose a call operator with the following properties\+:
+
+
+\begin{DoxyItemize}
+\item The return type is either {\ttfamily void} or such that it\textquotesingle{}s convertible to {\ttfamily bool}. In the second case, a true value will stop the iteration.
+\item The list of parameters is empty if {\ttfamily Ret} is {\ttfamily void}, otherwise it contains a single element such that {\ttfamily Ret} is convertible to it.
+\end{DoxyItemize}
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Func} & Type of collector to use, if any. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em func} & A valid function object. \\
+\hline
+{\em args} & Arguments to use to invoke listeners. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ab595707dcd32d5e7b7fda51a5209b68b}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!empty@{empty}}
+\index{empty@{empty}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ab595707dcd32d5e7b7fda51a5209b68b} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+bool \mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::empty (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns false if at least a listener is connected to the signal. 
+
+\begin{DoxyReturn}{Returns}
+True if the signal has no listeners connected, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a824b29db11cab30390cff4d87da199eb}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!get\_allocator@{get\_allocator}}
+\index{get\_allocator@{get\_allocator}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{get\_allocator()}{get\_allocator()}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a824b29db11cab30390cff4d87da199eb} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a21c7a7c56b0975495827e8b4c16103ba}{allocator\+\_\+type}} \mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::get\+\_\+allocator (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the associated allocator. 
+
+\begin{DoxyReturn}{Returns}
+The associated allocator. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ad92f4541d506af1081b0506a7c02192f}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ad92f4541d506af1081b0506a7c02192f} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}} \& \mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::operator= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}}$<$ Ret(Args...), Allocator $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Copy assignment operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to copy from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This signal handler. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a43953819af6fc464c71b7cea5cf4657e}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a43953819af6fc464c71b7cea5cf4657e} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}} \& \mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::operator= (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}}$<$ Ret(Args...), Allocator $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move assignment operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This signal handler. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a0893ef46dac20781070826fb93c50fb4}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!publish@{publish}}
+\index{publish@{publish}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{publish()}{publish()}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a0893ef46dac20781070826fb93c50fb4} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::publish (\begin{DoxyParamCaption}\item[{Args...}]{args}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Triggers a signal. 
+
+All the listeners are notified. Order isn\textquotesingle{}t guaranteed.
+
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Arguments to use to invoke listeners. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a534ccbead45c3edce6e34ba32e3bd238}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!size@{size}}
+\index{size@{size}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a534ccbead45c3edce6e34ba32e3bd238} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_ac4da86f239ecc0eddc6c5d99350fbe91}{size\+\_\+type}} \mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Number of listeners connected to the signal. 
+
+\begin{DoxyReturn}{Returns}
+Number of listeners currently connected. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a4cfb9278301a9c0fd9cd46a2dd21aa38}\index{entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}!swap@{swap}}
+\index{swap@{swap}!entt::sigh$<$ Ret(Args...), Allocator $>$@{entt::sigh$<$ Ret(Args...), Allocator $>$}}
+\doxysubsubsection{\texorpdfstring{swap()}{swap()}}
+{\footnotesize\ttfamily \label{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a4cfb9278301a9c0fd9cd46a2dd21aa38} 
+template$<$typename Ret, typename... Args, typename Allocator$>$ \\
+void \mbox{\hyperlink{classentt_1_1sigh}{entt\+::sigh}}$<$ Ret(Args...), Allocator $>$\+::swap (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classentt_1_1sigh_3_01_ret_07_args_8_8_8_08_00_01_allocator_01_4_a3565539a33a482bfbeb8d2ef5c5dd60d}{sigh}}$<$ Ret(Args...), Allocator $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Exchanges the contents with those of a given signal handler. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Signal handler to exchange the content with. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

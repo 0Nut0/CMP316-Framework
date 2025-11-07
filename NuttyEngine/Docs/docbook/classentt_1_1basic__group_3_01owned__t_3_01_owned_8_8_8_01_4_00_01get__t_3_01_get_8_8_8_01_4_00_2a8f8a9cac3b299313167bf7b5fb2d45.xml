@@ -1,0 +1,990 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45" xml:lang="en-US">
+<title>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt; Class Template Reference</title>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary></indexterm>
+<para>
+
+<para>Owning group. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1"/>using <emphasis role="strong">entity_type</emphasis> = underlying_type</para>
+
+<para>Underlying entity identifier. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a4e34173909e85aa6ce57d1e21359ca60"/>using <emphasis role="strong">size_type</emphasis> = std::size_t</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ace5500fb779bdb6d757061b1abb8c144"/>using <emphasis role="strong">difference_type</emphasis> = std::ptrdiff_t</para>
+
+<para>Signed integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a51f55ba9c65468ef4f615fae26b881d7"/>using <emphasis role="strong">common_type</emphasis> = base_type</para>
+
+<para>Common type among all storage types. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a611925e5ae41497d06519a40aaabdc64"/>using <emphasis role="strong">iterator</emphasis> = typename common_type::iterator</para>
+
+<para>Random access iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a9bc92cfc49d8a5f02420f9d5ed3f086e"/>using <emphasis role="strong">reverse_iterator</emphasis> = typename common_type::reverse_iterator</para>
+
+<para>Reverse iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ae4e52d1b38e4284b76bc51a72cb0b8c3"/>using <emphasis role="strong">iterable</emphasis> = <link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt;internal::extended_group_iterator&lt;<link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a611925e5ae41497d06519a40aaabdc64">iterator</link>, <link linkend="_structentt_1_1owned__t">owned_t</link>&lt;Owned...&gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt;Get...&gt;&gt;&gt;</para>
+
+<para>Iterable group type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a5ebb7fc96e20ebb95ce3af127983f296"/>using <emphasis role="strong">handler</emphasis> = internal::group_handler&lt;<link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a51f55ba9c65468ef4f615fae26b881d7">common_type</link>, sizeof...(Owned), sizeof...(Get), sizeof...(Exclude)&gt;</para>
+
+<para>Group handler type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a181467a35167330707fbe2ad94a60e57"/><emphasis role="strong">basic_group</emphasis> () noexcept</para>
+
+<para>Default constructor to use to create empty, invalid groups. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a891037fd8c4d3d4eb6dca94ebbd0ab74">basic_group</link> (<link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a5ebb7fc96e20ebb95ce3af127983f296">handler</link> &amp;ref) noexcept</para>
+
+<para>Constructs a group from a set of storage classes. </para>
+</listitem>
+            <listitem><para>const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a51f55ba9c65468ef4f615fae26b881d7">common_type</link> &amp; <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a02195bbadcbe2f41854c7dc0a0a178e1">handle</link> () const noexcept</para>
+
+<para>Returns the leading storage of a group. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para>auto * <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a544a600146d8e1a23d7233ef0447198f">storage</link> () const noexcept</para>
+
+<para>Returns the storage for a given element type, if any. </para>
+</listitem>
+            <listitem><para>template&lt;std::size_t Index&gt; </para><para>auto * <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a544a600146d8e1a23d7233ef0447198f">storage</link> () const noexcept</para>
+
+<para>Returns the storage for a given index, if any. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a4e34173909e85aa6ce57d1e21359ca60">size_type</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1aa30cf23333313f4b6c636d64b8798bfd">size</link> () const noexcept</para>
+
+<para>Returns the number of entities that that are part of the group. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ae4ac68edd780bdec355ef654fd9bd1fd">empty</link> () const noexcept</para>
+
+<para>Checks whether a group is empty. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a611925e5ae41497d06519a40aaabdc64">iterator</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a3fd2db6528ee4a5e14f96dd6b0f38769">begin</link> () const noexcept</para>
+
+<para>Returns an iterator to the first entity of the group. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a611925e5ae41497d06519a40aaabdc64">iterator</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a99c4a0d307973232a293a83e85d578f5">end</link> () const noexcept</para>
+
+<para>Returns an iterator that is past the last entity of the group. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a9bc92cfc49d8a5f02420f9d5ed3f086e">reverse_iterator</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1adbfcd5c0d456b00a2265ad54bf7855aa">rbegin</link> () const noexcept</para>
+
+<para>Returns an iterator to the first entity of the reversed group. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a9bc92cfc49d8a5f02420f9d5ed3f086e">reverse_iterator</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1aa7d0eecd17174df1ae26f59939023c7e">rend</link> () const noexcept</para>
+
+<para>Returns an iterator that is past the last entity of the reversed group. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a824f21536b1352d744fdfcee94d79c8c">front</link> () const noexcept</para>
+
+<para>Returns the first entity of the group, if any. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a3a32cd6d22bd3a4a5e1b99a13da02ad1">back</link> () const noexcept</para>
+
+<para>Returns the last entity of the group, if any. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a611925e5ae41497d06519a40aaabdc64">iterator</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a656bae2e26463cc4600b1767b54bb369">find</link> (const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> <link linkend="_namespaceentt">entt</link>) const noexcept</para>
+
+<para>Finds an entity. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a9c8624960249235714926777c1b4423e">operator[]</link> (const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a4e34173909e85aa6ce57d1e21359ca60">size_type</link> pos) const</para>
+
+<para>Returns the identifier that occupies the given position. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ac4a67ec8ec5c496f331e10a01acf7ef8">operator bool</link> () const noexcept</para>
+
+<para>Checks if a group is properly initialized. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a7c8602aabac11b094162e687a7a07668">contains</link> (const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> <link linkend="_namespaceentt">entt</link>) const noexcept</para>
+
+<para>Checks if a group contains an entity. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename... Other&gt; </para><para>decltype(auto) <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a0cc40a8d9473eace55d248be609671a7">get</link> (const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> <link linkend="_namespaceentt">entt</link>) const</para>
+
+<para>Returns the elements assigned to the given entity. </para>
+</listitem>
+            <listitem><para>template&lt;std::size_t... Index&gt; </para><para>decltype(auto) <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ad3fe15acceec2e1d20c222919ec30441">get</link> (const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> <link linkend="_namespaceentt">entt</link>) const</para>
+
+<para>Returns the elements assigned to the given entity. </para>
+</listitem>
+            <listitem><para>template&lt;typename Func&gt; </para><para>void <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a02d082ed4b5d573c6b79644383f5f838">each</link> (Func func) const</para>
+
+<para>Iterates entities and elements and applies the given function object to them. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ae4e52d1b38e4284b76bc51a72cb0b8c3">iterable</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1aa30df55e12ed00f3e90ec23bd25595e2">each</link> () const noexcept</para>
+
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a group. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type, typename... Other, typename Compare, typename Sort = std_sort, typename... Args&gt; </para><para>void <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ab1b8ab19edaaf721ba3f5db9b6dcab55">sort</link> (Compare compare, Sort algo=Sort{}, Args &amp;&amp;...args) const</para>
+
+<para>Sort a group according to the given comparison function. </para>
+</listitem>
+            <listitem><para>template&lt;std::size_t... Index, typename Compare, typename Sort = std_sort, typename... Args&gt; </para><para>void <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1afb19e07ca3440d9e7850aa888119cb63">sort</link> (Compare compare, Sort algo=Sort{}, Args &amp;&amp;...args) const</para>
+
+<para>Sort a group according to the given comparison function. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Static Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>static <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ae1cc1b088c5625d4fc991a35d959995d">group_id</link> () noexcept</para>
+
+<para>Group opaque identifier. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename... Owned, typename... Get, typename... Exclude&gt;<?linebreak?>class entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</title></simplesect>
+
+<para>Owning group. </para>
+
+
+
+<para>Owning groups returns all entities and only the entities that are at least in the given storage. Moreover:</para>
+
+<para><itemizedlist>
+<listitem>
+<para>It&apos;s guaranteed that the entity list is tightly packed in memory for fast iterations.</para>
+</listitem><listitem>
+<para>It&apos;s guaranteed that all elements in the owned storage are tightly packed in memory for even faster iterations and to allow direct access.</para>
+</listitem><listitem>
+<para>They stay true to the order of the owned storage and all instances have the same order in memory.</para>
+</listitem></itemizedlist>
+</para>
+
+<para>The more types of storage are owned, the faster it is to iterate a group.</para>
+
+<para><emphasis role="bold">Important</emphasis> </para>
+
+<para>Iterators aren&apos;t invalidated if:</para>
+
+<para><itemizedlist>
+<listitem>
+<para>New elements are added to the storage.</para>
+</listitem><listitem>
+<para>The entity currently pointed is modified (for example, elements are added or removed from it).</para>
+</listitem><listitem>
+<para>The entity currently pointed is destroyed.</para>
+</listitem></itemizedlist>
+</para>
+
+<para>In all other cases, modifying the pools iterated by the group in any way invalidates all the iterators.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Owned</entry><entry>
+<para>Types of storage <emphasis>owned</emphasis> by the group. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Get</entry><entry>
+<para>Types of storage <emphasis>observed</emphasis> by the group. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Exclude</entry><entry>
+<para>Types of storage used to filter the group. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a891037fd8c4d3d4eb6dca94ebbd0ab74"/><section>
+    <title>basic_group()</title>
+<indexterm><primary>basic_group</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>basic_group</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::basic_group (<link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a5ebb7fc96e20ebb95ce3af127983f296">handler</link> &amp; ref)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a group from a set of storage classes. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>ref</entry><entry>
+<para>A reference to a group handler. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a3a32cd6d22bd3a4a5e1b99a13da02ad1"/><section>
+    <title>back()</title>
+<indexterm><primary>back</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>back</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::back ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the last entity of the group, if any. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The last entity of the group if one exists, the null entity otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a3fd2db6528ee4a5e14f96dd6b0f38769"/><section>
+    <title>begin()</title>
+<indexterm><primary>begin</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>begin</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a611925e5ae41497d06519a40aaabdc64">iterator</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::begin ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the first entity of the group. </para>
+</para>
+
+<para>If the group is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a99c4a0d307973232a293a83e85d578f5">end()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first entity of the group. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a7c8602aabac11b094162e687a7a07668"/><section>
+    <title>contains()</title>
+<indexterm><primary>contains</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>contains</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::contains (const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> entt) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks if a group contains an entity. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True if the group contains the given entity, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1aa30df55e12ed00f3e90ec23bd25595e2"/><section>
+    <title>each()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>each</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>each</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ae4e52d1b38e4284b76bc51a72cb0b8c3">iterable</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::each ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a group. </para>
+</para>
+
+<para>The iterable object returns tuples that contain the current entity and a set of references to its non-empty elements. The <emphasis>constness</emphasis> of the elements is as requested.</para>
+
+<para><note><title>Note</title>
+
+<para>Empty types aren&apos;t explicitly instantiated and therefore they are never returned during iterations.</para>
+</note>
+<formalpara><title>Returns</title>
+
+<para>An iterable object to use to <emphasis>visit</emphasis> the group. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a02d082ed4b5d573c6b79644383f5f838"/><section>
+    <title>each()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>each</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>each</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><computeroutput>template&lt;typename Func&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::each (Func func) const<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Iterates entities and elements and applies the given function object to them. </para>
+</para>
+
+<para>The function object is invoked for each entity. It is provided with the entity itself and a set of references to non-empty elements. The <emphasis>constness</emphasis> of the elements is as requested.<?linebreak?> The signature of the function must be equivalent to one of the following forms:</para>
+
+<para><literallayout><computeroutput><link linkend="_classentt_1_1basic__group">void</link>(<emphasis role="keyword">const</emphasis>&#32;<link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link>,&#32;<link linkend="_classentt_1_1basic__group">Type</link>&#32;&amp;...);
+<link linkend="_classentt_1_1basic__group">void</link>(<link linkend="_classentt_1_1basic__group">Type</link>&#32;&amp;...);
+</computeroutput></literallayout></para>
+
+<para><note><title>Note</title>
+
+<para>Empty types aren&apos;t explicitly instantiated and therefore they are never returned during iterations.</para>
+</note>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Func</entry><entry>
+<para>Type of the function object to invoke. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>func</entry><entry>
+<para>A valid function object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ae4ac68edd780bdec355ef654fd9bd1fd"/><section>
+    <title>empty()</title>
+<indexterm><primary>empty</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>empty</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::empty ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks whether a group is empty. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the group is empty, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a99c4a0d307973232a293a83e85d578f5"/><section>
+    <title>end()</title>
+<indexterm><primary>end</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>end</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a611925e5ae41497d06519a40aaabdc64">iterator</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::end ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator that is past the last entity of the group. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the entity following the last entity of the group. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a656bae2e26463cc4600b1767b54bb369"/><section>
+    <title>find()</title>
+<indexterm><primary>find</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>find</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a611925e5ae41497d06519a40aaabdc64">iterator</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::find (const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> entt) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Finds an entity. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>An iterator to the given entity if it&apos;s found, past the end iterator otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a824f21536b1352d744fdfcee94d79c8c"/><section>
+    <title>front()</title>
+<indexterm><primary>front</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>front</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::front ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the first entity of the group, if any. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The first entity of the group if one exists, the null entity otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ad3fe15acceec2e1d20c222919ec30441"/><section>
+    <title>get()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>get</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>get</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><computeroutput>template&lt;std::size_t... Index&gt; </computeroutput><para><computeroutput>decltype(auto) <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::get (const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> entt) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns the elements assigned to the given entity. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Index</entry><entry>
+<para>Indexes of the elements to get. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The elements assigned to the entity. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a0cc40a8d9473eace55d248be609671a7"/><section>
+    <title>get()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>get</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>get</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><computeroutput>template&lt;typename Type, typename... Other&gt; </computeroutput><para><computeroutput>decltype(auto) <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::get (const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> entt) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns the elements assigned to the given entity. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of the element to get. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Other</entry><entry>
+<para>Other types of elements to get. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>entt</entry><entry>
+<para>A valid identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The elements assigned to the entity. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ae1cc1b088c5625d4fc991a35d959995d"/><section>
+    <title>group_id()</title>
+<indexterm><primary>group_id</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>group_id</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::group_id ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Group opaque identifier. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>Group opaque identifier. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a02195bbadcbe2f41854c7dc0a0a178e1"/><section>
+    <title>handle()</title>
+<indexterm><primary>handle</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>handle</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput>const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a51f55ba9c65468ef4f615fae26b881d7">common_type</link> &amp; <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::handle ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the leading storage of a group. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The leading storage of the group. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ac4a67ec8ec5c496f331e10a01acf7ef8"/><section>
+    <title>operator bool()</title>
+<indexterm><primary>operator bool</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>operator bool</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::operator bool ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Checks if a group is properly initialized. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the group is properly initialized, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a9c8624960249235714926777c1b4423e"/><section>
+    <title>operator[]()</title>
+<indexterm><primary>operator[]</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>operator[]</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1abb8a3829dcd9e0699bb39e52ba42c9c1">entity_type</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::operator[] (const <link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a4e34173909e85aa6ce57d1e21359ca60">size_type</link> pos) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns the identifier that occupies the given position. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>pos</entry><entry>
+<para>Position of the element to return. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The identifier that occupies the given position. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1adbfcd5c0d456b00a2265ad54bf7855aa"/><section>
+    <title>rbegin()</title>
+<indexterm><primary>rbegin</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>rbegin</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a9bc92cfc49d8a5f02420f9d5ed3f086e">reverse_iterator</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::rbegin ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the first entity of the reversed group. </para>
+</para>
+
+<para>If the group is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1aa7d0eecd17174df1ae26f59939023c7e">rend()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first entity of the reversed group. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1aa7d0eecd17174df1ae26f59939023c7e"/><section>
+    <title>rend()</title>
+<indexterm><primary>rend</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>rend</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a9bc92cfc49d8a5f02420f9d5ed3f086e">reverse_iterator</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::rend ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator that is past the last entity of the reversed group. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the entity following the last entity of the reversed group. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1aa30cf23333313f4b6c636d64b8798bfd"/><section>
+    <title>size()</title>
+<indexterm><primary>size</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>size</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a4e34173909e85aa6ce57d1e21359ca60">size_type</link> <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::size ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the number of entities that that are part of the group. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>Number of entities that that are part of the group. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1afb19e07ca3440d9e7850aa888119cb63"/><section>
+    <title>sort()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>sort</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>sort</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><computeroutput>template&lt;std::size_t... Index, typename Compare, typename Sort = std_sort, typename... Args&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::sort (Compare compare, Sort algo = <computeroutput>Sort{}</computeroutput>
+, Args &amp;&amp;... args) const<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Sort a group according to the given comparison function. </para>
+</para>
+
+<para><formalpara><title>See also</title>
+
+<para><link linkend="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ab1b8ab19edaaf721ba3f5db9b6dcab55">sort</link></para>
+</formalpara>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Index</entry><entry>
+<para>Optional indexes of elements to compare. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Compare</entry><entry>
+<para>Type of comparison function object. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Sort</entry><entry>
+<para>Type of sort function object. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to forward to the sort function object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>compare</entry><entry>
+<para>A valid comparison function object. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>algo</entry><entry>
+<para>A valid sort function object. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>Arguments to forward to the sort function object, if any. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1ab1b8ab19edaaf721ba3f5db9b6dcab55"/><section>
+    <title>sort()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>sort</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>sort</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><computeroutput>template&lt;typename Type, typename... Other, typename Compare, typename Sort = std_sort, typename... Args&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::sort (Compare compare, Sort algo = <computeroutput>Sort{}</computeroutput>
+, Args &amp;&amp;... args) const<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Sort a group according to the given comparison function. </para>
+</para>
+
+<para>The comparison function object must return <computeroutput>true</computeroutput> if the first element is <emphasis>less</emphasis> than the second one, <computeroutput>false</computeroutput> otherwise. The signature of the comparison function should be equivalent to one of the following:</para>
+
+<para><literallayout><computeroutput><link linkend="_classentt_1_1basic__group">bool</link>(<link linkend="_classentt_1_1basic__group">std::tuple&lt;Type &amp;...&gt;</link>,&#32;<link linkend="_classentt_1_1basic__group">std::tuple&lt;Type &amp;...&gt;</link>);
+<link linkend="_classentt_1_1basic__group">bool</link>(<emphasis role="keyword">const</emphasis>&#32;<link linkend="_classentt_1_1basic__group">Type</link>&#32;&amp;,&#32;<emphasis role="keyword">const</emphasis>&#32;<link linkend="_classentt_1_1basic__group">Type</link>&#32;&amp;);
+<link linkend="_classentt_1_1basic__group">bool</link>(<emphasis role="keyword">const</emphasis>&#32;<link linkend="_classentt_1_1basic__group">Entity</link>,&#32;<emphasis role="keyword">const</emphasis>&#32;<link linkend="_classentt_1_1basic__group">Entity</link>);
+</computeroutput></literallayout></para>
+
+<para>Where <computeroutput>Type</computeroutput> are either owned types or not but still such that they are iterated by the group.<?linebreak?> Moreover, the comparison function object shall induce a <emphasis>strict weak ordering</emphasis> on the values.</para>
+
+<para>The sort function object must offer a member function template <computeroutput>operator()</computeroutput> that accepts three arguments:</para>
+
+<para><itemizedlist>
+<listitem>
+<para>An iterator to the first element of the range to sort.</para>
+</listitem><listitem>
+<para>An iterator past the last element of the range to sort.</para>
+</listitem><listitem>
+<para>A comparison function to use to compare the elements.</para>
+</listitem></itemizedlist>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Optional type of element to compare. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Other</entry><entry>
+<para>Other optional types of elements to compare. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Compare</entry><entry>
+<para>Type of comparison function object. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Sort</entry><entry>
+<para>Type of sort function object. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to forward to the sort function object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>compare</entry><entry>
+<para>A valid comparison function object. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>algo</entry><entry>
+<para>A valid sort function object. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>Arguments to forward to the sort function object, if any. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a544a600146d8e1a23d7233ef0447198f"/><section>
+    <title>storage()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>storage</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>storage</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><computeroutput>template&lt;std::size_t Index&gt; </computeroutput><para><computeroutput>auto * <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::storage ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the storage for a given index, if any. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Index</entry><entry>
+<para>Index of the storage to return. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The storage for the given index. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__group_3_01owned__t_3_01_owned_8_8_8_01_4_00_01get__t_3_01_get_8_8_8_01_4_00_2a8f8a9cac3b299313167bf7b5fb2d45_1a544a600146d8e1a23d7233ef0447198f"/><section>
+    <title>storage()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>storage</primary><secondary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_group&lt; owned_t&lt; Owned... &gt;, get_t&lt; Get... &gt;, exclude_t&lt; Exclude... &gt; &gt;</primary><secondary>storage</secondary></indexterm>
+<computeroutput>template&lt;typename... Owned, typename... Get, typename... Exclude&gt; </computeroutput><computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>auto * <link linkend="_classentt_1_1basic__group">entt::basic_group</link>&lt; <link linkend="_structentt_1_1owned__t">owned_t</link>&lt; Owned... &gt;, <link linkend="_structentt_1_1get__t">get_t</link>&lt; Get... &gt;, <link linkend="_structentt_1_1exclude__t">exclude_t</link>&lt; Exclude... &gt; &gt;::storage ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the storage for a given element type, if any. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of element of which to return the storage. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The storage for the given element type. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

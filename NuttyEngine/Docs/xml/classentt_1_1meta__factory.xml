@@ -1,0 +1,804 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1meta__factory" kind="class" language="C++" prot="public">
+    <compoundname>entt::meta_factory</compoundname>
+    <basecompoundref prot="private" virt="non-virtual">internal::basic_meta_factory</basecompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1meta__factory_1a7e6071a5a82679ac437f653d462de12f" prot="private" static="no">
+        <type>internal::basic_meta_factory</type>
+        <definition>using entt::meta_factory&lt; Type &gt;::base_type =  internal::basic_meta_factory</definition>
+        <argsstring></argsstring>
+        <name>base_type</name>
+        <qualifiedname>entt::meta_factory::base_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67065" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67065" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a216b38c18b38c091371bbc528a9be958" prot="private" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Setter</type>
+          </param>
+          <param>
+            <type>auto</type>
+            <declname>Getter</declname>
+            <defname>Getter</defname>
+          </param>
+          <param>
+            <type>typename Policy</type>
+          </param>
+          <param>
+            <type>std::size_t...</type>
+            <declname>Index</declname>
+            <defname>Index</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::meta_factory&lt; Type &gt;::data</definition>
+        <argsstring>(const id_type id, std::index_sequence&lt; Index... &gt;) noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>entt::meta_factory::data</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>std::index_sequence&lt; Index... &gt;</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67069" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67069" bodyend="67084"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::meta_factory&lt; Type &gt;::meta_factory</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>meta_factory</name>
+        <qualifiedname>entt::meta_factory::meta_factory</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67088" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67088" bodyend="67089"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a806bf70fb4f0097f3f2e4bf3923a72ac" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::meta_factory&lt; Type &gt;::meta_factory</definition>
+        <argsstring>(meta_ctx &amp;area) noexcept</argsstring>
+        <name>meta_factory</name>
+        <qualifiedname>entt::meta_factory::meta_factory</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1meta__ctx" kindref="compound">meta_ctx</ref> &amp;</type>
+          <declname>area</declname>
+        </param>
+        <briefdescription>
+<para>Context aware constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The context into which to construct meta types. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67095" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67095" bodyend="67096"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1ae5837930f3fdc731ae2216c012342d42" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::type</definition>
+        <argsstring>(const id_type id) noexcept</argsstring>
+        <name>type</name>
+        <qualifiedname>entt::meta_factory::type</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a custom unique identifier to a meta type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A custom unique identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the given type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67103" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67103" bodyend="67106"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a00634c7e4c152c9b47a1bff286fffb94" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Base</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::base</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>base</name>
+        <qualifiedname>entt::meta_factory::base</qualifiedname>
+        <briefdescription>
+<para>Assigns a meta base to a meta type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A reflected base class must be a real base class of the reflected type.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Base</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the base class to assign to the meta type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67117" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67117" bodyend="67122"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a3d01a8256999f198fe5ec829d7b0a5eb" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>auto</type>
+            <declname>Candidate</declname>
+            <defname>Candidate</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::meta_factory&lt; Type &gt;::conv</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>conv</name>
+        <qualifiedname>entt::meta_factory::conv</qualifiedname>
+        <briefdescription>
+<para>Assigns a meta conversion function to a meta type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Conversion functions can be either free functions or member functions.<linebreak/>
+ In case of free functions, they must accept a const reference to an instance of the parent type as an argument. In case of member functions, they should have no arguments at all.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Candidate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The actual function to use for the conversion. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67137" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67137" bodyend="67142"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a96a4260b25bd05c0d6e8a7c405f669c0" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename To</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::conv</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>conv</name>
+        <qualifiedname>entt::meta_factory::conv</qualifiedname>
+        <briefdescription>
+<para>Assigns a meta conversion function to a meta type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The given type must be such that an instance of the reflected type can be converted to it.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>To</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the conversion function to assign to the meta type. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67154" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67154" bodyend="67159"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a547609767a2953357ce85fc9f0997f72" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>auto</type>
+            <declname>Candidate</declname>
+            <defname>Candidate</defname>
+          </param>
+          <param>
+            <type>typename Policy</type>
+            <defval><ref refid="structentt_1_1as__is__t" kindref="compound">as_is_t</ref></defval>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::ctor</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>ctor</name>
+        <qualifiedname>entt::meta_factory::ctor</qualifiedname>
+        <briefdescription>
+<para>Assigns a meta constructor to a meta type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Both member functions and free function can be assigned to meta types in the role of constructors. All that is required is that they return an instance of the underlying type.<linebreak/>
+ From a client&apos;s point of view, nothing changes if a constructor of a meta type is a built-in one or not.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Candidate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The actual function to use as a constructor. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional policy (no policy set by default). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67175" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67175" bodyend="67181"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a1ecd9216d714d1564e9ad7298274e80f" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::ctor</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>ctor</name>
+        <qualifiedname>entt::meta_factory::ctor</qualifiedname>
+        <briefdescription>
+<para>Assigns a meta constructor to a meta type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A meta constructor is uniquely identified by the types of its arguments and is such that there exists an actual constructor of the underlying type that can be invoked with parameters whose types are those given.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct an instance. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67194" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67194" bodyend="67202"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a7938e982cfa68d82a45d085459b0f8cc" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>auto</type>
+            <declname>Func</declname>
+            <defname>Func</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::dtor</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>dtor</name>
+        <qualifiedname>entt::meta_factory::dtor</qualifiedname>
+        <briefdescription>
+<para>Assigns a meta destructor to a meta type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Both free functions and member functions can be assigned to meta types in the role of destructors.<linebreak/>
+ The signature of a free function should be identical to the following:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void(Type<sp/>&amp;);</highlight></codeline>
+</programlisting></para>
+<para>Member functions should not take arguments instead.<linebreak/>
+ The purpose is to give users the ability to free up resources that require special treatment before an object is actually destroyed.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The actual function to use as a destructor. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67223" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67223" bodyend="67228"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a7d1f1ca89f91ee0f320a0253deadfb82" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>auto</type>
+            <declname>Data</declname>
+            <defname>Data</defname>
+          </param>
+          <param>
+            <type>typename Policy</type>
+            <defval><ref refid="structentt_1_1as__is__t" kindref="compound">as_is_t</ref></defval>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::data</definition>
+        <argsstring>(const id_type id) noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>entt::meta_factory::data</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a meta data to a meta type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Both data members and static and global variables, as well as constants of any kind, can be assigned to a meta type.<linebreak/>
+ From a client&apos;s point of view, all the variables associated with the reflected object will appear as if they were part of the type itself.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The actual variable to attach to the meta type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional policy (no policy set by default). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67244" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67244" bodyend="67280"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1abdfc7c88ae9a5dcc8f81e72950b0c8cd" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>auto</type>
+            <declname>Setter</declname>
+            <defname>Setter</defname>
+          </param>
+          <param>
+            <type>auto</type>
+            <declname>Getter</declname>
+            <defname>Getter</defname>
+          </param>
+          <param>
+            <type>typename Policy</type>
+            <defval><ref refid="structentt_1_1as__is__t" kindref="compound">as_is_t</ref></defval>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::data</definition>
+        <argsstring>(const id_type id) noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>entt::meta_factory::data</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a meta data to a meta type by means of its setter and getter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Setters and getters can be either free functions, member functions or a mix of them.<linebreak/>
+ In case of free functions, setters and getters must accept a reference to an instance of the parent type as their first argument. A setter has then an extra argument of a type convertible to that of the parameter to set.<linebreak/>
+ In case of member functions, getters have no arguments at all, while setters has an argument of a type convertible to that of the parameter to set.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Setter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The actual function to use as a setter. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Getter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The actual function to use as a getter. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional policy (no policy set by default). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67303" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67303" bodyend="67334"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1abdfc7c88ae9a5dcc8f81e72950b0c8cd" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Setter</type>
+          </param>
+          <param>
+            <type>auto</type>
+            <declname>Getter</declname>
+            <defname>Getter</defname>
+          </param>
+          <param>
+            <type>typename Policy</type>
+            <defval><ref refid="structentt_1_1as__is__t" kindref="compound">as_is_t</ref></defval>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::data</definition>
+        <argsstring>(const id_type id) noexcept</argsstring>
+        <name>data</name>
+        <qualifiedname>entt::meta_factory::data</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a meta data to a meta type by means of its setters and getter. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Multi-setter support for meta data members. All setters are tried in the order of definition before returning to the caller.<linebreak/>
+ Setters can be either free functions, member functions or a mix of them and are provided via a <computeroutput><ref refid="structentt_1_1value__list" kindref="compound">value_list</ref></computeroutput> type.</para>
+<para><simplesect kind="see"><para>data</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Setter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The actual functions to use as setters. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Getter</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The actual getter function. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional policy (no policy set by default). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67355" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67355" bodyend="67358"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1ae1e568d14719075a21064b0b72aac446" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>auto</type>
+            <declname>Candidate</declname>
+            <defname>Candidate</defname>
+          </param>
+          <param>
+            <type>typename Policy</type>
+            <defval><ref refid="structentt_1_1as__is__t" kindref="compound">as_is_t</ref></defval>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::func</definition>
+        <argsstring>(const id_type id) noexcept</argsstring>
+        <name>func</name>
+        <qualifiedname>entt::meta_factory::func</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Assigns a meta function to a meta type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Both member functions and free functions can be assigned to a meta type.<linebreak/>
+ From a client&apos;s point of view, all the functions associated with the reflected object will appear as if they were part of the type itself.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Candidate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The actual function to attach to the meta type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Policy</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional policy (no policy set by default). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67374" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67374" bodyend="67388"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1af3669484fc34a1978e3cb06aaf7dd443" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Value</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::traits</definition>
+        <argsstring>(const Value value)</argsstring>
+        <name>traits</name>
+        <qualifiedname>entt::meta_factory::traits</qualifiedname>
+        <param>
+          <type>const Value</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets traits on the last created meta object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The assigned value must be an enum and intended as a bitmask.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the traits value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Traits value. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67400" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67400" bodyend="67404"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__factory_1a08a6448ec41cf5e1c7b3e084a91a0ef3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Value</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" kindref="member">meta_factory</ref></type>
+        <definition>meta_factory entt::meta_factory&lt; Type &gt;::custom</definition>
+        <argsstring>(Args &amp;&amp;...args)</argsstring>
+        <name>custom</name>
+        <qualifiedname>entt::meta_factory::custom</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Sets user defined data that will never be used by the library. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of user defined data to store. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the user data. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the user data. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A meta factory for the parent type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67414" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67414" bodyend="67417"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Meta factory to be used for reflection purposes. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Reflected type for which the factory was created. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>entt::meta_factory&lt; Type &gt;</label>
+        <link refid="classentt_1_1meta__factory"/>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>internal::basic_meta_factory</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>entt::meta_factory&lt; Type &gt;</label>
+        <link refid="classentt_1_1meta__factory"/>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>internal::basic_meta_factory</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="67064" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="67064" bodyend="67418"/>
+    <listofallmembers>
+      <member refid="classentt_1_1meta__factory_1a00634c7e4c152c9b47a1bff286fffb94" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>base</name></member>
+      <member refid="classentt_1_1meta__factory_1a7e6071a5a82679ac437f653d462de12f" prot="private" virt="non-virtual"><scope>entt::meta_factory</scope><name>base_type</name></member>
+      <member refid="classentt_1_1meta__factory_1a3d01a8256999f198fe5ec829d7b0a5eb" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>conv</name></member>
+      <member refid="classentt_1_1meta__factory_1a96a4260b25bd05c0d6e8a7c405f669c0" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>conv</name></member>
+      <member refid="classentt_1_1meta__factory_1a547609767a2953357ce85fc9f0997f72" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>ctor</name></member>
+      <member refid="classentt_1_1meta__factory_1a1ecd9216d714d1564e9ad7298274e80f" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>ctor</name></member>
+      <member refid="classentt_1_1meta__factory_1a08a6448ec41cf5e1c7b3e084a91a0ef3" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>custom</name></member>
+      <member refid="classentt_1_1meta__factory_1a216b38c18b38c091371bbc528a9be958" prot="private" virt="non-virtual"><scope>entt::meta_factory</scope><name>data</name></member>
+      <member refid="classentt_1_1meta__factory_1a7d1f1ca89f91ee0f320a0253deadfb82" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>data</name></member>
+      <member refid="classentt_1_1meta__factory_1abdfc7c88ae9a5dcc8f81e72950b0c8cd" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>data</name></member>
+      <member refid="classentt_1_1meta__factory_1abdfc7c88ae9a5dcc8f81e72950b0c8cd" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>data</name></member>
+      <member refid="classentt_1_1meta__factory_1a7938e982cfa68d82a45d085459b0f8cc" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>dtor</name></member>
+      <member refid="classentt_1_1meta__factory_1ae1e568d14719075a21064b0b72aac446" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>func</name></member>
+      <member refid="classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>meta_factory</name></member>
+      <member refid="classentt_1_1meta__factory_1a806bf70fb4f0097f3f2e4bf3923a72ac" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>meta_factory</name></member>
+      <member refid="classentt_1_1meta__factory_1af3669484fc34a1978e3cb06aaf7dd443" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>traits</name></member>
+      <member refid="classentt_1_1meta__factory_1ae5837930f3fdc731ae2216c012342d42" prot="public" virt="non-virtual"><scope>entt::meta_factory</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

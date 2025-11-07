@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1adl__meta__pointer__like" xml:lang="en-US">
+<title>entt::adl_meta_pointer_like&lt; Type &gt; Struct Template Reference</title>
+<indexterm><primary>entt::adl_meta_pointer_like&lt; Type &gt;</primary></indexterm>
+<para>
+
+<para>Fake ADL based lookup function for meta pointer-like types. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Static Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>static decltype(auto) <link linkend="_structentt_1_1adl__meta__pointer__like_1afa27f416e32b351d85ab1a061c4597bd">dereference</link> (const Type &amp;value)</para>
+
+<para>Uses the default ADL based lookup method to resolve the call. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type&gt;<?linebreak?>struct entt::adl_meta_pointer_like&lt; Type &gt;</title></simplesect>
+
+<para>Fake ADL based lookup function for meta pointer-like types. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Element type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1adl__meta__pointer__like_1afa27f416e32b351d85ab1a061c4597bd"/><section>
+    <title>dereference()</title>
+<indexterm><primary>dereference</primary><secondary>entt::adl_meta_pointer_like&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::adl_meta_pointer_like&lt; Type &gt;</primary><secondary>dereference</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>decltype(auto) <link linkend="_structentt_1_1adl__meta__pointer__like">entt::adl_meta_pointer_like</link>&lt; Type &gt;::dereference (const Type &amp; value)<computeroutput>[inline]</computeroutput>, <computeroutput>[static]</computeroutput></computeroutput></para><para>
+
+<para>Uses the default ADL based lookup method to resolve the call. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>value</entry><entry>
+<para>A pointer-like object. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The value returned from the dereferenced pointer. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

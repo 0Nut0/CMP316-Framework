@@ -1,0 +1,709 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1basic__flow" xml:lang="en-US">
+<title>entt::basic_flow&lt; Allocator &gt; Class Template Reference</title>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary></indexterm>
+<para>
+
+<para>Utility class for creating task graphs. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2"/>using <emphasis role="strong">allocator_type</emphasis> = Allocator</para>
+
+<para>Allocator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543"/>using <emphasis role="strong">size_type</emphasis> = std::size_t</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__flow_1a40ae2917753dbe694ccbd8a0b9d030e4"/>using <emphasis role="strong">iterable</emphasis> = <link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt;typename <link linkend="_classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943">task_container_type::const_iterator</link>&gt;</para>
+
+<para>Iterable task list. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__flow_1a552d8b3474416c8a9ce91377359b5bd0"/>using <emphasis role="strong">graph_type</emphasis> = adjacency_matrix_type</para>
+
+<para>Adjacency matrix type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf"/><emphasis role="strong">basic_flow</emphasis> ()</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1a51a89fc2a993298d4a95f7b01381d094">basic_flow</link> (const <link linkend="_classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2">allocator_type</link> &amp;allocator)</para>
+
+<para>Constructs a flow builder with a given allocator. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__flow_1afe89940ee2068832234ab76baa26d192"/><emphasis role="strong">basic_flow</emphasis> (const basic_flow &amp;)=default</para>
+
+<para>Default copy constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1acf8c4ee6fd75933eb7f1a6deae169c00">basic_flow</link> (const basic_flow &amp;other, const <link linkend="_classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2">allocator_type</link> &amp;allocator)</para>
+
+<para>Allocator-extended copy constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__flow_1a77e9b92d33be504cca952abca68f8611"/><emphasis role="strong">basic_flow</emphasis> (basic_flow &amp;&amp;) noexcept=default</para>
+
+<para>Default move constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1a7ade1aff980a5d137cdb746976702b40">basic_flow</link> (basic_flow &amp;&amp;other, const <link linkend="_classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2">allocator_type</link> &amp;allocator)</para>
+
+<para>Allocator-extended move constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__flow_1a5c3eb8689a39e6c8ce6d33b1ed21dd50"/><emphasis role="strong">~basic_flow</emphasis> ()=default</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow_1aede173e1874fb7302bf87dc42ec3dfc8">operator=</link> (const <link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp;)=default</para>
+
+<para>Default copy assignment operator. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow_1abc4820f568a811f5c7f0557dc08d1233">operator=</link> (<link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp;&amp;) noexcept=default</para>
+
+<para>Default move assignment operator. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__flow_1adc54472d1ab42909e262b854d0920c3d">swap</link> (<link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp;other) noexcept</para>
+
+<para>Exchanges the contents with those of a given flow builder. </para>
+</listitem>
+            <listitem><para>constexpr <link linkend="_classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2">allocator_type</link> <link linkend="_classentt_1_1basic__flow_1a49e335a9671725195bfe923e6e39a413">get_allocator</link> () const noexcept</para>
+
+<para>Returns the associated allocator. </para>
+</listitem>
+            <listitem><para><link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> <link linkend="_classentt_1_1basic__flow_1a12d419b34b81caf99d8e15e7fcb07316">operator[]</link> (const <link linkend="_classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543">size_type</link> pos) const</para>
+
+<para>Returns the identifier at specified location. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__flow_1a07719c4e2fa4e79f7381a7a3d30d75f2"/>void <emphasis role="strong">clear</emphasis> () noexcept</para>
+
+<para>Clears the flow builder. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1basic__flow_1ae34f6cde54ad1b268a41a822adabdf84">empty</link> () const noexcept</para>
+
+<para>Returns true if a flow builder contains no tasks, false otherwise. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543">size_type</link> <link linkend="_classentt_1_1basic__flow_1a3cc2765c64e15d244a23b33bf45463e3">size</link> () const noexcept</para>
+
+<para>Returns the number of tasks. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow_1a81236828df07e39e44a200debdd98a78">bind</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> value)</para>
+
+<para>Binds a task to a flow builder. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow_1a43e28c91d03bb3ebcce6d3b171d75a98">sync</link> ()</para>
+
+<para>Turns the current task into a sync point. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow_1aacd49b1f55957518b411e32cf77cf31b">set</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> res, bool is_rw=false)</para>
+
+<para>Assigns a resource to the current task with a given access mode. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow_1a6dc864b3c520bd35b1ac981994e9fed6">ro</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> res)</para>
+
+<para>Assigns a read-only resource to the current task. </para>
+</listitem>
+            <listitem><para>template&lt;typename It&gt; </para><para>std::enable_if_t&lt; std::is_same_v&lt; std::remove_const_t&lt; typename std::iterator_traits&lt; It &gt;::value_type &gt;, <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> &gt;, <link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; &gt; <link linkend="_classentt_1_1basic__flow_1ae99ad5bb02e38f1aa5f9ffcda69ec64c">ro</link> (It first, It last)</para>
+
+<para>Assigns a range of read-only resources to the current task. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow_1a44a03612c6cc4437314c14bdda0fa5dd">rw</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> res)</para>
+
+<para>Assigns a writable resource to the current task. </para>
+</listitem>
+            <listitem><para>template&lt;typename It&gt; </para><para>std::enable_if_t&lt; std::is_same_v&lt; std::remove_const_t&lt; typename std::iterator_traits&lt; It &gt;::value_type &gt;, <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> &gt;, <link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; &gt; <link linkend="_classentt_1_1basic__flow_1a48ba1ecbcfbbd8c8eb97ed2a426fedfe">rw</link> (It first, It last)</para>
+
+<para>Assigns a range of writable resources to the current task. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__flow_1a552d8b3474416c8a9ce91377359b5bd0">graph_type</link> <link linkend="_classentt_1_1basic__flow_1a5077f0aef10e4e9b898b6b7df36ccb39">graph</link> () const</para>
+
+<para>Generates a task graph for the current content. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Allocator&gt;<?linebreak?>class entt::basic_flow&lt; Allocator &gt;</title></simplesect>
+
+<para>Utility class for creating task graphs. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Allocator</entry><entry>
+<para>Type of allocator used to manage memory and elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1basic__flow_1a51a89fc2a993298d4a95f7b01381d094"/><section>
+    <title>basic_flow()<computeroutput>[1/3]</computeroutput></title>
+<indexterm><primary>basic_flow</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>basic_flow</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::basic_flow (const <link linkend="_classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a flow builder with a given allocator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1acf8c4ee6fd75933eb7f1a6deae169c00"/><section>
+    <title>basic_flow()<computeroutput>[2/3]</computeroutput></title>
+<indexterm><primary>basic_flow</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>basic_flow</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::basic_flow (const basic_flow&lt; Allocator &gt; &amp; other, const <link linkend="_classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Allocator-extended copy constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to copy from. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1a7ade1aff980a5d137cdb746976702b40"/><section>
+    <title>basic_flow()<computeroutput>[3/3]</computeroutput></title>
+<indexterm><primary>basic_flow</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>basic_flow</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::basic_flow (basic_flow&lt; Allocator &gt; &amp;&amp; other, const <link linkend="_classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Allocator-extended move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1basic__flow_1a81236828df07e39e44a200debdd98a78"/><section>
+    <title>bind()</title>
+<indexterm><primary>bind</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>bind</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::bind (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> value)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Binds a task to a flow builder. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>value</entry><entry>
+<para>Task identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This flow builder. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1ae34f6cde54ad1b268a41a822adabdf84"/><section>
+    <title>empty()</title>
+<indexterm><primary>empty</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>empty</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::empty ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns true if a flow builder contains no tasks, false otherwise. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the flow builder contains no tasks, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1a49e335a9671725195bfe923e6e39a413"/><section>
+    <title>get_allocator()</title>
+<indexterm><primary>get_allocator</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>get_allocator</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow_1a37b19d1bb36d762cea9163ad7bb8bfc2">allocator_type</link> <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::get_allocator ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the associated allocator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The associated allocator. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1a5077f0aef10e4e9b898b6b7df36ccb39"/><section>
+    <title>graph()</title>
+<indexterm><primary>graph</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>graph</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow_1a552d8b3474416c8a9ce91377359b5bd0">graph_type</link> <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::graph ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Generates a task graph for the current content. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The adjacency matrix of the task graph. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1abc4820f568a811f5c7f0557dc08d1233"/><section>
+    <title>operator=()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::operator= (<link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link>&lt; Allocator &gt; &amp;&amp; )<computeroutput>[default]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Default move assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This flow builder. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1aede173e1874fb7302bf87dc42ec3dfc8"/><section>
+    <title>operator=()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::operator= (const <link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link>&lt; Allocator &gt; &amp; )<computeroutput>[default]</computeroutput></computeroutput></para><para>
+
+<para>Default copy assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This flow builder. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1a12d419b34b81caf99d8e15e7fcb07316"/><section>
+    <title>operator[]()</title>
+<indexterm><primary>operator[]</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>operator[]</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::operator[] (const <link linkend="_classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543">size_type</link> pos) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns the identifier at specified location. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>pos</entry><entry>
+<para>Position of the identifier to return. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>The requested identifier. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1a6dc864b3c520bd35b1ac981994e9fed6"/><section>
+    <title>ro()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>ro</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>ro</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::ro (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> res)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a read-only resource to the current task. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>res</entry><entry>
+<para>Resource identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This flow builder. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1ae99ad5bb02e38f1aa5f9ffcda69ec64c"/><section>
+    <title>ro()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>ro</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>ro</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><computeroutput>template&lt;typename It&gt; </computeroutput><para><computeroutput>std::enable_if_t&lt; std::is_same_v&lt; std::remove_const_t&lt; typename std::iterator_traits&lt; It &gt;::value_type &gt;, <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> &gt;, <link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; &gt; <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::ro (It first, It last)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a range of read-only resources to the current task. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>It</entry><entry>
+<para>Type of input iterator. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>first</entry><entry>
+<para>An iterator to the first element of the range of elements. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>last</entry><entry>
+<para>An iterator past the last element of the range of elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This flow builder. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1a44a03612c6cc4437314c14bdda0fa5dd"/><section>
+    <title>rw()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>rw</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>rw</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::rw (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> res)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a writable resource to the current task. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>res</entry><entry>
+<para>Resource identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This flow builder. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1a48ba1ecbcfbbd8c8eb97ed2a426fedfe"/><section>
+    <title>rw()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>rw</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>rw</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><computeroutput>template&lt;typename It&gt; </computeroutput><para><computeroutput>std::enable_if_t&lt; std::is_same_v&lt; std::remove_const_t&lt; typename std::iterator_traits&lt; It &gt;::value_type &gt;, <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> &gt;, <link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; &gt; <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::rw (It first, It last)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a range of writable resources to the current task. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>It</entry><entry>
+<para>Type of input iterator. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>first</entry><entry>
+<para>An iterator to the first element of the range of elements. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>last</entry><entry>
+<para>An iterator past the last element of the range of elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This flow builder. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1aacd49b1f55957518b411e32cf77cf31b"/><section>
+    <title>set()</title>
+<indexterm><primary>set</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>set</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::set (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> res, bool is_rw = <computeroutput>false</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a resource to the current task with a given access mode. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>res</entry><entry>
+<para>Resource identifier. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>is_rw</entry><entry>
+<para>Access mode. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This flow builder. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1a3cc2765c64e15d244a23b33bf45463e3"/><section>
+    <title>size()</title>
+<indexterm><primary>size</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>size</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow_1a42c0ae982887ab754f6119467ecbd543">size_type</link> <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::size ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the number of tasks. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The number of tasks. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1adc54472d1ab42909e262b854d0920c3d"/><section>
+    <title>swap()</title>
+<indexterm><primary>swap</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>swap</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::swap (<link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link>&lt; Allocator &gt; &amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Exchanges the contents with those of a given flow builder. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>Flow builder to exchange the content with. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__flow_1a43e28c91d03bb3ebcce6d3b171d75a98"/><section>
+    <title>sync()</title>
+<indexterm><primary>sync</primary><secondary>entt::basic_flow&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_flow&lt; Allocator &gt;</primary><secondary>sync</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__flow_1aca29e5858a6863940a79eba950791eaf">basic_flow</link> &amp; <link linkend="_classentt_1_1basic__flow">entt::basic_flow</link>&lt; Allocator &gt;::sync ( )<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Turns the current task into a sync point. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This flow builder. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

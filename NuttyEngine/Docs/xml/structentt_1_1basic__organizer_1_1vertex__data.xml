@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1basic__organizer_1_1vertex__data" kind="struct" language="C++" prot="private" final="yes">
+    <compoundname>entt::basic_organizer::vertex_data</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structentt_1_1basic__organizer_1_1vertex__data_1aab83e0d5592d569b29945d37ffe00ee4" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t entt::basic_organizer&lt; Registry &gt;::vertex_data::ro_count</definition>
+        <argsstring></argsstring>
+        <name>ro_count</name>
+        <qualifiedname>entt::basic_organizer::vertex_data::ro_count</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34616" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34616" bodyend="34616"/>
+      </memberdef>
+      <memberdef kind="variable" id="structentt_1_1basic__organizer_1_1vertex__data_1adb7bc3cb701db8e35c5a6684efa6933d" prot="public" static="no" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t entt::basic_organizer&lt; Registry &gt;::vertex_data::rw_count</definition>
+        <argsstring></argsstring>
+        <name>rw_count</name>
+        <qualifiedname>entt::basic_organizer::vertex_data::rw_count</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34617" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34617" bodyend="34617"/>
+      </memberdef>
+      <memberdef kind="variable" id="structentt_1_1basic__organizer_1_1vertex__data_1a1c5b21fd7bf38ed67b9aa92dbc8548f1" prot="public" static="no" mutable="no">
+        <type>const char *</type>
+        <definition>const char* entt::basic_organizer&lt; Registry &gt;::vertex_data::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>entt::basic_organizer::vertex_data::name</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34618" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34618" bodyend="34618"/>
+      </memberdef>
+      <memberdef kind="variable" id="structentt_1_1basic__organizer_1_1vertex__data_1adacf1dc339cd7bdd12abc6a76d7df506" prot="public" static="no" mutable="no">
+        <type>const void *</type>
+        <definition>const void* entt::basic_organizer&lt; Registry &gt;::vertex_data::payload</definition>
+        <argsstring></argsstring>
+        <name>payload</name>
+        <qualifiedname>entt::basic_organizer::vertex_data::payload</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34619" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34619" bodyend="34619"/>
+      </memberdef>
+      <memberdef kind="variable" id="structentt_1_1basic__organizer_1_1vertex__data_1a0006d5ce7ec9b89635640ea00c334fdd" prot="public" static="no" mutable="no">
+        <type>callback_type *</type>
+        <definition>callback_type* entt::basic_organizer&lt; Registry &gt;::vertex_data::callback</definition>
+        <argsstring></argsstring>
+        <name>callback</name>
+        <qualifiedname>entt::basic_organizer::vertex_data::callback</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34620" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34620" bodyend="34620"/>
+      </memberdef>
+      <memberdef kind="variable" id="structentt_1_1basic__organizer_1_1vertex__data_1a134e908ee07eb7d40788e0f8784905cc" prot="public" static="no" mutable="no">
+        <type>dependency_type *</type>
+        <definition>dependency_type* entt::basic_organizer&lt; Registry &gt;::vertex_data::dependency</definition>
+        <argsstring></argsstring>
+        <name>dependency</name>
+        <qualifiedname>entt::basic_organizer::vertex_data::dependency</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34621" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34621" bodyend="34621"/>
+      </memberdef>
+      <memberdef kind="variable" id="structentt_1_1basic__organizer_1_1vertex__data_1a4a94ba12e3c49d99e02a97517b5c1f8f" prot="public" static="no" mutable="no">
+        <type>prepare_type *</type>
+        <definition>prepare_type* entt::basic_organizer&lt; Registry &gt;::vertex_data::prepare</definition>
+        <argsstring></argsstring>
+        <name>prepare</name>
+        <qualifiedname>entt::basic_organizer::vertex_data::prepare</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34622" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34622" bodyend="34622"/>
+      </memberdef>
+      <memberdef kind="variable" id="structentt_1_1basic__organizer_1_1vertex__data_1a7b6598d20894be8a119a853ca6893ccc" prot="public" static="no" mutable="no">
+        <type>const <ref refid="structentt_1_1type__info" kindref="compound">type_info</ref> *</type>
+        <definition>const type_info* entt::basic_organizer&lt; Registry &gt;::vertex_data::info</definition>
+        <argsstring></argsstring>
+        <name>info</name>
+        <qualifiedname>entt::basic_organizer::vertex_data::info</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34623" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34623" bodyend="34623"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>entt::basic_organizer&lt; Registry &gt;::vertex_data</label>
+        <childnode refid="2" relation="usage">
+          <edgelabel>info</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>entt::type_info</label>
+        <link refid="structentt_1_1type__info"/>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="34615" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="34615" bodyend="34624"/>
+    <listofallmembers>
+      <member refid="structentt_1_1basic__organizer_1_1vertex__data_1a0006d5ce7ec9b89635640ea00c334fdd" prot="public" virt="non-virtual"><scope>entt::basic_organizer::vertex_data</scope><name>callback</name></member>
+      <member refid="structentt_1_1basic__organizer_1_1vertex__data_1a134e908ee07eb7d40788e0f8784905cc" prot="public" virt="non-virtual"><scope>entt::basic_organizer::vertex_data</scope><name>dependency</name></member>
+      <member refid="structentt_1_1basic__organizer_1_1vertex__data_1a7b6598d20894be8a119a853ca6893ccc" prot="public" virt="non-virtual"><scope>entt::basic_organizer::vertex_data</scope><name>info</name></member>
+      <member refid="structentt_1_1basic__organizer_1_1vertex__data_1a1c5b21fd7bf38ed67b9aa92dbc8548f1" prot="public" virt="non-virtual"><scope>entt::basic_organizer::vertex_data</scope><name>name</name></member>
+      <member refid="structentt_1_1basic__organizer_1_1vertex__data_1adacf1dc339cd7bdd12abc6a76d7df506" prot="public" virt="non-virtual"><scope>entt::basic_organizer::vertex_data</scope><name>payload</name></member>
+      <member refid="structentt_1_1basic__organizer_1_1vertex__data_1a4a94ba12e3c49d99e02a97517b5c1f8f" prot="public" virt="non-virtual"><scope>entt::basic_organizer::vertex_data</scope><name>prepare</name></member>
+      <member refid="structentt_1_1basic__organizer_1_1vertex__data_1aab83e0d5592d569b29945d37ffe00ee4" prot="public" virt="non-virtual"><scope>entt::basic_organizer::vertex_data</scope><name>ro_count</name></member>
+      <member refid="structentt_1_1basic__organizer_1_1vertex__data_1adb7bc3cb701db8e35c5a6684efa6933d" prot="public" virt="non-virtual"><scope>entt::basic_organizer::vertex_data</scope><name>rw_count</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

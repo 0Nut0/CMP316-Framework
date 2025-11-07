@@ -1,0 +1,1902 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__storage" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_storage</compoundname>
+    <basecompoundref refid="classentt_1_1basic__sparse__set" prot="public" virt="non-virtual">entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</basecompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+      <param>
+        <type>typename Entity</type>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+      </param>
+      <param>
+        <type>typename</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1ae426475e872dadb71e497adca2d2394d" prot="private" static="no">
+        <type>std::allocator_traits&lt; Allocator &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::alloc_traits =  std::allocator_traits&lt;Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>alloc_traits</name>
+        <qualifiedname>entt::basic_storage::alloc_traits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20935" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20935" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1af9d5b82a17ae80f171df669bfdaa0862" prot="private" static="no">
+        <type>std::vector&lt; typename alloc_traits::pointer, typename alloc_traits::template rebind_alloc&lt; typename alloc_traits::pointer &gt; &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::container_type =  std::vector&lt;typename alloc_traits::pointer, typename alloc_traits::template rebind_alloc&lt;typename alloc_traits::pointer&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>container_type</name>
+        <qualifiedname>entt::basic_storage::container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20937" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20937" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1aa00b8dd0f54ad293b470aa2db53b86ac" prot="private" static="no">
+        <type><ref refid="classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3" kindref="member">basic_sparse_set</ref>&lt; Entity, typename alloc_traits::template rebind_alloc&lt; Entity &gt; &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::underlying_type =  basic_sparse_set&lt;Entity, typename alloc_traits::template rebind_alloc&lt;Entity&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>underlying_type</name>
+        <qualifiedname>entt::basic_storage::underlying_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20938" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20938" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1a30f78fdd49417dc156e89ecd9b1d80f5" prot="private" static="no">
+        <type>typename <ref refid="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" kindref="member">underlying_type::basic_iterator</ref></type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::underlying_iterator =  typename underlying_type::basic_iterator</definition>
+        <argsstring></argsstring>
+        <name>underlying_iterator</name>
+        <qualifiedname>entt::basic_storage::underlying_iterator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20939" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20939" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1a9348835c6889792c81de2fe77cc2e659" prot="private" static="no">
+        <type><ref refid="structentt_1_1component__traits" kindref="compound">component_traits</ref>&lt; Type, Entity &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::traits_type =  component_traits&lt;Type, Entity&gt;</definition>
+        <argsstring></argsstring>
+        <name>traits_type</name>
+        <qualifiedname>entt::basic_storage::traits_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20940" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20940" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe" prot="public" static="no">
+        <type>Allocator</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::allocator_type =  Allocator</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>entt::basic_storage::allocator_type</qualifiedname>
+        <briefdescription>
+<para>Allocator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21103" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21103" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1a828dbbb03ff1e390dfdac396a0abc59f" prot="public" static="no">
+        <type>underlying_type</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::base_type =  underlying_type</definition>
+        <argsstring></argsstring>
+        <name>base_type</name>
+        <qualifiedname>entt::basic_storage::base_type</qualifiedname>
+        <briefdescription>
+<para>Base type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21105" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1ad4d0afe56ddfbed03d8ca62a766b176b" prot="public" static="no">
+        <type>Type</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::element_type =  Type</definition>
+        <argsstring></argsstring>
+        <name>element_type</name>
+        <qualifiedname>entt::basic_storage::element_type</qualifiedname>
+        <briefdescription>
+<para>Element type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21107" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" prot="public" static="no">
+        <type><ref refid="classentt_1_1basic__storage_1ad4d0afe56ddfbed03d8ca62a766b176b" kindref="member">element_type</ref></type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::value_type =  element_type</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>entt::basic_storage::value_type</qualifiedname>
+        <briefdescription>
+<para>Type of the objects assigned to entities. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21109" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21109" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3" prot="public" static="no">
+        <type>Entity</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::entity_type =  Entity</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_storage::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21111" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21111" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1aaef5c215ade183d00b9f568d249c86d9" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_storage::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21113" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21113" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1ac5c79e1a8d9f8f898e2d102c1906a2f2" prot="public" static="no">
+        <type>std::ptrdiff_t</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::difference_type =  std::ptrdiff_t</definition>
+        <argsstring></argsstring>
+        <name>difference_type</name>
+        <qualifiedname>entt::basic_storage::difference_type</qualifiedname>
+        <briefdescription>
+<para>Signed integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21115" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21115" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1ab7a786a114c38b8ee8de18315ec7f7e5" prot="public" static="no">
+        <type>typename container_type::pointer</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::pointer =  typename container_type::pointer</definition>
+        <argsstring></argsstring>
+        <name>pointer</name>
+        <qualifiedname>entt::basic_storage::pointer</qualifiedname>
+        <briefdescription>
+<para>Pointer type to contained elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21117" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21117" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1a5d8cb6743d7ffa4c83631ec13786b4fe" prot="public" static="no">
+        <type>typename alloc_traits::template rebind_traits&lt; typename alloc_traits::const_pointer &gt;::const_pointer</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::const_pointer =  typename alloc_traits::template rebind_traits&lt;typename alloc_traits::const_pointer&gt;::const_pointer</definition>
+        <argsstring></argsstring>
+        <name>const_pointer</name>
+        <qualifiedname>entt::basic_storage::const_pointer</qualifiedname>
+        <briefdescription>
+<para>Constant pointer type to contained elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21119" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21119" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43" prot="public" static="no">
+        <type>internal::storage_iterator&lt; container_type, <ref refid="structentt_1_1component__traits_1ae37a0cf9d057ff1ae12261be2abde7b3" kindref="member">traits_type::page_size</ref> &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::iterator =  internal::storage_iterator&lt;container_type, traits_type::page_size&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterator</name>
+        <qualifiedname>entt::basic_storage::iterator</qualifiedname>
+        <briefdescription>
+<para>Random access iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21121" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22" prot="public" static="no">
+        <type>internal::storage_iterator&lt; const container_type, <ref refid="structentt_1_1component__traits_1ae37a0cf9d057ff1ae12261be2abde7b3" kindref="member">traits_type::page_size</ref> &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::const_iterator =  internal::storage_iterator&lt;const container_type, traits_type::page_size&gt;</definition>
+        <argsstring></argsstring>
+        <name>const_iterator</name>
+        <qualifiedname>entt::basic_storage::const_iterator</qualifiedname>
+        <briefdescription>
+<para>Constant random access iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21123" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485" prot="public" static="no">
+        <type>std::reverse_iterator&lt; <ref refid="classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43" kindref="member">iterator</ref> &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::reverse_iterator =  std::reverse_iterator&lt;iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>reverse_iterator</name>
+        <qualifiedname>entt::basic_storage::reverse_iterator</qualifiedname>
+        <briefdescription>
+<para>Reverse iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21125" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21125" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484" prot="public" static="no">
+        <type>std::reverse_iterator&lt; <ref refid="classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22" kindref="member">const_iterator</ref> &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::const_reverse_iterator =  std::reverse_iterator&lt;const_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>const_reverse_iterator</name>
+        <qualifiedname>entt::basic_storage::const_reverse_iterator</qualifiedname>
+        <briefdescription>
+<para>Constant reverse iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21127" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21127" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1ac23311c6fa44244eaf8140b0fff6787e" prot="public" static="no">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; internal::extended_storage_iterator&lt; typename <ref refid="classentt_1_1basic__sparse__set_1a6cea231ae7386a12487164d918f632b0" kindref="member">base_type::iterator</ref>, <ref refid="classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43" kindref="member">iterator</ref> &gt; &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::iterable =  iterable_adaptor&lt;internal::extended_storage_iterator&lt;typename base_type::iterator, iterator&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterable</name>
+        <qualifiedname>entt::basic_storage::iterable</qualifiedname>
+        <briefdescription>
+<para>Extended iterable storage proxy. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21129" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21129" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1ae9a7c7e35258d679ba9f2f1f49e8eef4" prot="public" static="no">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; internal::extended_storage_iterator&lt; typename <ref refid="classentt_1_1basic__sparse__set_1a3688979d568f2450725d69aa89571f4f" kindref="member">base_type::const_iterator</ref>, <ref refid="classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22" kindref="member">const_iterator</ref> &gt; &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::const_iterable =  iterable_adaptor&lt;internal::extended_storage_iterator&lt;typename base_type::const_iterator, const_iterator&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>const_iterable</name>
+        <qualifiedname>entt::basic_storage::const_iterable</qualifiedname>
+        <briefdescription>
+<para>Constant extended iterable storage proxy. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21131" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21131" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1ac0b087048aeab81f0c34f9934d55fa0a" prot="public" static="no">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; internal::extended_storage_iterator&lt; typename <ref refid="classentt_1_1basic__sparse__set_1afe62c143e816cf5e12078a607966c003" kindref="member">base_type::reverse_iterator</ref>, <ref refid="classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485" kindref="member">reverse_iterator</ref> &gt; &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::reverse_iterable =  iterable_adaptor&lt;internal::extended_storage_iterator&lt;typename base_type::reverse_iterator, reverse_iterator&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>reverse_iterable</name>
+        <qualifiedname>entt::basic_storage::reverse_iterable</qualifiedname>
+        <briefdescription>
+<para>Extended reverse iterable storage proxy. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21133" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21133" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__storage_1a4ef56d090bf30c5722e9c83350c8f4c0" prot="public" static="no">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; internal::extended_storage_iterator&lt; typename <ref refid="classentt_1_1basic__sparse__set_1a27d66fda0fba1587a5f61e9c16f742f7" kindref="member">base_type::const_reverse_iterator</ref>, <ref refid="classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484" kindref="member">const_reverse_iterator</ref> &gt; &gt;</type>
+        <definition>using entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::const_reverse_iterable =  iterable_adaptor&lt;internal::extended_storage_iterator&lt;typename base_type::const_reverse_iterator, const_reverse_iterator&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>const_reverse_iterable</name>
+        <qualifiedname>entt::basic_storage::const_reverse_iterable</qualifiedname>
+        <briefdescription>
+<para>Constant extended reverse iterable storage proxy. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21135" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21135" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__storage_1af42a17a8061be4805ac46ac0a37e915f" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="namespaceentt_1abc4d0fa77fae26e7c01793990996c581" kindref="member">deletion_policy</ref></type>
+        <definition>deletion_policy entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::storage_policy</definition>
+        <argsstring></argsstring>
+        <name>storage_policy</name>
+        <qualifiedname>entt::basic_storage::storage_policy</qualifiedname>
+        <initializer>{<ref refid="structentt_1_1component__traits_1a1c3296904a082d8ca44d77344ad002ec" kindref="member">traits_type::in_place_delete</ref>}</initializer>
+        <briefdescription>
+<para>Storage deletion policy. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21137" column="38" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21137" bodyend="21137"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__storage_1aefe1db1a50165b355edb856f8cacd4a0" prot="private" static="no" mutable="no">
+        <type>container_type</type>
+        <definition>container_type entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::payload</definition>
+        <argsstring></argsstring>
+        <name>payload</name>
+        <qualifiedname>entt::basic_storage::payload</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21493" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21493" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a13a68a7830a115fb71d3d79abfdb454d" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto &amp;</type>
+        <definition>auto &amp; entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::element_at</definition>
+        <argsstring>(const std::size_t pos) const</argsstring>
+        <name>element_at</name>
+        <qualifiedname>entt::basic_storage::element_at</qualifiedname>
+        <param>
+          <type>const std::size_t</type>
+          <declname>pos</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20942" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20942" bodyend="20944"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a6a54a4d2b877c7482bbf45b392aa84ac" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>auto</type>
+        <definition>auto entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::assure_at_least</definition>
+        <argsstring>(const std::size_t pos)</argsstring>
+        <name>assure_at_least</name>
+        <qualifiedname>entt::basic_storage::assure_at_least</qualifiedname>
+        <param>
+          <type>const std::size_t</type>
+          <declname>pos</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20946" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20946" bodyend="20966"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a9d279e9702071b658930e4942e44a185" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::emplace_element</definition>
+        <argsstring>(const Entity entt, const bool force_back, Args &amp;&amp;...args)</argsstring>
+        <name>emplace_element</name>
+        <qualifiedname>entt::basic_storage::emplace_element</qualifiedname>
+        <param>
+          <type>const Entity</type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>force_back</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20969" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20969" bodyend="20982"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a492c6bc7b416c1ad15451b807e4f4faa" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::shrink_to_size</definition>
+        <argsstring>(const std::size_t sz)</argsstring>
+        <name>shrink_to_size</name>
+        <qualifiedname>entt::basic_storage::shrink_to_size</qualifiedname>
+        <param>
+          <type>const std::size_t</type>
+          <declname>sz</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20984" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20984" bodyend="21004"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a77fd0b7631cb6e90c574e7dba34d0777" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::swap_at</definition>
+        <argsstring>(const std::size_t lhs, const std::size_t rhs)</argsstring>
+        <name>swap_at</name>
+        <qualifiedname>entt::basic_storage::swap_at</qualifiedname>
+        <param>
+          <type>const std::size_t</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const std::size_t</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21006" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21006" bodyend="21009"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a960b49d685f05022b78968927388e1df" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::move_to</definition>
+        <argsstring>(const std::size_t lhs, const std::size_t rhs)</argsstring>
+        <name>move_to</name>
+        <qualifiedname>entt::basic_storage::move_to</qualifiedname>
+        <param>
+          <type>const std::size_t</type>
+          <declname>lhs</declname>
+        </param>
+        <param>
+          <type>const std::size_t</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21011" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21011" bodyend="21016"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1aa72e82c7c622b68895bb846b789d679c" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" final="yes" virt="virtual">
+        <type>const void *</type>
+        <definition>const void * entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::get_at</definition>
+        <argsstring>(const std::size_t pos) const final</argsstring>
+        <name>get_at</name>
+        <qualifiedname>entt::basic_storage::get_at</qualifiedname>
+        <reimplements refid="classentt_1_1basic__sparse__set_1a3149322253b27ce08ed13a0a387d128b">get_at</reimplements>
+        <param>
+          <type>const std::size_t</type>
+          <declname>pos</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21019" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21019" bodyend="21021"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ab61526072fc74db1e25a2d2c1bbf535c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::swap_or_move</definition>
+        <argsstring>(const std::size_t from, const std::size_t to) override</argsstring>
+        <name>swap_or_move</name>
+        <qualifiedname>entt::basic_storage::swap_or_move</qualifiedname>
+        <reimplements refid="classentt_1_1basic__sparse__set_1a35bbce2298652d30ce01f75cbca440db">swap_or_move</reimplements>
+        <param>
+          <type>const std::size_t</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>const std::size_t</type>
+          <declname>to</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21023" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21023" bodyend="21035"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ab2d0f02c4c0a88d6fe42b95e9c2b8226" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::pop</definition>
+        <argsstring>(underlying_iterator first, underlying_iterator last) override</argsstring>
+        <name>pop</name>
+        <qualifiedname>entt::basic_storage::pop</qualifiedname>
+        <reimplements refid="classentt_1_1basic__sparse__set_1a8f66cbcaa360286d296dcb7a33c7e1ce">pop</reimplements>
+        <param>
+          <type>underlying_iterator</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>underlying_iterator</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Erases entities from a storage. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21043" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21043" bodyend="21059"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a343212f5eacd1e124fb85be1a6841b60" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::pop_all</definition>
+        <argsstring>() override</argsstring>
+        <name>pop_all</name>
+        <qualifiedname>entt::basic_storage::pop_all</qualifiedname>
+        <reimplements refid="classentt_1_1basic__sparse__set_1a1e8e00e8bfa75311482f2fa071e244e6">pop_all</reimplements>
+        <briefdescription>
+<para>Erases all entities of a storage. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21062" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21062" bodyend="21076"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a96a10490c949af09275a303e7d352f9a" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>underlying_iterator</type>
+        <definition>underlying_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::try_emplace</definition>
+        <argsstring>(const Entity entt, const bool force_back, const void *value) override</argsstring>
+        <name>try_emplace</name>
+        <qualifiedname>entt::basic_storage::try_emplace</qualifiedname>
+        <reimplements refid="classentt_1_1basic__sparse__set_1a1c62d9615acde55f57fcca92e44c747c">try_emplace</reimplements>
+        <param>
+          <type>const Entity</type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>const bool</type>
+          <declname>force_back</declname>
+        </param>
+        <param>
+          <type>const void *</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Assigns an entity to a storage. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional opaque value. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>force_back</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Force back insertion. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Iterator pointing to the emplaced element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21085" column="25" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21085" bodyend="21099"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::basic_storage</definition>
+        <argsstring>()</argsstring>
+        <name>basic_storage</name>
+        <qualifiedname>entt::basic_storage::basic_storage</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21140" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21140" bodyend="21141"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ad520f17e1c3fa8a9c370ce86dd36e15f" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::basic_storage</definition>
+        <argsstring>(const allocator_type &amp;allocator)</argsstring>
+        <name>basic_storage</name>
+        <qualifiedname>entt::basic_storage::basic_storage</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an empty storage with a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21147" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21147" bodyend="21149"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1aeef5fab52ef7e9fe4904959b38a85f42" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::basic_storage</definition>
+        <argsstring>(const basic_storage &amp;)=delete</argsstring>
+        <name>basic_storage</name>
+        <qualifiedname>entt::basic_storage::basic_storage</qualifiedname>
+        <param>
+          <type>const basic_storage &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21152" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a3d01c331994076d8d4983b94165c20ac" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::basic_storage</definition>
+        <argsstring>(basic_storage &amp;&amp;other) noexcept</argsstring>
+        <name>basic_storage</name>
+        <qualifiedname>entt::basic_storage::basic_storage</qualifiedname>
+        <param>
+          <type>basic_storage &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21159" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21159" bodyend="21161"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ae359b1aa54b4f09e86230caf89d84df4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::basic_storage</definition>
+        <argsstring>(basic_storage &amp;&amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>basic_storage</name>
+        <qualifiedname>entt::basic_storage::basic_storage</qualifiedname>
+        <param>
+          <type>basic_storage &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21170" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21170" bodyend="21174"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a0e445caa667814ee1132fe312d650ce8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::~basic_storage</definition>
+        <argsstring>() override</argsstring>
+        <name>~basic_storage</name>
+        <qualifiedname>entt::basic_storage::~basic_storage</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21179" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21179" bodyend="21181"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ad3797487dadd407f1542d4405f49d81b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4" kindref="member">basic_storage</ref> &amp;</type>
+        <definition>basic_storage &amp; entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::operator=</definition>
+        <argsstring>(const basic_storage &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_storage::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4" kindref="member">basic_storage</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This storage. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21187" column="19"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a8507e607a4f0e571f0d85637030a86c5" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4" kindref="member">basic_storage</ref> &amp;</type>
+        <definition>basic_storage &amp; entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::operator=</definition>
+        <argsstring>(basic_storage &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_storage::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4" kindref="member">basic_storage</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This storage. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21194" column="19" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21194" bodyend="21198"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a630a15d8b585a288e2b37af3af9ebdfe" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::swap</definition>
+        <argsstring>(basic_storage &amp;other) noexcept</argsstring>
+        <name>swap</name>
+        <qualifiedname>entt::basic_storage::swap</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4" kindref="member">basic_storage</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Exchanges the contents with those of a given storage. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Storage to exchange the content with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21204" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21204" bodyend="21208"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a52b98ea4450fcc9ab83d33cfd43ce45c" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe" kindref="member">allocator_type</ref></type>
+        <definition>allocator_type entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::get_allocator</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_allocator</name>
+        <qualifiedname>entt::basic_storage::get_allocator</qualifiedname>
+        <briefdescription>
+<para>Returns the associated allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The associated allocator. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21214" column="31" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21214" bodyend="21216"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ad51850043e05582865e5c93fa06421be" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::reserve</definition>
+        <argsstring>(const size_type cap) override</argsstring>
+        <name>reserve</name>
+        <qualifiedname>entt::basic_storage::reserve</qualifiedname>
+        <reimplements refid="classentt_1_1basic__sparse__set_1a58d49df52ee3133a1347dc01131a4f1a">reserve</reimplements>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1aaef5c215ade183d00b9f568d249c86d9" kindref="member">size_type</ref></type>
+          <declname>cap</declname>
+        </param>
+        <briefdescription>
+<para>Increases the capacity of a storage. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the new capacity is greater than the current capacity, new storage is allocated, otherwise the method does nothing.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cap</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Desired capacity. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21226" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21226" bodyend="21231"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a45d9ea8409804572c0ec705c2bc8c293" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="virtual">
+        <type><ref refid="classentt_1_1basic__storage_1aaef5c215ade183d00b9f568d249c86d9" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::capacity</definition>
+        <argsstring>() const noexcept override</argsstring>
+        <name>capacity</name>
+        <qualifiedname>entt::basic_storage::capacity</qualifiedname>
+        <reimplements refid="classentt_1_1basic__sparse__set_1a17b25baaceb061cd93da56f1ec24ee98">capacity</reimplements>
+        <briefdescription>
+<para>Returns the number of elements that a storage has currently allocated space for. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Capacity of the storage. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21238" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21238" bodyend="21240"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ad569287dadaa314c700f0e904ef71409" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>void entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::shrink_to_fit</definition>
+        <argsstring>() override</argsstring>
+        <name>shrink_to_fit</name>
+        <qualifiedname>entt::basic_storage::shrink_to_fit</qualifiedname>
+        <reimplements refid="classentt_1_1basic__sparse__set_1a7e10cc6ddc7ef9c733aabdec849c5b79">shrink_to_fit</reimplements>
+        <briefdescription>
+<para>Requests the removal of unused capacity. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21243" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21243" bodyend="21246"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a2f4c9502dc518929c71b55f38906d382" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a5d8cb6743d7ffa4c83631ec13786b4fe" kindref="member">const_pointer</ref></type>
+        <definition>const_pointer entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::raw</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>raw</name>
+        <qualifiedname>entt::basic_storage::raw</qualifiedname>
+        <briefdescription>
+<para>Direct access to the array of objects. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A pointer to the array of objects. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21252" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21252" bodyend="21254"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ac5408c2657df1787649494bff983db37" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1ab7a786a114c38b8ee8de18315ec7f7e5" kindref="member">pointer</ref></type>
+        <definition>pointer entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::raw</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>raw</name>
+        <qualifiedname>entt::basic_storage::raw</qualifiedname>
+        <briefdescription>
+<para>Direct access to the array of objects.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A pointer to the array of objects.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21257" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21257" bodyend="21259"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a9ab3e6177006330420d5590d280a3f33" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::cbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cbegin</name>
+        <qualifiedname>entt::basic_storage::cbegin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__storage_1a28c6c2fb6e1c840a014656568249efc1" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the internal array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21268" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21268" bodyend="21271"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a826c6603fc4f3ed07b2453ff477f1fee" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::basic_storage::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__storage_1a28c6c2fb6e1c840a014656568249efc1" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the internal array.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21274" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21274" bodyend="21276"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1aef0e68f7f95a21629c8051aecc703ab0" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::begin</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::basic_storage::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__storage_1a28c6c2fb6e1c840a014656568249efc1" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the internal array.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21279" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21279" bodyend="21282"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a4429fb49d4f32d6d553150b44951a406" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::cend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cend</name>
+        <qualifiedname>entt::basic_storage::cend</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the internal array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21289" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21289" bodyend="21291"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a28c6c2fb6e1c840a014656568249efc1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::basic_storage::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the internal array.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21294" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21294" bodyend="21296"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a0087fa4285dd7f5c0ae3bf930a3447e5" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::end</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::basic_storage::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the internal array.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21299" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21299" bodyend="21301"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ada8f048f0df07217eb94bd61f2cec729" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484" kindref="member">const_reverse_iterator</ref></type>
+        <definition>const_reverse_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::crbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>crbegin</name>
+        <qualifiedname>entt::basic_storage::crbegin</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the beginning. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__storage_1a8cdc33df100e1ffed0daff4b590a7537" kindref="member">rend()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the reversed internal array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21310" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21310" bodyend="21312"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a24ef007aa48f17ac553a93caae35b748" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484" kindref="member">const_reverse_iterator</ref></type>
+        <definition>const_reverse_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::rbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rbegin</name>
+        <qualifiedname>entt::basic_storage::rbegin</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the beginning.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__storage_1a8cdc33df100e1ffed0daff4b590a7537" kindref="member">rend()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the reversed internal array.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21315" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21315" bodyend="21317"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a6afc921b176288925f31cc7c72878cf4" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485" kindref="member">reverse_iterator</ref></type>
+        <definition>reverse_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::rbegin</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>rbegin</name>
+        <qualifiedname>entt::basic_storage::rbegin</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the beginning.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the storage is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1basic__storage_1a8cdc33df100e1ffed0daff4b590a7537" kindref="member">rend()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the reversed internal array.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21320" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21320" bodyend="21322"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1accad70b92b1e1667be5ce183928a3d02" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484" kindref="member">const_reverse_iterator</ref></type>
+        <definition>const_reverse_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::crend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>crend</name>
+        <qualifiedname>entt::basic_storage::crend</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the end. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the reversed internal array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21329" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21329" bodyend="21331"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a8cdc33df100e1ffed0daff4b590a7537" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484" kindref="member">const_reverse_iterator</ref></type>
+        <definition>const_reverse_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::rend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rend</name>
+        <qualifiedname>entt::basic_storage::rend</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the end.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the reversed internal array.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21334" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21334" bodyend="21336"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a83ea309d2fb6b6fdebea70fa2ca1e0d7" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485" kindref="member">reverse_iterator</ref></type>
+        <definition>reverse_iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::rend</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>rend</name>
+        <qualifiedname>entt::basic_storage::rend</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the end.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the reversed internal array.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21339" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21339" bodyend="21341"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a3d5a1009a9e86a3bb051eaaf01864574" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>const <ref refid="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" kindref="member">value_type</ref> &amp;</type>
+        <definition>const value_type &amp; entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::get</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_storage::get</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the object assigned to an entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to use an entity that doesn&apos;t belong to the storage results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The object assigned to the entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21353" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21353" bodyend="21355"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ac6f638341f2c99608bb5c6ddbf47f6eb" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" kindref="member">value_type</ref> &amp;</type>
+        <definition>value_type &amp; entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::get</definition>
+        <argsstring>(const entity_type entt) noexcept</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_storage::get</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the object assigned to an entity.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to use an entity that doesn&apos;t belong to the storage results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The object assigned to the entity.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21358" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21358" bodyend="21360"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ad54c710b9ee32ecf963e30760bb06976" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::tuple&lt; const <ref refid="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" kindref="member">value_type</ref> &amp; &gt;</type>
+        <definition>std::tuple&lt; const value_type &amp; &gt; entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::get_as_tuple</definition>
+        <argsstring>(const entity_type entt) const noexcept</argsstring>
+        <name>get_as_tuple</name>
+        <qualifiedname>entt::basic_storage::get_as_tuple</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the object assigned to an entity as a tuple. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The object assigned to the entity as a tuple. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21367" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21367" bodyend="21369"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ac5557c54e1634c2e796b0a8e5ffe3ab3" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::tuple&lt; <ref refid="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" kindref="member">value_type</ref> &amp; &gt;</type>
+        <definition>std::tuple&lt; value_type &amp; &gt; entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::get_as_tuple</definition>
+        <argsstring>(const entity_type entt) noexcept</argsstring>
+        <name>get_as_tuple</name>
+        <qualifiedname>entt::basic_storage::get_as_tuple</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <briefdescription>
+<para>Returns the object assigned to an entity as a tuple.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The object assigned to the entity as a tuple.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21372" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21372" bodyend="21374"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ad53a7224b938b57f633b34af6d6c4621" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" kindref="member">value_type</ref> &amp;</type>
+        <definition>value_type &amp; entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::emplace</definition>
+        <argsstring>(const entity_type entt, Args &amp;&amp;...args)</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::basic_storage::emplace</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Assigns an entity to a storage and constructs its object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to use an entity that already belongs to the storage results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to construct an object for the entity. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the newly created object. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21389" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21389" bodyend="21397"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1aac5dc88bd5698b4fbf9aa873bdbd0d42" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Func</declname>
+            <defname>Func</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" kindref="member">value_type</ref> &amp;</type>
+        <definition>value_type &amp; entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::patch</definition>
+        <argsstring>(const entity_type entt, Func &amp;&amp;...func)</argsstring>
+        <name>patch</name>
+        <qualifiedname>entt::basic_storage::patch</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3" kindref="member">entity_type</ref></type>
+          <declname>entt</declname>
+        </param>
+        <param>
+          <type>Func &amp;&amp;...</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>Updates the instance assigned to a given entity in-place. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of the function objects to invoke. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>entt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Valid function objects. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the updated instance. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21407" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21407" bodyend="21412"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1aafe2e98bca923f7069fc231f8250e4ee" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::insert</definition>
+        <argsstring>(It first, It last, const value_type &amp;value={})</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::basic_storage::insert</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" kindref="member">value_type</ref> &amp;</type>
+          <declname>value</declname>
+          <defval>{}</defval>
+        </param>
+        <briefdescription>
+<para>Assigns one or more entities to a storage and constructs their objects from a given instance. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>Attempting to assign an entity that already belongs to the storage results in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An instance of the object to construct. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Iterator pointing to the first element inserted, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21429" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21429" bodyend="21435"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a226b7e547c4b4f24580c041a6b9bc163" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename EIt</type>
+          </param>
+          <param>
+            <type>typename CIt</type>
+          </param>
+          <param>
+            <type>typename</type>
+            <defval>std::enable_if_t&lt;std::is_same_v&lt;typename std::iterator_traits&lt;CIt&gt;<ref refid="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" kindref="member">::value_type</ref>, <ref refid="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" kindref="member">value_type</ref>&gt;&gt;</defval>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43" kindref="member">iterator</ref></type>
+        <definition>iterator entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::insert</definition>
+        <argsstring>(EIt first, EIt last, CIt from)</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::basic_storage::insert</qualifiedname>
+        <param>
+          <type>EIt</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>EIt</type>
+          <declname>last</declname>
+        </param>
+        <param>
+          <type>CIt</type>
+          <declname>from</declname>
+        </param>
+        <briefdescription>
+<para>Assigns one or more entities to a storage and constructs their objects from a given range. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para>construct</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>EIt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>CIt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of entities. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>from</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of objects. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Iterator pointing to the first element inserted, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21451" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21451" bodyend="21457"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1acfe669358e8c68240dcc617c9d624d4c" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1ac23311c6fa44244eaf8140b0fff6787e" kindref="member">iterable</ref></type>
+        <definition>iterable entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::each</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>each</name>
+        <qualifiedname>entt::basic_storage::each</qualifiedname>
+        <briefdescription>
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a storage. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The iterable object returns a tuple that contains the current entity and a reference to its element.</para>
+<para><simplesect kind="return"><para>An iterable object to use to <emphasis>visit</emphasis> the storage. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21467" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21467" bodyend="21469"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1a5e021893afba0e3b7e7d515bec3dd85b" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1ae9a7c7e35258d679ba9f2f1f49e8eef4" kindref="member">const_iterable</ref></type>
+        <definition>const_iterable entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::each</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>each</name>
+        <qualifiedname>entt::basic_storage::each</qualifiedname>
+        <briefdescription>
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a storage.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The iterable object returns a tuple that contains the current entity and a reference to its element.</para>
+<para><simplesect kind="return"><para>An iterable object to use to <emphasis>visit</emphasis> the storage.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21472" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21472" bodyend="21474"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1abaf0ee2aa0eedc73f2783f25a0d0ff73" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1ac0b087048aeab81f0c34f9934d55fa0a" kindref="member">reverse_iterable</ref></type>
+        <definition>reverse_iterable entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::reach</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>reach</name>
+        <qualifiedname>entt::basic_storage::reach</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterable object to use to <emphasis>visit</emphasis> a storage. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__storage_1acfe669358e8c68240dcc617c9d624d4c" kindref="member">each</ref></para>
+</simplesect>
+<simplesect kind="return"><para>A reverse iterable object to use to <emphasis>visit</emphasis> the storage. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21483" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21483" bodyend="21485"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__storage_1ace65bb1e5bd8c99b5ed37c810667872e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__storage_1a4ef56d090bf30c5722e9c83350c8f4c0" kindref="member">const_reverse_iterable</ref></type>
+        <definition>const_reverse_iterable entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;::reach</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>reach</name>
+        <qualifiedname>entt::basic_storage::reach</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterable object to use to <emphasis>visit</emphasis> a storage.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1basic__storage_1acfe669358e8c68240dcc617c9d624d4c" kindref="member">each</ref></para>
+</simplesect>
+<simplesect kind="return"><para>A reverse iterable object to use to <emphasis>visit</emphasis> the storage.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="21488" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="21488" bodyend="21490"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Storage implementation. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Internal data structures arrange elements to maximize performance. There are no guarantees that objects are returned in the insertion order when iterate a storage. Do not make assumption on the order in any case.</para>
+<para><simplesect kind="warning"><para>Empty types aren&apos;t explicitly instantiated. Therefore, many of the functions normally available for non-empty types will not be available for empty ones.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Element type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid entity type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</label>
+        <link refid="classentt_1_1basic__sparse__set"/>
+      </node>
+      <node id="1">
+        <label>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</label>
+        <link refid="classentt_1_1basic__storage"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;</label>
+        <link refid="classentt_1_1basic__sparse__set"/>
+      </node>
+      <node id="1">
+        <label>entt::basic_storage&lt; Type, Entity, Allocator, typename &gt;</label>
+        <link refid="classentt_1_1basic__storage"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="20934" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="20934" bodyend="21494"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__storage_1ae426475e872dadb71e497adca2d2394d" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>alloc_traits</name></member>
+      <member refid="classentt_1_1basic__storage_1afa672dd3b672b653d7b85603b6579cbe" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>allocator_type</name></member>
+      <member refid="classentt_1_1basic__storage_1a6a54a4d2b877c7482bbf45b392aa84ac" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>assure_at_least</name></member>
+      <member refid="classentt_1_1basic__storage_1a828dbbb03ff1e390dfdac396a0abc59f" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>base_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ac56bb654b47a648d64a754d85c70b40a" prot="protected" virt="non-virtual"><scope>entt::basic_storage</scope><name>basic_iterator</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1afc504894fc2c20ea25b7fc2864bd22e3" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>basic_sparse_set</name></member>
+      <member refid="classentt_1_1basic__storage_1a0f133edb8ff29ccf88a53056cd00aec4" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>basic_storage</name></member>
+      <member refid="classentt_1_1basic__storage_1ad520f17e1c3fa8a9c370ce86dd36e15f" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>basic_storage</name></member>
+      <member refid="classentt_1_1basic__storage_1aeef5fab52ef7e9fe4904959b38a85f42" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>basic_storage</name></member>
+      <member refid="classentt_1_1basic__storage_1a3d01c331994076d8d4983b94165c20ac" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>basic_storage</name></member>
+      <member refid="classentt_1_1basic__storage_1ae359b1aa54b4f09e86230caf89d84df4" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>basic_storage</name></member>
+      <member refid="classentt_1_1basic__storage_1a826c6603fc4f3ed07b2453ff477f1fee" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>begin</name></member>
+      <member refid="classentt_1_1basic__storage_1aef0e68f7f95a21629c8051aecc703ab0" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>begin</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a67b8e3f7cb0144bf663bcd6b9c6e131f" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>bind</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a94662470540e38b7933b23b2ab2249f7" prot="protected" virt="virtual"><scope>entt::basic_storage</scope><name>bind_any</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a777ecee811e5fa5567bc462dba476771" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>bump</name></member>
+      <member refid="classentt_1_1basic__storage_1a45d9ea8409804572c0ec705c2bc8c293" prot="public" virt="virtual"><scope>entt::basic_storage</scope><name>capacity</name></member>
+      <member refid="classentt_1_1basic__storage_1a9ab3e6177006330420d5590d280a3f33" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>cbegin</name></member>
+      <member refid="classentt_1_1basic__storage_1a4429fb49d4f32d6d553150b44951a406" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>cend</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a6560773b887906122d50a413aea1faad" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>clear</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1af4979ce48546cfcc705c4d23654faef2" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>compact</name></member>
+      <member refid="classentt_1_1basic__storage_1ae9a7c7e35258d679ba9f2f1f49e8eef4" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>const_iterable</name></member>
+      <member refid="classentt_1_1basic__storage_1adfe52c9d60299fe8735adc1ebccd1c22" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>const_iterator</name></member>
+      <member refid="classentt_1_1basic__storage_1a5d8cb6743d7ffa4c83631ec13786b4fe" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>const_pointer</name></member>
+      <member refid="classentt_1_1basic__storage_1a4ef56d090bf30c5722e9c83350c8f4c0" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>const_reverse_iterable</name></member>
+      <member refid="classentt_1_1basic__storage_1a9d153dbdd4f79879d7a8e48ad5aa5484" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>const_reverse_iterator</name></member>
+      <member refid="classentt_1_1basic__storage_1af9d5b82a17ae80f171df669bfdaa0862" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>container_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a97b47cbaea3fc30442fa3e6366766c86" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>contains</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a736ba15d734ea65f18e3c1fd5d748e5e" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>contiguous</name></member>
+      <member refid="classentt_1_1basic__storage_1ada8f048f0df07217eb94bd61f2cec729" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>crbegin</name></member>
+      <member refid="classentt_1_1basic__storage_1accad70b92b1e1667be5ce183928a3d02" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>crend</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a96cf0ed9f37ededbd40f6a8c38c1940b" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>current</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a4c540ff32bca204b1adbd9e4f4a0240b" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>data</name></member>
+      <member refid="classentt_1_1basic__storage_1ac5c79e1a8d9f8f898e2d102c1906a2f2" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>difference_type</name></member>
+      <member refid="classentt_1_1basic__storage_1acfe669358e8c68240dcc617c9d624d4c" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>each</name></member>
+      <member refid="classentt_1_1basic__storage_1a5e021893afba0e3b7e7d515bec3dd85b" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>each</name></member>
+      <member refid="classentt_1_1basic__storage_1a13a68a7830a115fb71d3d79abfdb454d" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>element_at</name></member>
+      <member refid="classentt_1_1basic__storage_1ad4d0afe56ddfbed03d8ca62a766b176b" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>element_type</name></member>
+      <member refid="classentt_1_1basic__storage_1ad53a7224b938b57f633b34af6d6c4621" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>emplace</name></member>
+      <member refid="classentt_1_1basic__storage_1a9d279e9702071b658930e4942e44a185" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>emplace_element</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ad8936d80c3656449118a7a7a08be6258" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>empty</name></member>
+      <member refid="classentt_1_1basic__storage_1a28c6c2fb6e1c840a014656568249efc1" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>end</name></member>
+      <member refid="classentt_1_1basic__storage_1a0087fa4285dd7f5c0ae3bf930a3447e5" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>end</name></member>
+      <member refid="classentt_1_1basic__storage_1a8cadeb05e41d85a0e3286a3cb92f61e3" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a0a41589e81003ca86b8a6104842680cb" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>erase</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a7e51c3904b0581866f8791a04435fc5f" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>extent</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a8b9656b9f037aede492f66e87e57a6ca" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>find</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1abc26c3d5467a929c2b88d7ad915c1fa9" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>free_list</name></member>
+      <member refid="classentt_1_1basic__storage_1a3d5a1009a9e86a3bb051eaaf01864574" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__storage_1ac6f638341f2c99608bb5c6ddbf47f6eb" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__storage_1a52b98ea4450fcc9ab83d33cfd43ce45c" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>get_allocator</name></member>
+      <member refid="classentt_1_1basic__storage_1ad54c710b9ee32ecf963e30760bb06976" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>get_as_tuple</name></member>
+      <member refid="classentt_1_1basic__storage_1ac5557c54e1634c2e796b0a8e5ffe3ab3" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>get_as_tuple</name></member>
+      <member refid="classentt_1_1basic__storage_1aa72e82c7c622b68895bb846b789d679c" prot="private" virt="virtual"><scope>entt::basic_storage</scope><name>get_at</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aa45b7ab945ade01c286a35cba5376d7f" prot="protected" virt="non-virtual"><scope>entt::basic_storage</scope><name>in_place_pop</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ad8a8fc74771c26b36fce8234f5e1d1fa" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>index</name></member>
+      <member refid="classentt_1_1basic__storage_1aafe2e98bca923f7069fc231f8250e4ee" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>insert</name></member>
+      <member refid="classentt_1_1basic__storage_1a226b7e547c4b4f24580c041a6b9bc163" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>insert</name></member>
+      <member refid="classentt_1_1basic__storage_1ac23311c6fa44244eaf8140b0fff6787e" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>iterable</name></member>
+      <member refid="classentt_1_1basic__storage_1a7de50cda6208b00b58642be70d79da43" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>iterator</name></member>
+      <member refid="classentt_1_1basic__storage_1a960b49d685f05022b78968927388e1df" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>move_to</name></member>
+      <member refid="classentt_1_1basic__storage_1ad3797487dadd407f1542d4405f49d81b" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__storage_1a8507e607a4f0e571f0d85637030a86c5" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a71e7865957db2ed2243c77eac979c8ee" prot="public" virt="non-virtual" ambiguityscope="entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;::"><scope>entt::basic_storage</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1aba848e5d30f1f8fadce544d7bba7296a" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>operator[]</name></member>
+      <member refid="classentt_1_1basic__storage_1aac5dc88bd5698b4fbf9aa873bdbd0d42" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>patch</name></member>
+      <member refid="classentt_1_1basic__storage_1aefe1db1a50165b355edb856f8cacd4a0" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>payload</name></member>
+      <member refid="classentt_1_1basic__storage_1ab7a786a114c38b8ee8de18315ec7f7e5" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>pointer</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a91f80e4333c16c6c3786b041c8a7e8a2" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>policy</name></member>
+      <member refid="classentt_1_1basic__storage_1ab2d0f02c4c0a88d6fe42b95e9c2b8226" prot="protected" virt="virtual"><scope>entt::basic_storage</scope><name>pop</name></member>
+      <member refid="classentt_1_1basic__storage_1a343212f5eacd1e124fb85be1a6841b60" prot="protected" virt="virtual"><scope>entt::basic_storage</scope><name>pop_all</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a8cf01b2a8d20329ec1c1d5d3b5708969" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>push</name></member>
+      <member refid="classentt_1_1basic__storage_1a2f4c9502dc518929c71b55f38906d382" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>raw</name></member>
+      <member refid="classentt_1_1basic__storage_1ac5408c2657df1787649494bff983db37" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>raw</name></member>
+      <member refid="classentt_1_1basic__storage_1a24ef007aa48f17ac553a93caae35b748" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>rbegin</name></member>
+      <member refid="classentt_1_1basic__storage_1a6afc921b176288925f31cc7c72878cf4" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>rbegin</name></member>
+      <member refid="classentt_1_1basic__storage_1abaf0ee2aa0eedc73f2783f25a0d0ff73" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>reach</name></member>
+      <member refid="classentt_1_1basic__storage_1ace65bb1e5bd8c99b5ed37c810667872e" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>reach</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1af02e5833d5edb2450303bd1c029213b8" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>remove</name></member>
+      <member refid="classentt_1_1basic__storage_1a8cdc33df100e1ffed0daff4b590a7537" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>rend</name></member>
+      <member refid="classentt_1_1basic__storage_1a83ea309d2fb6b6fdebea70fa2ca1e0d7" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>rend</name></member>
+      <member refid="classentt_1_1basic__storage_1ad51850043e05582865e5c93fa06421be" prot="public" virt="virtual"><scope>entt::basic_storage</scope><name>reserve</name></member>
+      <member refid="classentt_1_1basic__storage_1ac0b087048aeab81f0c34f9934d55fa0a" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>reverse_iterable</name></member>
+      <member refid="classentt_1_1basic__storage_1aad006022c957075831aee9f1a798b485" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>reverse_iterator</name></member>
+      <member refid="classentt_1_1basic__storage_1ad569287dadaa314c700f0e904ef71409" prot="public" virt="virtual"><scope>entt::basic_storage</scope><name>shrink_to_fit</name></member>
+      <member refid="classentt_1_1basic__storage_1a492c6bc7b416c1ad15451b807e4f4faa" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>shrink_to_size</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a69ad0662838fd351985a51ee3017fb6c" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>size</name></member>
+      <member refid="classentt_1_1basic__storage_1aaef5c215ade183d00b9f568d249c86d9" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ae7ceed81905adc0d65291eb9f4072f08" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>sort</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a9e5bf6f1953740446496b834099c3de1" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>sort_as</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a43c1c0aa0fa525e12cee0791cd945915" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>sort_n</name></member>
+      <member refid="classentt_1_1basic__storage_1af42a17a8061be4805ac46ac0a37e915f" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>storage_policy</name></member>
+      <member refid="classentt_1_1basic__storage_1a630a15d8b585a288e2b37af3af9ebdfe" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>swap</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a85505b5556cc61ab5557cd311442ad42" prot="public" virt="non-virtual" ambiguityscope="entt::basic_sparse_set&lt; Entity, std::allocator_traits&lt; Allocator &gt;::template rebind_alloc&lt; Entity &gt; &gt;::"><scope>entt::basic_storage</scope><name>swap</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a2b95c0acd8af718e712362d1177dbc1e" prot="protected" virt="non-virtual"><scope>entt::basic_storage</scope><name>swap_and_pop</name></member>
+      <member refid="classentt_1_1basic__storage_1a77fd0b7631cb6e90c574e7dba34d0777" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>swap_at</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a2b82af720eca37261f3230c654d7fe1f" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>swap_elements</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1abde0af92d2d8eade7b5acf5ab02f8038" prot="protected" virt="non-virtual"><scope>entt::basic_storage</scope><name>swap_only</name></member>
+      <member refid="classentt_1_1basic__storage_1ab61526072fc74db1e25a2d2c1bbf535c" prot="private" virt="virtual"><scope>entt::basic_storage</scope><name>swap_or_move</name></member>
+      <member refid="classentt_1_1basic__storage_1a9348835c6889792c81de2fe77cc2e659" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>traits_type</name></member>
+      <member refid="classentt_1_1basic__storage_1a96a10490c949af09275a303e7d352f9a" prot="protected" virt="virtual"><scope>entt::basic_storage</scope><name>try_emplace</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ae37830b84f2801670927b8ae881d72b7" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>type</name></member>
+      <member refid="classentt_1_1basic__storage_1a30f78fdd49417dc156e89ecd9b1d80f5" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>underlying_iterator</name></member>
+      <member refid="classentt_1_1basic__storage_1aa00b8dd0f54ad293b470aa2db53b86ac" prot="private" virt="non-virtual"><scope>entt::basic_storage</scope><name>underlying_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ab3725f4fb86b9bb73f5f397884ff1680" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>value</name></member>
+      <member refid="classentt_1_1basic__storage_1a68bc63580895ff61c806941c2ccb620b" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>value_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1a14e627591924feaaad4f04d13c4f4b2d" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>version_type</name></member>
+      <member refid="classentt_1_1basic__sparse__set_1ac56f048f614c38f14b19ba9cb27faa94" prot="public" virt="virtual"><scope>entt::basic_storage</scope><name>~basic_sparse_set</name></member>
+      <member refid="classentt_1_1basic__storage_1a0e445caa667814ee1132fe312d650ce8" prot="public" virt="non-virtual"><scope>entt::basic_storage</scope><name>~basic_storage</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

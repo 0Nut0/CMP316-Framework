@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1process__adaptor" kind="struct" language="C++" prot="public">
+    <compoundname>entt::process_adaptor</compoundname>
+    <basecompoundref refid="classentt_1_1process" prot="public" virt="non-virtual">entt::process&lt; process_adaptor&lt; Func, Delta &gt;, Delta &gt;</basecompoundref>
+    <basecompoundref prot="private" virt="non-virtual">Func</basecompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Func</type>
+      </param>
+      <param>
+        <type>typename Delta</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1process__adaptor_1af065d57ac7c645279e4a5033f326abd8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>entt::process_adaptor&lt; Func, Delta &gt;::process_adaptor</definition>
+        <argsstring>(Args &amp;&amp;...args)</argsstring>
+        <name>process_adaptor</name>
+        <qualifiedname>entt::process_adaptor::process_adaptor</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a process adaptor from a lambda or a functor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to initialize the actual process. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the actual process. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="75123" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="75123" bodyend="75124"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1process__adaptor_1a7514fabbbda491742872bc0e52dde5c2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::process_adaptor&lt; Func, Delta &gt;::update</definition>
+        <argsstring>(const Delta delta, void *data)</argsstring>
+        <name>update</name>
+        <qualifiedname>entt::process_adaptor::update</qualifiedname>
+        <param>
+          <type>const Delta</type>
+          <declname>delta</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+<para>Updates a process and its internal state if required. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Elapsed time. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional data. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="75131" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="75131" bodyend="75137"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Adaptor for lambdas and functors to turn them into processes. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Lambdas and functors can&apos;t be used directly with a scheduler for they are not properly defined processes with managed life cycles.<linebreak/>
+ This class helps in filling the gap and turning lambdas and functors into full featured processes usable by a scheduler.</para>
+<para>The signature of the function call operator should be equivalent to the following:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void(Delta<sp/>delta,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*data,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db" kindref="member">succeed</ref>,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c" kindref="member">fail</ref>);</highlight></codeline>
+</programlisting></para>
+<para>Where:</para>
+<para><itemizedlist>
+<listitem><para><computeroutput>delta</computeroutput> is the elapsed time.</para>
+</listitem><listitem><para><computeroutput>data</computeroutput> is an opaque pointer to user data if any, <computeroutput>nullptr</computeroutput> otherwise.</para>
+</listitem><listitem><para><computeroutput><ref refid="classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db" kindref="member">succeed</ref></computeroutput> is a function to call when a process terminates with success.</para>
+</listitem><listitem><para><computeroutput><ref refid="classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c" kindref="member">fail</ref></computeroutput> is a function to call when a process terminates with errors.</para>
+</listitem></itemizedlist>
+</para>
+<para>The signature of the function call operator of both <computeroutput><ref refid="classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db" kindref="member">succeed</ref></computeroutput> and <computeroutput><ref refid="classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c" kindref="member">fail</ref></computeroutput> is equivalent to the following:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void();</highlight></codeline>
+</programlisting></para>
+<para>Usually users shouldn&apos;t worry about creating adaptors. A scheduler will create them internally each and avery time a lambda or a functor is used as a process.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1process" kindref="compound">process</ref> </para>
+</simplesect>
+<simplesect kind="see"><para><ref refid="namespaceentt_1afb4634a5b738455e0b6d35bb5444dbf4" kindref="member">scheduler</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Actual type of process. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type to use to provide elapsed time. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>Func</label>
+      </node>
+      <node id="2">
+        <label>entt::process&lt; process_adaptor&lt; Func, Delta &gt;, Delta &gt;</label>
+        <link refid="classentt_1_1process"/>
+      </node>
+      <node id="1">
+        <label>entt::process_adaptor&lt; Func, Delta &gt;</label>
+        <link refid="structentt_1_1process__adaptor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="private-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="3">
+        <label>Func</label>
+      </node>
+      <node id="2">
+        <label>entt::process&lt; process_adaptor&lt; Func, Delta &gt;, Delta &gt;</label>
+        <link refid="classentt_1_1process"/>
+      </node>
+      <node id="1">
+        <label>entt::process_adaptor&lt; Func, Delta &gt;</label>
+        <link refid="structentt_1_1process__adaptor"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="private-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="75116" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="75116" bodyend="75138"/>
+    <listofallmembers>
+      <member refid="classentt_1_1process_1abdcca68a2cd65bbece91ca7b504dfe60" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>abort</name></member>
+      <member refid="classentt_1_1process_1aacb0108ddb7ee68eac145c092b4e4163" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>alive</name></member>
+      <member refid="classentt_1_1process_1a625b574ea6d83e3a4933acc3d0279295" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>delta_type</name></member>
+      <member refid="classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c" prot="protected" virt="non-virtual"><scope>entt::process_adaptor</scope><name>fail</name></member>
+      <member refid="classentt_1_1process_1a0385aa714f8fe603a7d89c960b22751e" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>finished</name></member>
+      <member refid="classentt_1_1process_1a72788a7962cf5001746c4714659f4630" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>operator=</name></member>
+      <member refid="classentt_1_1process_1a2bcdfd9f2ec24b591ba1fbf38f563023" prot="protected" virt="non-virtual"><scope>entt::process_adaptor</scope><name>pause</name></member>
+      <member refid="classentt_1_1process_1ac7738f4e908293a072a89981a004669a" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>paused</name></member>
+      <member refid="classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>process</name></member>
+      <member refid="structentt_1_1process__adaptor_1af065d57ac7c645279e4a5033f326abd8" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>process_adaptor</name></member>
+      <member refid="classentt_1_1process_1a6c716b08baea91192512aeb14f26328b" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>rejected</name></member>
+      <member refid="classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db" prot="protected" virt="non-virtual"><scope>entt::process_adaptor</scope><name>succeed</name></member>
+      <member refid="classentt_1_1process_1aacc7fe0ef3265113079c70ff8cd9478d" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>tick</name></member>
+      <member refid="classentt_1_1process_1a5b024d8b110a8ab631132acc6abfb9e1" prot="protected" virt="non-virtual"><scope>entt::process_adaptor</scope><name>unpause</name></member>
+      <member refid="structentt_1_1process__adaptor_1a7514fabbbda491742872bc0e52dde5c2" prot="public" virt="non-virtual"><scope>entt::process_adaptor</scope><name>update</name></member>
+      <member refid="classentt_1_1process_1a2baf1b6aef37c1420a77cd3f8eadcf79" prot="public" virt="virtual"><scope>entt::process_adaptor</scope><name>~process</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

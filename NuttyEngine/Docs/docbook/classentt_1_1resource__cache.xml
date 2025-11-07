@@ -1,0 +1,892 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1resource__cache" xml:lang="en-US">
+<title>entt::resource_cache&lt; Type, Loader, Allocator &gt; Class Template Reference</title>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary></indexterm>
+<para>
+
+<para>Basic cache for resources of any type. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd"/>using <emphasis role="strong">allocator_type</emphasis> = Allocator</para>
+
+<para>Allocator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1a7405d91504b5793f260a93695f6cdee4"/>using <emphasis role="strong">value_type</emphasis> = Type</para>
+
+<para>Resource type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1af96dd3b16bdd0f1151b75786bdc0a2cb"/>using <emphasis role="strong">size_type</emphasis> = std::size_t</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1a834f161302d84ba1303358ce22f6e982"/>using <emphasis role="strong">loader_type</emphasis> = Loader</para>
+
+<para>Loader type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353"/>using <emphasis role="strong">iterator</emphasis> = internal::resource_cache_iterator&lt;Type, typename <link linkend="_classentt_1_1dense__map_1acc07b299f15a57db885089cc1a31322d">container_type::iterator</link>&gt;</para>
+
+<para>Input iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693"/>using <emphasis role="strong">const_iterator</emphasis> = internal::resource_cache_iterator&lt;const Type, typename <link linkend="_classentt_1_1dense__map_1a5c236223418b9ef327397424e2df24f8">container_type::const_iterator</link>&gt;</para>
+
+<para>Constant input iterator type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5"/><emphasis role="strong">resource_cache</emphasis> ()</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a85024663deca781eb063b03254a3f825">resource_cache</link> (const <link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link> &amp;allocator)</para>
+
+<para>Constructs an empty cache with a given allocator. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a87b5fdd8fd001e8444d1b51de6fd9189">resource_cache</link> (const <link linkend="_classentt_1_1resource__cache_1a834f161302d84ba1303358ce22f6e982">loader_type</link> &amp;callable, const <link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link> &amp;allocator=<link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link>{})</para>
+
+<para>Constructs an empty cache with a given allocator and loader. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1ab35522f4f96e42e7ac246ce69abd2ee1"/><emphasis role="strong">resource_cache</emphasis> (const resource_cache &amp;)=default</para>
+
+<para>Default copy constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a1a91e3e3d19167b6c65e826e5419e273">resource_cache</link> (const resource_cache &amp;other, const <link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link> &amp;allocator)</para>
+
+<para>Allocator-extended copy constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1a1132e7c77e407252254e164e72aad994"/><emphasis role="strong">resource_cache</emphasis> (resource_cache &amp;&amp;) noexcept=default</para>
+
+<para>Default move constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a8419d3c2c6e142ca851e2a31d6813c63">resource_cache</link> (resource_cache &amp;&amp;other, const <link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link> &amp;allocator)</para>
+
+<para>Allocator-extended move constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1aed5d19e621551b3c3a3b868757122aad"/><emphasis role="strong">~resource_cache</emphasis> ()=default</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5">resource_cache</link> &amp; <link linkend="_classentt_1_1resource__cache_1ad007cb4884a7dfa45d5c6937cd2d6943">operator=</link> (const <link linkend="_classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5">resource_cache</link> &amp;)=default</para>
+
+<para>Default copy assignment operator. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5">resource_cache</link> &amp; <link linkend="_classentt_1_1resource__cache_1a0f6b476fa530f7175aa628739e3f4f93">operator=</link> (<link linkend="_classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5">resource_cache</link> &amp;&amp;) noexcept=default</para>
+
+<para>Default move assignment operator. </para>
+</listitem>
+            <listitem><para>constexpr <link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link> <link linkend="_classentt_1_1resource__cache_1aebe73d139285eec2ea6284112609af8a">get_allocator</link> () const noexcept</para>
+
+<para>Returns the associated allocator. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> <link linkend="_classentt_1_1resource__cache_1a86e17d7b431149fcbb559963d4e2a0ab">cbegin</link> () const noexcept</para>
+
+<para>Returns an iterator to the beginning. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> <link linkend="_classentt_1_1resource__cache_1ad6f22237738edb0cd44a5891b5e38543">begin</link> () const noexcept</para>
+
+<para>Returns an iterator to the beginning.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link> <link linkend="_classentt_1_1resource__cache_1a14977ada6d28067be09d9deac2cd9129">begin</link> () noexcept</para>
+
+<para>Returns an iterator to the beginning.       </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> <link linkend="_classentt_1_1resource__cache_1a3fc738c52e0da81c600dcbf66793358d">cend</link> () const noexcept</para>
+
+<para>Returns an iterator to the end. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> <link linkend="_classentt_1_1resource__cache_1af97b2505c1819418d81c3dd91bffb880">end</link> () const noexcept</para>
+
+<para>Returns an iterator to the end.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link> <link linkend="_classentt_1_1resource__cache_1ae8d60475b4bbc2f4675ab801514bd082">end</link> () noexcept</para>
+
+<para>Returns an iterator to the end.       </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1resource__cache_1ab56988b1f8e221956bafb499ef409401">empty</link> () const noexcept</para>
+
+<para>Returns true if a cache contains no resources, false otherwise. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1af96dd3b16bdd0f1151b75786bdc0a2cb">size_type</link> <link linkend="_classentt_1_1resource__cache_1af471e799fb944db35363ed910512cde9">size</link> () const noexcept</para>
+
+<para>Number of resources managed by a cache. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1resource__cache_1afc93c548b1c96d974a24e105ee6afd54"/>void <emphasis role="strong">clear</emphasis> () noexcept</para>
+
+<para>Clears a cache. </para>
+</listitem>
+            <listitem><para>template&lt;typename... Args&gt; </para><para>std::pair&lt; <link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link>, bool &gt; <link linkend="_classentt_1_1resource__cache_1a4683e49fd16e93399c934b8e086d8175">load</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id, Args &amp;&amp;...args)</para>
+
+<para>Loads a resource, if its identifier does not exist. </para>
+</listitem>
+            <listitem><para>template&lt;typename... Args&gt; </para><para>std::pair&lt; <link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link>, bool &gt; <link linkend="_classentt_1_1resource__cache_1aa8de6dd8616990992422d669debcb88c">force_load</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id, Args &amp;&amp;...args)</para>
+
+<para>Force loads a resource, if its identifier does not exist. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource">resource</link>&lt; const <link linkend="_classentt_1_1resource__cache_1a7405d91504b5793f260a93695f6cdee4">value_type</link> &gt; <link linkend="_classentt_1_1resource__cache_1a9b251c4193a8a6b7e5e3856e5ea95078">operator[]</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) const</para>
+
+<para>Returns a handle for a given resource identifier. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource">resource</link>&lt; <link linkend="_classentt_1_1resource__cache_1a7405d91504b5793f260a93695f6cdee4">value_type</link> &gt; <link linkend="_classentt_1_1resource__cache_1a3586708bffde50076bb16e8cda6222d5">operator[]</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)</para>
+
+<para>Returns a handle for a given resource identifier.    </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1resource__cache_1aff744458b981ee509a7381ffdf544522">contains</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) const</para>
+
+<para>Checks if a cache contains a given identifier. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link> <link linkend="_classentt_1_1resource__cache_1a59fd1af63515fbb9e9ed26cb13dbe041">erase</link> (<link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> pos)</para>
+
+<para>Removes an element from a given position. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link> <link linkend="_classentt_1_1resource__cache_1af9938c0c0228fd59b67470e7a904cf3a">erase</link> (<link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> first, <link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> last)</para>
+
+<para>Removes the given elements from a cache. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1af96dd3b16bdd0f1151b75786bdc0a2cb">size_type</link> <link linkend="_classentt_1_1resource__cache_1a0166a373140e75be2c5b41ccd39d8375">erase</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)</para>
+
+<para>Removes the given elements from a cache. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1resource__cache_1a834f161302d84ba1303358ce22f6e982">loader_type</link> <link linkend="_classentt_1_1resource__cache_1a29225250d340dfc89818ab6662efe774">loader</link> () const</para>
+
+<para>Returns the loader used to create resources. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type, typename Loader, typename Allocator&gt;<?linebreak?>class entt::resource_cache&lt; Type, Loader, Allocator &gt;</title></simplesect>
+
+<para>Basic cache for resources of any type. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of resources managed by a cache. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Loader</entry><entry>
+<para>Type of loader used to create the resources. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Allocator</entry><entry>
+<para>Type of allocator used to manage memory and elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1resource__cache_1a85024663deca781eb063b03254a3f825"/><section>
+    <title>resource_cache()<computeroutput>[1/4]</computeroutput></title>
+<indexterm><primary>resource_cache</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>resource_cache</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::resource_cache (const <link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput></computeroutput></para><para>
+
+<para>Constructs an empty cache with a given allocator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a87b5fdd8fd001e8444d1b51de6fd9189"/><section>
+    <title>resource_cache()<computeroutput>[2/4]</computeroutput></title>
+<indexterm><primary>resource_cache</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>resource_cache</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::resource_cache (const <link linkend="_classentt_1_1resource__cache_1a834f161302d84ba1303358ce22f6e982">loader_type</link> &amp; callable, const <link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link> &amp; allocator = <computeroutput><link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link>{}</computeroutput>
+)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput></computeroutput></para><para>
+
+<para>Constructs an empty cache with a given allocator and loader. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>callable</entry><entry>
+<para>The loader to use. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a1a91e3e3d19167b6c65e826e5419e273"/><section>
+    <title>resource_cache()<computeroutput>[3/4]</computeroutput></title>
+<indexterm><primary>resource_cache</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>resource_cache</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::resource_cache (const resource_cache&lt; Type, Loader, Allocator &gt; &amp; other, const <link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Allocator-extended copy constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to copy from. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a8419d3c2c6e142ca851e2a31d6813c63"/><section>
+    <title>resource_cache()<computeroutput>[4/4]</computeroutput></title>
+<indexterm><primary>resource_cache</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>resource_cache</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::resource_cache (resource_cache&lt; Type, Loader, Allocator &gt; &amp;&amp; other, const <link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Allocator-extended move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1resource__cache_1ad6f22237738edb0cd44a5891b5e38543"/><section>
+    <title>begin()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>begin</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>begin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::begin ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the beginning.    </para>
+</para>
+
+<para>If the cache is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1resource__cache_1ae8d60475b4bbc2f4675ab801514bd082">end()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first instance of the internal cache.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a14977ada6d28067be09d9deac2cd9129"/><section>
+    <title>begin()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>begin</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>begin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::begin ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the beginning.       </para>
+</para>
+
+<para>If the cache is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1resource__cache_1ae8d60475b4bbc2f4675ab801514bd082">end()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first instance of the internal cache.       </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a86e17d7b431149fcbb559963d4e2a0ab"/><section>
+    <title>cbegin()</title>
+<indexterm><primary>cbegin</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>cbegin</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::cbegin ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the beginning. </para>
+</para>
+
+<para>If the cache is empty, the returned iterator will be equal to <computeroutput><link linkend="_classentt_1_1resource__cache_1ae8d60475b4bbc2f4675ab801514bd082">end()</link></computeroutput>.</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first instance of the internal cache. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a3fc738c52e0da81c600dcbf66793358d"/><section>
+    <title>cend()</title>
+<indexterm><primary>cend</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>cend</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::cend ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the end. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the element following the last instance of the internal cache. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1aff744458b981ee509a7381ffdf544522"/><section>
+    <title>contains()</title>
+<indexterm><primary>contains</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>contains</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::contains (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Checks if a cache contains a given identifier. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique resource identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True if the cache contains the resource, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1ab56988b1f8e221956bafb499ef409401"/><section>
+    <title>empty()</title>
+<indexterm><primary>empty</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>empty</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::empty ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns true if a cache contains no resources, false otherwise. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the cache contains no resources, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1af97b2505c1819418d81c3dd91bffb880"/><section>
+    <title>end()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>end</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>end</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::end ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the end.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the element following the last instance of the internal cache.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1ae8d60475b4bbc2f4675ab801514bd082"/><section>
+    <title>end()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>end</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>end</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::end ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the end.       </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the element following the last instance of the internal cache.       </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a0166a373140e75be2c5b41ccd39d8375"/><section>
+    <title>erase()<computeroutput>[1/3]</computeroutput></title>
+<indexterm><primary>erase</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>erase</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1af96dd3b16bdd0f1151b75786bdc0a2cb">size_type</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::erase (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Removes the given elements from a cache. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique resource identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>Number of resources erased (either 0 or 1). </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1af9938c0c0228fd59b67470e7a904cf3a"/><section>
+    <title>erase()<computeroutput>[2/3]</computeroutput></title>
+<indexterm><primary>erase</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>erase</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::erase (<link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> first, <link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> last)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Removes the given elements from a cache. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>first</entry><entry>
+<para>An iterator to the first element of the range of elements. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>last</entry><entry>
+<para>An iterator past the last element of the range of elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>An iterator following the last removed element. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a59fd1af63515fbb9e9ed26cb13dbe041"/><section>
+    <title>erase()<computeroutput>[3/3]</computeroutput></title>
+<indexterm><primary>erase</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>erase</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::erase (<link linkend="_classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693">const_iterator</link> pos)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Removes an element from a given position. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>pos</entry><entry>
+<para>An iterator to the element to remove. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>An iterator following the removed element. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1aa8de6dd8616990992422d669debcb88c"/><section>
+    <title>force_load()</title>
+<indexterm><primary>force_load</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>force_load</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><computeroutput>template&lt;typename... Args&gt; </computeroutput><para><computeroutput>std::pair&lt; <link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link>, bool &gt; <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::force_load (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id, Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Force loads a resource, if its identifier does not exist. </para>
+</para>
+
+<para>Arguments are forwarded directly to the loader and <emphasis>consumed</emphasis> only if the resource doesn&apos;t already exist.</para>
+
+<para><warning><title>Warning</title>
+
+<para>If the resource isn&apos;t loaded correctly, the returned handle could be invalid and any use of it will result in undefined behavior.</para>
+</warning>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to load the resource if required. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique resource identifier. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>Arguments to use to load the resource if required. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1aebe73d139285eec2ea6284112609af8a"/><section>
+    <title>get_allocator()</title>
+<indexterm><primary>get_allocator</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>get_allocator</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd">allocator_type</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::get_allocator ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the associated allocator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The associated allocator. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a4683e49fd16e93399c934b8e086d8175"/><section>
+    <title>load()</title>
+<indexterm><primary>load</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>load</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><computeroutput>template&lt;typename... Args&gt; </computeroutput><para><computeroutput>std::pair&lt; <link linkend="_classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353">iterator</link>, bool &gt; <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::load (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id, Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Loads a resource, if its identifier does not exist. </para>
+</para>
+
+<para>Arguments are forwarded directly to the loader and <emphasis>consumed</emphasis> only if the resource doesn&apos;t already exist.</para>
+
+<para><warning><title>Warning</title>
+
+<para>If the resource isn&apos;t loaded correctly, the returned handle could be invalid and any use of it will result in undefined behavior.</para>
+</warning>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to load the resource if required. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique resource identifier. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>args</entry><entry>
+<para>Arguments to use to load the resource if required. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a29225250d340dfc89818ab6662efe774"/><section>
+    <title>loader()</title>
+<indexterm><primary>loader</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>loader</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1a834f161302d84ba1303358ce22f6e982">loader_type</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::loader ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns the loader used to create resources. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The loader used to create resources. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1ad007cb4884a7dfa45d5c6937cd2d6943"/><section>
+    <title>operator=()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5">resource_cache</link> &amp; <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::operator= (const <link linkend="_classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5">resource_cache</link>&lt; Type, Loader, Allocator &gt; &amp; )<computeroutput>[default]</computeroutput></computeroutput></para><para>
+
+<para>Default copy assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This cache. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a0f6b476fa530f7175aa628739e3f4f93"/><section>
+    <title>operator=()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5">resource_cache</link> &amp; <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::operator= (<link linkend="_classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5">resource_cache</link>&lt; Type, Loader, Allocator &gt; &amp;&amp; )<computeroutput>[default]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Default move assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This cache. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a3586708bffde50076bb16e8cda6222d5"/><section>
+    <title>operator[]()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator[]</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>operator[]</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource">resource</link>&lt; <link linkend="_classentt_1_1resource__cache_1a7405d91504b5793f260a93695f6cdee4">value_type</link> &gt; <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::operator[] (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns a handle for a given resource identifier.    </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>There is no guarantee that the returned handle is valid.<?linebreak?> If it is not, any use will result in indefinite behavior.</para>
+</warning>
+
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique resource identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A handle for the given resource.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1a9b251c4193a8a6b7e5e3856e5ea95078"/><section>
+    <title>operator[]()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator[]</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>operator[]</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource">resource</link>&lt; const <link linkend="_classentt_1_1resource__cache_1a7405d91504b5793f260a93695f6cdee4">value_type</link> &gt; <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::operator[] (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns a handle for a given resource identifier. </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>There is no guarantee that the returned handle is valid.<?linebreak?> If it is not, any use will result in indefinite behavior.</para>
+</warning>
+
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique resource identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A handle for the given resource. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1resource__cache_1af471e799fb944db35363ed910512cde9"/><section>
+    <title>size()</title>
+<indexterm><primary>size</primary><secondary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::resource_cache&lt; Type, Loader, Allocator &gt;</primary><secondary>size</secondary></indexterm>
+<computeroutput>template&lt;typename Type, typename Loader, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1resource__cache_1af96dd3b16bdd0f1151b75786bdc0a2cb">size_type</link> <link linkend="_classentt_1_1resource__cache">entt::resource_cache</link>&lt; Type, Loader, Allocator &gt;::size ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Number of resources managed by a cache. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>Number of resources currently stored. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

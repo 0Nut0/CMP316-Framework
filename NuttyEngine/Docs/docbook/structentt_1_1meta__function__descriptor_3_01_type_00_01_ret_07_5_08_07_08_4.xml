@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1meta__function__descriptor_3_01_type_00_01_ret_07_5_08_07_08_4" xml:lang="en-US">
+<title>entt::meta_function_descriptor&lt; Type, Ret(*)()&gt; Struct Template Reference</title>
+<indexterm><primary>entt::meta_function_descriptor&lt; Type, Ret(*)()&gt;</primary></indexterm>
+<para>
+
+<para>Meta function descriptor. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<para>Inheritance diagram for entt::meta_function_descriptor&lt; Type, Ret(*)()&gt;:    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="structentt_1_1meta__function__descriptor_3_01_type_00_01_ret_07_5_08_07_08_4.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<simplesect>
+    <title>Additional Inherited Members    </title>
+Public Types inherited from <link linkend="_structentt_1_1meta__function__descriptor__traits">entt::meta_function_descriptor_traits&lt; Ret, type_list&lt;&gt;, true, false &gt;</link>        <itemizedlist>
+            <listitem><para>using <emphasis role="strong">return_type</emphasis></para>
+
+<para>Meta function return type. </para>
+</listitem>
+            <listitem><para>using <emphasis role="strong">args_type</emphasis></para>
+
+<para>Meta function arguments. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+Static Public Attributes inherited from <link linkend="_structentt_1_1meta__function__descriptor__traits">entt::meta_function_descriptor_traits&lt; Ret, type_list&lt;&gt;, true, false &gt;</link>        <itemizedlist>
+            <listitem><para>static constexpr bool <emphasis role="strong">is_static</emphasis></para>
+
+<para>True if the meta function is static, false otherwise. </para>
+</listitem>
+            <listitem><para>static constexpr bool <emphasis role="strong">is_const</emphasis></para>
+
+<para>True if the meta function is const, false otherwise. </para>
+</listitem>
+        </itemizedlist>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type, typename Ret&gt;<?linebreak?>struct entt::meta_function_descriptor&lt; Type, Ret(*)()&gt;</title></simplesect>
+
+<para>Meta function descriptor. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Reflected type to which the meta function is associated. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Ret</entry><entry>
+<para>Function return type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

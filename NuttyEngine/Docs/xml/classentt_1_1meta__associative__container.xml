@@ -1,0 +1,630 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1meta__associative__container" kind="class" language="C++" prot="public">
+    <compoundname>entt::meta_associative_container</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::meta_associative_container::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::meta_associative_container::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63921" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63921" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584" prot="public" static="no">
+        <type>meta_iterator</type>
+        <definition>using entt::meta_associative_container::iterator =  meta_iterator</definition>
+        <argsstring></argsstring>
+        <name>iterator</name>
+        <qualifiedname>entt::meta_associative_container::iterator</qualifiedname>
+        <briefdescription>
+<para>Meta iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63923" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63923" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1a8f8c0053ae348b52107faec53c400e46" prot="private" static="no" mutable="no">
+        <type>const <ref refid="classentt_1_1meta__ctx" kindref="compound">meta_ctx</ref> *</type>
+        <definition>const meta_ctx* entt::meta_associative_container::ctx</definition>
+        <argsstring></argsstring>
+        <name>ctx</name>
+        <qualifiedname>entt::meta_associative_container::ctx</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63968" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63968" bodyend="63968"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1a489a824fb42385efe91cc32676fdf853" prot="private" static="no" mutable="no">
+        <type>const void *</type>
+        <definition>const void* entt::meta_associative_container::data</definition>
+        <argsstring></argsstring>
+        <name>data</name>
+        <qualifiedname>entt::meta_associative_container::data</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63969" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63969" bodyend="63969"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1a14227f8d5fd70812755e0c879a31eb95" prot="private" static="no" mutable="no">
+        <type>internal::meta_type_node(*</type>
+        <definition>internal::meta_type_node(* entt::meta_associative_container::key_type_node) (const internal::meta_context &amp;)</definition>
+        <argsstring>)(const internal::meta_context &amp;)</argsstring>
+        <name>key_type_node</name>
+        <qualifiedname>entt::meta_associative_container::key_type_node</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63970" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63970" bodyend="63970"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1ab445a80a60aae4f244c42acf5262a3ab" prot="private" static="no" mutable="no">
+        <type>internal::meta_type_node(*</type>
+        <definition>internal::meta_type_node(* entt::meta_associative_container::mapped_type_node) (const internal::meta_context &amp;)</definition>
+        <argsstring>)(const internal::meta_context &amp;)</argsstring>
+        <name>mapped_type_node</name>
+        <qualifiedname>entt::meta_associative_container::mapped_type_node</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63971" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63971" bodyend="63971"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1a2f42df0e7bae3147308b50215389ac45" prot="private" static="no" mutable="no">
+        <type>internal::meta_type_node(*</type>
+        <definition>internal::meta_type_node(* entt::meta_associative_container::value_type_node) (const internal::meta_context &amp;)</definition>
+        <argsstring>)(const internal::meta_context &amp;)</argsstring>
+        <name>value_type_node</name>
+        <qualifiedname>entt::meta_associative_container::value_type_node</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63972" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63972" bodyend="63972"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1af81d44eee64cb795e60fe6c483ab40af" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f" kindref="member">size_type</ref>(*</type>
+        <definition>size_type(* entt::meta_associative_container::size_fn) (const void *)</definition>
+        <argsstring>)(const void *)</argsstring>
+        <name>size_fn</name>
+        <qualifiedname>entt::meta_associative_container::size_fn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63973" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63973" bodyend="63973"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1a217e18c7d2645693e5122463d949089a" prot="private" static="no" mutable="no">
+        <type>bool(*</type>
+        <definition>bool(* entt::meta_associative_container::clear_fn) (void *)</definition>
+        <argsstring>)(void *)</argsstring>
+        <name>clear_fn</name>
+        <qualifiedname>entt::meta_associative_container::clear_fn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63974" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63974" bodyend="63974"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1a448b0cf35664d0cc98ba515e5f374655" prot="private" static="no" mutable="no">
+        <type>bool(*</type>
+        <definition>bool(* entt::meta_associative_container::reserve_fn) (void *, const size_type)</definition>
+        <argsstring>)(void *, const size_type)</argsstring>
+        <name>reserve_fn</name>
+        <qualifiedname>entt::meta_associative_container::reserve_fn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63975" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63975" bodyend="63975"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1aecb89d2552db3a2fbda5e3e047818779" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584" kindref="member">iterator</ref>(*</type>
+        <definition>iterator(* entt::meta_associative_container::begin_fn) (const meta_ctx &amp;, void *, const void *)</definition>
+        <argsstring>)(const meta_ctx &amp;, void *, const void *)</argsstring>
+        <name>begin_fn</name>
+        <qualifiedname>entt::meta_associative_container::begin_fn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63976" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63976" bodyend="63976"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1ae1f490581104f9cc03f71a0b1f94a8d6" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584" kindref="member">iterator</ref>(*</type>
+        <definition>iterator(* entt::meta_associative_container::end_fn) (const meta_ctx &amp;, void *, const void *)</definition>
+        <argsstring>)(const meta_ctx &amp;, void *, const void *)</argsstring>
+        <name>end_fn</name>
+        <qualifiedname>entt::meta_associative_container::end_fn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63977" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63977" bodyend="63977"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1a53990ec31fc1f11db514bc3012d7f707" prot="private" static="no" mutable="no">
+        <type>bool(*</type>
+        <definition>bool(* entt::meta_associative_container::insert_fn) (void *, const void *, const void *)</definition>
+        <argsstring>)(void *, const void *, const void *)</argsstring>
+        <name>insert_fn</name>
+        <qualifiedname>entt::meta_associative_container::insert_fn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63978" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63978" bodyend="63978"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1ac371703cd187c8229740fc1529c3e85e" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f" kindref="member">size_type</ref>(*</type>
+        <definition>size_type(* entt::meta_associative_container::erase_fn) (void *, const void *)</definition>
+        <argsstring>)(void *, const void *)</argsstring>
+        <name>erase_fn</name>
+        <qualifiedname>entt::meta_associative_container::erase_fn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63979" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63979" bodyend="63979"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1a62cea20863b3f4f6dda966e01ee172cb" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584" kindref="member">iterator</ref>(*</type>
+        <definition>iterator(* entt::meta_associative_container::find_fn) (const meta_ctx &amp;, void *, const void *, const void *)</definition>
+        <argsstring>)(const meta_ctx &amp;, void *, const void *, const void *)</argsstring>
+        <name>find_fn</name>
+        <qualifiedname>entt::meta_associative_container::find_fn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63980" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63980" bodyend="63980"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1meta__associative__container_1a7771ec6517472e989a28d1760e7816c6" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool entt::meta_associative_container::const_only</definition>
+        <argsstring></argsstring>
+        <name>const_only</name>
+        <qualifiedname>entt::meta_associative_container::const_only</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63981" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63981" bodyend="63981"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a088ac917d0505b0dd55a0378cc725225" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::meta_associative_container::meta_associative_container</definition>
+        <argsstring>()=default</argsstring>
+        <name>meta_associative_container</name>
+        <qualifiedname>entt::meta_associative_container::meta_associative_container</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63926" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a79e0a60500cf5cb568ae41281a0aabf2" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>entt::meta_associative_container::meta_associative_container</definition>
+        <argsstring>(const meta_ctx &amp;area, Type &amp;instance) noexcept</argsstring>
+        <name>meta_associative_container</name>
+        <qualifiedname>entt::meta_associative_container::meta_associative_container</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1meta__ctx" kindref="compound">meta_ctx</ref> &amp;</type>
+          <declname>area</declname>
+        </param>
+        <param>
+          <type>Type &amp;</type>
+          <declname>instance</declname>
+        </param>
+        <briefdescription>
+<para>Context aware constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of container to wrap. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>area</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The context from which to search for meta types. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>instance</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The container to wrap. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63935" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63935" bodyend="63952"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1ae6879353a0644282115e424f77f8a581" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__type" kindref="compound">meta_type</ref></type>
+        <definition>meta_type entt::meta_associative_container::key_type</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>key_type</name>
+        <qualifiedname>entt::meta_associative_container::key_type</qualifiedname>
+        <briefdescription>
+<para>Returns the meta key type of a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The meta key type of the a container. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63954" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65696" bodyend="65698"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a9bae47c15cad6c219d3e03e6885f1675" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__type" kindref="compound">meta_type</ref></type>
+        <definition>meta_type entt::meta_associative_container::mapped_type</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>mapped_type</name>
+        <qualifiedname>entt::meta_associative_container::mapped_type</qualifiedname>
+        <briefdescription>
+<para>Returns the meta mapped type of a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The meta mapped type of the a container. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63955" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65704" bodyend="65706"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1ac41d995020762bcfa1cf0c7536d2eb9a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__type" kindref="compound">meta_type</ref></type>
+        <definition>meta_type entt::meta_associative_container::value_type</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>value_type</name>
+        <qualifiedname>entt::meta_associative_container::value_type</qualifiedname>
+        <briefdescription>
+<para>Returns the meta value type of a container.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The meta value type of the container.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63956" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65709" bodyend="65711"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a8b569c0d4a96dfaf1bfed1383f6d3e24" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f" kindref="member">size_type</ref></type>
+        <definition>meta_associative_container::size_type entt::meta_associative_container::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::meta_associative_container::size</qualifiedname>
+        <briefdescription>
+<para>Returns the size of a container.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The size of the container.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63957" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65714" bodyend="65716"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1af8d886eee95047430e1272ae419be3e4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::meta_associative_container::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::meta_associative_container::clear</qualifiedname>
+        <briefdescription>
+<para>Clears the content of a container.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True in case of success, false otherwise.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63958" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65719" bodyend="65721"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a53fc4476baf67e704987009774b9687b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::meta_associative_container::reserve</definition>
+        <argsstring>(size_type)</argsstring>
+        <name>reserve</name>
+        <qualifiedname>entt::meta_associative_container::reserve</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f" kindref="member">size_type</ref></type>
+          <defname>sz</defname>
+        </param>
+        <briefdescription>
+<para>Reserves storage for at least the given number of elements.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>sz</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The new capacity of the container. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True in case of success, false otherwise.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63959" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65724" bodyend="65726"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a86dcac50a81b30cd2720b3ac69318ada" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584" kindref="member">iterator</ref></type>
+        <definition>meta_associative_container::iterator entt::meta_associative_container::begin</definition>
+        <argsstring>()</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::meta_associative_container::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the first element of a container.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the first element of the container.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63960" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65729" bodyend="65731"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a33088db7e4cf2bc52ec2d47fa62d4705" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584" kindref="member">iterator</ref></type>
+        <definition>meta_associative_container::iterator entt::meta_associative_container::end</definition>
+        <argsstring>()</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::meta_associative_container::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator that is past the last element of a container.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator that is past the last element of the container.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63961" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65734" bodyend="65736"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a292d90c2d8cbee3d6c2c32a899a9cb5e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::meta_associative_container::insert</definition>
+        <argsstring>(meta_any, meta_any)</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::meta_associative_container::insert</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1meta__any" kindref="compound">meta_any</ref></type>
+          <defname>key</defname>
+        </param>
+        <param>
+          <type><ref refid="classentt_1_1meta__any" kindref="compound">meta_any</ref></type>
+          <defname>value</defname>
+        </param>
+        <briefdescription>
+<para>Inserts a key-only or key/value element into a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The key of the element to insert. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value of the element to insert, if needed. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A bool denoting whether the insertion took place. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63962" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65744" bodyend="65748"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a272ccae1664e37085c48aeff2e44c244" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f" kindref="member">size_type</ref></type>
+        <definition>meta_associative_container::size_type entt::meta_associative_container::erase</definition>
+        <argsstring>(meta_any)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::meta_associative_container::erase</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1meta__any" kindref="compound">meta_any</ref></type>
+          <defname>key</defname>
+        </param>
+        <briefdescription>
+<para>Removes the specified element from a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The key of the element to remove. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A bool denoting whether the removal took place. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63963" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65755" bodyend="65757"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a2886d0a5df87b31cb7c8804ab097b585" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584" kindref="member">iterator</ref></type>
+        <definition>meta_associative_container::iterator entt::meta_associative_container::find</definition>
+        <argsstring>(meta_any)</argsstring>
+        <name>find</name>
+        <qualifiedname>entt::meta_associative_container::find</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1meta__any" kindref="compound">meta_any</ref></type>
+          <defname>key</defname>
+        </param>
+        <briefdescription>
+<para>Returns an iterator to the element with a given key, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The key of the element to search. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the element with the given key, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63964" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65764" bodyend="65766"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1meta__associative__container_1a3fb7890a5a5e93ed3b76c7206b71a901" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::meta_associative_container::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>entt::meta_associative_container::operator bool</qualifiedname>
+        <briefdescription>
+<para>Returns false if a proxy is invalid, true otherwise. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>False if the proxy is invalid, true otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63965" column="22" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="65772" bodyend="65774"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Proxy object for associative containers. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="63916" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="63916" bodyend="63982"/>
+    <listofallmembers>
+      <member refid="classentt_1_1meta__associative__container_1a86dcac50a81b30cd2720b3ac69318ada" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>begin</name></member>
+      <member refid="classentt_1_1meta__associative__container_1aecb89d2552db3a2fbda5e3e047818779" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>begin_fn</name></member>
+      <member refid="classentt_1_1meta__associative__container_1af8d886eee95047430e1272ae419be3e4" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>clear</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a217e18c7d2645693e5122463d949089a" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>clear_fn</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a7771ec6517472e989a28d1760e7816c6" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>const_only</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a8f8c0053ae348b52107faec53c400e46" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>ctx</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a489a824fb42385efe91cc32676fdf853" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>data</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a33088db7e4cf2bc52ec2d47fa62d4705" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>end</name></member>
+      <member refid="classentt_1_1meta__associative__container_1ae1f490581104f9cc03f71a0b1f94a8d6" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>end_fn</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a272ccae1664e37085c48aeff2e44c244" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>erase</name></member>
+      <member refid="classentt_1_1meta__associative__container_1ac371703cd187c8229740fc1529c3e85e" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>erase_fn</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a2886d0a5df87b31cb7c8804ab097b585" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>find</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a62cea20863b3f4f6dda966e01ee172cb" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>find_fn</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a292d90c2d8cbee3d6c2c32a899a9cb5e" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>insert</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a53990ec31fc1f11db514bc3012d7f707" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>insert_fn</name></member>
+      <member refid="classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>iterator</name></member>
+      <member refid="classentt_1_1meta__associative__container_1ae6879353a0644282115e424f77f8a581" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>key_type</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a14227f8d5fd70812755e0c879a31eb95" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>key_type_node</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a9bae47c15cad6c219d3e03e6885f1675" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>mapped_type</name></member>
+      <member refid="classentt_1_1meta__associative__container_1ab445a80a60aae4f244c42acf5262a3ab" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>mapped_type_node</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a088ac917d0505b0dd55a0378cc725225" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>meta_associative_container</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a79e0a60500cf5cb568ae41281a0aabf2" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>meta_associative_container</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a3fb7890a5a5e93ed3b76c7206b71a901" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>operator bool</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a53fc4476baf67e704987009774b9687b" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>reserve</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a448b0cf35664d0cc98ba515e5f374655" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>reserve_fn</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a8b569c0d4a96dfaf1bfed1383f6d3e24" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>size</name></member>
+      <member refid="classentt_1_1meta__associative__container_1af81d44eee64cb795e60fe6c483ab40af" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>size_fn</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>size_type</name></member>
+      <member refid="classentt_1_1meta__associative__container_1ac41d995020762bcfa1cf0c7536d2eb9a" prot="public" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>value_type</name></member>
+      <member refid="classentt_1_1meta__associative__container_1a2f42df0e7bae3147308b50215389ac45" prot="private" virt="non-virtual"><scope>entt::meta_associative_container</scope><name>value_type_node</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

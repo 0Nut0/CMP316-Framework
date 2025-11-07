@@ -1,0 +1,278 @@
+\doxysection{entt\+::meta\+\_\+func Struct Reference}
+\hypertarget{structentt_1_1meta__func}{}\label{structentt_1_1meta__func}\index{entt::meta\_func@{entt::meta\_func}}
+
+
+Opaque wrapper for member functions.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structentt_1_1meta__func_a422ec572c7c56d3cb46d09704be64f65}\label{structentt_1_1meta__func_a422ec572c7c56d3cb46d09704be64f65} 
+using {\bfseries size\+\_\+type} = typename internal\+::meta\+\_\+func\+\_\+node\+::size\+\_\+type
+\begin{DoxyCompactList}\small\item\em Unsigned integer type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structentt_1_1meta__func_a4d90c32da75cd41f8b4692431b6a07ae}\label{structentt_1_1meta__func_a4d90c32da75cd41f8b4692431b6a07ae} 
+{\bfseries meta\+\_\+func} () noexcept=default
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structentt_1_1meta__func_a9885a8438083912faa40038c45ee7a53}{meta\+\_\+func}} (const \mbox{\hyperlink{classentt_1_1meta__ctx}{meta\+\_\+ctx}} \&area, internal\+::meta\+\_\+func\+\_\+node curr) noexcept
+\begin{DoxyCompactList}\small\item\em Context aware constructor for meta objects. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structentt_1_1meta__func_a422ec572c7c56d3cb46d09704be64f65}{size\+\_\+type}} \mbox{\hyperlink{structentt_1_1meta__func_ae4b3fd3397828894d1a8e9df4d69ad6e}{arity}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the number of arguments accepted by a member function. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structentt_1_1meta__func_a8a935c3b78d74afbc953bdcfabe12d4b}{is\+\_\+const}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Indicates whether a member function is constant or not. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structentt_1_1meta__func_a143a54f1f653717762ac43622eab5a99}{is\+\_\+static}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Indicates whether a member function is static or not. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__type}{meta\+\_\+type}} \mbox{\hyperlink{structentt_1_1meta__func_a63fd4cf3b926de060c847f7b60c2c28a}{ret}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the return type of a member function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__type}{meta\+\_\+type}} \mbox{\hyperlink{structentt_1_1meta__func_ad1194298057174d7eaa0c5501b053453}{arg}} (\mbox{\hyperlink{structentt_1_1meta__func_a422ec572c7c56d3cb46d09704be64f65}{size\+\_\+type}} index) const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the type of the i-\/th argument of a member function. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \mbox{\hyperlink{structentt_1_1meta__func_a83fb3576c1a3873de1e1e041f759180b}{invoke}} (\mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}} instance, \mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \texorpdfstring{$\ast$}{*}const args, const \mbox{\hyperlink{structentt_1_1meta__func_a422ec572c7c56d3cb46d09704be64f65}{size\+\_\+type}} sz) const
+\begin{DoxyCompactList}\small\item\em Invokes the underlying function, if possible. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename... Args$>$ }\\\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \mbox{\hyperlink{structentt_1_1meta__func_aa10b325b5da2a1c04259f2d6dc1f6746}{invoke}} (\mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}} instance, Args \&\&...args) const
+\begin{DoxyCompactList}\small\item\em Invokes the underlying function, if possible.    \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\Type \mbox{\hyperlink{structentt_1_1meta__func_a78372e6ee35cdefc14c635d414392c75}{traits}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns all meta traits for a given meta object.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structentt_1_1meta__custom}{meta\+\_\+custom}} \mbox{\hyperlink{structentt_1_1meta__func_aa5b5bee63f5eb18605f8335a28ec6d01}{custom}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns user defined data for a given meta object.    \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structentt_1_1meta__func_a4d90c32da75cd41f8b4692431b6a07ae}{meta\+\_\+func}} \mbox{\hyperlink{structentt_1_1meta__func_ad0eef8af9ef2a6b39dfbba40ea89c6ea}{next}} () const
+\begin{DoxyCompactList}\small\item\em Returns the next overload of a given function, if any. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structentt_1_1meta__func_a9727c67eadcaea8a0dc66b7d4b7637e0}{operator bool}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if an object is valid, false otherwise. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{structentt_1_1meta__func_a671bac8b8f15d534c5fa6c80cac22270}{operator==}} (const \mbox{\hyperlink{structentt_1_1meta__func_a4d90c32da75cd41f8b4692431b6a07ae}{meta\+\_\+func}} \&other) const noexcept
+\begin{DoxyCompactList}\small\item\em Checks if two objects refer to the same type.    \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Opaque wrapper for member functions. 
+
+\label{doc-constructors}
+\Hypertarget{structentt_1_1meta__func_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{structentt_1_1meta__func_a9885a8438083912faa40038c45ee7a53}\index{entt::meta\_func@{entt::meta\_func}!meta\_func@{meta\_func}}
+\index{meta\_func@{meta\_func}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{meta\_func()}{meta\_func()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_a9885a8438083912faa40038c45ee7a53} 
+entt\+::meta\+\_\+func\+::meta\+\_\+func (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classentt_1_1meta__ctx}{meta\+\_\+ctx}} \&}]{area}{, }\item[{internal\+::meta\+\_\+func\+\_\+node}]{curr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Context aware constructor for meta objects. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em area} & The context from which to search for meta types. \\
+\hline
+{\em curr} & The underlying node with which to construct the instance. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{structentt_1_1meta__func_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structentt_1_1meta__func_ad1194298057174d7eaa0c5501b053453}\index{entt::meta\_func@{entt::meta\_func}!arg@{arg}}
+\index{arg@{arg}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{arg()}{arg()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_ad1194298057174d7eaa0c5501b053453} 
+\mbox{\hyperlink{classentt_1_1meta__type}{meta\+\_\+type}} entt\+::meta\+\_\+func\+::arg (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structentt_1_1meta__func_a422ec572c7c56d3cb46d09704be64f65}{size\+\_\+type}}}]{index}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the type of the i-\/th argument of a member function. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & Index of the argument of which to return the type. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The type of the i-\/th argument of a member function. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_ae4b3fd3397828894d1a8e9df4d69ad6e}\index{entt::meta\_func@{entt::meta\_func}!arity@{arity}}
+\index{arity@{arity}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{arity()}{arity()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_ae4b3fd3397828894d1a8e9df4d69ad6e} 
+\mbox{\hyperlink{structentt_1_1meta__func_a422ec572c7c56d3cb46d09704be64f65}{size\+\_\+type}} entt\+::meta\+\_\+func\+::arity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the number of arguments accepted by a member function. 
+
+\begin{DoxyReturn}{Returns}
+The number of arguments accepted by the member function. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_aa5b5bee63f5eb18605f8335a28ec6d01}\index{entt::meta\_func@{entt::meta\_func}!custom@{custom}}
+\index{custom@{custom}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{custom()}{custom()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_aa5b5bee63f5eb18605f8335a28ec6d01} 
+\mbox{\hyperlink{structentt_1_1meta__custom}{meta\+\_\+custom}} entt\+::meta\+\_\+func\+::custom (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns user defined data for a given meta object.    
+
+\begin{DoxyReturn}{Returns}
+User defined arbitrary data.    
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_aa10b325b5da2a1c04259f2d6dc1f6746}\index{entt::meta\_func@{entt::meta\_func}!invoke@{invoke}}
+\index{invoke@{invoke}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{invoke()}{invoke()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_aa10b325b5da2a1c04259f2d6dc1f6746} 
+template$<$typename... Args$>$ \\
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} entt\+::meta\+\_\+func\+::invoke (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}}}]{instance}{, }\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Invokes the underlying function, if possible.    
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to use to invoke the function. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em instance} & An opaque instance of the underlying type. \\
+\hline
+{\em args} & Parameters to use to invoke the function. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A wrapper containing the returned value, if any. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_a83fb3576c1a3873de1e1e041f759180b}\index{entt::meta\_func@{entt::meta\_func}!invoke@{invoke}}
+\index{invoke@{invoke}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{invoke()}{invoke()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_a83fb3576c1a3873de1e1e041f759180b} 
+\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} entt\+::meta\+\_\+func\+::invoke (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structentt_1_1meta__handle}{meta\+\_\+handle}}}]{instance}{, }\item[{\mbox{\hyperlink{classentt_1_1meta__any}{meta\+\_\+any}} \texorpdfstring{$\ast$}{*}const}]{args}{, }\item[{const \mbox{\hyperlink{structentt_1_1meta__func_a422ec572c7c56d3cb46d09704be64f65}{size\+\_\+type}}}]{sz}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Invokes the underlying function, if possible. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em instance} & An opaque instance of the underlying type. \\
+\hline
+{\em args} & Parameters to use to invoke the function. \\
+\hline
+{\em sz} & Number of parameters to use to invoke the function. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A wrapper containing the returned value, if any. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_a8a935c3b78d74afbc953bdcfabe12d4b}\index{entt::meta\_func@{entt::meta\_func}!is\_const@{is\_const}}
+\index{is\_const@{is\_const}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{is\_const()}{is\_const()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_a8a935c3b78d74afbc953bdcfabe12d4b} 
+bool entt\+::meta\+\_\+func\+::is\+\_\+const (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Indicates whether a member function is constant or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the member function is constant, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_a143a54f1f653717762ac43622eab5a99}\index{entt::meta\_func@{entt::meta\_func}!is\_static@{is\_static}}
+\index{is\_static@{is\_static}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{is\_static()}{is\_static()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_a143a54f1f653717762ac43622eab5a99} 
+bool entt\+::meta\+\_\+func\+::is\+\_\+static (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Indicates whether a member function is static or not. 
+
+\begin{DoxyReturn}{Returns}
+True if the member function is static, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_ad0eef8af9ef2a6b39dfbba40ea89c6ea}\index{entt::meta\_func@{entt::meta\_func}!next@{next}}
+\index{next@{next}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{next()}{next()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_ad0eef8af9ef2a6b39dfbba40ea89c6ea} 
+\mbox{\hyperlink{structentt_1_1meta__func_a4d90c32da75cd41f8b4692431b6a07ae}{meta\+\_\+func}} entt\+::meta\+\_\+func\+::next (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}}
+
+
+
+Returns the next overload of a given function, if any. 
+
+\begin{DoxyReturn}{Returns}
+The next overload of the given function, if any. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_a9727c67eadcaea8a0dc66b7d4b7637e0}\index{entt::meta\_func@{entt::meta\_func}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_a9727c67eadcaea8a0dc66b7d4b7637e0} 
+entt\+::meta\+\_\+func\+::operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns true if an object is valid, false otherwise. 
+
+\begin{DoxyReturn}{Returns}
+True if the object is valid, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_a671bac8b8f15d534c5fa6c80cac22270}\index{entt::meta\_func@{entt::meta\_func}!operator==@{operator==}}
+\index{operator==@{operator==}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_a671bac8b8f15d534c5fa6c80cac22270} 
+bool entt\+::meta\+\_\+func\+::operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structentt_1_1meta__func_a4d90c32da75cd41f8b4692431b6a07ae}{meta\+\_\+func}} \&}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks if two objects refer to the same type.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The object with which to compare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the objects refer to the same type, false otherwise.    
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_a63fd4cf3b926de060c847f7b60c2c28a}\index{entt::meta\_func@{entt::meta\_func}!ret@{ret}}
+\index{ret@{ret}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{ret()}{ret()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_a63fd4cf3b926de060c847f7b60c2c28a} 
+\mbox{\hyperlink{classentt_1_1meta__type}{meta\+\_\+type}} entt\+::meta\+\_\+func\+::ret (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the return type of a member function. 
+
+\begin{DoxyReturn}{Returns}
+The return type of the member function. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1meta__func_a78372e6ee35cdefc14c635d414392c75}\index{entt::meta\_func@{entt::meta\_func}!traits@{traits}}
+\index{traits@{traits}!entt::meta\_func@{entt::meta\_func}}
+\doxysubsubsection{\texorpdfstring{traits()}{traits()}}
+{\footnotesize\ttfamily \label{structentt_1_1meta__func_a78372e6ee35cdefc14c635d414392c75} 
+template$<$typename Type$>$ \\
+Type entt\+::meta\+\_\+func\+::traits (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns all meta traits for a given meta object.    
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & The type to convert the meta traits to. \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+The registered meta traits, if any.    
+\end{DoxyReturn}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

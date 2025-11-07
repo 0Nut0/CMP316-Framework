@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1iota__iterator" xml:lang="en-US">
+<title>entt::iota_iterator&lt; Type &gt; Class Template Reference</title>
+<indexterm><primary>entt::iota_iterator&lt; Type &gt;</primary></indexterm>
+<para>
+
+<para>Plain iota iterator (waiting for C++20). </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1iota__iterator_1ae77062c710cf05c7d9a29f130cddc074"/>using <emphasis role="strong">value_type</emphasis> = Type</para>
+
+<para>Value type, likely an integral one. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1iota__iterator_1ad41ace26ec6af78a2da98e01053e7578"/>using <emphasis role="strong">pointer</emphasis> = void</para>
+
+<para>Invalid pointer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1iota__iterator_1aa112a5d5894b92b38f7b13368ba34556"/>using <emphasis role="strong">reference</emphasis> = <link linkend="_classentt_1_1iota__iterator_1ae77062c710cf05c7d9a29f130cddc074">value_type</link></para>
+
+<para>Non-reference type, same as value type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1iota__iterator_1a18384d6f3528a0bf0cd952668deb0eeb"/>using <emphasis role="strong">difference_type</emphasis> = std::ptrdiff_t</para>
+
+<para>Difference type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1iota__iterator_1aa3fa6540a202f4434a1326a7f0ebba8e"/>using <emphasis role="strong">iterator_category</emphasis> = std::input_iterator_tag</para>
+
+<para>Iterator category. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1iota__iterator_1ae28c3ba9c14922bdfdab9514ef2092a2"/>constexpr <emphasis role="strong">iota_iterator</emphasis> () noexcept</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para>constexpr <link linkend="_classentt_1_1iota__iterator_1a01de893e18176972ea441644a1792efe">iota_iterator</link> (const <link linkend="_classentt_1_1iota__iterator_1ae77062c710cf05c7d9a29f130cddc074">value_type</link> init) noexcept</para>
+
+<para>Constructs an iota iterator from a given value. </para>
+</listitem>
+            <listitem><para>constexpr <link linkend="_classentt_1_1iota__iterator_1ae28c3ba9c14922bdfdab9514ef2092a2">iota_iterator</link> &amp; <link linkend="_classentt_1_1iota__iterator_1ab19a713e192ed574e22011a409c053c8">operator++</link> () noexcept</para>
+
+<para>Pre-increment operator. </para>
+</listitem>
+            <listitem><para>constexpr <link linkend="_classentt_1_1iota__iterator_1ae28c3ba9c14922bdfdab9514ef2092a2">iota_iterator</link> <link linkend="_classentt_1_1iota__iterator_1a1e2be9d5b3c2726542524b3275a1617d">operator++</link> (int) noexcept</para>
+
+<para>Post-increment operator. </para>
+</listitem>
+            <listitem><para>constexpr <link linkend="_classentt_1_1iota__iterator_1aa112a5d5894b92b38f7b13368ba34556">reference</link> <link linkend="_classentt_1_1iota__iterator_1a6bfaf493a4c0f62e2f80efbcddb38b00">operator*</link> () const noexcept</para>
+
+<para>Dereference operator. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type&gt;<?linebreak?>class entt::iota_iterator&lt; Type &gt;</title></simplesect>
+
+<para>Plain iota iterator (waiting for C++20). </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Value type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1iota__iterator_1a01de893e18176972ea441644a1792efe"/><section>
+    <title>iota_iterator()</title>
+<indexterm><primary>iota_iterator</primary><secondary>entt::iota_iterator&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::iota_iterator&lt; Type &gt;</primary><secondary>iota_iterator</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1iota__iterator">entt::iota_iterator</link>&lt; Type &gt;::iota_iterator (const <link linkend="_classentt_1_1iota__iterator_1ae77062c710cf05c7d9a29f130cddc074">value_type</link> init)<computeroutput>[inline]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Constructs an iota iterator from a given value. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>init</entry><entry>
+<para>The initial value assigned to the iota iterator. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1iota__iterator_1a6bfaf493a4c0f62e2f80efbcddb38b00"/><section>
+    <title>operator*()</title>
+<indexterm><primary>operator*</primary><secondary>entt::iota_iterator&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::iota_iterator&lt; Type &gt;</primary><secondary>operator*</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1iota__iterator_1aa112a5d5894b92b38f7b13368ba34556">reference</link> <link linkend="_classentt_1_1iota__iterator">entt::iota_iterator</link>&lt; Type &gt;::operator* ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Dereference operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The underlying value. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1iota__iterator_1ab19a713e192ed574e22011a409c053c8"/><section>
+    <title>operator++()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator++</primary><secondary>entt::iota_iterator&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::iota_iterator&lt; Type &gt;</primary><secondary>operator++</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1iota__iterator_1ae28c3ba9c14922bdfdab9514ef2092a2">iota_iterator</link> &amp; <link linkend="_classentt_1_1iota__iterator">entt::iota_iterator</link>&lt; Type &gt;::operator++ ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Pre-increment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This iota iterator. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1iota__iterator_1a1e2be9d5b3c2726542524b3275a1617d"/><section>
+    <title>operator++()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator++</primary><secondary>entt::iota_iterator&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::iota_iterator&lt; Type &gt;</primary><secondary>operator++</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1iota__iterator_1ae28c3ba9c14922bdfdab9514ef2092a2">iota_iterator</link> <link linkend="_classentt_1_1iota__iterator">entt::iota_iterator</link>&lt; Type &gt;::operator++ (int )<computeroutput>[inline]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Post-increment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This iota iterator. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

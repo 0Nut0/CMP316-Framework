@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1type__list__contains_3_01type__list_3_01_type_8_8_8_01_4_00_01_other_01_4" xml:lang="en-US">
+<title>entt::type_list_contains&lt; type_list&lt; Type... &gt;, Other &gt; Struct Template Reference</title>
+<indexterm><primary>entt::type_list_contains&lt; type_list&lt; Type... &gt;, Other &gt;</primary></indexterm>
+<para>
+
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a type list contains a given type, false otherwise.    </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<para>Inheritance diagram for entt::type_list_contains&lt; type_list&lt; Type... &gt;, Other &gt;:    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="structentt_1_1type__list__contains_3_01type__list_3_01_type_8_8_8_01_4_00_01_other_01_4.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename... Type, typename Other&gt;<?linebreak?>struct entt::type_list_contains&lt; type_list&lt; Type... &gt;, Other &gt;</title></simplesect>
+
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a type list contains a given type, false otherwise.    </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Types provided by the type list. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Other</entry><entry>
+<para>Type to look for. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

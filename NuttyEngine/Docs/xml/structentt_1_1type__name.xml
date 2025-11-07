@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1type__name" kind="struct" language="C++" prot="public" final="yes">
+    <compoundname>entt::type_name</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+      <param>
+        <type>typename</type>
+        <defval>void</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="structentt_1_1type__name_1a25bf087449089be106e33b64430bcbd4" prot="public" static="yes" nodiscard="yes" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>std::string_view</type>
+        <definition>static constexpr std::string_view entt::type_name&lt; Type, typename &gt;::value</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>value</name>
+        <qualifiedname>entt::type_name::value</qualifiedname>
+        <briefdescription>
+<para>Returns the name of a given type. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The name of the given type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6659" column="40" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6659" bodyend="6661"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1type__name_1aa5ff3bff84b5b96fc77e63a7af1e3d7a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>constexpr</type>
+        <definition>entt::type_name&lt; Type, typename &gt;::operator std::string_view</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator std::string_view</name>
+        <qualifiedname>entt::type_name::string_view</qualifiedname>
+        <briefdescription>
+<para>Returns the name of a given type.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The name of the given type.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6664" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6664" bodyend="6666"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Type name. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type for which to generate a name. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="6654" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="6654" bodyend="6667"/>
+    <listofallmembers>
+      <member refid="structentt_1_1type__name_1aa5ff3bff84b5b96fc77e63a7af1e3d7a" prot="public" virt="non-virtual"><scope>entt::type_name</scope><name>operator std::string_view</name></member>
+      <member refid="structentt_1_1type__name_1a25bf087449089be106e33b64430bcbd4" prot="public" virt="non-virtual"><scope>entt::type_name</scope><name>value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

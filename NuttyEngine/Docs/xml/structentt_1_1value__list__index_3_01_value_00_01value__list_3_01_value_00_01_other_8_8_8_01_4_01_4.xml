@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1value__list__index_3_01_value_00_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>entt::value_list_index&lt; Value, value_list&lt; Value, Other... &gt; &gt;</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>auto</type>
+        <declname>Value</declname>
+        <defname>Value</defname>
+      </param>
+      <param>
+        <type>auto...</type>
+        <declname>Other</declname>
+        <defname>Other</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1value__list__index_3_01_value_00_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4_1afdc75781c76ec5001f7691de1f18af6d" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::value_list_index&lt; Value, value_list&lt; Value, Other... &gt; &gt;::value_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>entt::value_list_index&lt; Value, value_list&lt; Value, Other... &gt; &gt;::value_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1051" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1051" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="structentt_1_1value__list__index_3_01_value_00_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4_1a63d73ef4532aa1fd7ba4881b910e37ee" prot="public" static="yes" constexpr="yes" mutable="no">
+        <type><ref refid="structentt_1_1value__list__index_3_01_value_00_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4_1afdc75781c76ec5001f7691de1f18af6d" kindref="member">value_type</ref></type>
+        <definition>value_type entt::value_list_index&lt; Value, value_list&lt; Value, Other... &gt; &gt;::value</definition>
+        <argsstring></argsstring>
+        <name>value</name>
+        <qualifiedname>entt::value_list_index&lt; Value, value_list&lt; Value, Other... &gt; &gt;::value</qualifiedname>
+        <initializer>= 0u</initializer>
+        <briefdescription>
+<para>Compile-time position of the given value in the sublist. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1053" column="33" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1053" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Provides compile-time type access to the values of a value list. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value to look for and for which to return the index. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other values provided by the value list. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1048" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1048" bodyend="1054"/>
+    <listofallmembers>
+      <member refid="structentt_1_1value__list__index_3_01_value_00_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4_1a63d73ef4532aa1fd7ba4881b910e37ee" prot="public" virt="non-virtual"><scope>entt::value_list_index&lt; Value, value_list&lt; Value, Other... &gt; &gt;</scope><name>value</name></member>
+      <member refid="structentt_1_1value__list__index_3_01_value_00_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4_1afdc75781c76ec5001f7691de1f18af6d" prot="public" virt="non-virtual"><scope>entt::value_list_index&lt; Value, value_list&lt; Value, Other... &gt; &gt;</scope><name>value_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

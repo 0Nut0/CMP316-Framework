@@ -1,0 +1,69 @@
+\doxysection{entt\+::resource\+\_\+loader\texorpdfstring{$<$}{<} Type \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structentt_1_1resource__loader}{}\label{structentt_1_1resource__loader}\index{entt::resource\_loader$<$ Type $>$@{entt::resource\_loader$<$ Type $>$}}
+
+
+Transparent loader for shared resources.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structentt_1_1resource__loader_add7a5c71b563bbc139c0983837764dc1}\label{structentt_1_1resource__loader_add7a5c71b563bbc139c0983837764dc1} 
+using {\bfseries result\+\_\+type} = std\+::shared\+\_\+ptr$<$Type$>$
+\begin{DoxyCompactList}\small\item\em Result type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename... Args$>$ }\\\mbox{\hyperlink{structentt_1_1resource__loader_add7a5c71b563bbc139c0983837764dc1}{result\+\_\+type}} \mbox{\hyperlink{structentt_1_1resource__loader_a675f609c3081613b042167bd44050e70}{operator()}} (Args \&\&...args) const
+\begin{DoxyCompactList}\small\item\em Constructs a shared pointer to a resource from its arguments. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Type$>$\newline
+struct entt\+::resource\+\_\+loader$<$ Type $>$}
+Transparent loader for shared resources. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of resources created by the loader. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-func-members}
+\Hypertarget{structentt_1_1resource__loader_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structentt_1_1resource__loader_a675f609c3081613b042167bd44050e70}\index{entt::resource\_loader$<$ Type $>$@{entt::resource\_loader$<$ Type $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!entt::resource\_loader$<$ Type $>$@{entt::resource\_loader$<$ Type $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{structentt_1_1resource__loader_a675f609c3081613b042167bd44050e70} 
+template$<$typename Type$>$ \\
+template$<$typename... Args$>$ \\
+\mbox{\hyperlink{structentt_1_1resource__loader_add7a5c71b563bbc139c0983837764dc1}{result\+\_\+type}} \mbox{\hyperlink{structentt_1_1resource__loader}{entt\+::resource\+\_\+loader}}$<$ Type $>$\+::operator() (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a shared pointer to a resource from its arguments. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to use to construct the resource. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the resource. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A shared pointer to a resource of the given type. 
+\end{DoxyReturn}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

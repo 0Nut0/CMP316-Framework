@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1connect__arg__t" xml:lang="en-US">
+<title>entt::connect_arg_t&lt; auto &gt; Struct Template Reference</title>
+<indexterm><primary>entt::connect_arg_t&lt; auto &gt;</primary></indexterm>
+<para>
+
+<para>Disambiguation tag for constructors and the like. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_structentt_1_1connect__arg__t_1a12a73ad585b91a695c130d132b8692cb"/><emphasis role="strong">connect_arg_t</emphasis> ()=default</para>
+
+<para>Default constructor. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;auto&gt;<?linebreak?>struct entt::connect_arg_t&lt; auto &gt;</title></simplesect>
+
+<para>Disambiguation tag for constructors and the like. </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

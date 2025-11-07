@@ -1,0 +1,523 @@
+\doxysection{entt\+::basic\+\_\+any\texorpdfstring{$<$}{<} Len, Align \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classentt_1_1basic__any}{}\label{classentt_1_1basic__any}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+
+
+A SBO friendly, type-\/safe container for single values of any type.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__any_a164cd19f4369e7c010f4581971ae2c9c}\label{classentt_1_1basic__any_a164cd19f4369e7c010f4581971ae2c9c} 
+constexpr {\bfseries basic\+\_\+any} () noexcept
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type, typename... Args$>$ }\\\mbox{\hyperlink{classentt_1_1basic__any_a3a84c837c69ab23b08a535ab79f7eefa}{basic\+\_\+any}} (std\+::in\+\_\+place\+\_\+type\+\_\+t$<$ Type $>$, Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Constructs a wrapper by directly initializing the new object. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\\mbox{\hyperlink{classentt_1_1basic__any_aa73a486cc548eb0625807c6e4c43fe8c}{basic\+\_\+any}} (std\+::in\+\_\+place\+\_\+t, Type \texorpdfstring{$\ast$}{*}value)
+\begin{DoxyCompactList}\small\item\em Constructs a wrapper taking ownership of the passed object. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type, typename = std\+::enable\+\_\+if\+\_\+t$<$!std\+::is\+\_\+same\+\_\+v$<$std\+::decay\+\_\+t$<$\+Type$>$, basic\+\_\+any$>$$>$$>$ }\\\mbox{\hyperlink{classentt_1_1basic__any_afb1d00c509ae9127faa1cc2a5887bdab}{basic\+\_\+any}} (Type \&\&value)
+\begin{DoxyCompactList}\small\item\em Constructs a wrapper from a given value. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__any_a3196700b32252e5b59a79994b907afda}{basic\+\_\+any}} (const basic\+\_\+any \&other)
+\begin{DoxyCompactList}\small\item\em Copy constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__any_aa335df93ca9c2ba89efd9664f9e66609}{basic\+\_\+any}} (basic\+\_\+any \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Move constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__any_ab103382955f577cd8a714c7b5b89d9c6}\label{classentt_1_1basic__any_ab103382955f577cd8a714c7b5b89d9c6} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}basic\+\_\+any} ()
+\begin{DoxyCompactList}\small\item\em Frees the internal storage, whatever it means. \end{DoxyCompactList}\item 
+basic\+\_\+any \& \mbox{\hyperlink{classentt_1_1basic__any_ab3f60cd57d55ff657927371cf06c2325}{operator=}} (const basic\+\_\+any \&other)
+\begin{DoxyCompactList}\small\item\em Copy assignment operator. \end{DoxyCompactList}\item 
+basic\+\_\+any \& \mbox{\hyperlink{classentt_1_1basic__any_ace596f46c6bb613430b9f7ee5e4b3d01}{operator=}} (basic\+\_\+any \&\&other) noexcept
+\begin{DoxyCompactList}\small\item\em Move assignment operator. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type, typename = std\+::enable\+\_\+if\+\_\+t$<$!std\+::is\+\_\+same\+\_\+v$<$std\+::decay\+\_\+t$<$\+Type$>$, basic\+\_\+any$>$$>$$>$ }\\basic\+\_\+any \& \mbox{\hyperlink{classentt_1_1basic__any_ac54b5130a6ceee1cc396290e7701a7c3}{operator=}} (Type \&\&value)
+\begin{DoxyCompactList}\small\item\em Value assignment operator. \end{DoxyCompactList}\item 
+const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \& \mbox{\hyperlink{classentt_1_1basic__any_a63c48ddb1677383ba12752ffa387139b}{type}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the object type if any, {\ttfamily \doxylink{namespaceentt_adb9682d476edbbe4434680363f9c0eb3}{type\+\_\+id}\texorpdfstring{$<$}{<}void\texorpdfstring{$>$}{>}()} otherwise. \end{DoxyCompactList}\item 
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__any_a43d097fa91670846621ec23995bc80f3}{data}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an opaque pointer to the contained instance. \end{DoxyCompactList}\item 
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__any_afce19133c0447cf4abfb1eea3f812959}{data}} (const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \&req) const noexcept
+\begin{DoxyCompactList}\small\item\em Returns an opaque pointer to the contained instance. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__any_af8f31671bcdb27166a7614a795680ef6}{data}} () noexcept
+\begin{DoxyCompactList}\small\item\em Returns an opaque pointer to the contained instance. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__any_ab90a391cc904cb9b68be91b36dd2155e}{data}} (const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \&req) noexcept
+\begin{DoxyCompactList}\small\item\em Returns an opaque pointer to the contained instance. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type, typename... Args$>$ }\\void \mbox{\hyperlink{classentt_1_1basic__any_a612abee6a4ebf016df27929668839fc0}{emplace}} (Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Replaces the contained object by creating a new instance directly. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__any_a4fc7178c09a4c7fc57891183800d1688}{assign}} (const basic\+\_\+any \&other)
+\begin{DoxyCompactList}\small\item\em Assigns a value to the contained object without replacing it. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__any_a5765d9d4bcc5098791f3e84d4f92288f}{assign}} (basic\+\_\+any \&\&other)
+\begin{DoxyCompactList}\small\item\em Assigns a value to the contained object without replacing it.    \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__any_a0f267d3bbc148e7e240b902b1819c9a6}\label{classentt_1_1basic__any_a0f267d3bbc148e7e240b902b1819c9a6} 
+void {\bfseries reset} ()
+\begin{DoxyCompactList}\small\item\em Destroys contained object. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1basic__any_a0a4e687230c96ff901b41d16b7fd41f6}{operator bool}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns false if a wrapper is empty, true otherwise. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__any_ae7b91c6ef21a43af18d8f1657e458461}{operator==}} (const basic\+\_\+any \&other) const noexcept
+\begin{DoxyCompactList}\small\item\em Checks if two wrappers differ in their content. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__any_a749a2855eff737c3ce0882f30bf7ad9a}{operator!=}} (const basic\+\_\+any \&other) const noexcept
+\begin{DoxyCompactList}\small\item\em Checks if two wrappers differ in their content. \end{DoxyCompactList}\item 
+basic\+\_\+any \mbox{\hyperlink{classentt_1_1basic__any_aab60eaf9e3395de34c4d46d3ffba9393}{as\+\_\+ref}} () noexcept
+\begin{DoxyCompactList}\small\item\em Aliasing constructor. \end{DoxyCompactList}\item 
+basic\+\_\+any \mbox{\hyperlink{classentt_1_1basic__any_ac0a6730e219bb15d8e4f8f63d270e0d3}{as\+\_\+ref}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Aliasing constructor.    \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1basic__any_a4f36479ca4ac3ad94a80fc3ac3eb1a24}{owner}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if a wrapper owns its object, false otherwise. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{namespaceentt_add777bc22ff30abfbf52abd37d4e1549}{any\+\_\+policy}} \mbox{\hyperlink{classentt_1_1basic__any_aa596e3cbca62ec101627dcdd82f216b7}{policy}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns the current mode of an any object. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classentt_1_1basic__any_a5fbc1fb99c934c59524af552ae2a33c3}\label{classentt_1_1basic__any_a5fbc1fb99c934c59524af552ae2a33c3} 
+static constexpr auto {\bfseries length} = Len
+\begin{DoxyCompactList}\small\item\em Size of the internal storage. \end{DoxyCompactList}\item 
+\Hypertarget{classentt_1_1basic__any_a8248e8443c6208077db312079a05fd96}\label{classentt_1_1basic__any_a8248e8443c6208077db312079a05fd96} 
+static constexpr auto {\bfseries alignment} = Align
+\begin{DoxyCompactList}\small\item\em Alignment requirement. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$\newline
+class entt\+::basic\+\_\+any$<$ Len, Align $>$}
+A SBO friendly, type-\/safe container for single values of any type. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Len} & Size of the storage reserved for the small buffer optimization. \\
+\hline
+{\em Align} & Optional alignment requirement. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{classentt_1_1basic__any_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classentt_1_1basic__any_a3a84c837c69ab23b08a535ab79f7eefa}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!basic\_any@{basic\_any}}
+\index{basic\_any@{basic\_any}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_any()}{basic\_any()}\hspace{0.1cm}{\footnotesize\ttfamily [1/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_a3a84c837c69ab23b08a535ab79f7eefa} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+template$<$typename Type, typename... Args$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::basic\+\_\+any (\begin{DoxyParamCaption}\item[{std\+::in\+\_\+place\+\_\+type\+\_\+t$<$ Type $>$}]{}{, }\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs a wrapper by directly initializing the new object. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of object to use to initialize the wrapper. \\
+\hline
+{\em Args} & Types of arguments to use to construct the new instance. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the instance. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__any_aa73a486cc548eb0625807c6e4c43fe8c}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!basic\_any@{basic\_any}}
+\index{basic\_any@{basic\_any}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_any()}{basic\_any()}\hspace{0.1cm}{\footnotesize\ttfamily [2/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_aa73a486cc548eb0625807c6e4c43fe8c} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+template$<$typename Type$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::basic\+\_\+any (\begin{DoxyParamCaption}\item[{std\+::in\+\_\+place\+\_\+t}]{}{, }\item[{Type \texorpdfstring{$\ast$}{*}}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}}
+
+
+
+Constructs a wrapper taking ownership of the passed object. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of object to use to initialize the wrapper. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em value} & A pointer to an object to take ownership of. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__any_afb1d00c509ae9127faa1cc2a5887bdab}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!basic\_any@{basic\_any}}
+\index{basic\_any@{basic\_any}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_any()}{basic\_any()}\hspace{0.1cm}{\footnotesize\ttfamily [3/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_afb1d00c509ae9127faa1cc2a5887bdab} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+template$<$typename Type, typename = std\+::enable\+\_\+if\+\_\+t$<$!std\+::is\+\_\+same\+\_\+v$<$std\+::decay\+\_\+t$<$\+Type$>$, basic\+\_\+any$>$$>$$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::basic\+\_\+any (\begin{DoxyParamCaption}\item[{Type \&\&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a wrapper from a given value. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of object to use to initialize the wrapper. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em value} & An instance of an object to use to initialize the wrapper. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__any_a3196700b32252e5b59a79994b907afda}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!basic\_any@{basic\_any}}
+\index{basic\_any@{basic\_any}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_any()}{basic\_any()}\hspace{0.1cm}{\footnotesize\ttfamily [4/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_a3196700b32252e5b59a79994b907afda} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::basic\+\_\+any (\begin{DoxyParamCaption}\item[{const basic\+\_\+any$<$ Len, Align $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Copy constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to copy from. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__any_aa335df93ca9c2ba89efd9664f9e66609}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!basic\_any@{basic\_any}}
+\index{basic\_any@{basic\_any}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{basic\_any()}{basic\_any()}\hspace{0.1cm}{\footnotesize\ttfamily [5/5]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_aa335df93ca9c2ba89efd9664f9e66609} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::basic\+\_\+any (\begin{DoxyParamCaption}\item[{basic\+\_\+any$<$ Len, Align $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move constructor. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{classentt_1_1basic__any_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classentt_1_1basic__any_ac0a6730e219bb15d8e4f8f63d270e0d3}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!as\_ref@{as\_ref}}
+\index{as\_ref@{as\_ref}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{as\_ref()}{as\_ref()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_ac0a6730e219bb15d8e4f8f63d270e0d3} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+basic\+\_\+any \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::as\+\_\+ref (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Aliasing constructor.    
+
+\begin{DoxyReturn}{Returns}
+A wrapper that shares a reference to an unmanaged object.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_aab60eaf9e3395de34c4d46d3ffba9393}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!as\_ref@{as\_ref}}
+\index{as\_ref@{as\_ref}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{as\_ref()}{as\_ref()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_aab60eaf9e3395de34c4d46d3ffba9393} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+basic\+\_\+any \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::as\+\_\+ref (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Aliasing constructor. 
+
+\begin{DoxyReturn}{Returns}
+A wrapper that shares a reference to an unmanaged object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_a5765d9d4bcc5098791f3e84d4f92288f}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!assign@{assign}}
+\index{assign@{assign}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{assign()}{assign()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_a5765d9d4bcc5098791f3e84d4f92288f} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::assign (\begin{DoxyParamCaption}\item[{basic\+\_\+any$<$ Len, Align $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assigns a value to the contained object without replacing it.    
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The value to assign to the contained object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True in case of success, false otherwise.    
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_a4fc7178c09a4c7fc57891183800d1688}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!assign@{assign}}
+\index{assign@{assign}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{assign()}{assign()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_a4fc7178c09a4c7fc57891183800d1688} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::assign (\begin{DoxyParamCaption}\item[{const basic\+\_\+any$<$ Len, Align $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Assigns a value to the contained object without replacing it. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The value to assign to the contained object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True in case of success, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_a43d097fa91670846621ec23995bc80f3}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!data@{data}}
+\index{data@{data}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_a43d097fa91670846621ec23995bc80f3} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an opaque pointer to the contained instance. 
+
+\begin{DoxyReturn}{Returns}
+An opaque pointer the contained instance, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_af8f31671bcdb27166a7614a795680ef6}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!data@{data}}
+\index{data@{data}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_af8f31671bcdb27166a7614a795680ef6} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an opaque pointer to the contained instance. 
+
+\begin{DoxyReturn}{Returns}
+An opaque pointer the contained instance, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_afce19133c0447cf4abfb1eea3f812959}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!data@{data}}
+\index{data@{data}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_afce19133c0447cf4abfb1eea3f812959} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+const void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::data (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \&}]{req}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an opaque pointer to the contained instance. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em req} & Expected type. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An opaque pointer the contained instance, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_ab90a391cc904cb9b68be91b36dd2155e}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!data@{data}}
+\index{data@{data}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{data()}{data()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_ab90a391cc904cb9b68be91b36dd2155e} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::data (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \&}]{req}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns an opaque pointer to the contained instance. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em req} & Expected type. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An opaque pointer the contained instance, if any. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_a612abee6a4ebf016df27929668839fc0}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!emplace@{emplace}}
+\index{emplace@{emplace}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{emplace()}{emplace()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_a612abee6a4ebf016df27929668839fc0} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+template$<$typename Type, typename... Args$>$ \\
+void \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::emplace (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Replaces the contained object by creating a new instance directly. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of object to use to initialize the wrapper. \\
+\hline
+{\em Args} & Types of arguments to use to construct the new instance. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the instance. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classentt_1_1basic__any_a0a4e687230c96ff901b41d16b7fd41f6}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!operator bool@{operator bool}}
+\index{operator bool@{operator bool}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{operator bool()}{operator bool()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_a0a4e687230c96ff901b41d16b7fd41f6} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+\mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::operator bool (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [explicit]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns false if a wrapper is empty, true otherwise. 
+
+\begin{DoxyReturn}{Returns}
+False if the wrapper is empty, true otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_a749a2855eff737c3ce0882f30bf7ad9a}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!operator"!=@{operator"!=}}
+\index{operator"!=@{operator"!=}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{operator"!=()}{operator!=()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_a749a2855eff737c3ce0882f30bf7ad9a} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::operator!= (\begin{DoxyParamCaption}\item[{const basic\+\_\+any$<$ Len, Align $>$ \&}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks if two wrappers differ in their content. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Wrapper with which to compare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the two objects differ in their content, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_ace596f46c6bb613430b9f7ee5e4b3d01}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_ace596f46c6bb613430b9f7ee5e4b3d01} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+basic\+\_\+any \& \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::operator= (\begin{DoxyParamCaption}\item[{basic\+\_\+any$<$ Len, Align $>$ \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+
+
+Move assignment operator. 
+
+\begin{DoxyWarning}{Warning}
+Self-\/moving puts objects in a safe but unspecified state.
+\end{DoxyWarning}
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to move from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This any object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_ab3f60cd57d55ff657927371cf06c2325}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_ab3f60cd57d55ff657927371cf06c2325} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+basic\+\_\+any \& \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::operator= (\begin{DoxyParamCaption}\item[{const basic\+\_\+any$<$ Len, Align $>$ \&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Copy assignment operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & The instance to copy from. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This any object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_ac54b5130a6ceee1cc396290e7701a7c3}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_ac54b5130a6ceee1cc396290e7701a7c3} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+template$<$typename Type, typename = std\+::enable\+\_\+if\+\_\+t$<$!std\+::is\+\_\+same\+\_\+v$<$std\+::decay\+\_\+t$<$\+Type$>$, basic\+\_\+any$>$$>$$>$ \\
+basic\+\_\+any \& \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::operator= (\begin{DoxyParamCaption}\item[{Type \&\&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Value assignment operator. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Type of object to use to initialize the wrapper. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em value} & An instance of an object to use to initialize the wrapper. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+This any object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_ae7b91c6ef21a43af18d8f1657e458461}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!operator==@{operator==}}
+\index{operator==@{operator==}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_ae7b91c6ef21a43af18d8f1657e458461} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::operator== (\begin{DoxyParamCaption}\item[{const basic\+\_\+any$<$ Len, Align $>$ \&}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Checks if two wrappers differ in their content. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & Wrapper with which to compare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+False if the two objects differ in their content, true otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_a4f36479ca4ac3ad94a80fc3ac3eb1a24}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!owner@{owner}}
+\index{owner@{owner}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{owner()}{owner()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_a4f36479ca4ac3ad94a80fc3ac3eb1a24} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+bool \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::owner (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns true if a wrapper owns its object, false otherwise. 
+
+\begin{DoxyReturn}{Returns}
+True if the wrapper owns its object, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_aa596e3cbca62ec101627dcdd82f216b7}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!policy@{policy}}
+\index{policy@{policy}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{policy()}{policy()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_aa596e3cbca62ec101627dcdd82f216b7} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+\mbox{\hyperlink{namespaceentt_add777bc22ff30abfbf52abd37d4e1549}{any\+\_\+policy}} \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::policy (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the current mode of an any object. 
+
+\begin{DoxyReturn}{Returns}
+The current mode of the any object. 
+\end{DoxyReturn}
+\Hypertarget{classentt_1_1basic__any_a63c48ddb1677383ba12752ffa387139b}\index{entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}!type@{type}}
+\index{type@{type}!entt::basic\_any$<$ Len, Align $>$@{entt::basic\_any$<$ Len, Align $>$}}
+\doxysubsubsection{\texorpdfstring{type()}{type()}}
+{\footnotesize\ttfamily \label{classentt_1_1basic__any_a63c48ddb1677383ba12752ffa387139b} 
+template$<$std\+::size\+\_\+t Len, std\+::size\+\_\+t Align$>$ \\
+const \mbox{\hyperlink{structentt_1_1type__info}{type\+\_\+info}} \& \mbox{\hyperlink{classentt_1_1basic__any}{entt\+::basic\+\_\+any}}$<$ Len, Align $>$\+::type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [noexcept]}}
+
+
+
+Returns the object type if any, {\ttfamily \doxylink{namespaceentt_adb9682d476edbbe4434680363f9c0eb3}{type\+\_\+id}\texorpdfstring{$<$}{<}void\texorpdfstring{$>$}{>}()} otherwise. 
+
+\begin{DoxyReturn}{Returns}
+The object type if any, {\ttfamily \doxylink{namespaceentt_adb9682d476edbbe4434680363f9c0eb3}{type\+\_\+id}\texorpdfstring{$<$}{<}void\texorpdfstring{$>$}{>}()} otherwise. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

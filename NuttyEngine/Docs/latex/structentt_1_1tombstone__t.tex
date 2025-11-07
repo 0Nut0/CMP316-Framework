@@ -1,0 +1,140 @@
+\doxysection{entt\+::tombstone\+\_\+t Struct Reference}
+\hypertarget{structentt_1_1tombstone__t}{}\label{structentt_1_1tombstone__t}\index{entt::tombstone\_t@{entt::tombstone\_t}}
+
+
+Tombstone object for all identifiers.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename Entity$>$ }\\constexpr \mbox{\hyperlink{structentt_1_1tombstone__t_a7ac55427538dd1b5e39ec064a4ffdd14}{operator Entity}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Converts the tombstone object to identifiers of any type. \end{DoxyCompactList}\item 
+constexpr bool \mbox{\hyperlink{structentt_1_1tombstone__t_af95e989594791f7eb458b22269b0a3b5}{operator==}} (const \mbox{\hyperlink{structentt_1_1tombstone__t}{tombstone\+\_\+t}} other) const noexcept
+\begin{DoxyCompactList}\small\item\em Compares two tombstone objects. \end{DoxyCompactList}\item 
+constexpr bool \mbox{\hyperlink{structentt_1_1tombstone__t_ac4d838cb66da20f90041cf6e57775512}{operator!=}} (const \mbox{\hyperlink{structentt_1_1tombstone__t}{tombstone\+\_\+t}} other) const noexcept
+\begin{DoxyCompactList}\small\item\em Compares two tombstone objects. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Entity$>$ }\\constexpr bool \mbox{\hyperlink{structentt_1_1tombstone__t_a872e744dc422954ddcdfbbb191d8ec34}{operator==}} (const Entity \mbox{\hyperlink{namespaceentt_a0b54e231d069e8a231e14b223388808a}{entity}}) const noexcept
+\begin{DoxyCompactList}\small\item\em Compares a tombstone object and an identifier of any type. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Entity$>$ }\\constexpr bool \mbox{\hyperlink{structentt_1_1tombstone__t_ac66ba66ee149c57866a9a97ac1188eba}{operator!=}} (const Entity \mbox{\hyperlink{namespaceentt_a0b54e231d069e8a231e14b223388808a}{entity}}) const noexcept
+\begin{DoxyCompactList}\small\item\em Compares a tombstone object and an identifier of any type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Tombstone object for all identifiers. 
+
+\label{doc-func-members}
+\Hypertarget{structentt_1_1tombstone__t_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structentt_1_1tombstone__t_a7ac55427538dd1b5e39ec064a4ffdd14}\index{entt::tombstone\_t@{entt::tombstone\_t}!operator Entity@{operator Entity}}
+\index{operator Entity@{operator Entity}!entt::tombstone\_t@{entt::tombstone\_t}}
+\doxysubsubsection{\texorpdfstring{operator Entity()}{operator Entity()}}
+{\footnotesize\ttfamily \label{structentt_1_1tombstone__t_a7ac55427538dd1b5e39ec064a4ffdd14} 
+template$<$typename Entity$>$ \\
+entt\+::tombstone\+\_\+t\+::operator Entity (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Converts the tombstone object to identifiers of any type. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Entity} & Type of identifier. \\
+\hline
+\end{DoxyTemplParams}
+\begin{DoxyReturn}{Returns}
+The tombstone representation for the given type. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1tombstone__t_ac66ba66ee149c57866a9a97ac1188eba}\index{entt::tombstone\_t@{entt::tombstone\_t}!operator"!=@{operator"!=}}
+\index{operator"!=@{operator"!=}!entt::tombstone\_t@{entt::tombstone\_t}}
+\doxysubsubsection{\texorpdfstring{operator"!=()}{operator!=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structentt_1_1tombstone__t_ac66ba66ee149c57866a9a97ac1188eba} 
+template$<$typename Entity$>$ \\
+bool entt\+::tombstone\+\_\+t\+::operator!= (\begin{DoxyParamCaption}\item[{const Entity}]{entity}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Compares a tombstone object and an identifier of any type. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Entity} & Type of identifier. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & Identifier with which to compare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the two elements differ, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1tombstone__t_ac4d838cb66da20f90041cf6e57775512}\index{entt::tombstone\_t@{entt::tombstone\_t}!operator"!=@{operator"!=}}
+\index{operator"!=@{operator"!=}!entt::tombstone\_t@{entt::tombstone\_t}}
+\doxysubsubsection{\texorpdfstring{operator"!=()}{operator!=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structentt_1_1tombstone__t_ac4d838cb66da20f90041cf6e57775512} 
+bool entt\+::tombstone\+\_\+t\+::operator!= (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structentt_1_1tombstone__t}{tombstone\+\_\+t}}}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Compares two tombstone objects. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & A tombstone object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+False in all cases. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1tombstone__t_a872e744dc422954ddcdfbbb191d8ec34}\index{entt::tombstone\_t@{entt::tombstone\_t}!operator==@{operator==}}
+\index{operator==@{operator==}!entt::tombstone\_t@{entt::tombstone\_t}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structentt_1_1tombstone__t_a872e744dc422954ddcdfbbb191d8ec34} 
+template$<$typename Entity$>$ \\
+bool entt\+::tombstone\+\_\+t\+::operator== (\begin{DoxyParamCaption}\item[{const Entity}]{entity}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Compares a tombstone object and an identifier of any type. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Entity} & Type of identifier. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & Identifier with which to compare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+False if the two elements differ, true otherwise. 
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1tombstone__t_af95e989594791f7eb458b22269b0a3b5}\index{entt::tombstone\_t@{entt::tombstone\_t}!operator==@{operator==}}
+\index{operator==@{operator==}!entt::tombstone\_t@{entt::tombstone\_t}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structentt_1_1tombstone__t_af95e989594791f7eb458b22269b0a3b5} 
+bool entt\+::tombstone\+\_\+t\+::operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structentt_1_1tombstone__t}{tombstone\+\_\+t}}}]{other}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [nodiscard]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Compares two tombstone objects. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em other} & A tombstone object. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True in all cases. 
+\end{DoxyReturn}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

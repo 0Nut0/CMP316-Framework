@@ -1,0 +1,695 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1adjacency__matrix" xml:lang="en-US">
+<title>entt::adjacency_matrix&lt; Category, Allocator &gt; Class Template Reference</title>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary></indexterm>
+<para>
+
+<para>Basic implementation of a directed adjacency matrix. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8"/>using <emphasis role="strong">allocator_type</emphasis> = Allocator</para>
+
+<para>Allocator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c"/>using <emphasis role="strong">size_type</emphasis> = std::size_t</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9"/>using <emphasis role="strong">vertex_type</emphasis> = <link linkend="_classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c">size_type</link></para>
+
+<para>Vertex type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1aa2ac50f08d437489d4f761b418c48eda"/>using <emphasis role="strong">edge_type</emphasis> = std::pair&lt;<link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link>, <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link>&gt;</para>
+
+<para>Edge type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1a2a5cd6977bd31867ed853b737f3a2ff1"/>using <emphasis role="strong">vertex_iterator</emphasis> = <link linkend="_classentt_1_1iota__iterator">iota_iterator</link>&lt;<link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link>&gt;</para>
+
+<para>Vertex iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8"/>using <emphasis role="strong">edge_iterator</emphasis> = internal::edge_iterator&lt;typename container_type::const_iterator&gt;</para>
+
+<para>Edge iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1a88b3a1f0df93f9785b51ece42cb71852"/>using <emphasis role="strong">out_edge_iterator</emphasis> = <link linkend="_classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8">edge_iterator</link></para>
+
+<para>Out-edge iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1ad1eb3bad19846f57d9a6a44bed6f360d"/>using <emphasis role="strong">in_edge_iterator</emphasis> = <link linkend="_classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8">edge_iterator</link></para>
+
+<para>In-edge iterator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1a3beccfd9cecbffa10c80dc702ef95917"/>using <emphasis role="strong">graph_category</emphasis> = Category</para>
+
+<para>Graph category tag. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365"/><emphasis role="strong">adjacency_matrix</emphasis> () noexcept(noexcept(<link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link>{}))</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1adjacency__matrix_1ae6940bc105cd3cd328a6abc3f19c14dc">adjacency_matrix</link> (const <link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link> &amp;allocator) noexcept</para>
+
+<para>Constructs an empty container with a given allocator. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1adjacency__matrix_1a854098472673c06c946df5efec991517">adjacency_matrix</link> (const <link linkend="_classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c">size_type</link> <link linkend="_classentt_1_1adjacency__matrix_1aac3dbc29bb2a31de879b62742124ddd4">vertices</link>, const <link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link> &amp;allocator=<link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link>{})</para>
+
+<para>Constructs an empty container with a given allocator and user supplied number of vertices. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1a1b5b018fd516b2f3fbb5222ea47a2bbf"/><emphasis role="strong">adjacency_matrix</emphasis> (const adjacency_matrix &amp;)=default</para>
+
+<para>Default copy constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1adjacency__matrix_1adaa9b708b88f549673e7a9db7203b96c">adjacency_matrix</link> (const adjacency_matrix &amp;other, const <link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link> &amp;allocator)</para>
+
+<para>Allocator-extended copy constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1adcbf612110d41734771cf1c5a6d999e3"/><emphasis role="strong">adjacency_matrix</emphasis> (adjacency_matrix &amp;&amp;) noexcept=default</para>
+
+<para>Default move constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1adjacency__matrix_1a7195a32e20c1099e6e32ef3e73475801">adjacency_matrix</link> (adjacency_matrix &amp;&amp;other, const <link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link> &amp;allocator)</para>
+
+<para>Allocator-extended move constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1aabdea98cbe302052e65e1a5328b49106"/><emphasis role="strong">~adjacency_matrix</emphasis> ()=default</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365">adjacency_matrix</link> &amp; <link linkend="_classentt_1_1adjacency__matrix_1ab26e50bcbe59bf835f6a34a21a622095">operator=</link> (const <link linkend="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365">adjacency_matrix</link> &amp;)=default</para>
+
+<para>Default copy assignment operator. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365">adjacency_matrix</link> &amp; <link linkend="_classentt_1_1adjacency__matrix_1a760b57bbb50f8e98a9f6bf8c6c6a19c5">operator=</link> (<link linkend="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365">adjacency_matrix</link> &amp;&amp;) noexcept=default</para>
+
+<para>Default move assignment operator. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1adjacency__matrix_1a5ee4c669461f74485c4263ece0c05f2f">swap</link> (<link linkend="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365">adjacency_matrix</link> &amp;other) noexcept</para>
+
+<para>Exchanges the contents with those of a given adjacency matrix. </para>
+</listitem>
+            <listitem><para>constexpr <link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link> <link linkend="_classentt_1_1adjacency__matrix_1aea59b70885fd22df3f80f59cf6e9e58b">get_allocator</link> () const noexcept</para>
+
+<para>Returns the associated allocator. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1adjacency__matrix_1a81931cd90488b3e5269217f7d6064c93"/>void <emphasis role="strong">clear</emphasis> () noexcept</para>
+
+<para>Clears the adjacency matrix. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1adjacency__matrix_1a4d262116700a6aeda88d3bd0d0f2e3c2">empty</link> () const noexcept</para>
+
+<para>Returns true if an adjacency matrix is empty, false otherwise. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c">size_type</link> <link linkend="_classentt_1_1adjacency__matrix_1a70f8706c96d4c000ceab51d88402ca74">size</link> () const noexcept</para>
+
+<para>Returns the number of vertices. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt; <link linkend="_classentt_1_1adjacency__matrix_1a2a5cd6977bd31867ed853b737f3a2ff1">vertex_iterator</link> &gt; <link linkend="_classentt_1_1adjacency__matrix_1aac3dbc29bb2a31de879b62742124ddd4">vertices</link> () const noexcept</para>
+
+<para>Returns an iterable object to visit all vertices of a matrix. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt; <link linkend="_classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8">edge_iterator</link> &gt; <link linkend="_classentt_1_1adjacency__matrix_1ab6638e821360bafa2d7ce2e12ef0825a">edges</link> () const noexcept</para>
+
+<para>Returns an iterable object to visit all edges of a matrix. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt; <link linkend="_classentt_1_1adjacency__matrix_1a88b3a1f0df93f9785b51ece42cb71852">out_edge_iterator</link> &gt; <link linkend="_classentt_1_1adjacency__matrix_1a4e28de523aa924aea9c8c78b5981a9df">out_edges</link> (const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> vertex) const noexcept</para>
+
+<para>Returns an iterable object to visit all out-edges of a vertex. </para>
+</listitem>
+            <listitem><para><link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt; <link linkend="_classentt_1_1adjacency__matrix_1ad1eb3bad19846f57d9a6a44bed6f360d">in_edge_iterator</link> &gt; <link linkend="_classentt_1_1adjacency__matrix_1a9213407b3d7b543348000a44357ccca1">in_edges</link> (const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> vertex) const noexcept</para>
+
+<para>Returns an iterable object to visit all in-edges of a vertex. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1adjacency__matrix_1ad45c4c6b938ed028d7c99b1d1a678b9e">resize</link> (const <link linkend="_classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c">size_type</link> <link linkend="_classentt_1_1adjacency__matrix_1aac3dbc29bb2a31de879b62742124ddd4">vertices</link>)</para>
+
+<para>Resizes an adjacency matrix. </para>
+</listitem>
+            <listitem><para>std::pair&lt; <link linkend="_classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8">edge_iterator</link>, bool &gt; <link linkend="_classentt_1_1adjacency__matrix_1a16d422fbdac17535196b27001b4bfd63">insert</link> (const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> lhs, const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> rhs)</para>
+
+<para>Inserts an edge into the adjacency matrix, if it does not exist. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c">size_type</link> <link linkend="_classentt_1_1adjacency__matrix_1adf91bac04f07bf7ce0478ecd5baeece7">erase</link> (const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> lhs, const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> rhs)</para>
+
+<para>Removes the edge associated with a pair of given vertices. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1adjacency__matrix_1a783833a34672bcbd0afab063ab417a97">contains</link> (const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> lhs, const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> rhs) const</para>
+
+<para>Checks if an adjacency matrix contains a given edge. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Category, typename Allocator&gt;<?linebreak?>class entt::adjacency_matrix&lt; Category, Allocator &gt;</title></simplesect>
+
+<para>Basic implementation of a directed adjacency matrix. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Category</entry><entry>
+<para>Either a directed or undirected category tag. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Allocator</entry><entry>
+<para>Type of allocator used to manage memory and elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1ae6940bc105cd3cd328a6abc3f19c14dc"/><section>
+    <title>adjacency_matrix()<computeroutput>[1/4]</computeroutput></title>
+<indexterm><primary>adjacency_matrix</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>adjacency_matrix</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::adjacency_matrix (const <link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Constructs an empty container with a given allocator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1a854098472673c06c946df5efec991517"/><section>
+    <title>adjacency_matrix()<computeroutput>[2/4]</computeroutput></title>
+<indexterm><primary>adjacency_matrix</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>adjacency_matrix</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::adjacency_matrix (const <link linkend="_classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c">size_type</link> vertices, const <link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link> &amp; allocator = <computeroutput><link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link>{}</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Constructs an empty container with a given allocator and user supplied number of vertices. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>vertices</entry><entry>
+<para>Number of vertices. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1adaa9b708b88f549673e7a9db7203b96c"/><section>
+    <title>adjacency_matrix()<computeroutput>[3/4]</computeroutput></title>
+<indexterm><primary>adjacency_matrix</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>adjacency_matrix</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::adjacency_matrix (const adjacency_matrix&lt; Category, Allocator &gt; &amp; other, const <link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Allocator-extended copy constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to copy from. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1a7195a32e20c1099e6e32ef3e73475801"/><section>
+    <title>adjacency_matrix()<computeroutput>[4/4]</computeroutput></title>
+<indexterm><primary>adjacency_matrix</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>adjacency_matrix</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::adjacency_matrix (adjacency_matrix&lt; Category, Allocator &gt; &amp;&amp; other, const <link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Allocator-extended move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1a783833a34672bcbd0afab063ab417a97"/><section>
+    <title>contains()</title>
+<indexterm><primary>contains</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>contains</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::contains (const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> lhs, const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> rhs) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Checks if an adjacency matrix contains a given edge. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>lhs</entry><entry>
+<para>The left hand vertex of the edge. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>rhs</entry><entry>
+<para>The right hand vertex of the edge. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True if there is such an edge, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1ab6638e821360bafa2d7ce2e12ef0825a"/><section>
+    <title>edges()</title>
+<indexterm><primary>edges</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>edges</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt; <link linkend="_classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8">edge_iterator</link> &gt; <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::edges ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterable object to visit all edges of a matrix. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterable object to visit all edges of a matrix. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1a4d262116700a6aeda88d3bd0d0f2e3c2"/><section>
+    <title>empty()</title>
+<indexterm><primary>empty</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>empty</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::empty ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns true if an adjacency matrix is empty, false otherwise. </para>
+</para>
+
+<para><warning><title>Warning</title>
+
+<para>Potentially expensive, try to avoid it on hot paths.</para>
+</warning>
+<formalpara><title>Returns</title>
+
+<para>True if the adjacency matrix is empty, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1adf91bac04f07bf7ce0478ecd5baeece7"/><section>
+    <title>erase()</title>
+<indexterm><primary>erase</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>erase</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c">size_type</link> <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::erase (const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> lhs, const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> rhs)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Removes the edge associated with a pair of given vertices. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>lhs</entry><entry>
+<para>The left hand vertex of the edge. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>rhs</entry><entry>
+<para>The right hand vertex of the edge. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>Number of elements removed (either 0 or 1). </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1aea59b70885fd22df3f80f59cf6e9e58b"/><section>
+    <title>get_allocator()</title>
+<indexterm><primary>get_allocator</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>get_allocator</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1adjacency__matrix_1a740021db9b7bad492ebe3d074769d8b8">allocator_type</link> <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::get_allocator ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the associated allocator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The associated allocator. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1a9213407b3d7b543348000a44357ccca1"/><section>
+    <title>in_edges()</title>
+<indexterm><primary>in_edges</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>in_edges</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt; <link linkend="_classentt_1_1adjacency__matrix_1ad1eb3bad19846f57d9a6a44bed6f360d">in_edge_iterator</link> &gt; <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::in_edges (const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> vertex) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterable object to visit all in-edges of a vertex. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>vertex</entry><entry>
+<para>The vertex of which to return all in-edges. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>An iterable object to visit all in-edges of a vertex. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1a16d422fbdac17535196b27001b4bfd63"/><section>
+    <title>insert()</title>
+<indexterm><primary>insert</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>insert</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput>std::pair&lt; <link linkend="_classentt_1_1adjacency__matrix_1a4e2e74717c42df138ed98b1a33b6ffd8">edge_iterator</link>, bool &gt; <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::insert (const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> lhs, const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> rhs)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Inserts an edge into the adjacency matrix, if it does not exist. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>lhs</entry><entry>
+<para>The left hand vertex of the edge. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>rhs</entry><entry>
+<para>The right hand vertex of the edge. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1a760b57bbb50f8e98a9f6bf8c6c6a19c5"/><section>
+    <title>operator=()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365">adjacency_matrix</link> &amp; <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::operator= (<link linkend="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365">adjacency_matrix</link>&lt; Category, Allocator &gt; &amp;&amp; )<computeroutput>[default]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Default move assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This container. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1ab26e50bcbe59bf835f6a34a21a622095"/><section>
+    <title>operator=()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365">adjacency_matrix</link> &amp; <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::operator= (const <link linkend="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365">adjacency_matrix</link>&lt; Category, Allocator &gt; &amp; )<computeroutput>[default]</computeroutput></computeroutput></para><para>
+
+<para>Default copy assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This container. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1a4e28de523aa924aea9c8c78b5981a9df"/><section>
+    <title>out_edges()</title>
+<indexterm><primary>out_edges</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>out_edges</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt; <link linkend="_classentt_1_1adjacency__matrix_1a88b3a1f0df93f9785b51ece42cb71852">out_edge_iterator</link> &gt; <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::out_edges (const <link linkend="_classentt_1_1adjacency__matrix_1ad59306803ff05b7d2d3244f7e59ef9d9">vertex_type</link> vertex) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterable object to visit all out-edges of a vertex. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>vertex</entry><entry>
+<para>The vertex of which to return all out-edges. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>An iterable object to visit all out-edges of a vertex. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1ad45c4c6b938ed028d7c99b1d1a678b9e"/><section>
+    <title>resize()</title>
+<indexterm><primary>resize</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>resize</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::resize (const <link linkend="_classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c">size_type</link> vertices)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Resizes an adjacency matrix. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>vertices</entry><entry>
+<para>The new number of vertices. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1a70f8706c96d4c000ceab51d88402ca74"/><section>
+    <title>size()</title>
+<indexterm><primary>size</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>size</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1adjacency__matrix_1a72507bd210570d5712a5c40b0d345b6c">size_type</link> <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::size ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the number of vertices. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The number of vertices. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1a5ee4c669461f74485c4263ece0c05f2f"/><section>
+    <title>swap()</title>
+<indexterm><primary>swap</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>swap</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::swap (<link linkend="_classentt_1_1adjacency__matrix_1a3b3d88826c5e9e6d6696c57cfeadc365">adjacency_matrix</link>&lt; Category, Allocator &gt; &amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Exchanges the contents with those of a given adjacency matrix. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>Adjacency matrix to exchange the content with. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1adjacency__matrix_1aac3dbc29bb2a31de879b62742124ddd4"/><section>
+    <title>vertices()</title>
+<indexterm><primary>vertices</primary><secondary>entt::adjacency_matrix&lt; Category, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::adjacency_matrix&lt; Category, Allocator &gt;</primary><secondary>vertices</secondary></indexterm>
+<computeroutput>template&lt;typename Category, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_structentt_1_1iterable__adaptor">iterable_adaptor</link>&lt; <link linkend="_classentt_1_1adjacency__matrix_1a2a5cd6977bd31867ed853b737f3a2ff1">vertex_iterator</link> &gt; <link linkend="_classentt_1_1adjacency__matrix">entt::adjacency_matrix</link>&lt; Category, Allocator &gt;::vertices ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterable object to visit all vertices of a matrix. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterable object to visit all vertices of a matrix. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

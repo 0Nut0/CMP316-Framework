@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1member__class" kind="class" language="C++" prot="public">
+    <compoundname>entt::member_class</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Member</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1member__class_1aa512dd4465bfab2dc09f759ae882a08a" prot="public" static="no">
+        <type>std::remove_pointer_t&lt; decltype(clazz(std::declval&lt; Member &gt;()))&gt;</type>
+        <definition>using entt::member_class&lt; Member &gt;::type =  std::remove_pointer_t&lt;decltype(clazz(std::declval&lt;Member&gt;()))&gt;</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>entt::member_class::type</qualifiedname>
+        <briefdescription>
+<para>The class of the given non-static member object or function. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1470" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1470" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classentt_1_1member__class_1a4eb114373e0235178e0956742ef47453" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Class</type>
+          </param>
+          <param>
+            <type>typename Ret</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>Class *</type>
+        <definition>static Class * entt::member_class&lt; Member &gt;::clazz</definition>
+        <argsstring>(Ret(Class::*)(Args...))</argsstring>
+        <name>clazz</name>
+        <qualifiedname>entt::member_class::clazz</qualifiedname>
+        <param>
+          <type>Ret(Class::*)(Args...)</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1460" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1member__class_1a4c95a47536560c2d6872205a89a9090a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Class</type>
+          </param>
+          <param>
+            <type>typename Ret</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>Class *</type>
+        <definition>static Class * entt::member_class&lt; Member &gt;::clazz</definition>
+        <argsstring>(Ret(Class::*)(Args...) const)</argsstring>
+        <name>clazz</name>
+        <qualifiedname>entt::member_class::clazz</qualifiedname>
+        <param>
+          <type>Ret(Class::*)(Args...) const</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1463" column="18"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1member__class_1a37a7e7da466c9afbd42a49dcd8f2419e" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Class</type>
+          </param>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>Class *</type>
+        <definition>static Class * entt::member_class&lt; Member &gt;::clazz</definition>
+        <argsstring>(Type Class::*)</argsstring>
+        <name>clazz</name>
+        <qualifiedname>entt::member_class::clazz</qualifiedname>
+        <param>
+          <type>Type Class::*</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1466" column="18"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Extracts the class of a non-static member object or function. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Member</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A pointer to a non-static member object or function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1456" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1456" bodyend="1471"/>
+    <listofallmembers>
+      <member refid="classentt_1_1member__class_1a4eb114373e0235178e0956742ef47453" prot="private" virt="non-virtual"><scope>entt::member_class</scope><name>clazz</name></member>
+      <member refid="classentt_1_1member__class_1a4c95a47536560c2d6872205a89a9090a" prot="private" virt="non-virtual"><scope>entt::member_class</scope><name>clazz</name></member>
+      <member refid="classentt_1_1member__class_1a37a7e7da466c9afbd42a49dcd8f2419e" prot="private" virt="non-virtual"><scope>entt::member_class</scope><name>clazz</name></member>
+      <member refid="classentt_1_1member__class_1aa512dd4465bfab2dc09f759ae882a08a" prot="public" virt="non-virtual"><scope>entt::member_class</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

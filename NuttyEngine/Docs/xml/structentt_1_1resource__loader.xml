@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1resource__loader" kind="struct" language="C++" prot="public">
+    <compoundname>entt::resource_loader</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1resource__loader_1add7a5c71b563bbc139c0983837764dc1" prot="public" static="no">
+        <type>std::shared_ptr&lt; Type &gt;</type>
+        <definition>using entt::resource_loader&lt; Type &gt;::result_type =  std::shared_ptr&lt;Type&gt;</definition>
+        <argsstring></argsstring>
+        <name>result_type</name>
+        <qualifiedname>entt::resource_loader::result_type</qualifiedname>
+        <briefdescription>
+<para>Result type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83244" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83244" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1resource__loader_1a675f609c3081613b042167bd44050e70" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="structentt_1_1resource__loader_1add7a5c71b563bbc139c0983837764dc1" kindref="member">result_type</ref></type>
+        <definition>result_type entt::resource_loader&lt; Type &gt;::operator()</definition>
+        <argsstring>(Args &amp;&amp;...args) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>entt::resource_loader::operator()</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a shared pointer to a resource from its arguments. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the resource. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to construct the resource. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A shared pointer to a resource of the given type. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83253" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83253" bodyend="83255"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Transparent loader for shared resources. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of resources created by the loader. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83242" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83242" bodyend="83256"/>
+    <listofallmembers>
+      <member refid="structentt_1_1resource__loader_1a675f609c3081613b042167bd44050e70" prot="public" virt="non-virtual"><scope>entt::resource_loader</scope><name>operator()</name></member>
+      <member refid="structentt_1_1resource__loader_1add7a5c71b563bbc139c0983837764dc1" prot="public" virt="non-virtual"><scope>entt::resource_loader</scope><name>result_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

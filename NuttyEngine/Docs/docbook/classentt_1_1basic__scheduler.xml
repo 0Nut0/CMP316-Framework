@@ -1,0 +1,767 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1basic__scheduler" xml:lang="en-US">
+<title>entt::basic_scheduler&lt; Delta, Allocator &gt; Class Template Reference</title>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary></indexterm>
+<para>
+
+<para>Cooperative scheduler for processes. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9"/>using <emphasis role="strong">allocator_type</emphasis> = Allocator</para>
+
+<para>Allocator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__scheduler_1a65ce482b6daa9eb3117075b7d4eaecc7"/>using <emphasis role="strong">size_type</emphasis> = std::size_t</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__scheduler_1aee11899e97bc57ebc9216a1f0f24e329"/>using <emphasis role="strong">delta_type</emphasis> = Delta</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62"/><emphasis role="strong">basic_scheduler</emphasis> ()</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__scheduler_1a730077cba34cf06999080b542e940a2e">basic_scheduler</link> (const <link linkend="_classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9">allocator_type</link> &amp;allocator)</para>
+
+<para>Constructs a scheduler with a given allocator. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__scheduler_1a0bebce4f1b2c70862171a2a0785ef74c"/><emphasis role="strong">basic_scheduler</emphasis> (const basic_scheduler &amp;)=delete</para>
+
+<para>Default copy constructor, deleted on purpose. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__scheduler_1a4c3323d871e3654e61afb80a4f05a3da">basic_scheduler</link> (basic_scheduler &amp;&amp;other) noexcept</para>
+
+<para>Move constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__scheduler_1ab39ad210a5b331208057c7894510c2b0">basic_scheduler</link> (basic_scheduler &amp;&amp;other, const <link linkend="_classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9">allocator_type</link> &amp;allocator)</para>
+
+<para>Allocator-extended move constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1basic__scheduler_1a7a5de33957c30564f3f7e42c15b7305f"/><emphasis role="strong">~basic_scheduler</emphasis> ()=default</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler_1a466f28758a275cd736b5cbab7b6b1fbb">operator=</link> (const <link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp;)=delete</para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler_1a7cc74ea04a1e79e23cb8b007cf89b6d6">operator=</link> (<link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp;&amp;other) noexcept</para>
+
+<para>Move assignment operator. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__scheduler_1ac2d27cb8fda69dac03d011c66276daa7">swap</link> (<link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp;other) noexcept</para>
+
+<para>Exchanges the contents with those of a given scheduler. </para>
+</listitem>
+            <listitem><para>constexpr <link linkend="_classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9">allocator_type</link> <link linkend="_classentt_1_1basic__scheduler_1abc471579324ff48d2c55a520024449d3">get_allocator</link> () const noexcept</para>
+
+<para>Returns the associated allocator. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1basic__scheduler_1a65ce482b6daa9eb3117075b7d4eaecc7">size_type</link> <link linkend="_classentt_1_1basic__scheduler_1a438e626f597bee890ab71d2d6d2c589f">size</link> () const noexcept</para>
+
+<para>Number of processes currently scheduled. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1basic__scheduler_1a0148252d629fa78ebfe688519013c9c4">empty</link> () const noexcept</para>
+
+<para>Returns true if at least a process is currently scheduled. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__scheduler_1ae92f6e2916a21e4225bb93cc747a90af">clear</link> ()</para>
+
+<para>Discards all scheduled processes. </para>
+</listitem>
+            <listitem><para>template&lt;typename Proc, typename... Args&gt; </para><para><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler_1afdde3b5231b2c45739f94b1a4206bce8">attach</link> (Args &amp;&amp;...args)</para>
+
+<para>Schedules a process for the next tick. </para>
+</listitem>
+            <listitem><para>template&lt;typename Func&gt; </para><para><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler_1abd7825b29cbc18edb14f5bd32c9b1d97">attach</link> (Func &amp;&amp;func)</para>
+
+<para>Schedules a process for the next tick. </para>
+</listitem>
+            <listitem><para>template&lt;typename Proc, typename... Args&gt; </para><para><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e">then</link> (Args &amp;&amp;...args)</para>
+
+<para>Sets a process as a continuation of the last scheduled process. </para>
+</listitem>
+            <listitem><para>template&lt;typename Func&gt; </para><para><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler_1a4edd1d1540d7d2a5307a646c1c0d880b">then</link> (Func &amp;&amp;func)</para>
+
+<para>Sets a process as a continuation of the last scheduled process. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__scheduler_1aac8d0d131f7e1214c4191048762ccd09">update</link> (const <link linkend="_classentt_1_1basic__scheduler_1aee11899e97bc57ebc9216a1f0f24e329">delta_type</link> delta, void *data=nullptr)</para>
+
+<para>Updates all scheduled processes. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1basic__scheduler_1ab4995b2a91865c59e909057bfb010505">abort</link> (const bool immediate=false)</para>
+
+<para>Aborts all scheduled processes. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Delta, typename Allocator&gt;<?linebreak?>class entt::basic_scheduler&lt; Delta, Allocator &gt;</title></simplesect>
+
+<para>Cooperative scheduler for processes. </para>
+
+
+
+<para>A cooperative scheduler runs processes and helps managing their life cycles.</para>
+
+<para>Each process is invoked once per tick. If a process terminates, it&apos;s removed automatically from the scheduler and it&apos;s never invoked again.<?linebreak?> A process can also have a child. In this case, the process is replaced with its child when it terminates if it returns with success. In case of errors, both the process and its child are discarded.</para>
+
+<para>Example of use (pseudocode):</para>
+
+<para><literallayout><computeroutput><link linkend="_namespaceentt_1afb4634a5b738455e0b6d35bb5444dbf4">scheduler</link>.<link linkend="_classentt_1_1basic__scheduler_1afdde3b5231b2c45739f94b1a4206bce8">attach</link>([](<emphasis role="keyword">auto</emphasis>&#32;delta,&#32;<emphasis role="keywordtype">void</emphasis>&#32;*,&#32;<emphasis role="keyword">auto</emphasis>&#32;succeed,&#32;<emphasis role="keyword">auto</emphasis>&#32;fail)&#32;{
+&#32;&#32;&#32;&#32;<emphasis role="comment">//&#32;code</emphasis>
+}).<link linkend="_classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e">then&lt;my_process&gt;</link>(arguments...);
+</computeroutput></literallayout></para>
+
+<para>In order to invoke all scheduled processes, call the <computeroutput><link linkend="_classentt_1_1basic__scheduler_1aac8d0d131f7e1214c4191048762ccd09">update</link></computeroutput> member function passing it the elapsed time to forward to the tasks.</para>
+
+<para><formalpara><title>See also</title>
+
+<para><link linkend="_classentt_1_1process">process</link></para>
+</formalpara>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Delta</entry><entry>
+<para>Type to use to provide elapsed time. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Allocator</entry><entry>
+<para>Type of allocator used to manage memory and elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1basic__scheduler_1a730077cba34cf06999080b542e940a2e"/><section>
+    <title>basic_scheduler()<computeroutput>[1/3]</computeroutput></title>
+<indexterm><primary>basic_scheduler</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>basic_scheduler</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::basic_scheduler (const <link linkend="_classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput></computeroutput></para><para>
+
+<para>Constructs a scheduler with a given allocator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1a4c3323d871e3654e61afb80a4f05a3da"/><section>
+    <title>basic_scheduler()<computeroutput>[2/3]</computeroutput></title>
+<indexterm><primary>basic_scheduler</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>basic_scheduler</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::basic_scheduler (basic_scheduler&lt; Delta, Allocator &gt; &amp;&amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1ab39ad210a5b331208057c7894510c2b0"/><section>
+    <title>basic_scheduler()<computeroutput>[3/3]</computeroutput></title>
+<indexterm><primary>basic_scheduler</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>basic_scheduler</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::basic_scheduler (basic_scheduler&lt; Delta, Allocator &gt; &amp;&amp; other, const <link linkend="_classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9">allocator_type</link> &amp; allocator)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Allocator-extended move constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>allocator</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1basic__scheduler_1ab4995b2a91865c59e909057bfb010505"/><section>
+    <title>abort()</title>
+<indexterm><primary>abort</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>abort</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::abort (const bool immediate = <computeroutput>false</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Aborts all scheduled processes. </para>
+</para>
+
+<para>Unless an immediate operation is requested, the abort is scheduled for the next tick. Processes won&apos;t be executed anymore in any case.<?linebreak?> Once a process is fully aborted and thus finished, it&apos;s discarded along with its child, if any.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>immediate</entry><entry>
+<para>Requests an immediate operation. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1afdde3b5231b2c45739f94b1a4206bce8"/><section>
+    <title>attach()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>attach</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>attach</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><computeroutput>template&lt;typename Proc, typename... Args&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::attach (Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Schedules a process for the next tick. </para>
+</para>
+
+<para>Returned value can be used to attach a continuation for the last process. The continutation is scheduled automatically when the process terminates and only if the process returns with success.</para>
+
+<para>Example of use (pseudocode):</para>
+
+<para><literallayout><computeroutput><emphasis role="comment">//&#32;schedules&#32;a&#32;task&#32;in&#32;the&#32;form&#32;of&#32;a&#32;process&#32;class</emphasis>
+<link linkend="_namespaceentt_1afb4634a5b738455e0b6d35bb5444dbf4">scheduler</link>.<link linkend="_classentt_1_1basic__scheduler_1afdde3b5231b2c45739f94b1a4206bce8">attach</link>&lt;my_process&gt;(arguments...)
+<emphasis role="comment">//&#32;appends&#32;a&#32;child&#32;in&#32;the&#32;form&#32;of&#32;a&#32;lambda&#32;function</emphasis>
+.<link linkend="_classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e">then</link>([](<emphasis role="keyword">auto</emphasis>&#32;delta,&#32;<emphasis role="keywordtype">void</emphasis>&#32;*,&#32;<emphasis role="keyword">auto</emphasis>&#32;succeed,&#32;<emphasis role="keyword">auto</emphasis>&#32;fail)&#32;{
+&#32;&#32;&#32;&#32;<emphasis role="comment">//&#32;code</emphasis>
+})
+<emphasis role="comment">//&#32;appends&#32;a&#32;child&#32;in&#32;the&#32;form&#32;of&#32;another&#32;process&#32;class</emphasis>
+.<link linkend="_classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e">then&lt;my_other_process&gt;</link>();
+</computeroutput></literallayout></para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Proc</entry><entry>
+<para>Type of process to schedule. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to initialize the process. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to initialize the process. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This process scheduler. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1abd7825b29cbc18edb14f5bd32c9b1d97"/><section>
+    <title>attach()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>attach</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>attach</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><computeroutput>template&lt;typename Func&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::attach (Func &amp;&amp; func)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Schedules a process for the next tick. </para>
+</para>
+
+<para>A process can be either a lambda or a functor. The scheduler wraps both of them in a process adaptor internally.<?linebreak?> The signature of the function call operator should be equivalent to the following:</para>
+
+<para><literallayout><computeroutput>void(Delta&#32;delta,&#32;<emphasis role="keywordtype">void</emphasis>&#32;*data,&#32;<emphasis role="keyword">auto</emphasis>&#32;succeed,&#32;<emphasis role="keyword">auto</emphasis>&#32;fail);
+</computeroutput></literallayout></para>
+
+<para>Where:</para>
+
+<para><itemizedlist>
+<listitem>
+<para><computeroutput>delta</computeroutput> is the elapsed time.</para>
+</listitem><listitem>
+<para><computeroutput>data</computeroutput> is an opaque pointer to user data if any, <computeroutput>nullptr</computeroutput> otherwise.</para>
+</listitem><listitem>
+<para><computeroutput>succeed</computeroutput> is a function to call when a process terminates with success.</para>
+</listitem><listitem>
+<para><computeroutput>fail</computeroutput> is a function to call when a process terminates with errors.</para>
+</listitem></itemizedlist>
+</para>
+
+<para>The signature of the function call operator of both <computeroutput>succeed</computeroutput> and <computeroutput>fail</computeroutput> is equivalent to the following:</para>
+
+<para><literallayout><computeroutput>void();
+</computeroutput></literallayout></para>
+
+<para>Returned value can be used to attach a continuation for the last process. The continutation is scheduled automatically when the process terminates and only if the process returns with success.</para>
+
+<para>Example of use (pseudocode):</para>
+
+<para><literallayout><computeroutput><emphasis role="comment">//&#32;schedules&#32;a&#32;task&#32;in&#32;the&#32;form&#32;of&#32;a&#32;lambda&#32;function</emphasis>
+<link linkend="_namespaceentt_1afb4634a5b738455e0b6d35bb5444dbf4">scheduler</link>.<link linkend="_classentt_1_1basic__scheduler_1afdde3b5231b2c45739f94b1a4206bce8">attach</link>([](<emphasis role="keyword">auto</emphasis>&#32;delta,&#32;<emphasis role="keywordtype">void</emphasis>&#32;*,&#32;<emphasis role="keyword">auto</emphasis>&#32;succeed,&#32;<emphasis role="keyword">auto</emphasis>&#32;fail)&#32;{
+&#32;&#32;&#32;&#32;<emphasis role="comment">//&#32;code</emphasis>
+})
+<emphasis role="comment">//&#32;appends&#32;a&#32;child&#32;in&#32;the&#32;form&#32;of&#32;another&#32;lambda&#32;function</emphasis>
+.<link linkend="_classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e">then</link>([](<emphasis role="keyword">auto</emphasis>&#32;delta,&#32;<emphasis role="keywordtype">void</emphasis>&#32;*,&#32;<emphasis role="keyword">auto</emphasis>&#32;succeed,&#32;<emphasis role="keyword">auto</emphasis>&#32;fail)&#32;{
+&#32;&#32;&#32;&#32;<emphasis role="comment">//&#32;code</emphasis>
+})
+<emphasis role="comment">//&#32;appends&#32;a&#32;child&#32;in&#32;the&#32;form&#32;of&#32;a&#32;process&#32;class</emphasis>
+.<link linkend="_classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e">then&lt;my_process&gt;</link>(arguments...);
+</computeroutput></literallayout></para>
+
+<para><formalpara><title>See also</title>
+
+<para><link linkend="_structentt_1_1process__adaptor">process_adaptor</link></para>
+</formalpara>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Func</entry><entry>
+<para>Type of process to schedule. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>func</entry><entry>
+<para>Either a lambda or a functor to use as a process. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This process scheduler. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1ae92f6e2916a21e4225bb93cc747a90af"/><section>
+    <title>clear()</title>
+<indexterm><primary>clear</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>clear</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::clear ( )<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Discards all scheduled processes. </para>
+</para>
+
+<para>Processes aren&apos;t aborted. They are discarded along with their children and never executed again. </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1a0148252d629fa78ebfe688519013c9c4"/><section>
+    <title>empty()</title>
+<indexterm><primary>empty</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>empty</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::empty ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns true if at least a process is currently scheduled. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if there are scheduled processes, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1abc471579324ff48d2c55a520024449d3"/><section>
+    <title>get_allocator()</title>
+<indexterm><primary>get_allocator</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>get_allocator</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9">allocator_type</link> <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::get_allocator ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the associated allocator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The associated allocator. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1a7cc74ea04a1e79e23cb8b007cf89b6d6"/><section>
+    <title>operator=()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::operator= (<link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link>&lt; Delta, Allocator &gt; &amp;&amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Move assignment operator. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>The instance to move from. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This process scheduler. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1a466f28758a275cd736b5cbab7b6b1fbb"/><section>
+    <title>operator=()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::operator= (const <link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link>&lt; Delta, Allocator &gt; &amp; )<computeroutput>[delete]</computeroutput></computeroutput></para><para>
+
+<para>Default copy assignment operator, deleted on purpose. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This process scheduler. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1a438e626f597bee890ab71d2d6d2c589f"/><section>
+    <title>size()</title>
+<indexterm><primary>size</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>size</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler_1a65ce482b6daa9eb3117075b7d4eaecc7">size_type</link> <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::size ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Number of processes currently scheduled. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>Number of processes currently scheduled. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1ac2d27cb8fda69dac03d011c66276daa7"/><section>
+    <title>swap()</title>
+<indexterm><primary>swap</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>swap</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::swap (<link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link>&lt; Delta, Allocator &gt; &amp; other)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Exchanges the contents with those of a given scheduler. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>other</entry><entry>
+<para>Scheduler to exchange the content with. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e"/><section>
+    <title>then()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>then</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>then</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><computeroutput>template&lt;typename Proc, typename... Args&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::then (Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Sets a process as a continuation of the last scheduled process. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Proc</entry><entry>
+<para>Type of process to use as a continuation. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to initialize the process. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to initialize the process. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This process scheduler. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1a4edd1d1540d7d2a5307a646c1c0d880b"/><section>
+    <title>then()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>then</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>then</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><computeroutput>template&lt;typename Func&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62">basic_scheduler</link> &amp; <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::then (Func &amp;&amp; func)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Sets a process as a continuation of the last scheduled process. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Func</entry><entry>
+<para>Type of process to use as a continuation. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>func</entry><entry>
+<para>Either a lambda or a functor to use as a process. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>This process scheduler. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1basic__scheduler_1aac8d0d131f7e1214c4191048762ccd09"/><section>
+    <title>update()</title>
+<indexterm><primary>update</primary><secondary>entt::basic_scheduler&lt; Delta, Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::basic_scheduler&lt; Delta, Allocator &gt;</primary><secondary>update</secondary></indexterm>
+<computeroutput>template&lt;typename Delta, typename Allocator&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1basic__scheduler">entt::basic_scheduler</link>&lt; Delta, Allocator &gt;::update (const <link linkend="_classentt_1_1basic__scheduler_1aee11899e97bc57ebc9216a1f0f24e329">delta_type</link> delta, void * data = <computeroutput>nullptr</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Updates all scheduled processes. </para>
+</para>
+
+<para>All scheduled processes are executed in no specific order.<?linebreak?> If a process terminates with success, it&apos;s replaced with its child, if any. Otherwise, if a process terminates with an error, it&apos;s removed along with its child.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>delta</entry><entry>
+<para>Elapsed time. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>data</entry><entry>
+<para>Optional data. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

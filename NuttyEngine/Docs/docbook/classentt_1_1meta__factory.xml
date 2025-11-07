@@ -1,0 +1,801 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1meta__factory" xml:lang="en-US">
+<title>entt::meta_factory&lt; Type &gt; Class Template Reference</title>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary></indexterm>
+<para>
+
+<para>Meta factory to be used for reflection purposes. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<para>Inheritance diagram for entt::meta_factory&lt; Type &gt;:    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="classentt_1_1meta__factory.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f"/><emphasis role="strong">meta_factory</emphasis> () noexcept</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__factory_1a806bf70fb4f0097f3f2e4bf3923a72ac">meta_factory</link> (<link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area) noexcept</para>
+
+<para>Context aware constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1ae5837930f3fdc731ae2216c012342d42">type</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) noexcept</para>
+
+<para>Assigns a custom unique identifier to a meta type. </para>
+</listitem>
+            <listitem><para>template&lt;typename Base&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1a00634c7e4c152c9b47a1bff286fffb94">base</link> () noexcept</para>
+
+<para>Assigns a meta base to a meta type. </para>
+</listitem>
+            <listitem><para>template&lt;auto Candidate&gt; </para><para>auto <link linkend="_classentt_1_1meta__factory_1a3d01a8256999f198fe5ec829d7b0a5eb">conv</link> () noexcept</para>
+
+<para>Assigns a meta conversion function to a meta type. </para>
+</listitem>
+            <listitem><para>template&lt;typename To&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1a96a4260b25bd05c0d6e8a7c405f669c0">conv</link> () noexcept</para>
+
+<para>Assigns a meta conversion function to a meta type. </para>
+</listitem>
+            <listitem><para>template&lt;auto Candidate, typename Policy = as_is_t&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1a547609767a2953357ce85fc9f0997f72">ctor</link> () noexcept</para>
+
+<para>Assigns a meta constructor to a meta type. </para>
+</listitem>
+            <listitem><para>template&lt;typename... Args&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1a1ecd9216d714d1564e9ad7298274e80f">ctor</link> () noexcept</para>
+
+<para>Assigns a meta constructor to a meta type. </para>
+</listitem>
+            <listitem><para>template&lt;auto Func&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1a7938e982cfa68d82a45d085459b0f8cc">dtor</link> () noexcept</para>
+
+<para>Assigns a meta destructor to a meta type. </para>
+</listitem>
+            <listitem><para>template&lt;auto Data, typename Policy = as_is_t&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1a7d1f1ca89f91ee0f320a0253deadfb82">data</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) noexcept</para>
+
+<para>Assigns a meta data to a meta type. </para>
+</listitem>
+            <listitem><para>template&lt;auto Setter, auto Getter, typename Policy = as_is_t&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1abdfc7c88ae9a5dcc8f81e72950b0c8cd">data</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) noexcept</para>
+
+<para>Assigns a meta data to a meta type by means of its setter and getter. </para>
+</listitem>
+            <listitem><para>template&lt;typename Setter, auto Getter, typename Policy = as_is_t&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1abdfc7c88ae9a5dcc8f81e72950b0c8cd">data</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) noexcept</para>
+
+<para>Assigns a meta data to a meta type by means of its setters and getter. </para>
+</listitem>
+            <listitem><para>template&lt;auto Candidate, typename Policy = as_is_t&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1ae1e568d14719075a21064b0b72aac446">func</link> (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id) noexcept</para>
+
+<para>Assigns a meta function to a meta type. </para>
+</listitem>
+            <listitem><para>template&lt;typename Value&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1af3669484fc34a1978e3cb06aaf7dd443">traits</link> (const Value value)</para>
+
+<para>Sets traits on the last created meta object. </para>
+</listitem>
+            <listitem><para>template&lt;typename Value, typename... Args&gt; </para><para><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory_1a08a6448ec41cf5e1c7b3e084a91a0ef3">custom</link> (Args &amp;&amp;...args)</para>
+
+<para>Sets user defined data that will never be used by the library. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Type&gt;<?linebreak?>class entt::meta_factory&lt; Type &gt;</title></simplesect>
+
+<para>Meta factory to be used for reflection purposes. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Reflected type for which the factory was created. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1meta__factory_1a806bf70fb4f0097f3f2e4bf3923a72ac"/><section>
+    <title>meta_factory()</title>
+<indexterm><primary>meta_factory</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>meta_factory</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::meta_factory (<link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Context aware constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context into which to construct meta types. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1meta__factory_1a00634c7e4c152c9b47a1bff286fffb94"/><section>
+    <title>base()</title>
+<indexterm><primary>base</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>base</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename Base&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::base ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a meta base to a meta type. </para>
+</para>
+
+<para>A reflected base class must be a real base class of the reflected type.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Base</entry><entry>
+<para>Type of the base class to assign to the meta type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1a96a4260b25bd05c0d6e8a7c405f669c0"/><section>
+    <title>conv()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>conv</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>conv</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename To&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::conv ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a meta conversion function to a meta type. </para>
+</para>
+
+<para>The given type must be such that an instance of the reflected type can be converted to it.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>To</entry><entry>
+<para>Type of the conversion function to assign to the meta type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1a3d01a8256999f198fe5ec829d7b0a5eb"/><section>
+    <title>conv()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>conv</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>conv</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;auto Candidate&gt; </computeroutput><para><computeroutput>auto <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::conv ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a meta conversion function to a meta type. </para>
+</para>
+
+<para>Conversion functions can be either free functions or member functions.<?linebreak?> In case of free functions, they must accept a const reference to an instance of the parent type as an argument. In case of member functions, they should have no arguments at all.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Candidate</entry><entry>
+<para>The actual function to use for the conversion. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1a1ecd9216d714d1564e9ad7298274e80f"/><section>
+    <title>ctor()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>ctor</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>ctor</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename... Args&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::ctor ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a meta constructor to a meta type. </para>
+</para>
+
+<para>A meta constructor is uniquely identified by the types of its arguments and is such that there exists an actual constructor of the underlying type that can be invoked with parameters whose types are those given.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to construct an instance. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1a547609767a2953357ce85fc9f0997f72"/><section>
+    <title>ctor()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>ctor</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>ctor</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;auto Candidate, typename Policy = as_is_t&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::ctor ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a meta constructor to a meta type. </para>
+</para>
+
+<para>Both member functions and free function can be assigned to meta types in the role of constructors. All that is required is that they return an instance of the underlying type.<?linebreak?> From a client&apos;s point of view, nothing changes if a constructor of a meta type is a built-in one or not.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Candidate</entry><entry>
+<para>The actual function to use as a constructor. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Policy</entry><entry>
+<para>Optional policy (no policy set by default). </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1a08a6448ec41cf5e1c7b3e084a91a0ef3"/><section>
+    <title>custom()</title>
+<indexterm><primary>custom</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>custom</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename Value, typename... Args&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::custom (Args &amp;&amp;... args)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Sets user defined data that will never be used by the library. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Value</entry><entry>
+<para>Type of user defined data to store. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Args</entry><entry>
+<para>Types of arguments to use to construct the user data. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>args</entry><entry>
+<para>Parameters to use to initialize the user data. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1abdfc7c88ae9a5dcc8f81e72950b0c8cd"/><section>
+    <title>data()<computeroutput>[1/3]</computeroutput></title>
+<indexterm><primary>data</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>data</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename Setter, auto Getter, typename Policy = as_is_t&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::data (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a meta data to a meta type by means of its setters and getter. </para>
+</para>
+
+<para>Multi-setter support for meta data members. All setters are tried in the order of definition before returning to the caller.<?linebreak?> Setters can be either free functions, member functions or a mix of them and are provided via a <computeroutput><link linkend="_structentt_1_1value__list">value_list</link></computeroutput> type.</para>
+
+<para><formalpara><title>See also</title>
+
+<para>data</para>
+</formalpara>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Setter</entry><entry>
+<para>The actual functions to use as setters. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Getter</entry><entry>
+<para>The actual getter function. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Policy</entry><entry>
+<para>Optional policy (no policy set by default). </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1abdfc7c88ae9a5dcc8f81e72950b0c8cd"/><section>
+    <title>data()<computeroutput>[2/3]</computeroutput></title>
+<indexterm><primary>data</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>data</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;auto Setter, auto Getter, typename Policy = as_is_t&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::data (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a meta data to a meta type by means of its setter and getter. </para>
+</para>
+
+<para>Setters and getters can be either free functions, member functions or a mix of them.<?linebreak?> In case of free functions, setters and getters must accept a reference to an instance of the parent type as their first argument. A setter has then an extra argument of a type convertible to that of the parameter to set.<?linebreak?> In case of member functions, getters have no arguments at all, while setters has an argument of a type convertible to that of the parameter to set.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Setter</entry><entry>
+<para>The actual function to use as a setter. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Getter</entry><entry>
+<para>The actual function to use as a getter. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Policy</entry><entry>
+<para>Optional policy (no policy set by default). </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1a7d1f1ca89f91ee0f320a0253deadfb82"/><section>
+    <title>data()<computeroutput>[3/3]</computeroutput></title>
+<indexterm><primary>data</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>data</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;auto Data, typename Policy = as_is_t&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::data (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a meta data to a meta type. </para>
+</para>
+
+<para>Both data members and static and global variables, as well as constants of any kind, can be assigned to a meta type.<?linebreak?> From a client&apos;s point of view, all the variables associated with the reflected object will appear as if they were part of the type itself.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Data</entry><entry>
+<para>The actual variable to attach to the meta type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Policy</entry><entry>
+<para>Optional policy (no policy set by default). </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1a7938e982cfa68d82a45d085459b0f8cc"/><section>
+    <title>dtor()</title>
+<indexterm><primary>dtor</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>dtor</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;auto Func&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::dtor ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a meta destructor to a meta type. </para>
+</para>
+
+<para>Both free functions and member functions can be assigned to meta types in the role of destructors.<?linebreak?> The signature of a free function should be identical to the following:</para>
+
+<para><literallayout><computeroutput>void(Type&#32;&amp;);
+</computeroutput></literallayout></para>
+
+<para>Member functions should not take arguments instead.<?linebreak?> The purpose is to give users the ability to free up resources that require special treatment before an object is actually destroyed.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Func</entry><entry>
+<para>The actual function to use as a destructor. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1ae1e568d14719075a21064b0b72aac446"/><section>
+    <title>func()</title>
+<indexterm><primary>func</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>func</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;auto Candidate, typename Policy = as_is_t&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::func (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a meta function to a meta type. </para>
+</para>
+
+<para>Both member functions and free functions can be assigned to a meta type.<?linebreak?> From a client&apos;s point of view, all the functions associated with the reflected object will appear as if they were part of the type itself.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Candidate</entry><entry>
+<para>The actual function to attach to the meta type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Policy</entry><entry>
+<para>Optional policy (no policy set by default). </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>Unique identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1af3669484fc34a1978e3cb06aaf7dd443"/><section>
+    <title>traits()</title>
+<indexterm><primary>traits</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>traits</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><computeroutput>template&lt;typename Value&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::traits (const Value value)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Sets traits on the last created meta object. </para>
+</para>
+
+<para>The assigned value must be an enum and intended as a bitmask.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Value</entry><entry>
+<para>Type of the traits value. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>value</entry><entry>
+<para>Traits value. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the parent type. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__factory_1ae5837930f3fdc731ae2216c012342d42"/><section>
+    <title>type()</title>
+<indexterm><primary>type</primary><secondary>entt::meta_factory&lt; Type &gt;</secondary></indexterm>
+<indexterm><primary>entt::meta_factory&lt; Type &gt;</primary><secondary>type</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1meta__factory_1a59030405fb067442bd8ee6cde0b0dd3f">meta_factory</link> <link linkend="_classentt_1_1meta__factory">entt::meta_factory</link>&lt; Type &gt;::type (const <link linkend="_namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647">id_type</link> id)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Assigns a custom unique identifier to a meta type. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>id</entry><entry>
+<para>A custom unique identifier. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A meta factory for the given type. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

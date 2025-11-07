@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1allocation__deleter" xml:lang="en-US">
+<title>entt::allocation_deleter&lt; Allocator &gt; Struct Template Reference</title>
+<indexterm><primary>entt::allocation_deleter&lt; Allocator &gt;</primary></indexterm>
+<para>
+
+<para>Deleter for allocator-aware unique pointers (waiting for C++20). </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<para>Inheritance diagram for entt::allocation_deleter&lt; Allocator &gt;:    <informalfigure>
+        <mediaobject>
+            <imageobject>
+                <imagedata width="50%" align="center" valign="middle" scalefit="0" fileref="structentt_1_1allocation__deleter.png"></imagedata>
+            </imageobject>
+        </mediaobject>
+    </informalfigure>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_structentt_1_1allocation__deleter_1abce9d9de78a31b79e98745f4e029c863"/>using <emphasis role="strong">allocator_type</emphasis> = Allocator</para>
+
+<para>Allocator type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_structentt_1_1allocation__deleter_1a37186f63eb16409b00b0261041b68c5c"/>using <emphasis role="strong">pointer</emphasis> = typename std::allocator_traits&lt;Allocator&gt;::pointer</para>
+
+<para>Pointer type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>constexpr <link linkend="_structentt_1_1allocation__deleter_1a5adbf1ba5d47a86d0b67d2c565fed220">allocation_deleter</link> (const <link linkend="_structentt_1_1allocation__deleter_1abce9d9de78a31b79e98745f4e029c863">allocator_type</link> &amp;alloc) noexcept(std::is_nothrow_copy_constructible_v&lt; <link linkend="_structentt_1_1allocation__deleter_1abce9d9de78a31b79e98745f4e029c863">allocator_type</link> &gt;)</para>
+
+<para>Inherited constructors. </para>
+</listitem>
+            <listitem><para>constexpr void <link linkend="_structentt_1_1allocation__deleter_1aaeea55e9539671ec5d6b1660f25e57d3">operator()</link> (<link linkend="_structentt_1_1allocation__deleter_1a37186f63eb16409b00b0261041b68c5c">pointer</link> ptr) noexcept(std::is_nothrow_destructible_v&lt; typename allocator_type::value_type &gt;)</para>
+
+<para>Destroys the pointed object and deallocates its memory. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Allocator&gt;<?linebreak?>struct entt::allocation_deleter&lt; Allocator &gt;</title></simplesect>
+
+<para>Deleter for allocator-aware unique pointers (waiting for C++20). </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Allocator</entry><entry>
+<para>Type of allocator used to manage memory and elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_structentt_1_1allocation__deleter_1a5adbf1ba5d47a86d0b67d2c565fed220"/><section>
+    <title>allocation_deleter()</title>
+<indexterm><primary>allocation_deleter</primary><secondary>entt::allocation_deleter&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::allocation_deleter&lt; Allocator &gt;</primary><secondary>allocation_deleter</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput><link linkend="_structentt_1_1allocation__deleter">entt::allocation_deleter</link>&lt; Allocator &gt;::allocation_deleter (const <link linkend="_structentt_1_1allocation__deleter_1abce9d9de78a31b79e98745f4e029c863">allocator_type</link> &amp; alloc)<computeroutput>[inline]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Inherited constructors. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>alloc</entry><entry>
+<para>The allocator to use. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_structentt_1_1allocation__deleter_1aaeea55e9539671ec5d6b1660f25e57d3"/><section>
+    <title>operator()()</title>
+<indexterm><primary>operator()</primary><secondary>entt::allocation_deleter&lt; Allocator &gt;</secondary></indexterm>
+<indexterm><primary>entt::allocation_deleter&lt; Allocator &gt;</primary><secondary>operator()</secondary></indexterm>
+<computeroutput>template&lt;typename Allocator&gt; </computeroutput><para><computeroutput>void <link linkend="_structentt_1_1allocation__deleter">entt::allocation_deleter</link>&lt; Allocator &gt;::operator() (<link linkend="_structentt_1_1allocation__deleter_1a37186f63eb16409b00b0261041b68c5c">pointer</link> ptr)<computeroutput>[inline]</computeroutput>, <computeroutput>[constexpr]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Destroys the pointed object and deallocates its memory. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>ptr</entry><entry>
+<para>A valid pointer to an object of the given type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

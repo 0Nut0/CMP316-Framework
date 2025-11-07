@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structstd_1_1tuple__size_3_01entt_1_1value__list_3_01_value_8_8_8_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>std::tuple_size&lt; entt::value_list&lt; Value... &gt; &gt;</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::integral_constant&lt; std::size_t, entt::value_list&lt; Value... &gt;::size &gt;</basecompoundref>
+    <templateparamlist>
+      <param>
+        <type>auto...</type>
+        <declname>Value</declname>
+        <defname>Value</defname>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>std::integral_constant&lt; std::size_t, entt::value_list&lt; Value... &gt;::size &gt;</label>
+      </node>
+      <node id="1">
+        <label>std::tuple_size&lt; entt::value_list&lt; Value... &gt; &gt;</label>
+        <link refid="structstd_1_1tuple__size_3_01entt_1_1value__list_3_01_value_8_8_8_01_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>std::integral_constant&lt; std::size_t, entt::value_list&lt; Value... &gt;::size &gt;</label>
+      </node>
+      <node id="1">
+        <label>std::tuple_size&lt; entt::value_list&lt; Value... &gt; &gt;</label>
+        <link refid="structstd_1_1tuple__size_3_01entt_1_1value__list_3_01_value_8_8_8_01_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1524" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1524" bodyend="1524"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1storage__type" kind="struct" language="C++" prot="public">
+    <compoundname>entt::storage_type</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+      <param>
+        <type>typename Entity</type>
+        <defval><ref refid="namespaceentt_1a0b54e231d069e8a231e14b223388808a" kindref="member">entity</ref></defval>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+        <defval>std::allocator&lt;Type&gt;</defval>
+      </param>
+      <param>
+        <type>typename</type>
+        <defval>void</defval>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1storage__type_1a0b0b758b6337ffca258238bf30fc6673" prot="public" static="no">
+        <type>ENTT_STORAGE(<ref refid="namespaceentt_1ae235426965a236ddde9fa92979f73d5d" kindref="member">sigh_mixin</ref>, <ref refid="classentt_1_1basic__storage" kindref="compound">basic_storage</ref>&lt; Type, Entity, Allocator &gt;)</type>
+        <definition>using entt::storage_type&lt; Type, Entity, Allocator, typename &gt;::type =  ENTT_STORAGE(sigh_mixin, basic_storage&lt;Type, Entity, Allocator&gt;)</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>entt::storage_type::type</qualifiedname>
+        <briefdescription>
+<para>Type-to-storage conversion result. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="12802" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="12802" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Provides a common way to define storage types. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Storage value type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Entity</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid entity type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="12800" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="12800" bodyend="12803"/>
+    <listofallmembers>
+      <member refid="structentt_1_1storage__type_1a0b0b758b6337ffca258238bf30fc6673" prot="public" virt="non-virtual"><scope>entt::storage_type</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

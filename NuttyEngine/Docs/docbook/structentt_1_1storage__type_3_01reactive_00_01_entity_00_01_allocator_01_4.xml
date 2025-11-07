@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1storage__type_3_01reactive_00_01_entity_00_01_allocator_01_4" xml:lang="en-US">
+<title>entt::storage_type&lt; reactive, Entity, Allocator &gt; Struct Template Reference</title>
+<indexterm><primary>entt::storage_type&lt; reactive, Entity, Allocator &gt;</primary></indexterm>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_structentt_1_1storage__type_3_01reactive_00_01_entity_00_01_allocator_01_4_1afb2f10ecaf4bab16db2b85824621f8c9"/>using <emphasis role="strong">type</emphasis> = ENTT_STORAGE(<link linkend="_namespaceentt_1a7d9d8ddc2e43b7cda372aa52cbcc2725">reactive_mixin</link>, <link linkend="_classentt_1_1basic__storage">basic_storage</link>&lt;<link linkend="_structentt_1_1reactive">reactive</link>, Entity, Allocator&gt;)</para>
+
+<para>Type-to-storage conversion result. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Entity, typename Allocator&gt;<?linebreak?>struct entt::storage_type&lt; reactive, Entity, Allocator &gt;</title></simplesect>
+
+<para>@ brief Partial specialization for reactive storage types. 
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Entity</entry><entry>
+<para>A valid entity type. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Allocator</entry><entry>
+<para>Type of allocator used to manage memory and elements. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1sink" xml:lang="en-US">
+<title>entt::sink&lt; typename &gt; Class Template Reference</title>
+<indexterm><primary>entt::sink&lt; typename &gt;</primary></indexterm>
+<para>
+
+<para>Sink class. </para>
+ 
+</para>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename&gt;<?linebreak?>class entt::sink&lt; typename &gt;</title></simplesect>
+
+<para>Sink class. </para>
+
+
+
+<para>Primary template isn&apos;t defined on purpose. All the specializations give a compile-time error unless the template parameter is a function type.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>A valid signal handler type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

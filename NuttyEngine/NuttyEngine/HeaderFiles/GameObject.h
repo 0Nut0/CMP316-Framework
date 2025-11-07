@@ -39,7 +39,7 @@ namespace Nutty
 			std::type_info info;
 			info = typeid(CompType);
 			char* name = info.name();
-			components[] = std::make_unique<CompType>();
+			//components[] = std::make_unique<CompType>();
 			return name;
 
 		}

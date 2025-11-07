@@ -1,0 +1,1032 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1resource__cache" kind="class" language="C++" prot="public">
+    <compoundname>entt::resource_cache</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+      <param>
+        <type>typename Loader</type>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1resource__cache_1af5a5b3a54e13d9fce02e3e8d0170ed9d" prot="private" static="no">
+        <type>std::allocator_traits&lt; Allocator &gt;</type>
+        <definition>using entt::resource_cache&lt; Type, Loader, Allocator &gt;::alloc_traits =  std::allocator_traits&lt;Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>alloc_traits</name>
+        <qualifiedname>entt::resource_cache::alloc_traits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83668" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83668" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1resource__cache_1a9268fd497481bb5b9b19361cf901f327" prot="private" static="no">
+        <type>typename alloc_traits::template rebind_alloc&lt; std::pair&lt; const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref>, typename Loader::result_type &gt; &gt;</type>
+        <definition>using entt::resource_cache&lt; Type, Loader, Allocator &gt;::container_allocator =  typename alloc_traits::template rebind_alloc&lt;std::pair&lt;const id_type, typename Loader::result_type&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>container_allocator</name>
+        <qualifiedname>entt::resource_cache::container_allocator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83670" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83670" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1resource__cache_1ae97b0a77c6f8a8d47786ad4c7e369cbd" prot="private" static="no">
+        <type><ref refid="classentt_1_1dense__map" kindref="compound">dense_map</ref>&lt; <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref>, typename Loader::result_type, <ref refid="structentt_1_1identity" kindref="compound">identity</ref>, std::equal_to&lt;&gt;, container_allocator &gt;</type>
+        <definition>using entt::resource_cache&lt; Type, Loader, Allocator &gt;::container_type =  dense_map&lt;id_type, typename Loader::result_type, identity, std::equal_to&lt;&gt;, container_allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>container_type</name>
+        <qualifiedname>entt::resource_cache::container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83671" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83671" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd" prot="public" static="no">
+        <type>Allocator</type>
+        <definition>using entt::resource_cache&lt; Type, Loader, Allocator &gt;::allocator_type =  Allocator</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>entt::resource_cache::allocator_type</qualifiedname>
+        <briefdescription>
+<para>Allocator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83675" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83675" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1resource__cache_1a7405d91504b5793f260a93695f6cdee4" prot="public" static="no">
+        <type>Type</type>
+        <definition>using entt::resource_cache&lt; Type, Loader, Allocator &gt;::value_type =  Type</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>entt::resource_cache::value_type</qualifiedname>
+        <briefdescription>
+<para>Resource type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83677" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83677" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1resource__cache_1af96dd3b16bdd0f1151b75786bdc0a2cb" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::resource_cache&lt; Type, Loader, Allocator &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::resource_cache::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83679" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83679" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1resource__cache_1a834f161302d84ba1303358ce22f6e982" prot="public" static="no">
+        <type>Loader</type>
+        <definition>using entt::resource_cache&lt; Type, Loader, Allocator &gt;::loader_type =  Loader</definition>
+        <argsstring></argsstring>
+        <name>loader_type</name>
+        <qualifiedname>entt::resource_cache::loader_type</qualifiedname>
+        <briefdescription>
+<para>Loader type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83681" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83681" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353" prot="public" static="no">
+        <type>internal::resource_cache_iterator&lt; Type, typename <ref refid="classentt_1_1dense__map_1acc07b299f15a57db885089cc1a31322d" kindref="member">container_type::iterator</ref> &gt;</type>
+        <definition>using entt::resource_cache&lt; Type, Loader, Allocator &gt;::iterator =  internal::resource_cache_iterator&lt;Type, typename container_type::iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterator</name>
+        <qualifiedname>entt::resource_cache::iterator</qualifiedname>
+        <briefdescription>
+<para>Input iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83683" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83683" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693" prot="public" static="no">
+        <type>internal::resource_cache_iterator&lt; const Type, typename <ref refid="classentt_1_1dense__map_1a5c236223418b9ef327397424e2df24f8" kindref="member">container_type::const_iterator</ref> &gt;</type>
+        <definition>using entt::resource_cache&lt; Type, Loader, Allocator &gt;::const_iterator =  internal::resource_cache_iterator&lt;const Type, typename container_type::const_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>const_iterator</name>
+        <qualifiedname>entt::resource_cache::const_iterator</qualifiedname>
+        <briefdescription>
+<para>Constant input iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83685" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83685" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1resource__cache_1a4856d4de5f775b5f3b754df6ef0b1e9e" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1compressed__pair" kindref="compound">compressed_pair</ref>&lt; container_type, <ref refid="classentt_1_1resource__cache_1a834f161302d84ba1303358ce22f6e982" kindref="member">loader_type</ref> &gt;</type>
+        <definition>compressed_pair&lt;container_type, loader_type&gt; entt::resource_cache&lt; Type, Loader, Allocator &gt;::pool</definition>
+        <argsstring></argsstring>
+        <name>pool</name>
+        <qualifiedname>entt::resource_cache::pool</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83922" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83922" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::resource_cache&lt; Type, Loader, Allocator &gt;::resource_cache</definition>
+        <argsstring>()</argsstring>
+        <name>resource_cache</name>
+        <qualifiedname>entt::resource_cache::resource_cache</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83688" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83688" bodyend="83689"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a85024663deca781eb063b03254a3f825" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::resource_cache&lt; Type, Loader, Allocator &gt;::resource_cache</definition>
+        <argsstring>(const allocator_type &amp;allocator)</argsstring>
+        <name>resource_cache</name>
+        <qualifiedname>entt::resource_cache::resource_cache</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an empty cache with a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83695" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83695" bodyend="83696"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a87b5fdd8fd001e8444d1b51de6fd9189" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::resource_cache&lt; Type, Loader, Allocator &gt;::resource_cache</definition>
+        <argsstring>(const loader_type &amp;callable, const allocator_type &amp;allocator=allocator_type{})</argsstring>
+        <name>resource_cache</name>
+        <qualifiedname>entt::resource_cache::resource_cache</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1resource__cache_1a834f161302d84ba1303358ce22f6e982" kindref="member">loader_type</ref> &amp;</type>
+          <declname>callable</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+          <defval><ref refid="classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd" kindref="member">allocator_type</ref>{}</defval>
+        </param>
+        <briefdescription>
+<para>Constructs an empty cache with a given allocator and loader. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>callable</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The loader to use. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83703" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83703" bodyend="83704"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1ab35522f4f96e42e7ac246ce69abd2ee1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::resource_cache&lt; Type, Loader, Allocator &gt;::resource_cache</definition>
+        <argsstring>(const resource_cache &amp;)=default</argsstring>
+        <name>resource_cache</name>
+        <qualifiedname>entt::resource_cache::resource_cache</qualifiedname>
+        <param>
+          <type>const resource_cache &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83707" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a1a91e3e3d19167b6c65e826e5419e273" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::resource_cache&lt; Type, Loader, Allocator &gt;::resource_cache</definition>
+        <argsstring>(const resource_cache &amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>resource_cache</name>
+        <qualifiedname>entt::resource_cache::resource_cache</qualifiedname>
+        <param>
+          <type>const resource_cache &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to copy from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83714" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83714" bodyend="83715"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a1132e7c77e407252254e164e72aad994" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::resource_cache&lt; Type, Loader, Allocator &gt;::resource_cache</definition>
+        <argsstring>(resource_cache &amp;&amp;) noexcept=default</argsstring>
+        <name>resource_cache</name>
+        <qualifiedname>entt::resource_cache::resource_cache</qualifiedname>
+        <param>
+          <type>resource_cache &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83718" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a8419d3c2c6e142ca851e2a31d6813c63" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::resource_cache&lt; Type, Loader, Allocator &gt;::resource_cache</definition>
+        <argsstring>(resource_cache &amp;&amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>resource_cache</name>
+        <qualifiedname>entt::resource_cache::resource_cache</qualifiedname>
+        <param>
+          <type>resource_cache &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83725" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83725" bodyend="83726"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1aed5d19e621551b3c3a3b868757122aad" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::resource_cache&lt; Type, Loader, Allocator &gt;::~resource_cache</definition>
+        <argsstring>()=default</argsstring>
+        <name>~resource_cache</name>
+        <qualifiedname>entt::resource_cache::~resource_cache</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83729" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1ad007cb4884a7dfa45d5c6937cd2d6943" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5" kindref="member">resource_cache</ref> &amp;</type>
+        <definition>resource_cache &amp; entt::resource_cache&lt; Type, Loader, Allocator &gt;::operator=</definition>
+        <argsstring>(const resource_cache &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::resource_cache::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5" kindref="member">resource_cache</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This cache. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83735" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a0f6b476fa530f7175aa628739e3f4f93" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5" kindref="member">resource_cache</ref> &amp;</type>
+        <definition>resource_cache &amp; entt::resource_cache&lt; Type, Loader, Allocator &gt;::operator=</definition>
+        <argsstring>(resource_cache &amp;&amp;) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::resource_cache::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5" kindref="member">resource_cache</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This cache. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83741" column="20"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1aebe73d139285eec2ea6284112609af8a" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd" kindref="member">allocator_type</ref></type>
+        <definition>allocator_type entt::resource_cache&lt; Type, Loader, Allocator &gt;::get_allocator</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_allocator</name>
+        <qualifiedname>entt::resource_cache::get_allocator</qualifiedname>
+        <briefdescription>
+<para>Returns the associated allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The associated allocator. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83747" column="31" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83747" bodyend="83749"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a86e17d7b431149fcbb559963d4e2a0ab" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::resource_cache&lt; Type, Loader, Allocator &gt;::cbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cbegin</name>
+        <qualifiedname>entt::resource_cache::cbegin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the cache is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1resource__cache_1ae8d60475b4bbc2f4675ab801514bd082" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the internal cache. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83758" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83758" bodyend="83760"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1ad6f22237738edb0cd44a5891b5e38543" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::resource_cache&lt; Type, Loader, Allocator &gt;::begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::resource_cache::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the cache is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1resource__cache_1ae8d60475b4bbc2f4675ab801514bd082" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the internal cache.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83763" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83763" bodyend="83765"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a14977ada6d28067be09d9deac2cd9129" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353" kindref="member">iterator</ref></type>
+        <definition>iterator entt::resource_cache&lt; Type, Loader, Allocator &gt;::begin</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::resource_cache::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the cache is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1resource__cache_1ae8d60475b4bbc2f4675ab801514bd082" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the internal cache.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83768" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83768" bodyend="83770"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a3fc738c52e0da81c600dcbf66793358d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::resource_cache&lt; Type, Loader, Allocator &gt;::cend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cend</name>
+        <qualifiedname>entt::resource_cache::cend</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the internal cache. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83777" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83777" bodyend="83779"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1af97b2505c1819418d81c3dd91bffb880" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::resource_cache&lt; Type, Loader, Allocator &gt;::end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::resource_cache::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the internal cache.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83782" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83782" bodyend="83784"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1ae8d60475b4bbc2f4675ab801514bd082" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353" kindref="member">iterator</ref></type>
+        <definition>iterator entt::resource_cache&lt; Type, Loader, Allocator &gt;::end</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::resource_cache::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the internal cache.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83787" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83787" bodyend="83789"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1ab56988b1f8e221956bafb499ef409401" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::resource_cache&lt; Type, Loader, Allocator &gt;::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>entt::resource_cache::empty</qualifiedname>
+        <briefdescription>
+<para>Returns true if a cache contains no resources, false otherwise. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the cache contains no resources, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83795" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83795" bodyend="83797"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1af471e799fb944db35363ed910512cde9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1af96dd3b16bdd0f1151b75786bdc0a2cb" kindref="member">size_type</ref></type>
+        <definition>size_type entt::resource_cache&lt; Type, Loader, Allocator &gt;::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::resource_cache::size</qualifiedname>
+        <briefdescription>
+<para>Number of resources managed by a cache. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Number of resources currently stored. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83803" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83803" bodyend="83805"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1afc93c548b1c96d974a24e105ee6afd54" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::resource_cache&lt; Type, Loader, Allocator &gt;::clear</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::resource_cache::clear</qualifiedname>
+        <briefdescription>
+<para>Clears a cache. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83808" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83808" bodyend="83810"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a4683e49fd16e93399c934b8e086d8175" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>std::pair&lt; <ref refid="classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353" kindref="member">iterator</ref>, bool &gt;</type>
+        <definition>std::pair&lt; iterator, bool &gt; entt::resource_cache&lt; Type, Loader, Allocator &gt;::load</definition>
+        <argsstring>(const id_type id, Args &amp;&amp;...args)</argsstring>
+        <name>load</name>
+        <qualifiedname>entt::resource_cache::load</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Loads a resource, if its identifier does not exist. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Arguments are forwarded directly to the loader and <emphasis>consumed</emphasis> only if the resource doesn&apos;t already exist.</para>
+<para><simplesect kind="warning"><para>If the resource isn&apos;t loaded correctly, the returned handle could be invalid and any use of it will result in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to load the resource if required. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique resource identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Arguments to use to load the resource if required. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83830" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83830" bodyend="83836"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1aa8de6dd8616990992422d669debcb88c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>std::pair&lt; <ref refid="classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353" kindref="member">iterator</ref>, bool &gt;</type>
+        <definition>std::pair&lt; iterator, bool &gt; entt::resource_cache&lt; Type, Loader, Allocator &gt;::force_load</definition>
+        <argsstring>(const id_type id, Args &amp;&amp;...args)</argsstring>
+        <name>force_load</name>
+        <qualifiedname>entt::resource_cache::force_load</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Force loads a resource, if its identifier does not exist. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Arguments are forwarded directly to the loader and <emphasis>consumed</emphasis> only if the resource doesn&apos;t already exist.</para>
+<para><simplesect kind="warning"><para>If the resource isn&apos;t loaded correctly, the returned handle could be invalid and any use of it will result in undefined behavior.</para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to load the resource if required. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique resource identifier. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Arguments to use to load the resource if required. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83843" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83843" bodyend="83845"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a9b251c4193a8a6b7e5e3856e5ea95078" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource" kindref="compound">resource</ref>&lt; const <ref refid="classentt_1_1resource__cache_1a7405d91504b5793f260a93695f6cdee4" kindref="member">value_type</ref> &gt;</type>
+        <definition>resource&lt; const value_type &gt; entt::resource_cache&lt; Type, Loader, Allocator &gt;::operator[]</definition>
+        <argsstring>(const id_type id) const</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>entt::resource_cache::operator[]</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Returns a handle for a given resource identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>There is no guarantee that the returned handle is valid.<linebreak/>
+ If it is not, any use will result in indefinite behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique resource identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A handle for the given resource. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83857" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83857" bodyend="83863"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a3586708bffde50076bb16e8cda6222d5" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource" kindref="compound">resource</ref>&lt; <ref refid="classentt_1_1resource__cache_1a7405d91504b5793f260a93695f6cdee4" kindref="member">value_type</ref> &gt;</type>
+        <definition>resource&lt; value_type &gt; entt::resource_cache&lt; Type, Loader, Allocator &gt;::operator[]</definition>
+        <argsstring>(const id_type id)</argsstring>
+        <name>operator[]</name>
+        <qualifiedname>entt::resource_cache::operator[]</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Returns a handle for a given resource identifier.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="warning"><para>There is no guarantee that the returned handle is valid.<linebreak/>
+ If it is not, any use will result in indefinite behavior.</para>
+</simplesect>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique resource identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A handle for the given resource.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83866" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83866" bodyend="83872"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1aff744458b981ee509a7381ffdf544522" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::resource_cache&lt; Type, Loader, Allocator &gt;::contains</definition>
+        <argsstring>(const id_type id) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>entt::resource_cache::contains</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Checks if a cache contains a given identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique resource identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the cache contains the resource, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83879" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83879" bodyend="83881"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a59fd1af63515fbb9e9ed26cb13dbe041" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353" kindref="member">iterator</ref></type>
+        <definition>iterator entt::resource_cache&lt; Type, Loader, Allocator &gt;::erase</definition>
+        <argsstring>(const_iterator pos)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::resource_cache::erase</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693" kindref="member">const_iterator</ref></type>
+          <declname>pos</declname>
+        </param>
+        <briefdescription>
+<para>Removes an element from a given position. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pos</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the element to remove. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator following the removed element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83888" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83888" bodyend="83891"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1af9938c0c0228fd59b67470e7a904cf3a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353" kindref="member">iterator</ref></type>
+        <definition>iterator entt::resource_cache&lt; Type, Loader, Allocator &gt;::erase</definition>
+        <argsstring>(const_iterator first, const_iterator last)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::resource_cache::erase</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693" kindref="member">const_iterator</ref></type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type><ref refid="classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693" kindref="member">const_iterator</ref></type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Removes the given elements from a cache. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator following the last removed element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83899" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83899" bodyend="83902"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a0166a373140e75be2c5b41ccd39d8375" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1af96dd3b16bdd0f1151b75786bdc0a2cb" kindref="member">size_type</ref></type>
+        <definition>size_type entt::resource_cache&lt; Type, Loader, Allocator &gt;::erase</definition>
+        <argsstring>(const id_type id)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::resource_cache::erase</qualifiedname>
+        <param>
+          <type>const <ref refid="namespaceentt_1a0a0c3d8e983ee13f7e91ad6509ef1647" kindref="member">id_type</ref></type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Removes the given elements from a cache. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Unique resource identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Number of resources erased (either 0 or 1). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83909" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83909" bodyend="83911"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1resource__cache_1a29225250d340dfc89818ab6662efe774" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1resource__cache_1a834f161302d84ba1303358ce22f6e982" kindref="member">loader_type</ref></type>
+        <definition>loader_type entt::resource_cache&lt; Type, Loader, Allocator &gt;::loader</definition>
+        <argsstring>() const</argsstring>
+        <name>loader</name>
+        <qualifiedname>entt::resource_cache::loader</qualifiedname>
+        <briefdescription>
+<para>Returns the loader used to create resources. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The loader used to create resources. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83917" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83917" bodyend="83919"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Basic cache for resources of any type. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of resources managed by a cache. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Loader</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of loader used to create the resources. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="83667" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="83667" bodyend="83923"/>
+    <listofallmembers>
+      <member refid="classentt_1_1resource__cache_1af5a5b3a54e13d9fce02e3e8d0170ed9d" prot="private" virt="non-virtual"><scope>entt::resource_cache</scope><name>alloc_traits</name></member>
+      <member refid="classentt_1_1resource__cache_1ab1e2dc3aeffbbbce6d48e0c46d908cfd" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>allocator_type</name></member>
+      <member refid="classentt_1_1resource__cache_1ad6f22237738edb0cd44a5891b5e38543" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>begin</name></member>
+      <member refid="classentt_1_1resource__cache_1a14977ada6d28067be09d9deac2cd9129" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>begin</name></member>
+      <member refid="classentt_1_1resource__cache_1a86e17d7b431149fcbb559963d4e2a0ab" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>cbegin</name></member>
+      <member refid="classentt_1_1resource__cache_1a3fc738c52e0da81c600dcbf66793358d" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>cend</name></member>
+      <member refid="classentt_1_1resource__cache_1afc93c548b1c96d974a24e105ee6afd54" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>clear</name></member>
+      <member refid="classentt_1_1resource__cache_1a8eb72ec2d185a953cba0ac2f6e87d693" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>const_iterator</name></member>
+      <member refid="classentt_1_1resource__cache_1a9268fd497481bb5b9b19361cf901f327" prot="private" virt="non-virtual"><scope>entt::resource_cache</scope><name>container_allocator</name></member>
+      <member refid="classentt_1_1resource__cache_1ae97b0a77c6f8a8d47786ad4c7e369cbd" prot="private" virt="non-virtual"><scope>entt::resource_cache</scope><name>container_type</name></member>
+      <member refid="classentt_1_1resource__cache_1aff744458b981ee509a7381ffdf544522" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>contains</name></member>
+      <member refid="classentt_1_1resource__cache_1ab56988b1f8e221956bafb499ef409401" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>empty</name></member>
+      <member refid="classentt_1_1resource__cache_1af97b2505c1819418d81c3dd91bffb880" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>end</name></member>
+      <member refid="classentt_1_1resource__cache_1ae8d60475b4bbc2f4675ab801514bd082" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>end</name></member>
+      <member refid="classentt_1_1resource__cache_1a59fd1af63515fbb9e9ed26cb13dbe041" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>erase</name></member>
+      <member refid="classentt_1_1resource__cache_1af9938c0c0228fd59b67470e7a904cf3a" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>erase</name></member>
+      <member refid="classentt_1_1resource__cache_1a0166a373140e75be2c5b41ccd39d8375" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>erase</name></member>
+      <member refid="classentt_1_1resource__cache_1aa8de6dd8616990992422d669debcb88c" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>force_load</name></member>
+      <member refid="classentt_1_1resource__cache_1aebe73d139285eec2ea6284112609af8a" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>get_allocator</name></member>
+      <member refid="classentt_1_1resource__cache_1aad6a23cc2ea4a9367ebdb9b186308353" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>iterator</name></member>
+      <member refid="classentt_1_1resource__cache_1a4683e49fd16e93399c934b8e086d8175" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>load</name></member>
+      <member refid="classentt_1_1resource__cache_1a29225250d340dfc89818ab6662efe774" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>loader</name></member>
+      <member refid="classentt_1_1resource__cache_1a834f161302d84ba1303358ce22f6e982" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>loader_type</name></member>
+      <member refid="classentt_1_1resource__cache_1ad007cb4884a7dfa45d5c6937cd2d6943" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>operator=</name></member>
+      <member refid="classentt_1_1resource__cache_1a0f6b476fa530f7175aa628739e3f4f93" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>operator=</name></member>
+      <member refid="classentt_1_1resource__cache_1a9b251c4193a8a6b7e5e3856e5ea95078" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>operator[]</name></member>
+      <member refid="classentt_1_1resource__cache_1a3586708bffde50076bb16e8cda6222d5" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>operator[]</name></member>
+      <member refid="classentt_1_1resource__cache_1a4856d4de5f775b5f3b754df6ef0b1e9e" prot="private" virt="non-virtual"><scope>entt::resource_cache</scope><name>pool</name></member>
+      <member refid="classentt_1_1resource__cache_1a06ba856c4484f52a91a8ee140a223bd5" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>resource_cache</name></member>
+      <member refid="classentt_1_1resource__cache_1a85024663deca781eb063b03254a3f825" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>resource_cache</name></member>
+      <member refid="classentt_1_1resource__cache_1a87b5fdd8fd001e8444d1b51de6fd9189" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>resource_cache</name></member>
+      <member refid="classentt_1_1resource__cache_1ab35522f4f96e42e7ac246ce69abd2ee1" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>resource_cache</name></member>
+      <member refid="classentt_1_1resource__cache_1a1a91e3e3d19167b6c65e826e5419e273" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>resource_cache</name></member>
+      <member refid="classentt_1_1resource__cache_1a1132e7c77e407252254e164e72aad994" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>resource_cache</name></member>
+      <member refid="classentt_1_1resource__cache_1a8419d3c2c6e142ca851e2a31d6813c63" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>resource_cache</name></member>
+      <member refid="classentt_1_1resource__cache_1af471e799fb944db35363ed910512cde9" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>size</name></member>
+      <member refid="classentt_1_1resource__cache_1af96dd3b16bdd0f1151b75786bdc0a2cb" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>size_type</name></member>
+      <member refid="classentt_1_1resource__cache_1a7405d91504b5793f260a93695f6cdee4" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>value_type</name></member>
+      <member refid="classentt_1_1resource__cache_1aed5d19e621551b3c3a3b868757122aad" prot="public" virt="non-virtual"><scope>entt::resource_cache</scope><name>~resource_cache</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,193 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1forward__apply" kind="struct" language="C++" prot="public">
+    <compoundname>entt::forward_apply</compoundname>
+    <basecompoundref prot="private" virt="non-virtual">Func</basecompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Func</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structentt_1_1forward__apply_1a15ad53ead573c72820db3f8ff8f60fb5" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="std::is_nothrow_constructible_v&lt; Func, Args... &gt;" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>constexpr</type>
+        <definition>entt::forward_apply&lt; Func &gt;::forward_apply</definition>
+        <argsstring>(Args &amp;&amp;...args)</argsstring>
+        <name>forward_apply</name>
+        <qualifiedname>entt::forward_apply::forward_apply</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a forward-and-apply object. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the new instance. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to construct the instance. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="9925" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="9925" bodyend="9926"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1forward__apply_1a151fa7f389efe40a8b4c09c1bd055ec2" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(std::apply(std::declval&lt; Func &amp; &gt;(), args))" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::forward_apply&lt; Func &gt;::operator()</definition>
+        <argsstring>(Type &amp;&amp;args)</argsstring>
+        <name>operator()</name>
+        <qualifiedname>entt::forward_apply::operator()</qualifiedname>
+        <param>
+          <type>Type &amp;&amp;</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Forwards and applies the arguments with the underlying function. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Tuple-like type to forward to the underlying function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to forward to the underlying function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Return value of the underlying function, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="9935" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="9935" bodyend="9937"/>
+      </memberdef>
+      <memberdef kind="function" id="structentt_1_1forward__apply_1afc1bb10152536953a716529e1772a418" prot="public" static="no" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" noexceptexpression="noexcept(std::apply(std::declval&lt; const Func &amp; &gt;(), args))" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::forward_apply&lt; Func &gt;::operator()</definition>
+        <argsstring>(Type &amp;&amp;args) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>entt::forward_apply::operator()</qualifiedname>
+        <param>
+          <type>Type &amp;&amp;</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Forwards and applies the arguments with the underlying function.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Tuple-like type to forward to the underlying function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to forward to the underlying function. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Return value of the underlying function, if any.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="9941" column="24" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="9941" bodyend="9943"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Utility class to forward-and-apply tuple objects. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of underlying invocable object. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>Func</label>
+      </node>
+      <node id="1">
+        <label>entt::forward_apply&lt; Func &gt;</label>
+        <link refid="structentt_1_1forward__apply"/>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>Func</label>
+      </node>
+      <node id="1">
+        <label>entt::forward_apply&lt; Func &gt;</label>
+        <link refid="structentt_1_1forward__apply"/>
+        <childnode refid="2" relation="private-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="9918" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="9918" bodyend="9944"/>
+    <listofallmembers>
+      <member refid="structentt_1_1forward__apply_1a15ad53ead573c72820db3f8ff8f60fb5" prot="public" virt="non-virtual"><scope>entt::forward_apply</scope><name>forward_apply</name></member>
+      <member refid="structentt_1_1forward__apply_1a151fa7f389efe40a8b4c09c1bd055ec2" prot="public" virt="non-virtual"><scope>entt::forward_apply</scope><name>operator()</name></member>
+      <member refid="structentt_1_1forward__apply_1afc1bb10152536953a716529e1772a418" prot="public" virt="non-virtual"><scope>entt::forward_apply</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

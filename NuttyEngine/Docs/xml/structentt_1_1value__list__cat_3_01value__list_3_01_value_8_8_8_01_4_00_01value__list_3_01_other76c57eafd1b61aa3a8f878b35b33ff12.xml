@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1value__list__cat_3_01value__list_3_01_value_8_8_8_01_4_00_01value__list_3_01_other76c57eafd1b61aa3a8f878b35b33ff12" kind="struct" language="C++" prot="public">
+    <compoundname>entt::value_list_cat&lt; value_list&lt; Value... &gt;, value_list&lt; Other... &gt;, List... &gt;</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>auto...</type>
+        <declname>Value</declname>
+        <defname>Value</defname>
+      </param>
+      <param>
+        <type>auto...</type>
+        <declname>Other</declname>
+        <defname>Other</defname>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>List</declname>
+        <defname>List</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="structentt_1_1value__list__cat_3_01value__list_3_01_value_8_8_8_01_4_00_01value__list_3_01_other76c57eafd1b61aa3a8f878b35b33ff12_1aeb78d396ce7f928fbd9c06803a1ce327" prot="public" static="no">
+        <type>typename <ref refid="structentt_1_1value__list__cat" kindref="compound">value_list_cat</ref>&lt; <ref refid="structentt_1_1value__list" kindref="compound">value_list</ref>&lt; Value..., Other... &gt;, List... &gt;::type</type>
+        <definition>using entt::value_list_cat&lt; value_list&lt; Value... &gt;, value_list&lt; Other... &gt;, List... &gt;::type =  typename value_list_cat&lt;value_list&lt;Value..., Other...&gt;, List...&gt;::type</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>entt::value_list_cat&lt; value_list&lt; Value... &gt;, value_list&lt; Other... &gt;, List... &gt;::type</qualifiedname>
+        <briefdescription>
+<para>A value list composed by the values of all the value lists. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1107" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1107" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Concatenates multiple value lists. </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Values provided by the first value list. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Values provided by the second value list. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>List</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Other value lists, if any. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1105" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1105" bodyend="1108"/>
+    <listofallmembers>
+      <member refid="structentt_1_1value__list__cat_3_01value__list_3_01_value_8_8_8_01_4_00_01value__list_3_01_other76c57eafd1b61aa3a8f878b35b33ff12_1aeb78d396ce7f928fbd9c06803a1ce327" prot="public" virt="non-virtual"><scope>entt::value_list_cat&lt; value_list&lt; Value... &gt;, value_list&lt; Other... &gt;, List... &gt;</scope><name>type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_structentt_1_1value__list__unique_3_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4" xml:lang="en-US">
+<title>entt::value_list_unique&lt; value_list&lt; Value, Other... &gt; &gt; Struct Template Reference</title>
+<indexterm><primary>entt::value_list_unique&lt; value_list&lt; Value, Other... &gt; &gt;</primary></indexterm>
+<para>
+
+<para>Removes duplicates values from a value list. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para>using <link linkend="_structentt_1_1value__list__unique_3_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4_1ae0f12069907fb82ce9c1d86c68cc22f0">type</link></para>
+
+<para>A value list without duplicate types. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;auto Value, auto... Other&gt;<?linebreak?>struct entt::value_list_unique&lt; value_list&lt; Value, Other... &gt; &gt;</title></simplesect>
+
+<para>Removes duplicates values from a value list. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Value</entry><entry>
+<para>One of the values provided by the given value list. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Other</entry><entry>
+<para>The other values provided by the given value list. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Member Typedef Documentation</title>
+<anchor xml:id="_structentt_1_1value__list__unique_3_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4_1ae0f12069907fb82ce9c1d86c68cc22f0"/><section>
+    <title>type</title>
+<indexterm><primary>type</primary><secondary>entt::value_list_unique&lt; value_list&lt; Value, Other... &gt; &gt;</secondary></indexterm>
+<indexterm><primary>entt::value_list_unique&lt; value_list&lt; Value, Other... &gt; &gt;</primary><secondary>type</secondary></indexterm>
+<computeroutput>template&lt;auto Value, auto... Other&gt; </computeroutput><para><computeroutput>using <link linkend="_structentt_1_1value__list__unique">entt::value_list_unique</link>&lt; <link linkend="_structentt_1_1value__list">value_list</link>&lt; Value, Other... &gt; &gt;::type</computeroutput></para><emphasis role="strong">Initial value:</emphasis><programlisting linenumbering="unnumbered">&#32;std::conditional_t&lt;
+&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;((Value&#32;==&#32;Other)&#32;||&#32;...),
+&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<emphasis role="keyword">typename</emphasis>&#32;<link linkend="_structentt_1_1value__list__unique">value_list_unique</link>&lt;<link linkend="_structentt_1_1value__list">value_list</link>&lt;Other...&gt;&gt;<link linkend="_structentt_1_1value__list__unique_3_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4_1ae0f12069907fb82ce9c1d86c68cc22f0">::type</link>,
+&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;<link linkend="_namespaceentt_1a3c9b49e40def274e6187d16435c79602">value_list_cat_t&lt;value_list&lt;Value&gt;</link>,&#32;<emphasis role="keyword">typename</emphasis>&#32;<link linkend="_structentt_1_1value__list__unique">value_list_unique</link>&lt;<link linkend="_structentt_1_1value__list">value_list</link>&lt;Other...&gt;&gt;<link linkend="_structentt_1_1value__list__unique_3_01value__list_3_01_value_00_01_other_8_8_8_01_4_01_4_1ae0f12069907fb82ce9c1d86c68cc22f0">::type</link>&gt;&gt;
+</programlisting><para>
+
+<para>A value list without duplicate types. </para>
+</para>
+</section>
+<para>
+The documentation for this struct was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

@@ -1,0 +1,843 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__scheduler" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_scheduler</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Delta</type>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__scheduler_1a0002761622ef29ea918702676230af27" prot="private" static="no">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+        </templateparamlist>
+        <type>internal::process_handler&lt; Delta, Type &gt;</type>
+        <definition>using entt::basic_scheduler&lt; Delta, Allocator &gt;::handler_type =  internal::process_handler&lt;Delta, Type&gt;</definition>
+        <argsstring></argsstring>
+        <name>handler_type</name>
+        <qualifiedname>entt::basic_scheduler::handler_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77112" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77112" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__scheduler_1a4b0f4f807c9b68e3db4aa88374540275" prot="private" static="no">
+        <type>std::shared_ptr&lt; internal::basic_process_handler&lt; Delta &gt; &gt;</type>
+        <definition>using entt::basic_scheduler&lt; Delta, Allocator &gt;::process_type =  std::shared_ptr&lt;internal::basic_process_handler&lt;Delta&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>process_type</name>
+        <qualifiedname>entt::basic_scheduler::process_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77115" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77115" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__scheduler_1a9351e0906312a6ae59db7b1eb5d3fa9f" prot="private" static="no">
+        <type>std::allocator_traits&lt; Allocator &gt;</type>
+        <definition>using entt::basic_scheduler&lt; Delta, Allocator &gt;::alloc_traits =  std::allocator_traits&lt;Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>alloc_traits</name>
+        <qualifiedname>entt::basic_scheduler::alloc_traits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77117" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77117" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__scheduler_1abdfbb5a4eb057f64ab97c33e531c9903" prot="private" static="no">
+        <type>typename alloc_traits::template rebind_alloc&lt; process_type &gt;</type>
+        <definition>using entt::basic_scheduler&lt; Delta, Allocator &gt;::container_allocator =  typename alloc_traits::template rebind_alloc&lt;process_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>container_allocator</name>
+        <qualifiedname>entt::basic_scheduler::container_allocator</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77118" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__scheduler_1a829d6ba431be49067750fb9c6cfcf1a3" prot="private" static="no">
+        <type>std::vector&lt; process_type, container_allocator &gt;</type>
+        <definition>using entt::basic_scheduler&lt; Delta, Allocator &gt;::container_type =  std::vector&lt;process_type, container_allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>container_type</name>
+        <qualifiedname>entt::basic_scheduler::container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77119" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77119" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9" prot="public" static="no">
+        <type>Allocator</type>
+        <definition>using entt::basic_scheduler&lt; Delta, Allocator &gt;::allocator_type =  Allocator</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>entt::basic_scheduler::allocator_type</qualifiedname>
+        <briefdescription>
+<para>Allocator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77123" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__scheduler_1a65ce482b6daa9eb3117075b7d4eaecc7" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::basic_scheduler&lt; Delta, Allocator &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_scheduler::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77125" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77125" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__scheduler_1aee11899e97bc57ebc9216a1f0f24e329" prot="public" static="no">
+        <type>Delta</type>
+        <definition>using entt::basic_scheduler&lt; Delta, Allocator &gt;::delta_type =  Delta</definition>
+        <argsstring></argsstring>
+        <name>delta_type</name>
+        <qualifiedname>entt::basic_scheduler::delta_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77127" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77127" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__scheduler_1a182fa7e181866694cf05e6d5af666426" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1compressed__pair" kindref="compound">compressed_pair</ref>&lt; container_type, <ref refid="classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9" kindref="member">allocator_type</ref> &gt;</type>
+        <definition>compressed_pair&lt;container_type, allocator_type&gt; entt::basic_scheduler&lt; Delta, Allocator &gt;::handlers</definition>
+        <argsstring></argsstring>
+        <name>handlers</name>
+        <qualifiedname>entt::basic_scheduler::handlers</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77387" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77387" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_scheduler&lt; Delta, Allocator &gt;::basic_scheduler</definition>
+        <argsstring>()</argsstring>
+        <name>basic_scheduler</name>
+        <qualifiedname>entt::basic_scheduler::basic_scheduler</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77130" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77130" bodyend="77131"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a730077cba34cf06999080b542e940a2e" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_scheduler&lt; Delta, Allocator &gt;::basic_scheduler</definition>
+        <argsstring>(const allocator_type &amp;allocator)</argsstring>
+        <name>basic_scheduler</name>
+        <qualifiedname>entt::basic_scheduler::basic_scheduler</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a scheduler with a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77137" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77137" bodyend="77138"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a0bebce4f1b2c70862171a2a0785ef74c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_scheduler&lt; Delta, Allocator &gt;::basic_scheduler</definition>
+        <argsstring>(const basic_scheduler &amp;)=delete</argsstring>
+        <name>basic_scheduler</name>
+        <qualifiedname>entt::basic_scheduler::basic_scheduler</qualifiedname>
+        <param>
+          <type>const basic_scheduler &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77141" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a4c3323d871e3654e61afb80a4f05a3da" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_scheduler&lt; Delta, Allocator &gt;::basic_scheduler</definition>
+        <argsstring>(basic_scheduler &amp;&amp;other) noexcept</argsstring>
+        <name>basic_scheduler</name>
+        <qualifiedname>entt::basic_scheduler::basic_scheduler</qualifiedname>
+        <param>
+          <type>basic_scheduler &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77147" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77147" bodyend="77148"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1ab39ad210a5b331208057c7894510c2b0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_scheduler&lt; Delta, Allocator &gt;::basic_scheduler</definition>
+        <argsstring>(basic_scheduler &amp;&amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>basic_scheduler</name>
+        <qualifiedname>entt::basic_scheduler::basic_scheduler</qualifiedname>
+        <param>
+          <type>basic_scheduler &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77155" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77155" bodyend="77158"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a7a5de33957c30564f3f7e42c15b7305f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_scheduler&lt; Delta, Allocator &gt;::~basic_scheduler</definition>
+        <argsstring>()=default</argsstring>
+        <name>~basic_scheduler</name>
+        <qualifiedname>entt::basic_scheduler::~basic_scheduler</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77161" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a466f28758a275cd736b5cbab7b6b1fbb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" kindref="member">basic_scheduler</ref> &amp;</type>
+        <definition>basic_scheduler &amp; entt::basic_scheduler&lt; Delta, Allocator &gt;::operator=</definition>
+        <argsstring>(const basic_scheduler &amp;)=delete</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_scheduler::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" kindref="member">basic_scheduler</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator, deleted on purpose. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This process scheduler. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77167" column="21"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a7cc74ea04a1e79e23cb8b007cf89b6d6" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" kindref="member">basic_scheduler</ref> &amp;</type>
+        <definition>basic_scheduler &amp; entt::basic_scheduler&lt; Delta, Allocator &gt;::operator=</definition>
+        <argsstring>(basic_scheduler &amp;&amp;other) noexcept</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::basic_scheduler::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" kindref="member">basic_scheduler</ref> &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This process scheduler. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77174" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77174" bodyend="77178"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1ac2d27cb8fda69dac03d011c66276daa7" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_scheduler&lt; Delta, Allocator &gt;::swap</definition>
+        <argsstring>(basic_scheduler &amp;other) noexcept</argsstring>
+        <name>swap</name>
+        <qualifiedname>entt::basic_scheduler::swap</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" kindref="member">basic_scheduler</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Exchanges the contents with those of a given scheduler. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scheduler to exchange the content with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77184" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77184" bodyend="77187"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1abc471579324ff48d2c55a520024449d3" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9" kindref="member">allocator_type</ref></type>
+        <definition>allocator_type entt::basic_scheduler&lt; Delta, Allocator &gt;::get_allocator</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_allocator</name>
+        <qualifiedname>entt::basic_scheduler::get_allocator</qualifiedname>
+        <briefdescription>
+<para>Returns the associated allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The associated allocator. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77193" column="31" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77193" bodyend="77195"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a438e626f597bee890ab71d2d6d2c589f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__scheduler_1a65ce482b6daa9eb3117075b7d4eaecc7" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_scheduler&lt; Delta, Allocator &gt;::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::basic_scheduler::size</qualifiedname>
+        <briefdescription>
+<para>Number of processes currently scheduled. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Number of processes currently scheduled. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77201" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77201" bodyend="77203"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a0148252d629fa78ebfe688519013c9c4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_scheduler&lt; Delta, Allocator &gt;::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>entt::basic_scheduler::empty</qualifiedname>
+        <briefdescription>
+<para>Returns true if at least a process is currently scheduled. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if there are scheduled processes, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77209" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77209" bodyend="77211"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1ae92f6e2916a21e4225bb93cc747a90af" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_scheduler&lt; Delta, Allocator &gt;::clear</definition>
+        <argsstring>()</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::basic_scheduler::clear</qualifiedname>
+        <briefdescription>
+<para>Discards all scheduled processes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Processes aren&apos;t aborted. They are discarded along with their children and never executed again. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77219" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77219" bodyend="77221"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1afdde3b5231b2c45739f94b1a4206bce8" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Proc</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" kindref="member">basic_scheduler</ref> &amp;</type>
+        <definition>basic_scheduler &amp; entt::basic_scheduler&lt; Delta, Allocator &gt;::attach</definition>
+        <argsstring>(Args &amp;&amp;...args)</argsstring>
+        <name>attach</name>
+        <qualifiedname>entt::basic_scheduler::attach</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Schedules a process for the next tick. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Returned value can be used to attach a continuation for the last process. The continutation is scheduled automatically when the process terminates and only if the process returns with success.</para>
+<para>Example of use (pseudocode):</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="comment">//<sp/>schedules<sp/>a<sp/>task<sp/>in<sp/>the<sp/>form<sp/>of<sp/>a<sp/>process<sp/>class</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="namespaceentt_1afb4634a5b738455e0b6d35bb5444dbf4" kindref="member">scheduler</ref>.<ref refid="classentt_1_1basic__scheduler_1afdde3b5231b2c45739f94b1a4206bce8" kindref="member">attach</ref>&lt;my_process&gt;(arguments...)</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>appends<sp/>a<sp/>child<sp/>in<sp/>the<sp/>form<sp/>of<sp/>a<sp/>lambda<sp/>function</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">.<ref refid="classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e" kindref="member">then</ref>([](</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>delta,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>succeed,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>fail)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>code</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">})</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>appends<sp/>a<sp/>child<sp/>in<sp/>the<sp/>form<sp/>of<sp/>another<sp/>process<sp/>class</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">.<ref refid="classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e" kindref="member">then&lt;my_other_process&gt;</ref>();</highlight></codeline>
+</programlisting></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Proc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of process to schedule. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to initialize the process. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the process. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This process scheduler. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77249" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77249" bodyend="77255"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1abd7825b29cbc18edb14f5bd32c9b1d97" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" kindref="member">basic_scheduler</ref> &amp;</type>
+        <definition>basic_scheduler &amp; entt::basic_scheduler&lt; Delta, Allocator &gt;::attach</definition>
+        <argsstring>(Func &amp;&amp;func)</argsstring>
+        <name>attach</name>
+        <qualifiedname>entt::basic_scheduler::attach</qualifiedname>
+        <param>
+          <type>Func &amp;&amp;</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>Schedules a process for the next tick. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>A process can be either a lambda or a functor. The scheduler wraps both of them in a process adaptor internally.<linebreak/>
+ The signature of the function call operator should be equivalent to the following:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void(Delta<sp/>delta,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*data,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>succeed,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>fail);</highlight></codeline>
+</programlisting></para>
+<para>Where:</para>
+<para><itemizedlist>
+<listitem><para><computeroutput>delta</computeroutput> is the elapsed time.</para>
+</listitem><listitem><para><computeroutput>data</computeroutput> is an opaque pointer to user data if any, <computeroutput>nullptr</computeroutput> otherwise.</para>
+</listitem><listitem><para><computeroutput>succeed</computeroutput> is a function to call when a process terminates with success.</para>
+</listitem><listitem><para><computeroutput>fail</computeroutput> is a function to call when a process terminates with errors.</para>
+</listitem></itemizedlist>
+</para>
+<para>The signature of the function call operator of both <computeroutput>succeed</computeroutput> and <computeroutput>fail</computeroutput> is equivalent to the following:</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal">void();</highlight></codeline>
+</programlisting></para>
+<para>Returned value can be used to attach a continuation for the last process. The continutation is scheduled automatically when the process terminates and only if the process returns with success.</para>
+<para>Example of use (pseudocode):</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="comment">//<sp/>schedules<sp/>a<sp/>task<sp/>in<sp/>the<sp/>form<sp/>of<sp/>a<sp/>lambda<sp/>function</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal"><ref refid="namespaceentt_1afb4634a5b738455e0b6d35bb5444dbf4" kindref="member">scheduler</ref>.<ref refid="classentt_1_1basic__scheduler_1afdde3b5231b2c45739f94b1a4206bce8" kindref="member">attach</ref>([](</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>delta,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>succeed,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>fail)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>code</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">})</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>appends<sp/>a<sp/>child<sp/>in<sp/>the<sp/>form<sp/>of<sp/>another<sp/>lambda<sp/>function</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">.<ref refid="classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e" kindref="member">then</ref>([](</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>delta,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>succeed,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>fail)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>code</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">})</highlight></codeline>
+<codeline><highlight class="normal"></highlight><highlight class="comment">//<sp/>appends<sp/>a<sp/>child<sp/>in<sp/>the<sp/>form<sp/>of<sp/>a<sp/>process<sp/>class</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">.<ref refid="classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e" kindref="member">then&lt;my_process&gt;</ref>(arguments...);</highlight></codeline>
+</programlisting></para>
+<para><simplesect kind="see"><para><ref refid="structentt_1_1process__adaptor" kindref="compound">process_adaptor</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of process to schedule. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Either a lambda or a functor to use as a process. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This process scheduler. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77309" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77309" bodyend="77312"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Proc</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" kindref="member">basic_scheduler</ref> &amp;</type>
+        <definition>basic_scheduler &amp; entt::basic_scheduler&lt; Delta, Allocator &gt;::then</definition>
+        <argsstring>(Args &amp;&amp;...args)</argsstring>
+        <name>then</name>
+        <qualifiedname>entt::basic_scheduler::then</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Sets a process as a continuation of the last scheduled process. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Proc</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of process to use as a continuation. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to initialize the process. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the process. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This process scheduler. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77322" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77322" bodyend="77329"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1a4edd1d1540d7d2a5307a646c1c0d880b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Func</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" kindref="member">basic_scheduler</ref> &amp;</type>
+        <definition>basic_scheduler &amp; entt::basic_scheduler&lt; Delta, Allocator &gt;::then</definition>
+        <argsstring>(Func &amp;&amp;func)</argsstring>
+        <name>then</name>
+        <qualifiedname>entt::basic_scheduler::then</qualifiedname>
+        <param>
+          <type>Func &amp;&amp;</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>Sets a process as a continuation of the last scheduled process. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of process to use as a continuation. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Either a lambda or a functor to use as a process. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>This process scheduler. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77338" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77338" bodyend="77341"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1aac8d0d131f7e1214c4191048762ccd09" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_scheduler&lt; Delta, Allocator &gt;::update</definition>
+        <argsstring>(const delta_type delta, void *data=nullptr)</argsstring>
+        <name>update</name>
+        <qualifiedname>entt::basic_scheduler::update</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__scheduler_1aee11899e97bc57ebc9216a1f0f24e329" kindref="member">delta_type</ref></type>
+          <declname>delta</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>data</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+<para>Updates all scheduled processes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>All scheduled processes are executed in no specific order.<linebreak/>
+ If a process terminates with success, it&apos;s replaced with its child, if any. Otherwise, if a process terminates with an error, it&apos;s removed along with its child.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Elapsed time. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>data</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Optional data. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77354" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77354" bodyend="77368"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__scheduler_1ab4995b2a91865c59e909057bfb010505" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_scheduler&lt; Delta, Allocator &gt;::abort</definition>
+        <argsstring>(const bool immediate=false)</argsstring>
+        <name>abort</name>
+        <qualifiedname>entt::basic_scheduler::abort</qualifiedname>
+        <param>
+          <type>const bool</type>
+          <declname>immediate</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+<para>Aborts all scheduled processes. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Unless an immediate operation is requested, the abort is scheduled for the next tick. Processes won&apos;t be executed anymore in any case.<linebreak/>
+ Once a process is fully aborted and thus finished, it&apos;s discarded along with its child, if any.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>immediate</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Requests an immediate operation. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77380" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77380" bodyend="77384"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Cooperative scheduler for processes. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A cooperative scheduler runs processes and helps managing their life cycles.</para>
+<para>Each process is invoked once per tick. If a process terminates, it&apos;s removed automatically from the scheduler and it&apos;s never invoked again.<linebreak/>
+ A process can also have a child. In this case, the process is replaced with its child when it terminates if it returns with success. In case of errors, both the process and its child are discarded.</para>
+<para>Example of use (pseudocode):</para>
+<para><programlisting filename=".cpp"><codeline><highlight class="normal"><ref refid="namespaceentt_1afb4634a5b738455e0b6d35bb5444dbf4" kindref="member">scheduler</ref>.<ref refid="classentt_1_1basic__scheduler_1afdde3b5231b2c45739f94b1a4206bce8" kindref="member">attach</ref>([](</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>delta,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>*,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>succeed,<sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>fail)<sp/>{</highlight></codeline>
+<codeline><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>code</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">}).<ref refid="classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e" kindref="member">then&lt;my_process&gt;</ref>(arguments...);</highlight></codeline>
+</programlisting></para>
+<para>In order to invoke all scheduled processes, call the <computeroutput><ref refid="classentt_1_1basic__scheduler_1aac8d0d131f7e1214c4191048762ccd09" kindref="member">update</ref></computeroutput> member function passing it the elapsed time to forward to the tasks.</para>
+<para><simplesect kind="see"><para><ref refid="classentt_1_1process" kindref="compound">process</ref></para>
+</simplesect>
+<parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type to use to provide elapsed time. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="77110" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="77110" bodyend="77388"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__scheduler_1ab4995b2a91865c59e909057bfb010505" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>abort</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a9351e0906312a6ae59db7b1eb5d3fa9f" prot="private" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>alloc_traits</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a232bb21739cbd8084ec723bcc17d44e9" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>allocator_type</name></member>
+      <member refid="classentt_1_1basic__scheduler_1afdde3b5231b2c45739f94b1a4206bce8" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>attach</name></member>
+      <member refid="classentt_1_1basic__scheduler_1abd7825b29cbc18edb14f5bd32c9b1d97" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>attach</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a3c15133d781d3d2671ff64d4281d8d62" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>basic_scheduler</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a730077cba34cf06999080b542e940a2e" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>basic_scheduler</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a0bebce4f1b2c70862171a2a0785ef74c" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>basic_scheduler</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a4c3323d871e3654e61afb80a4f05a3da" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>basic_scheduler</name></member>
+      <member refid="classentt_1_1basic__scheduler_1ab39ad210a5b331208057c7894510c2b0" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>basic_scheduler</name></member>
+      <member refid="classentt_1_1basic__scheduler_1ae92f6e2916a21e4225bb93cc747a90af" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>clear</name></member>
+      <member refid="classentt_1_1basic__scheduler_1abdfbb5a4eb057f64ab97c33e531c9903" prot="private" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>container_allocator</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a829d6ba431be49067750fb9c6cfcf1a3" prot="private" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>container_type</name></member>
+      <member refid="classentt_1_1basic__scheduler_1aee11899e97bc57ebc9216a1f0f24e329" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>delta_type</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a0148252d629fa78ebfe688519013c9c4" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>empty</name></member>
+      <member refid="classentt_1_1basic__scheduler_1abc471579324ff48d2c55a520024449d3" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>get_allocator</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a0002761622ef29ea918702676230af27" prot="private" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>handler_type</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a182fa7e181866694cf05e6d5af666426" prot="private" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>handlers</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a466f28758a275cd736b5cbab7b6b1fbb" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a7cc74ea04a1e79e23cb8b007cf89b6d6" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>operator=</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a4b0f4f807c9b68e3db4aa88374540275" prot="private" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>process_type</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a438e626f597bee890ab71d2d6d2c589f" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>size</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a65ce482b6daa9eb3117075b7d4eaecc7" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__scheduler_1ac2d27cb8fda69dac03d011c66276daa7" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>swap</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a97b6902501430cb4cce602d848d46b7e" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>then</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a4edd1d1540d7d2a5307a646c1c0d880b" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>then</name></member>
+      <member refid="classentt_1_1basic__scheduler_1aac8d0d131f7e1214c4191048762ccd09" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>update</name></member>
+      <member refid="classentt_1_1basic__scheduler_1a7a5de33957c30564f3f7e42c15b7305f" prot="public" virt="non-virtual"><scope>entt::basic_scheduler</scope><name>~basic_scheduler</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

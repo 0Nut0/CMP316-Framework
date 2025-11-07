@@ -1,0 +1,169 @@
+\doxysection{entt\+::process\+\_\+adaptor\texorpdfstring{$<$}{<} Func, Delta \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structentt_1_1process__adaptor}{}\label{structentt_1_1process__adaptor}\index{entt::process\_adaptor$<$ Func, Delta $>$@{entt::process\_adaptor$<$ Func, Delta $>$}}
+
+
+Adaptor for lambdas and functors to turn them into processes.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+Inheritance diagram for entt\+::process\+\_\+adaptor\texorpdfstring{$<$}{<} Func, Delta \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=1.651917cm]{structentt_1_1process__adaptor}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename... Args$>$ }\\\mbox{\hyperlink{structentt_1_1process__adaptor_af065d57ac7c645279e4a5033f326abd8}{process\+\_\+adaptor}} (Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Constructs a process adaptor from a lambda or a functor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{structentt_1_1process__adaptor_a7514fabbbda491742872bc0e52dde5c2}{update}} (const Delta delta, void \texorpdfstring{$\ast$}{*}data)
+\begin{DoxyCompactList}\small\item\em Updates a process and its internal state if required. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classentt_1_1process}{entt\+::process$<$ process\+\_\+adaptor$<$ Func, Delta $>$, Delta $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+constexpr {\bfseries process} ()=default
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}{process}} \& \mbox{\hyperlink{classentt_1_1process_a72788a7962cf5001746c4714659f4630}{operator=}} (const \mbox{\hyperlink{classentt_1_1process_a4a5cf6bbe22a8b5b60b8b6c7221bc3b9}{process}} \&)=default
+\begin{DoxyCompactList}\small\item\em Default copy assignment operator. \end{DoxyCompactList}\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}process} ()
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1process_abdcca68a2cd65bbece91ca7b504dfe60}{abort}} (const bool immediate=false)
+\begin{DoxyCompactList}\small\item\em Aborts a process if it\textquotesingle{}s still alive. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1process_aacb0108ddb7ee68eac145c092b4e4163}{alive}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if a process is either running or paused. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1process_a0385aa714f8fe603a7d89c960b22751e}{finished}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if a process is already terminated. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1process_ac7738f4e908293a072a89981a004669a}{paused}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if a process is currently paused. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classentt_1_1process_a6c716b08baea91192512aeb14f26328b}{rejected}} () const noexcept
+\begin{DoxyCompactList}\small\item\em Returns true if a process terminated with errors. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1process_aacc7fe0ef3265113079c70ff8cd9478d}{tick}} (const Delta delta, void \texorpdfstring{$\ast$}{*}data=nullptr)
+\begin{DoxyCompactList}\small\item\em Updates a process and its internal state if required. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Types inherited from \mbox{\hyperlink{classentt_1_1process}{entt\+::process$<$ process\+\_\+adaptor$<$ Func, Delta $>$, Delta $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+using {\bfseries delta\+\_\+type}
+\begin{DoxyCompactList}\small\item\em Type used to provide elapsed time. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{classentt_1_1process}{entt\+::process$<$ process\+\_\+adaptor$<$ Func, Delta $>$, Delta $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classentt_1_1process_a4380dab12dc4c7559ada2182468aa1db}{succeed}} () noexcept
+\begin{DoxyCompactList}\small\item\em Terminates a process with success if it\textquotesingle{}s still alive. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1process_aac7438533f769e1d24836ca04f86ec7c}{fail}} () noexcept
+\begin{DoxyCompactList}\small\item\em Terminates a process with errors if it\textquotesingle{}s still alive. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1process_a2bcdfd9f2ec24b591ba1fbf38f563023}{pause}} () noexcept
+\begin{DoxyCompactList}\small\item\em Stops a process if it\textquotesingle{}s in a running state. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classentt_1_1process_a5b024d8b110a8ab631132acc6abfb9e1}{unpause}} () noexcept
+\begin{DoxyCompactList}\small\item\em Restarts a process if it\textquotesingle{}s paused. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Func, typename Delta$>$\newline
+struct entt\+::process\+\_\+adaptor$<$ Func, Delta $>$}
+Adaptor for lambdas and functors to turn them into processes. 
+
+Lambdas and functors can\textquotesingle{}t be used directly with a scheduler for they are not properly defined processes with managed life cycles.~\newline
+ This class helps in filling the gap and turning lambdas and functors into full featured processes usable by a scheduler.
+
+The signature of the function call operator should be equivalent to the following\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{void(Delta\ delta,\ \textcolor{keywordtype}{void}\ *data,\ \textcolor{keyword}{auto}\ \mbox{\hyperlink{classentt_1_1process_a4380dab12dc4c7559ada2182468aa1db}{succeed}},\ \textcolor{keyword}{auto}\ \mbox{\hyperlink{classentt_1_1process_aac7438533f769e1d24836ca04f86ec7c}{fail}});}
+
+\end{DoxyCode}
+
+
+Where\+:
+
+
+\begin{DoxyItemize}
+\item {\ttfamily delta} is the elapsed time.
+\item {\ttfamily data} is an opaque pointer to user data if any, {\ttfamily nullptr} otherwise.
+\item {\ttfamily \doxylink{classentt_1_1process_a4380dab12dc4c7559ada2182468aa1db}{succeed}} is a function to call when a process terminates with success.
+\item {\ttfamily \doxylink{classentt_1_1process_aac7438533f769e1d24836ca04f86ec7c}{fail}} is a function to call when a process terminates with errors.
+\end{DoxyItemize}
+
+The signature of the function call operator of both {\ttfamily \doxylink{classentt_1_1process_a4380dab12dc4c7559ada2182468aa1db}{succeed}} and {\ttfamily \doxylink{classentt_1_1process_aac7438533f769e1d24836ca04f86ec7c}{fail}} is equivalent to the following\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{void();}
+
+\end{DoxyCode}
+
+
+Usually users shouldn\textquotesingle{}t worry about creating adaptors. A scheduler will create them internally each and avery time a lambda or a functor is used as a process.
+
+\begin{DoxySeeAlso}{See also}
+\doxylink{classentt_1_1process}{process} 
+
+\doxylink{namespaceentt_afb4634a5b738455e0b6d35bb5444dbf4}{scheduler}
+\end{DoxySeeAlso}
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Func} & Actual type of process. \\
+\hline
+{\em Delta} & Type to use to provide elapsed time. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{structentt_1_1process__adaptor_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{structentt_1_1process__adaptor_af065d57ac7c645279e4a5033f326abd8}\index{entt::process\_adaptor$<$ Func, Delta $>$@{entt::process\_adaptor$<$ Func, Delta $>$}!process\_adaptor@{process\_adaptor}}
+\index{process\_adaptor@{process\_adaptor}!entt::process\_adaptor$<$ Func, Delta $>$@{entt::process\_adaptor$<$ Func, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{process\_adaptor()}{process\_adaptor()}}
+{\footnotesize\ttfamily \label{structentt_1_1process__adaptor_af065d57ac7c645279e4a5033f326abd8} 
+template$<$typename Func, typename Delta$>$ \\
+template$<$typename... Args$>$ \\
+\mbox{\hyperlink{structentt_1_1process__adaptor}{entt\+::process\+\_\+adaptor}}$<$ Func, Delta $>$\+::process\+\_\+adaptor (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a process adaptor from a lambda or a functor. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to use to initialize the actual process. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to initialize the actual process. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{structentt_1_1process__adaptor_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structentt_1_1process__adaptor_a7514fabbbda491742872bc0e52dde5c2}\index{entt::process\_adaptor$<$ Func, Delta $>$@{entt::process\_adaptor$<$ Func, Delta $>$}!update@{update}}
+\index{update@{update}!entt::process\_adaptor$<$ Func, Delta $>$@{entt::process\_adaptor$<$ Func, Delta $>$}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{structentt_1_1process__adaptor_a7514fabbbda491742872bc0e52dde5c2} 
+template$<$typename Func, typename Delta$>$ \\
+void \mbox{\hyperlink{structentt_1_1process__adaptor}{entt\+::process\+\_\+adaptor}}$<$ Func, Delta $>$\+::update (\begin{DoxyParamCaption}\item[{const Delta}]{delta}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Updates a process and its internal state if required. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em delta} & Elapsed time. \\
+\hline
+{\em data} & Optional data. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

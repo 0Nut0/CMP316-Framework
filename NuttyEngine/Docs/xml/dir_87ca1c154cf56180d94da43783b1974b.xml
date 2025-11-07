@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="dir_87ca1c154cf56180d94da43783b1974b" kind="dir">
+    <compoundname>C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs</compoundname>
+    <innerdir refid="dir_0936a029917078ad3dcfb1c8be3b2928">C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/"/>
+  </compounddef>
+</doxygen>

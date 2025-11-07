@@ -1,0 +1,2496 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1dense__set" kind="class" language="C++" prot="public">
+    <compoundname>entt::dense_set</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+      <param>
+        <type>typename Hash</type>
+      </param>
+      <param>
+        <type>typename KeyEqual</type>
+      </param>
+      <param>
+        <type>typename Allocator</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1ad2dffa2c81489f748ee8bcfd603eed73" prot="private" static="no">
+        <type>std::pair&lt; std::size_t, Type &gt;</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::node_type =  std::pair&lt;std::size_t, Type&gt;</definition>
+        <argsstring></argsstring>
+        <name>node_type</name>
+        <qualifiedname>entt::dense_set::node_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4463" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4463" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a7f8219c77ce5f61b3274a45ed76c3ac2" prot="private" static="no">
+        <type>std::allocator_traits&lt; Allocator &gt;</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::alloc_traits =  std::allocator_traits&lt;Allocator&gt;</definition>
+        <argsstring></argsstring>
+        <name>alloc_traits</name>
+        <qualifiedname>entt::dense_set::alloc_traits</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4464" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4464" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1aeb719941a7db331d5373b536c55194ec" prot="private" static="no">
+        <type>std::vector&lt; std::size_t, typename alloc_traits::template rebind_alloc&lt; std::size_t &gt; &gt;</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::sparse_container_type =  std::vector&lt;std::size_t, typename alloc_traits::template rebind_alloc&lt;std::size_t&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>sparse_container_type</name>
+        <qualifiedname>entt::dense_set::sparse_container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4466" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4466" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1ae4df4bbdb4453f8f4f1733de67766e7f" prot="private" static="no">
+        <type>std::vector&lt; node_type, typename alloc_traits::template rebind_alloc&lt; node_type &gt; &gt;</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::packed_container_type =  std::vector&lt;node_type, typename alloc_traits::template rebind_alloc&lt;node_type&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>packed_container_type</name>
+        <qualifiedname>entt::dense_set::packed_container_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4467" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4467" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a8c83fbdb7d106f60f98d3ae3f395abc2" prot="public" static="no">
+        <type>Allocator</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::allocator_type =  Allocator</definition>
+        <argsstring></argsstring>
+        <name>allocator_type</name>
+        <qualifiedname>entt::dense_set::allocator_type</qualifiedname>
+        <briefdescription>
+<para>Allocator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4530" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4530" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a404f1b7ec2ba2fe41d72f4deacf3ed3f" prot="public" static="no">
+        <type>Type</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::key_type =  Type</definition>
+        <argsstring></argsstring>
+        <name>key_type</name>
+        <qualifiedname>entt::dense_set::key_type</qualifiedname>
+        <briefdescription>
+<para>Key type of the container. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4532" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4532" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" prot="public" static="no">
+        <type>Type</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::value_type =  Type</definition>
+        <argsstring></argsstring>
+        <name>value_type</name>
+        <qualifiedname>entt::dense_set::value_type</qualifiedname>
+        <briefdescription>
+<para>Value type of the container. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4534" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4534" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::dense_set::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4536" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4536" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a12f11ca5f036cb6f606952e2e506179c" prot="public" static="no">
+        <type>std::ptrdiff_t</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::difference_type =  std::ptrdiff_t</definition>
+        <argsstring></argsstring>
+        <name>difference_type</name>
+        <qualifiedname>entt::dense_set::difference_type</qualifiedname>
+        <briefdescription>
+<para>Signed integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4538" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4538" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" prot="public" static="no">
+        <type>Hash</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::hasher =  Hash</definition>
+        <argsstring></argsstring>
+        <name>hasher</name>
+        <qualifiedname>entt::dense_set::hasher</qualifiedname>
+        <briefdescription>
+<para>Type of function to use to hash the elements. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4540" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4540" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" prot="public" static="no">
+        <type>KeyEqual</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::key_equal =  KeyEqual</definition>
+        <argsstring></argsstring>
+        <name>key_equal</name>
+        <qualifiedname>entt::dense_set::key_equal</qualifiedname>
+        <briefdescription>
+<para>Type of function to use to compare the elements for equality. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4542" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4542" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" prot="public" static="no">
+        <type>internal::dense_set_iterator&lt; typename packed_container_type::iterator &gt;</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::iterator =  internal::dense_set_iterator&lt;typename packed_container_type::iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterator</name>
+        <qualifiedname>entt::dense_set::iterator</qualifiedname>
+        <briefdescription>
+<para>Random access iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4544" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4544" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" prot="public" static="no">
+        <type>internal::dense_set_iterator&lt; typename packed_container_type::const_iterator &gt;</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::const_iterator =  internal::dense_set_iterator&lt;typename packed_container_type::const_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>const_iterator</name>
+        <qualifiedname>entt::dense_set::const_iterator</qualifiedname>
+        <briefdescription>
+<para>Constant random access iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4546" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4546" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a8b91ff4841d5fc46d02544d71825822a" prot="public" static="no">
+        <type>std::reverse_iterator&lt; <ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref> &gt;</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::reverse_iterator =  std::reverse_iterator&lt;iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>reverse_iterator</name>
+        <qualifiedname>entt::dense_set::reverse_iterator</qualifiedname>
+        <briefdescription>
+<para>Reverse iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4548" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4548" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a5a9f859755987f8844be29ad84cc37b6" prot="public" static="no">
+        <type>std::reverse_iterator&lt; <ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref> &gt;</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::const_reverse_iterator =  std::reverse_iterator&lt;const_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>const_reverse_iterator</name>
+        <qualifiedname>entt::dense_set::const_reverse_iterator</qualifiedname>
+        <briefdescription>
+<para>Constant reverse iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4550" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4550" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a83489efab7359c9c31d910844d96faa5" prot="public" static="no">
+        <type>internal::dense_set_local_iterator&lt; typename packed_container_type::iterator &gt;</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::local_iterator =  internal::dense_set_local_iterator&lt;typename packed_container_type::iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>local_iterator</name>
+        <qualifiedname>entt::dense_set::local_iterator</qualifiedname>
+        <briefdescription>
+<para>Forward iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4552" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4552" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1dense__set_1a0be70471e45867b1d18aa9ee57376496" prot="public" static="no">
+        <type>internal::dense_set_local_iterator&lt; typename packed_container_type::const_iterator &gt;</type>
+        <definition>using entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::const_local_iterator =  internal::dense_set_local_iterator&lt;typename packed_container_type::const_iterator&gt;</definition>
+        <argsstring></argsstring>
+        <name>const_local_iterator</name>
+        <qualifiedname>entt::dense_set::const_local_iterator</qualifiedname>
+        <briefdescription>
+<para>Constant forward iterator type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4554" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4554" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classentt_1_1dense__set_1a386c3e8494c3a309ca021bd419b9ada0" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>float</type>
+        <definition>float entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::default_threshold</definition>
+        <argsstring></argsstring>
+        <name>default_threshold</name>
+        <qualifiedname>entt::dense_set::default_threshold</qualifiedname>
+        <initializer>= 0.875f</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4460" column="28" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4460" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1dense__set_1a439953302f25fe1f9e6bc37dd74e0b05" prot="private" static="yes" constexpr="yes" mutable="no">
+        <type>std::size_t</type>
+        <definition>std::size_t entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::minimum_capacity</definition>
+        <argsstring></argsstring>
+        <name>minimum_capacity</name>
+        <qualifiedname>entt::dense_set::minimum_capacity</qualifiedname>
+        <initializer>= 8u</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4461" column="34" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4461" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1dense__set_1a4f17096572439695be3e21b79eba74e0" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1compressed__pair" kindref="compound">compressed_pair</ref>&lt; sparse_container_type, <ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref> &gt;</type>
+        <definition>compressed_pair&lt;sparse_container_type, hasher&gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::sparse</definition>
+        <argsstring></argsstring>
+        <name>sparse</name>
+        <qualifiedname>entt::dense_set::sparse</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5161" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1dense__set_1ac39745a32bb6868b2fe4dcf335082344" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1compressed__pair" kindref="compound">compressed_pair</ref>&lt; packed_container_type, <ref refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" kindref="member">key_equal</ref> &gt;</type>
+        <definition>compressed_pair&lt;packed_container_type, key_equal&gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::packed</definition>
+        <argsstring></argsstring>
+        <name>packed</name>
+        <qualifiedname>entt::dense_set::packed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5162" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1dense__set_1a0a2158a976ed9a0f3360add2fe6f4a34" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::threshold</definition>
+        <argsstring></argsstring>
+        <name>threshold</name>
+        <qualifiedname>entt::dense_set::threshold</qualifiedname>
+        <initializer>{default_threshold}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5163" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5163" bodyend="5163"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1dense__set_1a638ed57d9c73c7f7b87411f61c57e135" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+        </templateparamlist>
+        <type>std::size_t</type>
+        <definition>std::size_t entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::value_to_bucket</definition>
+        <argsstring>(const Other &amp;value) const noexcept</argsstring>
+        <name>value_to_bucket</name>
+        <qualifiedname>entt::dense_set::value_to_bucket</qualifiedname>
+        <param>
+          <type>const Other &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4470" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4470" bodyend="4472"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a07c3fc46e492588d46c59eedf1079259" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::constrained_find</definition>
+        <argsstring>(const Other &amp;value, std::size_t bucket)</argsstring>
+        <name>constrained_find</name>
+        <qualifiedname>entt::dense_set::constrained_find</qualifiedname>
+        <param>
+          <type>const Other &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>bucket</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4475" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4475" bodyend="4483"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ae5ed2bedc412a5032ec95f31ea867ebd" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::constrained_find</definition>
+        <argsstring>(const Other &amp;value, std::size_t bucket) const</argsstring>
+        <name>constrained_find</name>
+        <qualifiedname>entt::dense_set::constrained_find</qualifiedname>
+        <param>
+          <type>const Other &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>std::size_t</type>
+          <declname>bucket</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4486" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4486" bodyend="4494"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1aac5b6882ca664fc5caf83f80e7f471c2" prot="private" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::insert_or_do_nothing</definition>
+        <argsstring>(Other &amp;&amp;value)</argsstring>
+        <name>insert_or_do_nothing</name>
+        <qualifiedname>entt::dense_set::insert_or_do_nothing</qualifiedname>
+        <param>
+          <type>Other &amp;&amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4497" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4497" bodyend="4509"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a74fec68b16f35f87291b463a7d9303f5" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::move_and_pop</definition>
+        <argsstring>(const std::size_t pos)</argsstring>
+        <name>move_and_pop</name>
+        <qualifiedname>entt::dense_set::move_and_pop</qualifiedname>
+        <param>
+          <type>const std::size_t</type>
+          <declname>pos</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4511" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4511" bodyend="4520"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a041c18d160c0c5ce305e62d8bc3501a0" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::rehash_if_required</definition>
+        <argsstring>()</argsstring>
+        <name>rehash_if_required</name>
+        <qualifiedname>entt::dense_set::rehash_if_required</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4522" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4522" bodyend="4526"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1dense__set_1acb2185a8bef7bb0e248a61605c3b0bca" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::dense_set</definition>
+        <argsstring>()</argsstring>
+        <name>dense_set</name>
+        <qualifiedname>entt::dense_set::dense_set</qualifiedname>
+        <briefdescription>
+<para>Default constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4557" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4557" bodyend="4558"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ac6e88655aa8ad10f1abec3f096c64161" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::dense_set</definition>
+        <argsstring>(const allocator_type &amp;allocator)</argsstring>
+        <name>dense_set</name>
+        <qualifiedname>entt::dense_set::dense_set</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a8c83fbdb7d106f60f98d3ae3f395abc2" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an empty container with a given allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4564" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4564" bodyend="4565"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a7f5c5416bd4134d1709a13073f3682bc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::dense_set</definition>
+        <argsstring>(const size_type cnt, const allocator_type &amp;allocator)</argsstring>
+        <name>dense_set</name>
+        <qualifiedname>entt::dense_set::dense_set</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>cnt</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a8c83fbdb7d106f60f98d3ae3f395abc2" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an empty container with a given allocator and user supplied minimal number of buckets. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cnt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Minimal number of buckets. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4573" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4573" bodyend="4574"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a6b6ebde571ce025b298aa580b2b77e5b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::dense_set</definition>
+        <argsstring>(const size_type cnt, const hasher &amp;hash, const allocator_type &amp;allocator)</argsstring>
+        <name>dense_set</name>
+        <qualifiedname>entt::dense_set::dense_set</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>cnt</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref> &amp;</type>
+          <declname>hash</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a8c83fbdb7d106f60f98d3ae3f395abc2" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an empty container with a given allocator, hash function and user supplied minimal number of buckets. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cnt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Minimal number of buckets. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Hash function to use. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4583" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4583" bodyend="4584"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ad29198f1dc4accffa9fc9859af956df3" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::dense_set</definition>
+        <argsstring>(const size_type cnt, const hasher &amp;hash=hasher{}, const key_equal &amp;equal=key_equal{}, const allocator_type &amp;allocator=allocator_type{})</argsstring>
+        <name>dense_set</name>
+        <qualifiedname>entt::dense_set::dense_set</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>cnt</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref> &amp;</type>
+          <declname>hash</declname>
+          <defval><ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref>{}</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" kindref="member">key_equal</ref> &amp;</type>
+          <declname>equal</declname>
+          <defval><ref refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" kindref="member">key_equal</ref>{}</defval>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a8c83fbdb7d106f60f98d3ae3f395abc2" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+          <defval><ref refid="classentt_1_1dense__set_1a8c83fbdb7d106f60f98d3ae3f395abc2" kindref="member">allocator_type</ref>{}</defval>
+        </param>
+        <briefdescription>
+<para>Constructs an empty container with a given allocator, hash function, compare function and user supplied minimal number of buckets. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cnt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Minimal number of buckets. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>hash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Hash function to use. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>equal</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Compare function to use. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4594" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4594" bodyend="4598"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1aa84caa4b8ea63cc40d7c96158a35760f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::dense_set</definition>
+        <argsstring>(const dense_set &amp;)=default</argsstring>
+        <name>dense_set</name>
+        <qualifiedname>entt::dense_set::dense_set</qualifiedname>
+        <param>
+          <type>const dense_set &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4601" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a68b3b28b433da48bece9ff3abf1d476e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::dense_set</definition>
+        <argsstring>(const dense_set &amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>dense_set</name>
+        <qualifiedname>entt::dense_set::dense_set</qualifiedname>
+        <param>
+          <type>const dense_set &amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a8c83fbdb7d106f60f98d3ae3f395abc2" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended copy constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to copy from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4608" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4608" bodyend="4611"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ab2a4eef9bb92ac32b118c155e643795e" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::dense_set</definition>
+        <argsstring>(dense_set &amp;&amp;) noexcept=default</argsstring>
+        <name>dense_set</name>
+        <qualifiedname>entt::dense_set::dense_set</qualifiedname>
+        <param>
+          <type>dense_set &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4614" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ada9ee844d6f84e1670da4088f0e38361" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::dense_set</definition>
+        <argsstring>(dense_set &amp;&amp;other, const allocator_type &amp;allocator)</argsstring>
+        <name>dense_set</name>
+        <qualifiedname>entt::dense_set::dense_set</qualifiedname>
+        <param>
+          <type>dense_set &amp;&amp;</type>
+          <declname>other</declname>
+        </param>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a8c83fbdb7d106f60f98d3ae3f395abc2" kindref="member">allocator_type</ref> &amp;</type>
+          <declname>allocator</declname>
+        </param>
+        <briefdescription>
+<para>Allocator-extended move constructor. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The instance to move from. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The allocator to use. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4621" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4621" bodyend="4624"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a878bf99193783308b365997219a34cbf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::~dense_set</definition>
+        <argsstring>()=default</argsstring>
+        <name>~dense_set</name>
+        <qualifiedname>entt::dense_set::~dense_set</qualifiedname>
+        <briefdescription>
+<para>Default destructor. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4627" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ad26d7ce37fefc322767d3df9a2c83da6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1acb2185a8bef7bb0e248a61605c3b0bca" kindref="member">dense_set</ref> &amp;</type>
+        <definition>dense_set &amp; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::operator=</definition>
+        <argsstring>(const dense_set &amp;)=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::dense_set::operator=</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1acb2185a8bef7bb0e248a61605c3b0bca" kindref="member">dense_set</ref> &amp;</type>
+        </param>
+        <briefdescription>
+<para>Default copy assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This container. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4633" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a49d41accce8880851a66504317b2690c" prot="public" static="no" const="no" explicit="no" inline="no" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1acb2185a8bef7bb0e248a61605c3b0bca" kindref="member">dense_set</ref> &amp;</type>
+        <definition>dense_set &amp; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::operator=</definition>
+        <argsstring>(dense_set &amp;&amp;) noexcept=default</argsstring>
+        <name>operator=</name>
+        <qualifiedname>entt::dense_set::operator=</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1dense__set_1acb2185a8bef7bb0e248a61605c3b0bca" kindref="member">dense_set</ref> &amp;&amp;</type>
+        </param>
+        <briefdescription>
+<para>Default move assignment operator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>This container. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4639" column="15"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ab1199b43ef81b1fab9d52a0c1275dd56" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::swap</definition>
+        <argsstring>(dense_set &amp;other) noexcept</argsstring>
+        <name>swap</name>
+        <qualifiedname>entt::dense_set::swap</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1dense__set_1acb2185a8bef7bb0e248a61605c3b0bca" kindref="member">dense_set</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+<para>Exchanges the contents with those of a given container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Container to exchange the content with. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4645" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4645" bodyend="4650"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ae130fd3c8ef0c3899ac2ba45fb6a1965" prot="public" static="no" nodiscard="yes" constexpr="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a8c83fbdb7d106f60f98d3ae3f395abc2" kindref="member">allocator_type</ref></type>
+        <definition>allocator_type entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::get_allocator</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>get_allocator</name>
+        <qualifiedname>entt::dense_set::get_allocator</qualifiedname>
+        <briefdescription>
+<para>Returns the associated allocator. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The associated allocator. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4656" column="31" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4656" bodyend="4658"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a72d096d037d026cde4c1cae27dc326ba" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::cbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cbegin</name>
+        <qualifiedname>entt::dense_set::cbegin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the array is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1dense__set_1acba121addd4d2f1d273ed6c1d9ce711d" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the internal array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4667" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4667" bodyend="4669"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a2130895a2b9e794841b3afe3c6f793bb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::begin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::dense_set::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the array is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1dense__set_1acba121addd4d2f1d273ed6c1d9ce711d" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the internal array.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4672" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4672" bodyend="4674"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1aff5d31abe96f4a71dd5d661e7f4feae1" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref></type>
+        <definition>iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::begin</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::dense_set::begin</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the beginning.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the array is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1dense__set_1acba121addd4d2f1d273ed6c1d9ce711d" kindref="member">end()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the internal array.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4677" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4677" bodyend="4679"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a29506e74715ef7fa560eb4726cff34ee" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::cend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>cend</name>
+        <qualifiedname>entt::dense_set::cend</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the internal array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4686" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4686" bodyend="4688"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1acba121addd4d2f1d273ed6c1d9ce711d" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::end</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::dense_set::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the internal array.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4691" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4691" bodyend="4693"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a9969d69b8cd34bffe4fc0f0be83d16fa" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref></type>
+        <definition>iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::end</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::dense_set::end</qualifiedname>
+        <briefdescription>
+<para>Returns an iterator to the end.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the internal array.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4696" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4696" bodyend="4698"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a0ecb4af728c919ff111a03cf79bc4dd3" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a5a9f859755987f8844be29ad84cc37b6" kindref="member">const_reverse_iterator</ref></type>
+        <definition>const_reverse_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::crbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>crbegin</name>
+        <qualifiedname>entt::dense_set::crbegin</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the beginning. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the array is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1dense__set_1a77c4ca141381ddc6c09fd1ef2b594509" kindref="member">rend()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the reversed internal array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4707" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4707" bodyend="4709"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ac979c28743c3adbda7405b8603116631" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a5a9f859755987f8844be29ad84cc37b6" kindref="member">const_reverse_iterator</ref></type>
+        <definition>const_reverse_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::rbegin</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rbegin</name>
+        <qualifiedname>entt::dense_set::rbegin</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the beginning.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the array is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1dense__set_1a77c4ca141381ddc6c09fd1ef2b594509" kindref="member">rend()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the reversed internal array.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4712" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4712" bodyend="4714"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a38daeb37b2315869173227374e16ca0d" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a8b91ff4841d5fc46d02544d71825822a" kindref="member">reverse_iterator</ref></type>
+        <definition>reverse_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::rbegin</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>rbegin</name>
+        <qualifiedname>entt::dense_set::rbegin</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the beginning.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para>If the array is empty, the returned iterator will be equal to <computeroutput><ref refid="classentt_1_1dense__set_1a77c4ca141381ddc6c09fd1ef2b594509" kindref="member">rend()</ref></computeroutput>.</para>
+<para><simplesect kind="return"><para>An iterator to the first instance of the reversed internal array.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4717" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4717" bodyend="4719"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ade757a21f4fc8d6db7bc594ad8157a59" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a5a9f859755987f8844be29ad84cc37b6" kindref="member">const_reverse_iterator</ref></type>
+        <definition>const_reverse_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::crend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>crend</name>
+        <qualifiedname>entt::dense_set::crend</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the end. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the reversed internal array. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4726" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4726" bodyend="4728"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a77c4ca141381ddc6c09fd1ef2b594509" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a5a9f859755987f8844be29ad84cc37b6" kindref="member">const_reverse_iterator</ref></type>
+        <definition>const_reverse_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::rend</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>rend</name>
+        <qualifiedname>entt::dense_set::rend</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the end.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the reversed internal array.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4731" column="29" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4731" bodyend="4733"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ae8c26808f90a31003009127bce24f346" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a8b91ff4841d5fc46d02544d71825822a" kindref="member">reverse_iterator</ref></type>
+        <definition>reverse_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::rend</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>rend</name>
+        <qualifiedname>entt::dense_set::rend</qualifiedname>
+        <briefdescription>
+<para>Returns a reverse iterator to the end.       </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>An iterator to the element following the last instance of the reversed internal array.       </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4736" column="23" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4736" bodyend="4738"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a6a6ca36a20f2ad2af73161eb71c5aba2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::empty</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>empty</name>
+        <qualifiedname>entt::dense_set::empty</qualifiedname>
+        <briefdescription>
+<para>Checks whether a container is empty. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the container is empty, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4744" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4744" bodyend="4746"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a51a05fcfc23785b7f38bd48b46ebf178" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+        <definition>size_type entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>size</name>
+        <qualifiedname>entt::dense_set::size</qualifiedname>
+        <briefdescription>
+<para>Returns the number of elements in a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Number of elements in a container. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4752" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4752" bodyend="4754"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a4c6b94ce7998769b18635a11a7c044de" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+        <definition>size_type entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::max_size</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>max_size</name>
+        <qualifiedname>entt::dense_set::max_size</qualifiedname>
+        <briefdescription>
+<para>Returns the maximum possible number of elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>Maximum possible number of elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4760" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4760" bodyend="4762"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a00f6e4f5dd97cbf86554ec14799d2865" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::clear</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>clear</name>
+        <qualifiedname>entt::dense_set::clear</qualifiedname>
+        <briefdescription>
+<para>Clears the container. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4765" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4765" bodyend="4769"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a818d80686b709f02cec08f5fc082e279" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; <ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref>, bool &gt;</type>
+        <definition>std::pair&lt; iterator, bool &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::insert</definition>
+        <argsstring>(const value_type &amp;value)</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::dense_set::insert</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" kindref="member">value_type</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Inserts an element into the container, if it does not exist. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An element to insert into the container. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4778" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4778" bodyend="4780"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ac1c11ba7070fd958ada9dab7b9106ec6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; <ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref>, bool &gt;</type>
+        <definition>std::pair&lt; iterator, bool &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::insert</definition>
+        <argsstring>(value_type &amp;&amp;value)</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::dense_set::insert</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" kindref="member">value_type</ref> &amp;&amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Inserts an element into the container, if it does not exist.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An element to insert into the container. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4783" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4783" bodyend="4785"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ae52c7f8b38e6bfc15e421fcc8021ba15" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename It</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::insert</definition>
+        <argsstring>(It first, It last)</argsstring>
+        <name>insert</name>
+        <qualifiedname>entt::dense_set::insert</qualifiedname>
+        <param>
+          <type>It</type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type>It</type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Inserts elements into the container, if they do not exist. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>It</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of input iterator. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4794" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4794" bodyend="4798"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a47d3197d0c31a680cb7d9379f8a3c3d3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>std::pair&lt; <ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref>, bool &gt;</type>
+        <definition>std::pair&lt; iterator, bool &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::emplace</definition>
+        <argsstring>(Args &amp;&amp;...args)</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::dense_set::emplace</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Constructs an element in-place, if it does not exist. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The element is also constructed when the container already has the key, in which case the newly constructed object is destroyed immediately.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to forward to the constructor of the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Arguments to forward to the constructor of the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair consisting of an iterator to the inserted element (or to the element that prevented the insertion) and a bool denoting whether the insertion took place. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4814" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4814" bodyend="4831"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ad4ada548c135e15f963efcbdac476e1b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref></type>
+        <definition>iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::erase</definition>
+        <argsstring>(const_iterator pos)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::dense_set::erase</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref></type>
+          <declname>pos</declname>
+        </param>
+        <briefdescription>
+<para>Removes an element from a given position. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>pos</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the element to remove. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator following the removed element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4838" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4838" bodyend="4842"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a2c82fe5721d008445d6bb9af2448cbcd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref></type>
+        <definition>iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::erase</definition>
+        <argsstring>(const_iterator first, const_iterator last)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::dense_set::erase</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref></type>
+          <declname>first</declname>
+        </param>
+        <param>
+          <type><ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref></type>
+          <declname>last</declname>
+        </param>
+        <briefdescription>
+<para>Removes the given elements from a container. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>first</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator to the first element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>last</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An iterator past the last element of the range of elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator following the last removed element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4850" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4850" bodyend="4858"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1abe614f630f49556a49f65c7ed3e1183a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+        <definition>size_type entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::erase</definition>
+        <argsstring>(const value_type &amp;value)</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::dense_set::erase</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" kindref="member">value_type</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Removes the element associated with a given value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to remove. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Number of elements removed (either 0 or 1). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4865" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4865" bodyend="4876"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a8d3596e86387eb57317a565f23b3d7b9" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+        <definition>size_type entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::count</definition>
+        <argsstring>(const value_type &amp;key) const</argsstring>
+        <name>count</name>
+        <qualifiedname>entt::dense_set::count</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" kindref="member">value_type</ref> &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>Returns the number of elements matching a value (either 1 or 0). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Key value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Number of elements matching the key (either 1 or 0). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4883" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4883" bodyend="4885"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ae07fa72742e52a2a2823252487af5263" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; <ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref> &gt; &amp;&amp;<ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" kindref="member">key_equal</ref> &gt;, std::conditional_t&lt; false, Other, <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref> &gt; &gt;</type>
+        <definition>std::enable_if_t&lt; is_transparent_v&lt; hasher &gt; &amp;&amp;is_transparent_v&lt; key_equal &gt;, std::conditional_t&lt; false, Other, size_type &gt; &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::count</definition>
+        <argsstring>(const Other &amp;key) const</argsstring>
+        <name>count</name>
+        <qualifiedname>entt::dense_set::count</qualifiedname>
+        <param>
+          <type>const Other &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+<para>Returns the number of elements matching a key (either 1 or 0). </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the key value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>key</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Key value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Number of elements matching the key (either 1 or 0). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4895" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4895" bodyend="4897"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a3cb64f1ed07507fc9ecbc6f94e582e44" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref></type>
+        <definition>iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::find</definition>
+        <argsstring>(const value_type &amp;value)</argsstring>
+        <name>find</name>
+        <qualifiedname>entt::dense_set::find</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" kindref="member">value_type</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Finds an element with a given value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to an element with the given value. If no such element is found, a past-the-end iterator is returned. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4905" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4905" bodyend="4907"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a6e8732dc86fd8f04f585deebb0b39ad5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref></type>
+        <definition>const_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::find</definition>
+        <argsstring>(const value_type &amp;value) const</argsstring>
+        <name>find</name>
+        <qualifiedname>entt::dense_set::find</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" kindref="member">value_type</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Finds an element with a given value.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to an element with the given value. If no such element is found, a past-the-end iterator is returned.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4910" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4910" bodyend="4912"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ad75a164225ececfa173b230e587b46c6" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; <ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref> &gt; &amp;&amp;<ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" kindref="member">key_equal</ref> &gt;, std::conditional_t&lt; false, Other, <ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref> &gt; &gt;</type>
+        <definition>std::enable_if_t&lt; is_transparent_v&lt; hasher &gt; &amp;&amp;is_transparent_v&lt; key_equal &gt;, std::conditional_t&lt; false, Other, iterator &gt; &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::find</definition>
+        <argsstring>(const Other &amp;value)</argsstring>
+        <name>find</name>
+        <qualifiedname>entt::dense_set::find</qualifiedname>
+        <param>
+          <type>const Other &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Finds an element that compares <emphasis>equivalent</emphasis> to a given value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to an element with the given value. If no such element is found, a past-the-end iterator is returned. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4923" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4923" bodyend="4925"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a9ef9e51dc8219cfd2427a7594ff4bf65" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; <ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref> &gt; &amp;&amp;<ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" kindref="member">key_equal</ref> &gt;, std::conditional_t&lt; false, Other, <ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref> &gt; &gt;</type>
+        <definition>std::enable_if_t&lt; is_transparent_v&lt; hasher &gt; &amp;&amp;is_transparent_v&lt; key_equal &gt;, std::conditional_t&lt; false, Other, const_iterator &gt; &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::find</definition>
+        <argsstring>(const Other &amp;value) const</argsstring>
+        <name>find</name>
+        <qualifiedname>entt::dense_set::find</qualifiedname>
+        <param>
+          <type>const Other &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Finds an element with a given value.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to an element with the given value. If no such element is found, a past-the-end iterator is returned.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4930" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4930" bodyend="4932"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a5a20617f3bdbf845f746856efbbb99ef" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; <ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref>, <ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref> &gt;</type>
+        <definition>std::pair&lt; iterator, iterator &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::equal_range</definition>
+        <argsstring>(const value_type &amp;value)</argsstring>
+        <name>equal_range</name>
+        <qualifiedname>entt::dense_set::equal_range</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" kindref="member">value_type</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns a range containing all elements with a given value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair of iterators pointing to the first element and past the last element of the range. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4940" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4940" bodyend="4943"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1af11a86dfc5bd93593a947522fa70bc13" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::pair&lt; <ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref>, <ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref> &gt;</type>
+        <definition>std::pair&lt; const_iterator, const_iterator &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::equal_range</definition>
+        <argsstring>(const value_type &amp;value) const</argsstring>
+        <name>equal_range</name>
+        <qualifiedname>entt::dense_set::equal_range</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" kindref="member">value_type</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns a range containing all elements with a given value.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair of iterators pointing to the first element and past the last element of the range.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4946" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4946" bodyend="4949"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a6207a4c30c9dbc48ebd45f139114144e" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; <ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref> &gt; &amp;&amp;<ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" kindref="member">key_equal</ref> &gt;, std::conditional_t&lt; false, Other, std::pair&lt; <ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref>, <ref refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" kindref="member">iterator</ref> &gt; &gt; &gt;</type>
+        <definition>std::enable_if_t&lt; is_transparent_v&lt; hasher &gt; &amp;&amp;is_transparent_v&lt; key_equal &gt;, std::conditional_t&lt; false, Other, std::pair&lt; iterator, iterator &gt; &gt; &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::equal_range</definition>
+        <argsstring>(const Other &amp;value)</argsstring>
+        <name>equal_range</name>
+        <qualifiedname>entt::dense_set::equal_range</qualifiedname>
+        <param>
+          <type>const Other &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns a range containing all elements that compare <emphasis>equivalent</emphasis> to a given value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair of iterators pointing to the first element and past the last element of the range. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4961" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4961" bodyend="4964"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1aec681fa3aabf02aaf7666123946817b8" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; <ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref> &gt; &amp;&amp;<ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" kindref="member">key_equal</ref> &gt;, std::conditional_t&lt; false, Other, std::pair&lt; <ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref>, <ref refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" kindref="member">const_iterator</ref> &gt; &gt; &gt;</type>
+        <definition>std::enable_if_t&lt; is_transparent_v&lt; hasher &gt; &amp;&amp;is_transparent_v&lt; key_equal &gt;, std::conditional_t&lt; false, Other, std::pair&lt; const_iterator, const_iterator &gt; &gt; &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::equal_range</definition>
+        <argsstring>(const Other &amp;value) const</argsstring>
+        <name>equal_range</name>
+        <qualifiedname>entt::dense_set::equal_range</qualifiedname>
+        <param>
+          <type>const Other &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns a range containing all elements with a given value.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pair of iterators pointing to the first element and past the last element of the range.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4969" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4969" bodyend="4972"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1afd77a2703fb72d17f382f5cb1aeb24b2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::contains</definition>
+        <argsstring>(const value_type &amp;value) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>entt::dense_set::contains</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" kindref="member">value_type</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Checks if the container contains an element with a given value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if there is such an element, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4979" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4979" bodyend="4981"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a2f15a3c269ae641901904a3806ee128a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+        </templateparamlist>
+        <type>std::enable_if_t&lt; <ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref> &gt; &amp;&amp;<ref refid="namespaceentt_1a5fd3998d86cc531f800d0104478771f4" kindref="member">is_transparent_v</ref>&lt; <ref refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" kindref="member">key_equal</ref> &gt;, std::conditional_t&lt; false, Other, bool &gt; &gt;</type>
+        <definition>std::enable_if_t&lt; is_transparent_v&lt; hasher &gt; &amp;&amp;is_transparent_v&lt; key_equal &gt;, std::conditional_t&lt; false, Other, bool &gt; &gt; entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::contains</definition>
+        <argsstring>(const Other &amp;value) const</argsstring>
+        <name>contains</name>
+        <qualifiedname>entt::dense_set::contains</qualifiedname>
+        <param>
+          <type>const Other &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Checks if the container contains an element that compares <emphasis>equivalent</emphasis> to a given value. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value of an element to search for. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if there is such an element, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4992" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4992" bodyend="4994"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1af66d225983e161e2f5b6bcd839dd295e" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a0be70471e45867b1d18aa9ee57376496" kindref="member">const_local_iterator</ref></type>
+        <definition>const_local_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::cbegin</definition>
+        <argsstring>(const size_type index) const</argsstring>
+        <name>cbegin</name>
+        <qualifiedname>entt::dense_set::cbegin</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns an iterator to the beginning of a given bucket. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An index of a bucket to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the beginning of the given bucket. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5001" column="27" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5001" bodyend="5003"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1af40a2a303dddc229bce36516d18921d5" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a0be70471e45867b1d18aa9ee57376496" kindref="member">const_local_iterator</ref></type>
+        <definition>const_local_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::begin</definition>
+        <argsstring>(const size_type index) const</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::dense_set::begin</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns an iterator to the beginning of a given bucket. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An index of a bucket to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the beginning of the given bucket. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5010" column="27" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5010" bodyend="5012"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1af5dfa9caba33563b1678e85d2774609c" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a83489efab7359c9c31d910844d96faa5" kindref="member">local_iterator</ref></type>
+        <definition>local_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::begin</definition>
+        <argsstring>(const size_type index)</argsstring>
+        <name>begin</name>
+        <qualifiedname>entt::dense_set::begin</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns an iterator to the beginning of a given bucket. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An index of a bucket to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the beginning of the given bucket. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5019" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5019" bodyend="5021"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a8b88d43b273bf11855fe1df801f3a27c" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a0be70471e45867b1d18aa9ee57376496" kindref="member">const_local_iterator</ref></type>
+        <definition>const_local_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::cend</definition>
+        <argsstring>(const size_type index) const</argsstring>
+        <name>cend</name>
+        <qualifiedname>entt::dense_set::cend</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns an iterator to the end of a given bucket. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An index of a bucket to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the end of the given bucket. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5028" column="27" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5028" bodyend="5030"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ab5fa4899ccdf38b575c7467da213ffa4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a0be70471e45867b1d18aa9ee57376496" kindref="member">const_local_iterator</ref></type>
+        <definition>const_local_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::end</definition>
+        <argsstring>(const size_type index) const</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::dense_set::end</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns an iterator to the end of a given bucket. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An index of a bucket to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the end of the given bucket. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5037" column="27" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5037" bodyend="5039"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a64228ede854cfd6b98665e98ba724542" prot="public" static="no" nodiscard="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a83489efab7359c9c31d910844d96faa5" kindref="member">local_iterator</ref></type>
+        <definition>local_iterator entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::end</definition>
+        <argsstring>(const size_type index)</argsstring>
+        <name>end</name>
+        <qualifiedname>entt::dense_set::end</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns an iterator to the end of a given bucket. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An index of a bucket to access. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An iterator to the end of the given bucket. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5046" column="21" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5046" bodyend="5048"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a4ad74d3386c317d8aa2f9a2c88f410e4" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+        <definition>size_type entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::bucket_count</definition>
+        <argsstring>() const</argsstring>
+        <name>bucket_count</name>
+        <qualifiedname>entt::dense_set::bucket_count</qualifiedname>
+        <briefdescription>
+<para>Returns the number of buckets. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The number of buckets. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5054" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5054" bodyend="5056"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ac3410a73c0331657be2da1c8f0855949" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+        <definition>size_type entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::max_bucket_count</definition>
+        <argsstring>() const</argsstring>
+        <name>max_bucket_count</name>
+        <qualifiedname>entt::dense_set::max_bucket_count</qualifiedname>
+        <briefdescription>
+<para>Returns the maximum number of buckets. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The maximum number of buckets. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5062" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5062" bodyend="5064"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a001d564dcf11933f59592f15709830d0" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+        <definition>size_type entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::bucket_size</definition>
+        <argsstring>(const size_type index) const</argsstring>
+        <name>bucket_size</name>
+        <qualifiedname>entt::dense_set::bucket_size</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>index</declname>
+        </param>
+        <briefdescription>
+<para>Returns the number of elements in a given bucket. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>index</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The index of the bucket to examine. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of elements in the given bucket. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5071" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5071" bodyend="5073"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a36a7137bfb36d2ca5026d986710cc05a" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+        <definition>size_type entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::bucket</definition>
+        <argsstring>(const value_type &amp;value) const</argsstring>
+        <name>bucket</name>
+        <qualifiedname>entt::dense_set::bucket</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" kindref="member">value_type</ref> &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Returns the bucket for a given element. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value of the element to examine. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The bucket for the given element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5080" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5080" bodyend="5082"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1abceb56d6788f953e79b6d6924bfcbfe2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::load_factor</definition>
+        <argsstring>() const</argsstring>
+        <name>load_factor</name>
+        <qualifiedname>entt::dense_set::load_factor</qualifiedname>
+        <briefdescription>
+<para>Returns the average number of elements per bucket. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The average number of elements per bucket. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5088" column="12" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5088" bodyend="5090"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1aeb02fd08b390059b8c1cffc39a6f40f1" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::max_load_factor</definition>
+        <argsstring>() const</argsstring>
+        <name>max_load_factor</name>
+        <qualifiedname>entt::dense_set::max_load_factor</qualifiedname>
+        <briefdescription>
+<para>Returns the maximum average number of elements per bucket. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The maximum average number of elements per bucket. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5096" column="12" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5096" bodyend="5098"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ab740b6ce89b700657c796b7388563569" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::max_load_factor</definition>
+        <argsstring>(const float value)</argsstring>
+        <name>max_load_factor</name>
+        <qualifiedname>entt::dense_set::max_load_factor</qualifiedname>
+        <param>
+          <type>const float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Sets the desired maximum average number of elements per bucket. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A desired maximum average number of elements per bucket. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5104" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5104" bodyend="5108"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1ade485155ec5ec107a0c3582aa848e376" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::rehash</definition>
+        <argsstring>(const size_type cnt)</argsstring>
+        <name>rehash</name>
+        <qualifiedname>entt::dense_set::rehash</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>cnt</declname>
+        </param>
+        <briefdescription>
+<para>Reserves at least the specified number of buckets and regenerates the hash table. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cnt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>New number of buckets. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5115" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5115" bodyend="5132"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a899d206bbac4c0fe88f16a4ce2215b4a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::reserve</definition>
+        <argsstring>(const size_type cnt)</argsstring>
+        <name>reserve</name>
+        <qualifiedname>entt::dense_set::reserve</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" kindref="member">size_type</ref></type>
+          <declname>cnt</declname>
+        </param>
+        <briefdescription>
+<para>Reserves space for at least the specified number of elements and regenerates the hash table. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>cnt</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>New number of elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5139" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5139" bodyend="5142"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a7f9a2eaac7725273d76b340f6e46c821" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" kindref="member">hasher</ref></type>
+        <definition>hasher entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::hash_function</definition>
+        <argsstring>() const</argsstring>
+        <name>hash_function</name>
+        <qualifiedname>entt::dense_set::hash_function</qualifiedname>
+        <briefdescription>
+<para>Returns the function used to hash the elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The function used to hash the elements. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5148" column="13" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5148" bodyend="5150"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1dense__set_1a2520bd4106132dab9a4c71ef8388e186" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" kindref="member">key_equal</ref></type>
+        <definition>key_equal entt::dense_set&lt; Type, Hash, KeyEqual, Allocator &gt;::key_eq</definition>
+        <argsstring>() const</argsstring>
+        <name>key_eq</name>
+        <qualifiedname>entt::dense_set::key_eq</qualifiedname>
+        <briefdescription>
+<para>Returns the function used to compare elements for equality. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The function used to compare elements for equality. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="5156" column="16" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="5156" bodyend="5158"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Associative container for unique objects of a given type. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Internally, elements are organized into buckets. Which bucket an element is placed into depends entirely on its hash. Elements with the same hash code appear in the same bucket.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Value type of the associative container. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Hash</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of function to use to hash the values. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>KeyEqual</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of function to use to compare the values for equality. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Allocator</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of allocator used to manage memory and elements. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="4459" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="4459" bodyend="5164"/>
+    <listofallmembers>
+      <member refid="classentt_1_1dense__set_1a7f8219c77ce5f61b3274a45ed76c3ac2" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>alloc_traits</name></member>
+      <member refid="classentt_1_1dense__set_1a8c83fbdb7d106f60f98d3ae3f395abc2" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>allocator_type</name></member>
+      <member refid="classentt_1_1dense__set_1a2130895a2b9e794841b3afe3c6f793bb" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>begin</name></member>
+      <member refid="classentt_1_1dense__set_1aff5d31abe96f4a71dd5d661e7f4feae1" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>begin</name></member>
+      <member refid="classentt_1_1dense__set_1af40a2a303dddc229bce36516d18921d5" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>begin</name></member>
+      <member refid="classentt_1_1dense__set_1af5dfa9caba33563b1678e85d2774609c" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>begin</name></member>
+      <member refid="classentt_1_1dense__set_1a36a7137bfb36d2ca5026d986710cc05a" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>bucket</name></member>
+      <member refid="classentt_1_1dense__set_1a4ad74d3386c317d8aa2f9a2c88f410e4" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>bucket_count</name></member>
+      <member refid="classentt_1_1dense__set_1a001d564dcf11933f59592f15709830d0" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>bucket_size</name></member>
+      <member refid="classentt_1_1dense__set_1a72d096d037d026cde4c1cae27dc326ba" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>cbegin</name></member>
+      <member refid="classentt_1_1dense__set_1af66d225983e161e2f5b6bcd839dd295e" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>cbegin</name></member>
+      <member refid="classentt_1_1dense__set_1a29506e74715ef7fa560eb4726cff34ee" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>cend</name></member>
+      <member refid="classentt_1_1dense__set_1a8b88d43b273bf11855fe1df801f3a27c" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>cend</name></member>
+      <member refid="classentt_1_1dense__set_1a00f6e4f5dd97cbf86554ec14799d2865" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>clear</name></member>
+      <member refid="classentt_1_1dense__set_1a271e1e1f94361e8156c6de5a81746943" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>const_iterator</name></member>
+      <member refid="classentt_1_1dense__set_1a0be70471e45867b1d18aa9ee57376496" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>const_local_iterator</name></member>
+      <member refid="classentt_1_1dense__set_1a5a9f859755987f8844be29ad84cc37b6" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>const_reverse_iterator</name></member>
+      <member refid="classentt_1_1dense__set_1a07c3fc46e492588d46c59eedf1079259" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>constrained_find</name></member>
+      <member refid="classentt_1_1dense__set_1ae5ed2bedc412a5032ec95f31ea867ebd" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>constrained_find</name></member>
+      <member refid="classentt_1_1dense__set_1afd77a2703fb72d17f382f5cb1aeb24b2" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>contains</name></member>
+      <member refid="classentt_1_1dense__set_1a2f15a3c269ae641901904a3806ee128a" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>contains</name></member>
+      <member refid="classentt_1_1dense__set_1a8d3596e86387eb57317a565f23b3d7b9" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>count</name></member>
+      <member refid="classentt_1_1dense__set_1ae07fa72742e52a2a2823252487af5263" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>count</name></member>
+      <member refid="classentt_1_1dense__set_1a0ecb4af728c919ff111a03cf79bc4dd3" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>crbegin</name></member>
+      <member refid="classentt_1_1dense__set_1ade757a21f4fc8d6db7bc594ad8157a59" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>crend</name></member>
+      <member refid="classentt_1_1dense__set_1a386c3e8494c3a309ca021bd419b9ada0" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>default_threshold</name></member>
+      <member refid="classentt_1_1dense__set_1acb2185a8bef7bb0e248a61605c3b0bca" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>dense_set</name></member>
+      <member refid="classentt_1_1dense__set_1ac6e88655aa8ad10f1abec3f096c64161" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>dense_set</name></member>
+      <member refid="classentt_1_1dense__set_1a7f5c5416bd4134d1709a13073f3682bc" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>dense_set</name></member>
+      <member refid="classentt_1_1dense__set_1a6b6ebde571ce025b298aa580b2b77e5b" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>dense_set</name></member>
+      <member refid="classentt_1_1dense__set_1ad29198f1dc4accffa9fc9859af956df3" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>dense_set</name></member>
+      <member refid="classentt_1_1dense__set_1aa84caa4b8ea63cc40d7c96158a35760f" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>dense_set</name></member>
+      <member refid="classentt_1_1dense__set_1a68b3b28b433da48bece9ff3abf1d476e" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>dense_set</name></member>
+      <member refid="classentt_1_1dense__set_1ab2a4eef9bb92ac32b118c155e643795e" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>dense_set</name></member>
+      <member refid="classentt_1_1dense__set_1ada9ee844d6f84e1670da4088f0e38361" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>dense_set</name></member>
+      <member refid="classentt_1_1dense__set_1a12f11ca5f036cb6f606952e2e506179c" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>difference_type</name></member>
+      <member refid="classentt_1_1dense__set_1a47d3197d0c31a680cb7d9379f8a3c3d3" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>emplace</name></member>
+      <member refid="classentt_1_1dense__set_1a6a6ca36a20f2ad2af73161eb71c5aba2" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>empty</name></member>
+      <member refid="classentt_1_1dense__set_1acba121addd4d2f1d273ed6c1d9ce711d" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>end</name></member>
+      <member refid="classentt_1_1dense__set_1a9969d69b8cd34bffe4fc0f0be83d16fa" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>end</name></member>
+      <member refid="classentt_1_1dense__set_1ab5fa4899ccdf38b575c7467da213ffa4" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>end</name></member>
+      <member refid="classentt_1_1dense__set_1a64228ede854cfd6b98665e98ba724542" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>end</name></member>
+      <member refid="classentt_1_1dense__set_1a5a20617f3bdbf845f746856efbbb99ef" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>equal_range</name></member>
+      <member refid="classentt_1_1dense__set_1af11a86dfc5bd93593a947522fa70bc13" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>equal_range</name></member>
+      <member refid="classentt_1_1dense__set_1a6207a4c30c9dbc48ebd45f139114144e" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>equal_range</name></member>
+      <member refid="classentt_1_1dense__set_1aec681fa3aabf02aaf7666123946817b8" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>equal_range</name></member>
+      <member refid="classentt_1_1dense__set_1ad4ada548c135e15f963efcbdac476e1b" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>erase</name></member>
+      <member refid="classentt_1_1dense__set_1a2c82fe5721d008445d6bb9af2448cbcd" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>erase</name></member>
+      <member refid="classentt_1_1dense__set_1abe614f630f49556a49f65c7ed3e1183a" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>erase</name></member>
+      <member refid="classentt_1_1dense__set_1a3cb64f1ed07507fc9ecbc6f94e582e44" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>find</name></member>
+      <member refid="classentt_1_1dense__set_1a6e8732dc86fd8f04f585deebb0b39ad5" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>find</name></member>
+      <member refid="classentt_1_1dense__set_1ad75a164225ececfa173b230e587b46c6" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>find</name></member>
+      <member refid="classentt_1_1dense__set_1a9ef9e51dc8219cfd2427a7594ff4bf65" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>find</name></member>
+      <member refid="classentt_1_1dense__set_1ae130fd3c8ef0c3899ac2ba45fb6a1965" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>get_allocator</name></member>
+      <member refid="classentt_1_1dense__set_1a7f9a2eaac7725273d76b340f6e46c821" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>hash_function</name></member>
+      <member refid="classentt_1_1dense__set_1a2fb78f57d6f35f6235468e4aadb2fe0e" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>hasher</name></member>
+      <member refid="classentt_1_1dense__set_1a818d80686b709f02cec08f5fc082e279" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>insert</name></member>
+      <member refid="classentt_1_1dense__set_1ac1c11ba7070fd958ada9dab7b9106ec6" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>insert</name></member>
+      <member refid="classentt_1_1dense__set_1ae52c7f8b38e6bfc15e421fcc8021ba15" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>insert</name></member>
+      <member refid="classentt_1_1dense__set_1aac5b6882ca664fc5caf83f80e7f471c2" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>insert_or_do_nothing</name></member>
+      <member refid="classentt_1_1dense__set_1a44f127ff9c4a0fa1c8284f7d072bd5c3" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>iterator</name></member>
+      <member refid="classentt_1_1dense__set_1a2520bd4106132dab9a4c71ef8388e186" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>key_eq</name></member>
+      <member refid="classentt_1_1dense__set_1a266d306cce7016dba8fdbf3790a0cb39" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>key_equal</name></member>
+      <member refid="classentt_1_1dense__set_1a404f1b7ec2ba2fe41d72f4deacf3ed3f" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>key_type</name></member>
+      <member refid="classentt_1_1dense__set_1abceb56d6788f953e79b6d6924bfcbfe2" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>load_factor</name></member>
+      <member refid="classentt_1_1dense__set_1a83489efab7359c9c31d910844d96faa5" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>local_iterator</name></member>
+      <member refid="classentt_1_1dense__set_1ac3410a73c0331657be2da1c8f0855949" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>max_bucket_count</name></member>
+      <member refid="classentt_1_1dense__set_1aeb02fd08b390059b8c1cffc39a6f40f1" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>max_load_factor</name></member>
+      <member refid="classentt_1_1dense__set_1ab740b6ce89b700657c796b7388563569" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>max_load_factor</name></member>
+      <member refid="classentt_1_1dense__set_1a4c6b94ce7998769b18635a11a7c044de" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>max_size</name></member>
+      <member refid="classentt_1_1dense__set_1a439953302f25fe1f9e6bc37dd74e0b05" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>minimum_capacity</name></member>
+      <member refid="classentt_1_1dense__set_1a74fec68b16f35f87291b463a7d9303f5" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>move_and_pop</name></member>
+      <member refid="classentt_1_1dense__set_1ad2dffa2c81489f748ee8bcfd603eed73" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>node_type</name></member>
+      <member refid="classentt_1_1dense__set_1ad26d7ce37fefc322767d3df9a2c83da6" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>operator=</name></member>
+      <member refid="classentt_1_1dense__set_1a49d41accce8880851a66504317b2690c" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>operator=</name></member>
+      <member refid="classentt_1_1dense__set_1ac39745a32bb6868b2fe4dcf335082344" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>packed</name></member>
+      <member refid="classentt_1_1dense__set_1ae4df4bbdb4453f8f4f1733de67766e7f" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>packed_container_type</name></member>
+      <member refid="classentt_1_1dense__set_1ac979c28743c3adbda7405b8603116631" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>rbegin</name></member>
+      <member refid="classentt_1_1dense__set_1a38daeb37b2315869173227374e16ca0d" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>rbegin</name></member>
+      <member refid="classentt_1_1dense__set_1ade485155ec5ec107a0c3582aa848e376" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>rehash</name></member>
+      <member refid="classentt_1_1dense__set_1a041c18d160c0c5ce305e62d8bc3501a0" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>rehash_if_required</name></member>
+      <member refid="classentt_1_1dense__set_1a77c4ca141381ddc6c09fd1ef2b594509" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>rend</name></member>
+      <member refid="classentt_1_1dense__set_1ae8c26808f90a31003009127bce24f346" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>rend</name></member>
+      <member refid="classentt_1_1dense__set_1a899d206bbac4c0fe88f16a4ce2215b4a" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>reserve</name></member>
+      <member refid="classentt_1_1dense__set_1a8b91ff4841d5fc46d02544d71825822a" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>reverse_iterator</name></member>
+      <member refid="classentt_1_1dense__set_1a51a05fcfc23785b7f38bd48b46ebf178" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>size</name></member>
+      <member refid="classentt_1_1dense__set_1a3355912feda8db49d87b75247f824ce0" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>size_type</name></member>
+      <member refid="classentt_1_1dense__set_1a4f17096572439695be3e21b79eba74e0" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>sparse</name></member>
+      <member refid="classentt_1_1dense__set_1aeb719941a7db331d5373b536c55194ec" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>sparse_container_type</name></member>
+      <member refid="classentt_1_1dense__set_1ab1199b43ef81b1fab9d52a0c1275dd56" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>swap</name></member>
+      <member refid="classentt_1_1dense__set_1a0a2158a976ed9a0f3360add2fe6f4a34" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>threshold</name></member>
+      <member refid="classentt_1_1dense__set_1a638ed57d9c73c7f7b87411f61c57e135" prot="private" virt="non-virtual"><scope>entt::dense_set</scope><name>value_to_bucket</name></member>
+      <member refid="classentt_1_1dense__set_1a42092d77add471a91a60b0aebd515829" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>value_type</name></member>
+      <member refid="classentt_1_1dense__set_1a878bf99193783308b365997219a34cbf" prot="public" virt="non-virtual"><scope>entt::dense_set</scope><name>~dense_set</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

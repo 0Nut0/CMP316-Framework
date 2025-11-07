@@ -1,0 +1,125 @@
+\doxysection{entt\+::forward\+\_\+apply\texorpdfstring{$<$}{<} Func \texorpdfstring{$>$}{>} Struct Template Reference}
+\hypertarget{structentt_1_1forward__apply}{}\label{structentt_1_1forward__apply}\index{entt::forward\_apply$<$ Func $>$@{entt::forward\_apply$<$ Func $>$}}
+
+
+Utility class to forward-\/and-\/apply tuple objects.  
+
+
+
+
+{\ttfamily \#include $<$entt.\+hpp$>$}
+
+Inheritance diagram for entt\+::forward\+\_\+apply\texorpdfstring{$<$}{<} Func \texorpdfstring{$>$}{>}\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{structentt_1_1forward__apply}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename... Args$>$ }\\constexpr \mbox{\hyperlink{structentt_1_1forward__apply_a15ad53ead573c72820db3f8ff8f60fb5}{forward\+\_\+apply}} (Args \&\&...args) noexcept(std\+::is\+\_\+nothrow\+\_\+constructible\+\_\+v$<$ Func, Args... $>$)
+\begin{DoxyCompactList}\small\item\em Constructs a forward-\/and-\/apply object. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\constexpr decltype(auto) \mbox{\hyperlink{structentt_1_1forward__apply_a151fa7f389efe40a8b4c09c1bd055ec2}{operator()}} (Type \&\&args) noexcept(noexcept(std\+::apply(std\+::declval$<$ Func \& $>$(), args)))
+\begin{DoxyCompactList}\small\item\em Forwards and applies the arguments with the underlying function. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename Type$>$ }\\constexpr decltype(auto) \mbox{\hyperlink{structentt_1_1forward__apply_afc1bb10152536953a716529e1772a418}{operator()}} (Type \&\&args) const noexcept(noexcept(std\+::apply(std\+::declval$<$ const Func \& $>$(), args)))
+\begin{DoxyCompactList}\small\item\em Forwards and applies the arguments with the underlying function.    \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename Func$>$\newline
+struct entt\+::forward\+\_\+apply$<$ Func $>$}
+Utility class to forward-\/and-\/apply tuple objects. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Func} & Type of underlying invocable object. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-constructors}
+\Hypertarget{structentt_1_1forward__apply_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{structentt_1_1forward__apply_a15ad53ead573c72820db3f8ff8f60fb5}\index{entt::forward\_apply$<$ Func $>$@{entt::forward\_apply$<$ Func $>$}!forward\_apply@{forward\_apply}}
+\index{forward\_apply@{forward\_apply}!entt::forward\_apply$<$ Func $>$@{entt::forward\_apply$<$ Func $>$}}
+\doxysubsubsection{\texorpdfstring{forward\_apply()}{forward\_apply()}}
+{\footnotesize\ttfamily \label{structentt_1_1forward__apply_a15ad53ead573c72820db3f8ff8f60fb5} 
+template$<$typename Func$>$ \\
+template$<$typename... Args$>$ \\
+\mbox{\hyperlink{structentt_1_1forward__apply}{entt\+::forward\+\_\+apply}}$<$ Func $>$\+::forward\+\_\+apply (\begin{DoxyParamCaption}\item[{Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Constructs a forward-\/and-\/apply object. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Args} & Types of arguments to use to construct the new instance. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to use to construct the instance. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{structentt_1_1forward__apply_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structentt_1_1forward__apply_afc1bb10152536953a716529e1772a418}\index{entt::forward\_apply$<$ Func $>$@{entt::forward\_apply$<$ Func $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!entt::forward\_apply$<$ Func $>$@{entt::forward\_apply$<$ Func $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structentt_1_1forward__apply_afc1bb10152536953a716529e1772a418} 
+template$<$typename Func$>$ \\
+template$<$typename Type$>$ \\
+decltype(auto) \mbox{\hyperlink{structentt_1_1forward__apply}{entt\+::forward\+\_\+apply}}$<$ Func $>$\+::operator() (\begin{DoxyParamCaption}\item[{Type \&\&}]{args}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Forwards and applies the arguments with the underlying function.    
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Tuple-\/like type to forward to the underlying function. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to forward to the underlying function. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Return value of the underlying function, if any.    
+\end{DoxyReturn}
+\Hypertarget{structentt_1_1forward__apply_a151fa7f389efe40a8b4c09c1bd055ec2}\index{entt::forward\_apply$<$ Func $>$@{entt::forward\_apply$<$ Func $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!entt::forward\_apply$<$ Func $>$@{entt::forward\_apply$<$ Func $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structentt_1_1forward__apply_a151fa7f389efe40a8b4c09c1bd055ec2} 
+template$<$typename Func$>$ \\
+template$<$typename Type$>$ \\
+decltype(auto) \mbox{\hyperlink{structentt_1_1forward__apply}{entt\+::forward\+\_\+apply}}$<$ Func $>$\+::operator() (\begin{DoxyParamCaption}\item[{Type \&\&}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}, {\ttfamily [noexcept]}}
+
+
+
+Forwards and applies the arguments with the underlying function. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em Type} & Tuple-\/like type to forward to the underlying function. \\
+\hline
+\end{DoxyTemplParams}
+
+\begin{DoxyParams}{Parameters}
+{\em args} & Parameters to forward to the underlying function. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Return value of the underlying function, if any. 
+\end{DoxyReturn}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Uni\+Work/cmp316/\+CMP316-\/\+Framework/\+Nutty\+Engine/\+Nutty\+Engine/\+Libs/entt/entt.\+hpp\end{DoxyCompactItemize}

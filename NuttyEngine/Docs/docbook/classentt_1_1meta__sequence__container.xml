@@ -1,0 +1,422 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1meta__sequence__container" xml:lang="en-US">
+<title>entt::meta_sequence_container Class Reference</title>
+<indexterm><primary>entt::meta_sequence_container</primary></indexterm>
+<para>
+
+<para>Proxy object for sequence containers. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1meta__sequence__container_1aa24e9df149bccfada6257266e5d829b1"/>using <emphasis role="strong">size_type</emphasis> = std::size_t</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928"/>using <emphasis role="strong">iterator</emphasis> = meta_iterator</para>
+
+<para>Meta iterator type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1meta__sequence__container_1a392df26352c3267384c89e71cd9b2b0b"/><emphasis role="strong">meta_sequence_container</emphasis> ()=default</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para><link linkend="_classentt_1_1meta__sequence__container_1a756be999106059134841601ad358e4e1">meta_sequence_container</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area, Type &amp;instance) noexcept</para>
+
+<para>Context aware constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__type">meta_type</link> <link linkend="_classentt_1_1meta__sequence__container_1a34fb8652e550e2af8702298ca4c3fc92">value_type</link> () const noexcept</para>
+
+<para>Returns the meta value type of a container. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__sequence__container_1aa24e9df149bccfada6257266e5d829b1">size_type</link> <link linkend="_classentt_1_1meta__sequence__container_1acd6df88b81f558e1259067f15b62b4ea">size</link> () const noexcept</para>
+
+<para>Returns the size of a container. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__sequence__container_1ab2635ff444fe73af564995b75571aba5">resize</link> (<link linkend="_classentt_1_1meta__sequence__container_1aa24e9df149bccfada6257266e5d829b1">size_type</link>)</para>
+
+<para>Resizes a container to contain a given number of elements. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__sequence__container_1afd684301f43565b7fc23b32b8b92bb6e">clear</link> ()</para>
+
+<para>Clears the content of a container. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__sequence__container_1a071eb6d7e2cceba59b58a0884b281ca3">reserve</link> (<link linkend="_classentt_1_1meta__sequence__container_1aa24e9df149bccfada6257266e5d829b1">size_type</link>)</para>
+
+<para>Reserves storage for at least the given number of elements. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">iterator</link> <link linkend="_classentt_1_1meta__sequence__container_1ad4f618296f1ec7d7f5859713ecdf1695">begin</link> ()</para>
+
+<para>Returns an iterator to the first element of a container. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">iterator</link> <link linkend="_classentt_1_1meta__sequence__container_1a4135860b75cc96aca7fa1212d5b17743">end</link> ()</para>
+
+<para>Returns an iterator that is past the last element of a container. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">iterator</link> <link linkend="_classentt_1_1meta__sequence__container_1a16ff101b059da6a38e3fe9f025db110c">insert</link> (const <link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">iterator</link> &amp;, <link linkend="_classentt_1_1meta__any">meta_any</link>)</para>
+
+<para>Inserts an element at a specified location of a container. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">iterator</link> <link linkend="_classentt_1_1meta__sequence__container_1a74438470b0f80c7af994c0cd83376b0a">erase</link> (const <link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">iterator</link> &amp;)</para>
+
+<para>Removes a given element from a container. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__any">meta_any</link> <link linkend="_classentt_1_1meta__sequence__container_1a379aff72294a9e5ae13e476ca6386966">operator[]</link> (<link linkend="_classentt_1_1meta__sequence__container_1aa24e9df149bccfada6257266e5d829b1">size_type</link>)</para>
+
+<para>Returns a reference to the element at a given location of a container. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__sequence__container_1a92441a5f3cb720a1fff0f5f4e7451341">operator bool</link> () const noexcept</para>
+
+<para>Returns false if a proxy is invalid, true otherwise. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+
+<para>Proxy object for sequence containers. </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1a756be999106059134841601ad358e4e1"/><section>
+    <title>meta_sequence_container()</title>
+<indexterm><primary>meta_sequence_container</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>meta_sequence_container</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>entt::meta_sequence_container::meta_sequence_container (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area, Type &amp; instance)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Context aware constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of container to wrap. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>instance</entry><entry>
+<para>The container to wrap. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1ad4f618296f1ec7d7f5859713ecdf1695"/><section>
+    <title>begin()</title>
+<indexterm><primary>begin</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>begin</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">meta_sequence_container::iterator</link> entt::meta_sequence_container::begin ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the first element of a container. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first element of the container. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1afd684301f43565b7fc23b32b8b92bb6e"/><section>
+    <title>clear()</title>
+<indexterm><primary>clear</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>clear</secondary></indexterm>
+<para><computeroutput>bool entt::meta_sequence_container::clear ( )<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Clears the content of a container. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True in case of success, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1a4135860b75cc96aca7fa1212d5b17743"/><section>
+    <title>end()</title>
+<indexterm><primary>end</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>end</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">meta_sequence_container::iterator</link> entt::meta_sequence_container::end ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator that is past the last element of a container. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator that is past the last element of the container. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1a74438470b0f80c7af994c0cd83376b0a"/><section>
+    <title>erase()</title>
+<indexterm><primary>erase</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>erase</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">meta_sequence_container::iterator</link> entt::meta_sequence_container::erase (const <link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">iterator</link> &amp; it)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Removes a given element from a container. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>it</entry><entry>
+<para>Iterator to the element to remove. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A possibly invalid iterator following the last removed element. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1a16ff101b059da6a38e3fe9f025db110c"/><section>
+    <title>insert()</title>
+<indexterm><primary>insert</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>insert</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">meta_sequence_container::iterator</link> entt::meta_sequence_container::insert (const <link linkend="_classentt_1_1meta__sequence__container_1a878e2f710e88a6ae42449cb7a93c3928">iterator</link> &amp; it, <link linkend="_classentt_1_1meta__any">meta_any</link> value)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Inserts an element at a specified location of a container. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>it</entry><entry>
+<para>Iterator before which the element will be inserted. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>value</entry><entry>
+<para>Element value to insert. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A possibly invalid iterator to the inserted element. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1a92441a5f3cb720a1fff0f5f4e7451341"/><section>
+    <title>operator bool()</title>
+<indexterm><primary>operator bool</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>operator bool</secondary></indexterm>
+<para><computeroutput>entt::meta_sequence_container::operator bool ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns false if a proxy is invalid, true otherwise. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>False if the proxy is invalid, true otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1a379aff72294a9e5ae13e476ca6386966"/><section>
+    <title>operator[]()</title>
+<indexterm><primary>operator[]</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>operator[]</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__any">meta_any</link> entt::meta_sequence_container::operator[] (<link linkend="_classentt_1_1meta__sequence__container_1aa24e9df149bccfada6257266e5d829b1">size_type</link> pos)<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns a reference to the element at a given location of a container. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>pos</entry><entry>
+<para>The position of the element to return. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A reference to the requested element properly wrapped. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1a071eb6d7e2cceba59b58a0884b281ca3"/><section>
+    <title>reserve()</title>
+<indexterm><primary>reserve</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>reserve</secondary></indexterm>
+<para><computeroutput>bool entt::meta_sequence_container::reserve (<link linkend="_classentt_1_1meta__sequence__container_1aa24e9df149bccfada6257266e5d829b1">size_type</link> sz)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Reserves storage for at least the given number of elements. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>sz</entry><entry>
+<para>The new capacity of the container. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True in case of success, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1ab2635ff444fe73af564995b75571aba5"/><section>
+    <title>resize()</title>
+<indexterm><primary>resize</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>resize</secondary></indexterm>
+<para><computeroutput>bool entt::meta_sequence_container::resize (<link linkend="_classentt_1_1meta__sequence__container_1aa24e9df149bccfada6257266e5d829b1">size_type</link> sz)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Resizes a container to contain a given number of elements. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>sz</entry><entry>
+<para>The new size of the container. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True in case of success, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1acd6df88b81f558e1259067f15b62b4ea"/><section>
+    <title>size()</title>
+<indexterm><primary>size</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>size</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__sequence__container_1aa24e9df149bccfada6257266e5d829b1">meta_sequence_container::size_type</link> entt::meta_sequence_container::size ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the size of a container. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The size of the container. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__sequence__container_1a34fb8652e550e2af8702298ca4c3fc92"/><section>
+    <title>value_type()</title>
+<indexterm><primary>value_type</primary><secondary>entt::meta_sequence_container</secondary></indexterm>
+<indexterm><primary>entt::meta_sequence_container</primary><secondary>value_type</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__type">meta_type</link> entt::meta_sequence_container::value_type ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the meta value type of a container. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The meta value type of the container. </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

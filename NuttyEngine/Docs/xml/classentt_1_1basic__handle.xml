@@ -1,0 +1,982 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="classentt_1_1basic__handle" kind="class" language="C++" prot="public">
+    <compoundname>entt::basic_handle</compoundname>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Registry</type>
+      </param>
+      <param>
+        <type>typename...</type>
+        <declname>Scope</declname>
+        <defname>Scope</defname>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="private-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__handle_1ae2070bde7a06576c46dd00929e74a052" prot="private" static="no">
+        <type><ref refid="structentt_1_1entt__traits" kindref="compound">entt_traits</ref>&lt; typename Registry::entity_type &gt;</type>
+        <definition>using entt::basic_handle&lt; Registry, Scope &gt;::traits_type =  entt_traits&lt;typename Registry::entity_type&gt;</definition>
+        <argsstring></argsstring>
+        <name>traits_type</name>
+        <qualifiedname>entt::basic_handle::traits_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16008" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16008" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="classentt_1_1basic__handle_1ae0a96c4e65b652ef8e6c0764a31d7707" prot="public" static="no">
+        <type>Registry</type>
+        <definition>using entt::basic_handle&lt; Registry, Scope &gt;::registry_type =  Registry</definition>
+        <argsstring></argsstring>
+        <name>registry_type</name>
+        <qualifiedname>entt::basic_handle::registry_type</qualifiedname>
+        <briefdescription>
+<para>Type of registry accepted by the handle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16017" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16017" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__handle_1ae3da8f3f4ea998e26fce6a7d9497486d" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1basic__entt__traits_1a8d3ccdc302fc7dc567541fa12eca6b4e" kindref="member">traits_type::value_type</ref></type>
+        <definition>using entt::basic_handle&lt; Registry, Scope &gt;::entity_type =  typename traits_type::value_type</definition>
+        <argsstring></argsstring>
+        <name>entity_type</name>
+        <qualifiedname>entt::basic_handle::entity_type</qualifiedname>
+        <briefdescription>
+<para>Underlying entity identifier. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16019" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16019" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__handle_1a968c2d7f87b40d6fa6ae700be481f20c" prot="public" static="no">
+        <type>typename <ref refid="classentt_1_1basic__entt__traits_1aa3fe33d19b228d07c5560b907f910c10" kindref="member">traits_type::version_type</ref></type>
+        <definition>using entt::basic_handle&lt; Registry, Scope &gt;::version_type =  typename traits_type::version_type</definition>
+        <argsstring></argsstring>
+        <name>version_type</name>
+        <qualifiedname>entt::basic_handle::version_type</qualifiedname>
+        <briefdescription>
+<para>Underlying version type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16021" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16021" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__handle_1a67737d2e73b110e61cf881671fc6aca5" prot="public" static="no">
+        <type>std::size_t</type>
+        <definition>using entt::basic_handle&lt; Registry, Scope &gt;::size_type =  std::size_t</definition>
+        <argsstring></argsstring>
+        <name>size_type</name>
+        <qualifiedname>entt::basic_handle::size_type</qualifiedname>
+        <briefdescription>
+<para>Unsigned integer type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16023" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16023" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="classentt_1_1basic__handle_1a5ba0413c2b98df4629eace236ef6f765" prot="public" static="no">
+        <type><ref refid="structentt_1_1iterable__adaptor" kindref="compound">iterable_adaptor</ref>&lt; internal::handle_storage_iterator&lt; typename decltype(std::declval&lt; <ref refid="classentt_1_1basic__handle_1ae0a96c4e65b652ef8e6c0764a31d7707" kindref="member">registry_type</ref> &gt;().<ref refid="namespaceentt_1aff8fd99fc1ff2432dcb0f6b017a9c60e" kindref="member">storage</ref>())::iterator &gt; &gt;</type>
+        <definition>using entt::basic_handle&lt; Registry, Scope &gt;::iterable =  iterable_adaptor&lt;internal::handle_storage_iterator&lt;typename decltype(std::declval&lt;registry_type&gt;().storage())::iterator&gt;&gt;</definition>
+        <argsstring></argsstring>
+        <name>iterable</name>
+        <qualifiedname>entt::basic_handle::iterable</qualifiedname>
+        <briefdescription>
+<para>Iterable handle type. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16025" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16025" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classentt_1_1basic__handle_1abdb7eafb61587f98af825ff8a4b95d1f" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1basic__handle_1ae0a96c4e65b652ef8e6c0764a31d7707" kindref="member">registry_type</ref> *</type>
+        <definition>registry_type* entt::basic_handle&lt; Registry, Scope &gt;::owner</definition>
+        <argsstring></argsstring>
+        <name>owner</name>
+        <qualifiedname>entt::basic_handle::owner</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16258" column="19" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16258" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classentt_1_1basic__handle_1a1664c342b0d6bb3c9f6af73b36f951fd" prot="private" static="no" mutable="no">
+        <type><ref refid="classentt_1_1basic__handle_1ae3da8f3f4ea998e26fce6a7d9497486d" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_handle&lt; Registry, Scope &gt;::entt</definition>
+        <argsstring></argsstring>
+        <name>entt</name>
+        <qualifiedname>entt::basic_handle::entt</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16259" column="17" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16259" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a9cc4d9ee6c86dda5ed43869d4d5e6c6d" prot="private" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type>auto &amp;</type>
+        <definition>auto &amp; entt::basic_handle&lt; Registry, Scope &gt;::owner_or_assert</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>owner_or_assert</name>
+        <qualifiedname>entt::basic_handle::owner_or_assert</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16010" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16010" bodyend="16013"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a626e946763abe4c6471f8a367e6be42e" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_handle&lt; Registry, Scope &gt;::basic_handle</definition>
+        <argsstring>() noexcept</argsstring>
+        <name>basic_handle</name>
+        <qualifiedname>entt::basic_handle::basic_handle</qualifiedname>
+        <briefdescription>
+<para>Constructs an invalid handle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16028" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16028" bodyend="16030"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a76c7232a30b5cee98b05409c8ef10727" prot="public" static="no" const="no" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_handle&lt; Registry, Scope &gt;::basic_handle</definition>
+        <argsstring>(registry_type &amp;ref, entity_type value) noexcept</argsstring>
+        <name>basic_handle</name>
+        <qualifiedname>entt::basic_handle::basic_handle</qualifiedname>
+        <param>
+          <type><ref refid="classentt_1_1basic__handle_1ae0a96c4e65b652ef8e6c0764a31d7707" kindref="member">registry_type</ref> &amp;</type>
+          <declname>ref</declname>
+        </param>
+        <param>
+          <type><ref refid="classentt_1_1basic__handle_1ae3da8f3f4ea998e26fce6a7d9497486d" kindref="member">entity_type</ref></type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+<para>Constructs a handle from a given registry and entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>ref</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An instance of the registry class. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid identifier. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16037" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16037" bodyend="16039"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a3b0be24c0073eeb03362ea094b7420eb" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__handle_1a5ba0413c2b98df4629eace236ef6f765" kindref="member">iterable</ref></type>
+        <definition>iterable entt::basic_handle&lt; Registry, Scope &gt;::storage</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>storage</name>
+        <qualifiedname>entt::basic_handle::storage</qualifiedname>
+        <briefdescription>
+<para>Returns an iterable object to use to <emphasis>visit</emphasis> a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The iterable object returns a pair that contains the name and a reference to the current storage.<linebreak/>
+ Returned storage are those that contain the entity associated with the handle.</para>
+<para><simplesect kind="return"><para>An iterable object to use to <emphasis>visit</emphasis> the handle. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16051" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16051" bodyend="16054"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a9d6c1f30cb7e6eed039de66b6ed05163" prot="public" static="no" nodiscard="yes" const="yes" explicit="yes" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_handle&lt; Registry, Scope &gt;::operator bool</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator bool</name>
+        <qualifiedname>entt::basic_handle::operator bool</qualifiedname>
+        <briefdescription>
+<para>Checks if a handle refers to a valid registry and entity.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the handle refers to a valid registry and entity, false otherwise.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16057" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16057" bodyend="16059"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1ad95bbdd34812aef5f4d492d40c1b7815" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_handle&lt; Registry, Scope &gt;::valid</definition>
+        <argsstring>() const</argsstring>
+        <name>valid</name>
+        <qualifiedname>entt::basic_handle::valid</qualifiedname>
+        <briefdescription>
+<para>Checks if a handle refers to a valid registry and entity. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the handle refers to a valid registry and entity, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16066" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16066" bodyend="16068"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1ae22e78cbaa51a4eb7070761ad4af4830" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__handle_1ae0a96c4e65b652ef8e6c0764a31d7707" kindref="member">registry_type</ref> *</type>
+        <definition>registry_type * entt::basic_handle&lt; Registry, Scope &gt;::registry</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>registry</name>
+        <qualifiedname>entt::basic_handle::registry</qualifiedname>
+        <briefdescription>
+<para>Returns a pointer to the underlying registry, if any. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>A pointer to the underlying registry, if any. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16074" column="20" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16074" bodyend="16076"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1adfe5f3adcfed0c66e72919b6ba1c98a7" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type><ref refid="classentt_1_1basic__handle_1ae3da8f3f4ea998e26fce6a7d9497486d" kindref="member">entity_type</ref></type>
+        <definition>entity_type entt::basic_handle&lt; Registry, Scope &gt;::entity</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>entity</name>
+        <qualifiedname>entt::basic_handle::entity</qualifiedname>
+        <briefdescription>
+<para>Returns the entity associated with a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The entity associated with the handle. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16082" column="18" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16082" bodyend="16084"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a309c43b46efbd454f2c2c22b0a23b71f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <type></type>
+        <definition>entt::basic_handle&lt; Registry, Scope &gt;::operator entity_type</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator entity_type</name>
+        <qualifiedname>entt::basic_handle::operator entity_type</qualifiedname>
+        <briefdescription>
+<para>Returns the entity associated with a handle.    </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The entity associated with the handle.    </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16087" column="6" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16087" bodyend="16089"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a010d60402134ca3ecc2b1665b338c99b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_handle&lt; Registry, Scope &gt;::destroy</definition>
+        <argsstring>()</argsstring>
+        <name>destroy</name>
+        <qualifiedname>entt::basic_handle::destroy</qualifiedname>
+        <briefdescription>
+<para>Destroys the entity associated with a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16092" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16092" bodyend="16094"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a776a7e37785c0cf6e30885e3153375ba" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void entt::basic_handle&lt; Registry, Scope &gt;::destroy</definition>
+        <argsstring>(const version_type version)</argsstring>
+        <name>destroy</name>
+        <qualifiedname>entt::basic_handle::destroy</qualifiedname>
+        <param>
+          <type>const <ref refid="classentt_1_1basic__handle_1a968c2d7f87b40d6fa6ae700be481f20c" kindref="member">version_type</ref></type>
+          <declname>version</declname>
+        </param>
+        <briefdescription>
+<para>Destroys the entity associated with a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>version</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A desired version upon destruction. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16100" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16100" bodyend="16102"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a5850a2de85b4977302811d60d4365b03" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_handle&lt; Registry, Scope &gt;::emplace</definition>
+        <argsstring>(Args &amp;&amp;...args) const</argsstring>
+        <name>emplace</name>
+        <qualifiedname>entt::basic_handle::emplace</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Assigns the given element to a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to create. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the newly created element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16113" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16113" bodyend="16116"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a798fb3d599ec98c2667c004ae4dbdb04" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_handle&lt; Registry, Scope &gt;::emplace_or_replace</definition>
+        <argsstring>(Args &amp;&amp;...args) const</argsstring>
+        <name>emplace_or_replace</name>
+        <qualifiedname>entt::basic_handle::emplace_or_replace</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Assigns or replaces the given element for a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to assign or replace. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the newly created element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16126" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16126" bodyend="16129"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a464d4084991529843c7c5a88d56e12cd" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Func</declname>
+            <defname>Func</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_handle&lt; Registry, Scope &gt;::patch</definition>
+        <argsstring>(Func &amp;&amp;...func) const</argsstring>
+        <name>patch</name>
+        <qualifiedname>entt::basic_handle::patch</qualifiedname>
+        <param>
+          <type>Func &amp;&amp;...</type>
+          <declname>func</declname>
+        </param>
+        <briefdescription>
+<para>Patches the given element for a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to patch. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of the function objects to invoke. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>func</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Valid function objects. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the patched element. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16139" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16139" bodyend="16142"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a16534840f1d298cbd6eef5fa813173a3" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_handle&lt; Registry, Scope &gt;::replace</definition>
+        <argsstring>(Args &amp;&amp;...args) const</argsstring>
+        <name>replace</name>
+        <qualifiedname>entt::basic_handle::replace</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Replaces the given element for a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to replace. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A reference to the element being replaced. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16152" column="14" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16152" bodyend="16155"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a927411244a87196f3db80d7514217011" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type><ref refid="classentt_1_1basic__handle_1a67737d2e73b110e61cf881671fc6aca5" kindref="member">size_type</ref></type>
+        <definition>size_type entt::basic_handle&lt; Registry, Scope &gt;::remove</definition>
+        <argsstring>() const</argsstring>
+        <name>remove</name>
+        <qualifiedname>entt::basic_handle::remove</qualifiedname>
+        <briefdescription>
+<para>Removes the given elements from a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to remove. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The number of elements actually removed. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16164" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16164" bodyend="16167"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a0759182fbb0890e816fb0504ca99e9a0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void entt::basic_handle&lt; Registry, Scope &gt;::erase</definition>
+        <argsstring>() const</argsstring>
+        <name>erase</name>
+        <qualifiedname>entt::basic_handle::erase</qualifiedname>
+        <briefdescription>
+<para>Erases the given elements from a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to erase. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16174" column="10" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16174" bodyend="16177"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a2e65e9950e934dcf08b8562620b2afd6" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_handle&lt; Registry, Scope &gt;::all_of</definition>
+        <argsstring>() const</argsstring>
+        <name>all_of</name>
+        <qualifiedname>entt::basic_handle::all_of</qualifiedname>
+        <briefdescription>
+<para>Checks if a handle has all the given elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Elements for which to perform the check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the handle has all the elements, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16185" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16185" bodyend="16187"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a1eab45b657f193edcef7cbc7951e8251" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_handle&lt; Registry, Scope &gt;::any_of</definition>
+        <argsstring>() const</argsstring>
+        <name>any_of</name>
+        <qualifiedname>entt::basic_handle::any_of</qualifiedname>
+        <briefdescription>
+<para>Checks if a handle has at least one of the given elements. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Elements for which to perform the check. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the handle has at least one of the given elements, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16196" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16196" bodyend="16198"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a1991e05e46cc0426d2556c3c3dab4b0f" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_handle&lt; Registry, Scope &gt;::get</definition>
+        <argsstring>() const</argsstring>
+        <name>get</name>
+        <qualifiedname>entt::basic_handle::get</qualifiedname>
+        <briefdescription>
+<para>Returns references to the given elements for a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to get. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>References to the elements owned by the handle. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16206" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16206" bodyend="16209"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1aa6226287fd3b506b4a095cc38ceb7792" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Type</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type>decltype(auto)</type>
+        <definition>decltype(auto) entt::basic_handle&lt; Registry, Scope &gt;::get_or_emplace</definition>
+        <argsstring>(Args &amp;&amp;...args) const</argsstring>
+        <name>get_or_emplace</name>
+        <qualifiedname>entt::basic_handle::get_or_emplace</qualifiedname>
+        <param>
+          <type>Args &amp;&amp;...</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+<para>Returns a reference to the given element for a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of element to get. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of arguments to use to construct the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Parameters to use to initialize the element. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Reference to the element owned by the handle. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16219" column="15" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16219" bodyend="16222"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a8c9b0405cd213ff5ca7b935a6a55e636" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename...</type>
+            <declname>Type</declname>
+            <defname>Type</defname>
+          </param>
+        </templateparamlist>
+        <type>auto</type>
+        <definition>auto entt::basic_handle&lt; Registry, Scope &gt;::try_get</definition>
+        <argsstring>() const</argsstring>
+        <name>try_get</name>
+        <qualifiedname>entt::basic_handle::try_get</qualifiedname>
+        <briefdescription>
+<para>Returns pointers to the given elements for a handle. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types of elements to get. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>Pointers to the elements owned by the handle. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16230" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16230" bodyend="16233"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1a7ed6c2bcefa06c826c90013abf9c15f2" prot="public" static="no" nodiscard="yes" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool entt::basic_handle&lt; Registry, Scope &gt;::orphan</definition>
+        <argsstring>() const</argsstring>
+        <name>orphan</name>
+        <qualifiedname>entt::basic_handle::orphan</qualifiedname>
+        <briefdescription>
+<para>Checks if a handle has elements assigned. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True if the handle has no elements assigned, false otherwise. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16239" column="11" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16239" bodyend="16241"/>
+      </memberdef>
+      <memberdef kind="function" id="classentt_1_1basic__handle_1ac1c8add27af60e420f5f0d1d2fd078db" prot="public" static="no" const="yes" explicit="no" inline="yes" noexcept="yes" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Other</type>
+          </param>
+          <param>
+            <type>typename...</type>
+            <declname>Args</declname>
+            <defname>Args</defname>
+          </param>
+        </templateparamlist>
+        <type></type>
+        <definition>entt::basic_handle&lt; Registry, Scope &gt;::operator basic_handle&lt; Other, Args... &gt;</definition>
+        <argsstring>() const noexcept</argsstring>
+        <name>operator basic_handle&lt; Other, Args... &gt;</name>
+        <qualifiedname>entt::basic_handle::operator basic_handle&lt; Other, Args... &gt;</qualifiedname>
+        <briefdescription>
+<para>Returns a const handle from a non-const one. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Other</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A valid entity type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Args</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Scope of the handle to construct. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A const handle referring to the same registry and the same entity. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16251" column="5" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16251" bodyend="16255"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Non-owning handle to an entity. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Tiny wrapper around a registry and an entity.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Registry</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Basic registry type. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Scope</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Types to which to restrict the scope of a handle. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="16007" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="16007" bodyend="16260"/>
+    <listofallmembers>
+      <member refid="classentt_1_1basic__handle_1a2e65e9950e934dcf08b8562620b2afd6" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>all_of</name></member>
+      <member refid="classentt_1_1basic__handle_1a1eab45b657f193edcef7cbc7951e8251" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>any_of</name></member>
+      <member refid="classentt_1_1basic__handle_1a626e946763abe4c6471f8a367e6be42e" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>basic_handle</name></member>
+      <member refid="classentt_1_1basic__handle_1a76c7232a30b5cee98b05409c8ef10727" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>basic_handle</name></member>
+      <member refid="classentt_1_1basic__handle_1a010d60402134ca3ecc2b1665b338c99b" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>destroy</name></member>
+      <member refid="classentt_1_1basic__handle_1a776a7e37785c0cf6e30885e3153375ba" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>destroy</name></member>
+      <member refid="classentt_1_1basic__handle_1a5850a2de85b4977302811d60d4365b03" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>emplace</name></member>
+      <member refid="classentt_1_1basic__handle_1a798fb3d599ec98c2667c004ae4dbdb04" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>emplace_or_replace</name></member>
+      <member refid="classentt_1_1basic__handle_1adfe5f3adcfed0c66e72919b6ba1c98a7" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>entity</name></member>
+      <member refid="classentt_1_1basic__handle_1ae3da8f3f4ea998e26fce6a7d9497486d" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>entity_type</name></member>
+      <member refid="classentt_1_1basic__handle_1a1664c342b0d6bb3c9f6af73b36f951fd" prot="private" virt="non-virtual"><scope>entt::basic_handle</scope><name>entt</name></member>
+      <member refid="classentt_1_1basic__handle_1a0759182fbb0890e816fb0504ca99e9a0" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>erase</name></member>
+      <member refid="classentt_1_1basic__handle_1a1991e05e46cc0426d2556c3c3dab4b0f" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>get</name></member>
+      <member refid="classentt_1_1basic__handle_1aa6226287fd3b506b4a095cc38ceb7792" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>get_or_emplace</name></member>
+      <member refid="classentt_1_1basic__handle_1a5ba0413c2b98df4629eace236ef6f765" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>iterable</name></member>
+      <member refid="classentt_1_1basic__handle_1ac1c8add27af60e420f5f0d1d2fd078db" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>operator basic_handle&lt; Other, Args... &gt;</name></member>
+      <member refid="classentt_1_1basic__handle_1a9d6c1f30cb7e6eed039de66b6ed05163" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>operator bool</name></member>
+      <member refid="classentt_1_1basic__handle_1a309c43b46efbd454f2c2c22b0a23b71f" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>operator entity_type</name></member>
+      <member refid="classentt_1_1basic__handle_1a7ed6c2bcefa06c826c90013abf9c15f2" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>orphan</name></member>
+      <member refid="classentt_1_1basic__handle_1abdb7eafb61587f98af825ff8a4b95d1f" prot="private" virt="non-virtual"><scope>entt::basic_handle</scope><name>owner</name></member>
+      <member refid="classentt_1_1basic__handle_1a9cc4d9ee6c86dda5ed43869d4d5e6c6d" prot="private" virt="non-virtual"><scope>entt::basic_handle</scope><name>owner_or_assert</name></member>
+      <member refid="classentt_1_1basic__handle_1a464d4084991529843c7c5a88d56e12cd" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>patch</name></member>
+      <member refid="classentt_1_1basic__handle_1ae22e78cbaa51a4eb7070761ad4af4830" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>registry</name></member>
+      <member refid="classentt_1_1basic__handle_1ae0a96c4e65b652ef8e6c0764a31d7707" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>registry_type</name></member>
+      <member refid="classentt_1_1basic__handle_1a927411244a87196f3db80d7514217011" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>remove</name></member>
+      <member refid="classentt_1_1basic__handle_1a16534840f1d298cbd6eef5fa813173a3" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>replace</name></member>
+      <member refid="classentt_1_1basic__handle_1a67737d2e73b110e61cf881671fc6aca5" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>size_type</name></member>
+      <member refid="classentt_1_1basic__handle_1a3b0be24c0073eeb03362ea094b7420eb" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>storage</name></member>
+      <member refid="classentt_1_1basic__handle_1ae2070bde7a06576c46dd00929e74a052" prot="private" virt="non-virtual"><scope>entt::basic_handle</scope><name>traits_type</name></member>
+      <member refid="classentt_1_1basic__handle_1a8c9b0405cd213ff5ca7b935a6a55e636" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>try_get</name></member>
+      <member refid="classentt_1_1basic__handle_1ad95bbdd34812aef5f4d492d40c1b7815" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>valid</name></member>
+      <member refid="classentt_1_1basic__handle_1a968c2d7f87b40d6fa6ae700be481f20c" prot="public" virt="non-virtual"><scope>entt::basic_handle</scope><name>version_type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

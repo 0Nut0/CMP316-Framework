@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1nth__argument" xml:lang="en-US">
+<title>entt::nth_argument&lt; Index, Candidate &gt; Class Template Reference</title>
+<indexterm><primary>entt::nth_argument&lt; Index, Candidate &gt;</primary></indexterm>
+<para>
+
+<para>Extracts the n-th argument of a <emphasis>callable</emphasis> type. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1nth__argument_1a6a6643c48274ccfff5d576de756b32a2"/>using <emphasis role="strong">type</emphasis> = <link linkend="_namespaceentt_1a9ac8221f536d5ecb512dc433ec7a4fd1">type_list_element_t</link>&lt;Index, decltype(pick_up(std::declval&lt;Candidate&gt;()))&gt;</para>
+
+<para>N-th argument of the <emphasis>callable</emphasis> type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;std::size_t Index, typename Candidate&gt;<?linebreak?>class entt::nth_argument&lt; Index, Candidate &gt;</title></simplesect>
+
+<para>Extracts the n-th argument of a <emphasis>callable</emphasis> type. </para>
+
+
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Index</entry><entry>
+<para>The index of the argument to extract. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Candidate</entry><entry>
+<para>A valid <emphasis>callable</emphasis> type. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

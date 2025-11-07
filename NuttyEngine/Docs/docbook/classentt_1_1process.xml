@@ -1,0 +1,378 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1process" xml:lang="en-US">
+<title>entt::process&lt; Derived, Delta &gt; Class Template Reference</title>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary></indexterm>
+<para>
+
+<para>Base class for processes. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1process_1a625b574ea6d83e3a4933acc3d0279295"/>using <emphasis role="strong">delta_type</emphasis> = Delta</para>
+
+<para>Type used to provide elapsed time. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9"/>constexpr <emphasis role="strong">process</emphasis> ()=default</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1process_1a23a46de31f2f5e8eeefcc07739b28038"/><emphasis role="strong">process</emphasis> (const process &amp;)=default</para>
+
+<para>Default copy constructor. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1process_1a5bd3a2e2889ad05c3314367652bf3223"/><emphasis role="strong">process</emphasis> (process &amp;&amp;) noexcept=default</para>
+
+<para>Default move constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9">process</link> &amp; <link linkend="_classentt_1_1process_1a72788a7962cf5001746c4714659f4630">operator=</link> (const <link linkend="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9">process</link> &amp;)=default</para>
+
+<para>Default copy assignment operator. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9">process</link> &amp; <link linkend="_classentt_1_1process_1aa0bf8ba1041e6fccd9062dc113ede77e">operator=</link> (<link linkend="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9">process</link> &amp;&amp;) noexcept=default</para>
+
+<para>Default move assignment operator. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1process_1a2baf1b6aef37c1420a77cd3f8eadcf79"/>virtual <emphasis role="strong">~process</emphasis> ()</para>
+
+<para>Default destructor. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1process_1abdcca68a2cd65bbece91ca7b504dfe60">abort</link> (const bool immediate=false)</para>
+
+<para>Aborts a process if it&apos;s still alive. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1process_1aacb0108ddb7ee68eac145c092b4e4163">alive</link> () const noexcept</para>
+
+<para>Returns true if a process is either running or paused. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1process_1a0385aa714f8fe603a7d89c960b22751e">finished</link> () const noexcept</para>
+
+<para>Returns true if a process is already terminated. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1process_1ac7738f4e908293a072a89981a004669a">paused</link> () const noexcept</para>
+
+<para>Returns true if a process is currently paused. </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1process_1a6c716b08baea91192512aeb14f26328b">rejected</link> () const noexcept</para>
+
+<para>Returns true if a process terminated with errors. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1process_1aacc7fe0ef3265113079c70ff8cd9478d">tick</link> (const Delta delta, void *data=nullptr)</para>
+
+<para>Updates a process and its internal state if required. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Protected Member Functions    </title>
+        <itemizedlist>
+            <listitem><para>void <link linkend="_classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db">succeed</link> () noexcept</para>
+
+<para>Terminates a process with success if it&apos;s still alive. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c">fail</link> () noexcept</para>
+
+<para>Terminates a process with errors if it&apos;s still alive. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1process_1a2bcdfd9f2ec24b591ba1fbf38f563023">pause</link> () noexcept</para>
+
+<para>Stops a process if it&apos;s in a running state. </para>
+</listitem>
+            <listitem><para>void <link linkend="_classentt_1_1process_1a5b024d8b110a8ab631132acc6abfb9e1">unpause</link> () noexcept</para>
+
+<para>Restarts a process if it&apos;s paused. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+<simplesect><title>template&lt;typename Derived, typename Delta&gt;<?linebreak?>class entt::process&lt; Derived, Delta &gt;</title></simplesect>
+
+<para>Base class for processes. </para>
+
+
+
+<para>This class stays true to the CRTP idiom. Derived classes must specify what&apos;s the intended type for elapsed times.<?linebreak?> A process should expose publicly the following member functions whether required:</para>
+
+<para><itemizedlist>
+<listitem>
+<para><literallayout><computeroutput><emphasis role="keywordtype">void</emphasis>&#32;update(Delta,&#32;<emphasis role="keywordtype">void</emphasis>&#32;*);
+</computeroutput></literallayout></para>
+
+<para>It&apos;s invoked once per tick until a process is explicitly aborted or it terminates either with or without errors. Even though it&apos;s not mandatory to declare this member function, as a rule of thumb each process should at least define it to work properly. The <computeroutput>void *</computeroutput> parameter is an opaque pointer to user data (if any) forwarded directly to the process during an update.</para>
+</listitem><listitem>
+<para><literallayout><computeroutput><emphasis role="keywordtype">void</emphasis>&#32;init();
+</computeroutput></literallayout></para>
+
+<para>It&apos;s invoked when the process joins the running queue of a scheduler. This happens as soon as it&apos;s attached to the scheduler if the process is a top level one, otherwise when it replaces its parent if the process is a continuation.</para>
+</listitem><listitem>
+<para><literallayout><computeroutput><emphasis role="keywordtype">void</emphasis>&#32;succeeded();
+</computeroutput></literallayout></para>
+
+<para>It&apos;s invoked in case of success, immediately after an update and during the same tick.</para>
+</listitem><listitem>
+<para><literallayout><computeroutput><emphasis role="keywordtype">void</emphasis>&#32;failed();
+</computeroutput></literallayout></para>
+
+<para>It&apos;s invoked in case of errors, immediately after an update and during the same tick.</para>
+</listitem><listitem>
+<para><literallayout><computeroutput><emphasis role="keywordtype">void</emphasis>&#32;aborted();
+</computeroutput></literallayout></para>
+
+<para>It&apos;s invoked only if a process is explicitly aborted. There is no guarantee that it executes in the same tick, this depends solely on whether the process is aborted immediately or not.</para>
+</listitem></itemizedlist>
+</para>
+
+<para>Derived classes can change the internal state of a process by invoking the <computeroutput><link linkend="_classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db">succeed</link></computeroutput> and <computeroutput><link linkend="_classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c">fail</link></computeroutput> protected member functions and even pause or unpause the process itself.</para>
+
+<para><formalpara><title>See also</title>
+
+<para><link linkend="_namespaceentt_1afb4634a5b738455e0b6d35bb5444dbf4">scheduler</link></para>
+</formalpara>
+
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Derived</entry><entry>
+<para>Actual type of process that extends the class template. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>Delta</entry><entry>
+<para>Type to use to provide elapsed time. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1process_1abdcca68a2cd65bbece91ca7b504dfe60"/><section>
+    <title>abort()</title>
+<indexterm><primary>abort</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>abort</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::abort (const bool immediate = <computeroutput>false</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Aborts a process if it&apos;s still alive. </para>
+</para>
+
+<para>The function is idempotent and it does nothing if the process isn&apos;t alive.</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>immediate</entry><entry>
+<para>Requests an immediate operation. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1process_1aacb0108ddb7ee68eac145c092b4e4163"/><section>
+    <title>alive()</title>
+<indexterm><primary>alive</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>alive</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::alive ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns true if a process is either running or paused. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the process is still alive, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1process_1aac7438533f769e1d24836ca04f86ec7c"/><section>
+    <title>fail()</title>
+<indexterm><primary>fail</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>fail</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::fail ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[protected]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Terminates a process with errors if it&apos;s still alive. </para>
+</para>
+
+<para>The function is idempotent and it does nothing if the process isn&apos;t alive. </para>
+</section>
+<anchor xml:id="_classentt_1_1process_1a0385aa714f8fe603a7d89c960b22751e"/><section>
+    <title>finished()</title>
+<indexterm><primary>finished</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>finished</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::finished ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns true if a process is already terminated. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the process is terminated, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1process_1a72788a7962cf5001746c4714659f4630"/><section>
+    <title>operator=()<computeroutput>[1/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9">process</link> &amp; <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::operator= (const <link linkend="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9">process</link>&lt; Derived, Delta &gt; &amp; )<computeroutput>[default]</computeroutput></computeroutput></para><para>
+
+<para>Default copy assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This process. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1process_1aa0bf8ba1041e6fccd9062dc113ede77e"/><section>
+    <title>operator=()<computeroutput>[2/2]</computeroutput></title>
+<indexterm><primary>operator=</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>operator=</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput><link linkend="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9">process</link> &amp; <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::operator= (<link linkend="_classentt_1_1process_1a4a5cf6bbe22a8b5b60b8b6c7221bc3b9">process</link>&lt; Derived, Delta &gt; &amp;&amp; )<computeroutput>[default]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Default move assignment operator. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>This process. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1process_1a2bcdfd9f2ec24b591ba1fbf38f563023"/><section>
+    <title>pause()</title>
+<indexterm><primary>pause</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>pause</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::pause ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[protected]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Stops a process if it&apos;s in a running state. </para>
+</para>
+
+<para>The function is idempotent and it does nothing if the process isn&apos;t running. </para>
+</section>
+<anchor xml:id="_classentt_1_1process_1ac7738f4e908293a072a89981a004669a"/><section>
+    <title>paused()</title>
+<indexterm><primary>paused</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>paused</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::paused ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns true if a process is currently paused. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the process is paused, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1process_1a6c716b08baea91192512aeb14f26328b"/><section>
+    <title>rejected()</title>
+<indexterm><primary>rejected</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>rejected</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput>bool <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::rejected ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns true if a process terminated with errors. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True if the process terminated with errors, false otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1process_1a4380dab12dc4c7559ada2182468aa1db"/><section>
+    <title>succeed()</title>
+<indexterm><primary>succeed</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>succeed</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::succeed ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[protected]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Terminates a process with success if it&apos;s still alive. </para>
+</para>
+
+<para>The function is idempotent and it does nothing if the process isn&apos;t alive. </para>
+</section>
+<anchor xml:id="_classentt_1_1process_1aacc7fe0ef3265113079c70ff8cd9478d"/><section>
+    <title>tick()</title>
+<indexterm><primary>tick</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>tick</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::tick (const Delta delta, void * data = <computeroutput>nullptr</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Updates a process and its internal state if required. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>delta</entry><entry>
+<para>Elapsed time. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>data</entry><entry>
+<para>Optional data. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+<anchor xml:id="_classentt_1_1process_1a5b024d8b110a8ab631132acc6abfb9e1"/><section>
+    <title>unpause()</title>
+<indexterm><primary>unpause</primary><secondary>entt::process&lt; Derived, Delta &gt;</secondary></indexterm>
+<indexterm><primary>entt::process&lt; Derived, Delta &gt;</primary><secondary>unpause</secondary></indexterm>
+<computeroutput>template&lt;typename Derived, typename Delta&gt; </computeroutput><para><computeroutput>void <link linkend="_classentt_1_1process">entt::process</link>&lt; Derived, Delta &gt;::unpause ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[protected]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Restarts a process if it&apos;s paused. </para>
+</para>
+
+<para>The function is idempotent and it does nothing if the process isn&apos;t paused. </para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

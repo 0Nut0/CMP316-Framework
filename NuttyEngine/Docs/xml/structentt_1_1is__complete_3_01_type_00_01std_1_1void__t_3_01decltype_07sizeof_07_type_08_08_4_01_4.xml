@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structentt_1_1is__complete_3_01_type_00_01std_1_1void__t_3_01decltype_07sizeof_07_type_08_08_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>entt::is_complete&lt; Type, std::void_t&lt; decltype(sizeof(Type))&gt; &gt;</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::false_type</basecompoundref>
+    <basecompoundref prot="public" virt="non-virtual">std::true_type</basecompoundref>
+    <includes refid="entt_8hpp" local="no">entt.hpp</includes>
+    <templateparamlist>
+      <param>
+        <type>typename Type</type>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+<para>Provides the member constant <computeroutput>value</computeroutput> to true if a given type is complete, false otherwise.    </para>
+    </briefdescription>
+    <detaileddescription>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>Type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The type to test.    </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>entt::is_complete&lt; Type, std::void_t&lt; decltype(sizeof(Type))&gt; &gt;</label>
+        <link refid="structentt_1_1is__complete_3_01_type_00_01std_1_1void__t_3_01decltype_07sizeof_07_type_08_08_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::false_type</label>
+      </node>
+      <node id="3">
+        <label>std::true_type</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>entt::is_complete&lt; Type, std::void_t&lt; decltype(sizeof(Type))&gt; &gt;</label>
+        <link refid="structentt_1_1is__complete_3_01_type_00_01std_1_1void__t_3_01decltype_07sizeof_07_type_08_08_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="3" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>std::false_type</label>
+      </node>
+      <node id="3">
+        <label>std::true_type</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1271" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1271" bodyend="1271"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

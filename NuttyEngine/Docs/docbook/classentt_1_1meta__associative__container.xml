@@ -1,0 +1,422 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<section xmlns="http://docbook.org/ns/docbook" version="5.0" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="_classentt_1_1meta__associative__container" xml:lang="en-US">
+<title>entt::meta_associative_container Class Reference</title>
+<indexterm><primary>entt::meta_associative_container</primary></indexterm>
+<para>
+
+<para>Proxy object for associative containers. </para>
+ 
+</para>
+<para>
+<computeroutput>#include &lt;entt.hpp&gt;</computeroutput>
+</para>
+<simplesect>
+    <title>Public Types    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f"/>using <emphasis role="strong">size_type</emphasis> = std::size_t</para>
+
+<para>Unsigned integer type. </para>
+</listitem>
+            <listitem><para><anchor xml:id="_classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584"/>using <emphasis role="strong">iterator</emphasis> = meta_iterator</para>
+
+<para>Meta iterator type. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<simplesect>
+    <title>Public Member Functions    </title>
+        <itemizedlist>
+            <listitem><para><anchor xml:id="_classentt_1_1meta__associative__container_1a088ac917d0505b0dd55a0378cc725225"/><emphasis role="strong">meta_associative_container</emphasis> ()=default</para>
+
+<para>Default constructor. </para>
+</listitem>
+            <listitem><para>template&lt;typename Type&gt; </para><para><link linkend="_classentt_1_1meta__associative__container_1a79e0a60500cf5cb568ae41281a0aabf2">meta_associative_container</link> (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp;area, Type &amp;instance) noexcept</para>
+
+<para>Context aware constructor. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__type">meta_type</link> <link linkend="_classentt_1_1meta__associative__container_1ae6879353a0644282115e424f77f8a581">key_type</link> () const noexcept</para>
+
+<para>Returns the meta key type of a container. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__type">meta_type</link> <link linkend="_classentt_1_1meta__associative__container_1a9bae47c15cad6c219d3e03e6885f1675">mapped_type</link> () const noexcept</para>
+
+<para>Returns the meta mapped type of a container. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__type">meta_type</link> <link linkend="_classentt_1_1meta__associative__container_1ac41d995020762bcfa1cf0c7536d2eb9a">value_type</link> () const noexcept</para>
+
+<para>Returns the meta value type of a container.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f">size_type</link> <link linkend="_classentt_1_1meta__associative__container_1a8b569c0d4a96dfaf1bfed1383f6d3e24">size</link> () const noexcept</para>
+
+<para>Returns the size of a container.    </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__associative__container_1af8d886eee95047430e1272ae419be3e4">clear</link> ()</para>
+
+<para>Clears the content of a container.    </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__associative__container_1a53fc4476baf67e704987009774b9687b">reserve</link> (<link linkend="_classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f">size_type</link>)</para>
+
+<para>Reserves storage for at least the given number of elements.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584">iterator</link> <link linkend="_classentt_1_1meta__associative__container_1a86dcac50a81b30cd2720b3ac69318ada">begin</link> ()</para>
+
+<para>Returns an iterator to the first element of a container.    </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584">iterator</link> <link linkend="_classentt_1_1meta__associative__container_1a33088db7e4cf2bc52ec2d47fa62d4705">end</link> ()</para>
+
+<para>Returns an iterator that is past the last element of a container.    </para>
+</listitem>
+            <listitem><para>bool <link linkend="_classentt_1_1meta__associative__container_1a292d90c2d8cbee3d6c2c32a899a9cb5e">insert</link> (<link linkend="_classentt_1_1meta__any">meta_any</link>, <link linkend="_classentt_1_1meta__any">meta_any</link>)</para>
+
+<para>Inserts a key-only or key/value element into a container. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f">size_type</link> <link linkend="_classentt_1_1meta__associative__container_1a272ccae1664e37085c48aeff2e44c244">erase</link> (<link linkend="_classentt_1_1meta__any">meta_any</link>)</para>
+
+<para>Removes the specified element from a container. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584">iterator</link> <link linkend="_classentt_1_1meta__associative__container_1a2886d0a5df87b31cb7c8804ab097b585">find</link> (<link linkend="_classentt_1_1meta__any">meta_any</link>)</para>
+
+<para>Returns an iterator to the element with a given key, if any. </para>
+</listitem>
+            <listitem><para><link linkend="_classentt_1_1meta__associative__container_1a3fb7890a5a5e93ed3b76c7206b71a901">operator bool</link> () const noexcept</para>
+
+<para>Returns false if a proxy is invalid, true otherwise. </para>
+</listitem>
+        </itemizedlist>
+</simplesect>
+<section>
+<title>Detailed Description</title>
+
+<para>Proxy object for associative containers. </para>
+</section>
+<section>
+<title>Constructor &amp; Destructor Documentation</title>
+<anchor xml:id="_classentt_1_1meta__associative__container_1a79e0a60500cf5cb568ae41281a0aabf2"/><section>
+    <title>meta_associative_container()</title>
+<indexterm><primary>meta_associative_container</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>meta_associative_container</secondary></indexterm>
+<computeroutput>template&lt;typename Type&gt; </computeroutput><para><computeroutput>entt::meta_associative_container::meta_associative_container (const <link linkend="_classentt_1_1meta__ctx">meta_ctx</link> &amp; area, Type &amp; instance)<computeroutput>[inline]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Context aware constructor. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Template Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>Type</entry><entry>
+<para>Type of container to wrap. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>area</entry><entry>
+<para>The context from which to search for meta types. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>instance</entry><entry>
+<para>The container to wrap. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                </para>
+</section>
+</section>
+<section>
+<title>Member Function Documentation</title>
+<anchor xml:id="_classentt_1_1meta__associative__container_1a86dcac50a81b30cd2720b3ac69318ada"/><section>
+    <title>begin()</title>
+<indexterm><primary>begin</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>begin</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584">meta_associative_container::iterator</link> entt::meta_associative_container::begin ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the first element of a container.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator to the first element of the container.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1af8d886eee95047430e1272ae419be3e4"/><section>
+    <title>clear()</title>
+<indexterm><primary>clear</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>clear</secondary></indexterm>
+<para><computeroutput>bool entt::meta_associative_container::clear ( )<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Clears the content of a container.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>True in case of success, false otherwise.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1a33088db7e4cf2bc52ec2d47fa62d4705"/><section>
+    <title>end()</title>
+<indexterm><primary>end</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>end</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584">meta_associative_container::iterator</link> entt::meta_associative_container::end ( )<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator that is past the last element of a container.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>An iterator that is past the last element of the container.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1a272ccae1664e37085c48aeff2e44c244"/><section>
+    <title>erase()</title>
+<indexterm><primary>erase</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>erase</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f">meta_associative_container::size_type</link> entt::meta_associative_container::erase (<link linkend="_classentt_1_1meta__any">meta_any</link> key)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Removes the specified element from a container. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>key</entry><entry>
+<para>The key of the element to remove. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A bool denoting whether the removal took place. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1a2886d0a5df87b31cb7c8804ab097b585"/><section>
+    <title>find()</title>
+<indexterm><primary>find</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>find</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__associative__container_1aafbaf281035562432a4e8e55443e9584">meta_associative_container::iterator</link> entt::meta_associative_container::find (<link linkend="_classentt_1_1meta__any">meta_any</link> key)<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput></computeroutput></para><para>
+
+<para>Returns an iterator to the element with a given key, if any. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>key</entry><entry>
+<para>The key of the element to search. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>An iterator to the element with the given key, if any. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1a292d90c2d8cbee3d6c2c32a899a9cb5e"/><section>
+    <title>insert()</title>
+<indexterm><primary>insert</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>insert</secondary></indexterm>
+<para><computeroutput>bool entt::meta_associative_container::insert (<link linkend="_classentt_1_1meta__any">meta_any</link> key, <link linkend="_classentt_1_1meta__any">meta_any</link> value = <computeroutput>{}</computeroutput>
+)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Inserts a key-only or key/value element into a container. </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>key</entry><entry>
+<para>The key of the element to insert. </para>
+</entry>
+                            </row>
+                            <row>
+<entry>value</entry><entry>
+<para>The value of the element to insert, if needed. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>A bool denoting whether the insertion took place. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1ae6879353a0644282115e424f77f8a581"/><section>
+    <title>key_type()</title>
+<indexterm><primary>key_type</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>key_type</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__type">meta_type</link> entt::meta_associative_container::key_type ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the meta key type of a container. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The meta key type of the a container. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1a9bae47c15cad6c219d3e03e6885f1675"/><section>
+    <title>mapped_type()</title>
+<indexterm><primary>mapped_type</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>mapped_type</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__type">meta_type</link> entt::meta_associative_container::mapped_type ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the meta mapped type of a container. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The meta mapped type of the a container. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1a3fb7890a5a5e93ed3b76c7206b71a901"/><section>
+    <title>operator bool()</title>
+<indexterm><primary>operator bool</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>operator bool</secondary></indexterm>
+<para><computeroutput>entt::meta_associative_container::operator bool ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[explicit]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns false if a proxy is invalid, true otherwise. </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>False if the proxy is invalid, true otherwise. </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1a53fc4476baf67e704987009774b9687b"/><section>
+    <title>reserve()</title>
+<indexterm><primary>reserve</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>reserve</secondary></indexterm>
+<para><computeroutput>bool entt::meta_associative_container::reserve (<link linkend="_classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f">size_type</link> sz)<computeroutput>[inline]</computeroutput></computeroutput></para><para>
+
+<para>Reserves storage for at least the given number of elements.    </para>
+</para>
+
+<para>
+                <formalpara>
+                    <title>
+Parameters</title>
+                    <para>
+                    <table frame="all">
+                        <tgroup cols="2" align="left" colsep="1" rowsep="1">
+                        <colspec colwidth="1*"/>
+                        <colspec colwidth="4*"/>
+                        <tbody>
+                            <row>
+<entry>sz</entry><entry>
+<para>The new capacity of the container. </para>
+</entry>
+                            </row>
+                        </tbody>
+                        </tgroup>
+                    </table>
+                    </para>
+                </formalpara>
+                <formalpara><title>Returns</title>
+
+<para>True in case of success, false otherwise.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1a8b569c0d4a96dfaf1bfed1383f6d3e24"/><section>
+    <title>size()</title>
+<indexterm><primary>size</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>size</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__associative__container_1a9ef078a3364ff3d53cec2bda15f4782f">meta_associative_container::size_type</link> entt::meta_associative_container::size ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the size of a container.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The size of the container.    </para>
+</formalpara>
+</para>
+</section>
+<anchor xml:id="_classentt_1_1meta__associative__container_1ac41d995020762bcfa1cf0c7536d2eb9a"/><section>
+    <title>value_type()</title>
+<indexterm><primary>value_type</primary><secondary>entt::meta_associative_container</secondary></indexterm>
+<indexterm><primary>entt::meta_associative_container</primary><secondary>value_type</secondary></indexterm>
+<para><computeroutput><link linkend="_classentt_1_1meta__type">meta_type</link> entt::meta_associative_container::value_type ( ) const<computeroutput>[inline]</computeroutput>, <computeroutput>[nodiscard]</computeroutput>, <computeroutput>[noexcept]</computeroutput></computeroutput></para><para>
+
+<para>Returns the meta value type of a container.    </para>
+</para>
+
+<para><formalpara><title>Returns</title>
+
+<para>The meta value type of the container.    </para>
+</formalpara>
+</para>
+</section>
+<para>
+The documentation for this class was generated from the following file:</para>
+C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp</section>
+</section>

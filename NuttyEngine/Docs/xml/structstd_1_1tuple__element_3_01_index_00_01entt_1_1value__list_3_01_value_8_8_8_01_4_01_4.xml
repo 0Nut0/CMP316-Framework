@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
+  <compounddef id="structstd_1_1tuple__element_3_01_index_00_01entt_1_1value__list_3_01_value_8_8_8_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>std::tuple_element&lt; Index, entt::value_list&lt; Value... &gt; &gt;</compoundname>
+    <basecompoundref refid="structentt_1_1value__list__element" prot="public" virt="non-virtual">entt::value_list_element&lt; Index, entt::value_list&lt; Value... &gt; &gt;</basecompoundref>
+    <templateparamlist>
+      <param>
+        <type>std::size_t</type>
+        <declname>Index</declname>
+        <defname>Index</defname>
+      </param>
+      <param>
+        <type>auto...</type>
+        <declname>Value</declname>
+        <defname>Value</defname>
+      </param>
+    </templateparamlist>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>entt::value_list_element&lt; Index, entt::value_list&lt; Value... &gt; &gt;</label>
+        <link refid="structentt_1_1value__list__element"/>
+      </node>
+      <node id="1">
+        <label>std::tuple_element&lt; Index, entt::value_list&lt; Value... &gt; &gt;</label>
+        <link refid="structstd_1_1tuple__element_3_01_index_00_01entt_1_1value__list_3_01_value_8_8_8_01_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>entt::value_list_element&lt; Index, entt::value_list&lt; Value... &gt; &gt;</label>
+        <link refid="structentt_1_1value__list__element"/>
+      </node>
+      <node id="1">
+        <label>std::tuple_element&lt; Index, entt::value_list&lt; Value... &gt; &gt;</label>
+        <link refid="structstd_1_1tuple__element_3_01_index_00_01entt_1_1value__list_3_01_value_8_8_8_01_4_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" line="1527" column="1" bodyfile="C:/UniWork/cmp316/CMP316-Framework/NuttyEngine/NuttyEngine/Libs/entt/entt.hpp" bodystart="1527" bodyend="1527"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
