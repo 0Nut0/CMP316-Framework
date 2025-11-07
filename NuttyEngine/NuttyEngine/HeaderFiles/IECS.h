@@ -1,9 +1,0 @@
-
-
-namespace Nutty 
-{
-	class NuttyIECS 
-	{
-		
-	};
-}

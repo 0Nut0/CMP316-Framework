@@ -5,9 +5,13 @@ namespace Nutty
 {
 	//brief:
 	/*
-		Cannot make interface for this class as there would be less of a logical way
-		to interface with this class as it is illegal to have templated virtual functions in c++
-		so instead provide the ecs itself as a pointer to the game, and the linker behaves since the functions are marked as inline.
+	
+		inline makes it so the entire function definition is copied into the DLL files Translation unit at compile time
+		so the dll ends up with its own version of said function.
+
+		for the functionality im going for this is fine as the game is the only thing that will actually use the ECS
+		entities will still be efected the same way they should normally be. Its doen this way purely to avoid making 
+		wrapper functions for adding or getting components (i can keep a less reppettitive approach with less interacting with actual engine code to interacting with this system).
 		
 
 		

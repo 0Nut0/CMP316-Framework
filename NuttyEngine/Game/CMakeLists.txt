@@ -9,6 +9,7 @@ target_include_directories(Game PRIVATE "${CMAKE_SOURCE_DIR}/NuttyEngine/Graphic
 target_include_directories(Game PRIVATE "${CMAKE_SOURCE_DIR}/NuttyEngine/ECS")
 target_include_directories(Game PRIVATE "${CMAKE_SOURCE_DIR}/NuttyEngine/Components")
 target_include_directories(Game PRIVATE "${CMAKE_SOURCE_DIR}/NuttyEngine/Libs")
+target_include_directories(Game PRIVATE "${CMAKE_SOURCE_DIR}/NuttyEngine/Systems")
 
 
 #C:\UniWork\cmp316\CMP316-Framework\NuttyEngine\out\build\x64-debug\_deps\sdl3-src\include\SDL3
