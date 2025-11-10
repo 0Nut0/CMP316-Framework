@@ -3,7 +3,26 @@
 Texture2D texture0 : register(t0);
 SamplerState sampler0 : register(s0);
 
-cbuffer LightBuffer
+
+struct Material
+{
+    Texture2D albedo;
+    Texture2D metallic;
+};
+
+
+
+
+
+
+Material mat : register(t2);
+
+
+
+
+
+
+cbuffer LightBuffer : register(b0)
 {
     float4 ambient;
     float4 diffuse;

@@ -6,6 +6,7 @@
 #include "ID3D11Renderer.h"
 #include "TransformComponent.h"
 #include "NuttyIMesher.h"
+#include "MeshComponent.h"
 //class ID3D11Renderer;
 #include <iostream>
 namespace Nutty

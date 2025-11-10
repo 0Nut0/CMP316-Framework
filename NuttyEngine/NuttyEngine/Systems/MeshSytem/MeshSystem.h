@@ -1,6 +1,8 @@
 
 #pragma once
 #include "NuttyIMesher.h"
+#include "MeshComponent.h"
+#include "d3d11.h"
 namespace Nutty
 {
 	//Mesh System 

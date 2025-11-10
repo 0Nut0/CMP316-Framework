@@ -17,12 +17,18 @@ Nutty::Game::Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input,NuttyE
 	}
 	if (ecs->AddComponent<Nutty::MeshComponent>(obj1)) 
 	{
-		
+		std::cout << "MeshComponent Added to obj1" << std::endl;
+
 	}
 
 
 	auto* t = ecs->GetComponent<Nutty::TransformComponent>(ecs->Get("GameObject1"));
+	auto* m = ecs->GetComponent<Nutty::MeshComponent>(ecs->Get("GameObject1"));
 
+	m->type = MeshType::CUBE;
+	m->topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+
+	meshSystem->CreateMesh(&world);
 
 
 }

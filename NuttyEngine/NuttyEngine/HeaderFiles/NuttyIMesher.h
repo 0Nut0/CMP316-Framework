@@ -1,8 +1,9 @@
-#include "MeshComponent.h"
+
+#pragma once
 #include "entt/entt.hpp"
 namespace Nutty 
 {
-	
+	class MeshComponent;
 	//mesh interface tobe passed to the game
 	class NuttyIMesher
 	{
