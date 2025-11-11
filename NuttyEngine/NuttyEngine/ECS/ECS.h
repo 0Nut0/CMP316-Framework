@@ -1,6 +1,7 @@
 
 #include "entt/entt.hpp"
 #include "Component.h"
+#include <memory>
 namespace Nutty 
 {
 	//brief:
@@ -29,24 +30,26 @@ namespace Nutty
 	public:
 		inline NuttyECS() 
 		{
-		
+			currentRegistry = std::make_unique<entt::registry>();
 		};
 		inline ~NuttyECS() 
 		{
-		
 		};
 
 		//called through the interface, these wrap the existing template function as virtual templates are not allowed in C++
+
+
+		inline entt::registry* Registry() 
+		{
+			return currentRegistry.get();
+		}
 
 		//clears the Entity tracking map
 		inline void clear() 
 		{
 			currentRegistry->clear();
 		};
-		inline void SetRegistry(entt::registry* _reg) 
-		{
-			currentRegistry = _reg;
-		}
+		
 		
 		inline NuttyEntity Get(std::string _name)
 		{
@@ -102,7 +105,7 @@ namespace Nutty
 		}
 
 	private:
-		entt::registry* currentRegistry;
+		std::unique_ptr<entt::registry> currentRegistry;
 		std::map<std::string, NuttyEntity> trackingMap;
 	};
 }

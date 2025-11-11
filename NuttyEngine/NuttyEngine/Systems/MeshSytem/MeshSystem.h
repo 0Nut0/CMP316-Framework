@@ -15,9 +15,9 @@ namespace Nutty
 		void CreateMesh(entt::registry* _reg) override;
 		void CreateModel(entt::registry* _reg, wchar_t* _location);
 	private:
-		void CreateCube(MeshComponent _comp);
-		void CreateSphere(MeshComponent _comp);
-		void CreatePlane(MeshComponent _comp);
+		void CreateCube(MeshComponent* _comp);
+		void CreateSphere(MeshComponent* _comp);
+		void CreatePlane(MeshComponent* _comp);
 
 		ID3D11Device* device;
 		ID3D11DeviceContext* context;

@@ -1,7 +1,7 @@
 #include "D3D11Renderer.h"
 #include <iostream>
 #include "SDL3/SDL_system.h"
-
+#include "ECS.h"
 namespace Nutty 
 {
 
@@ -119,14 +119,45 @@ namespace Nutty
 		return &gContext;
 	}
 
-	void D3D11Renderer::render(InstanceData* _data)
+	void D3D11Renderer::render(entt::registry* _reg)
 	{
 		//sends data to the current shader
 		//sets the shader params
 		//calls to render on the current shader
-		defaultShader->sendMeshData(_data);
-		defaultShader->SetShaderParams(_data);
-		defaultShader->render(_data->indexCount);
+		//get views to objects with mesh or light
+
+		auto meshView = _reg->view<Nutty::MeshComponent, Nutty::TransformComponent>();
+		//auto lightView = _reg->view<Nutty::Light>();
+		
+		//temp view matrix for time being
+		DirectX::XMMATRIX view;
+		
+
+		view = DirectX::XMMatrixLookAtLH({ 0.f,0.f,-10.f }, { 0.f,0.f,1.f }, { 0.f,1.f,0.f });
+
+
+		for (auto& it : meshView) 
+		{
+			//ge this meshes transform
+			Nutty::TransformComponent* t = &meshView.get<Nutty::TransformComponent>(it);
+			Nutty::MeshComponent* m = &meshView.get<Nutty::MeshComponent>(it);
+
+			DirectX::XMMATRIX translation =DirectX::XMMatrixTranslation(t->position.x, t->position.y, t->position.z);
+			DirectX::XMMATRIX scale = DirectX::XMMatrixScaling(t->scale.x, t->scale.y, t->scale.z);
+
+			t->WorldMatrix = translation * scale;
+			//only perform rendering for this if both components are present
+			if (m && t ) 
+			{
+				defaultShader->sendMeshData(m);
+				defaultShader->SetShaderParams(t->WorldMatrix, view, projectionMatrix, nullptr, &m->material);
+				defaultShader->render(m->indexCount);
+			}
+			
+		}
+
+
+	
 
 		
 

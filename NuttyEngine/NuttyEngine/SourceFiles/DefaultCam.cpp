@@ -1,7 +1,8 @@
 #include "DefaultCam.h"
 #include "SDL3/SDL_keyboard.h"
 #include "SDL3/SDL.h"
-namespace Nutty 
+#include "NuttyICameraSystem.h"
+namespace Nutty
 {
 	Camera::Camera(ID3D11Device* _device, ID3D11DeviceContext* _context, IInput* _input,int width,int height)
 	{
@@ -150,6 +151,8 @@ namespace Nutty
 		
 
 	}
+
+
 
 
 

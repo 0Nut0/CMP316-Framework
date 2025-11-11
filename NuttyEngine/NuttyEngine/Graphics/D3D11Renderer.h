@@ -1,14 +1,17 @@
-
+#pragma once
 #include "DirectXMath.h"
 #include "SDL3/SDL.h"
 #include "ID3D11Renderer.h"
 #include "ShaderClasses/DefaultShader.h"
 #include "DefaultCam.h"
 #include <memory>
+#include "MeshComponent.h"
+#include "TransformComponent.h"
+
 using namespace Microsoft::WRL;
 namespace Nutty
 {
-	
+	class NuttyEntity;
 	//class for 3D Renderer using DirectX11
 	class D3D11Renderer : public ID3D11Renderer
 	{
@@ -26,7 +29,7 @@ namespace Nutty
 		D3D11_VIEWPORT GetViewport() override;
 		GraphicsContext* GetGraphicsContext() override;
 
-		void render(InstanceData* _data) override;
+		void render(entt::registry* _reg) override;
 
 		//set up functions
 		void createFactory();

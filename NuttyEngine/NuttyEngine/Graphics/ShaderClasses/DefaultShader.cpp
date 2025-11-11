@@ -94,7 +94,7 @@ namespace Nutty
 
 	}
 
-	void DefaultShader::SetShaderParams(InstanceData* _data)
+	void DefaultShader::SetShaderParams(DirectX::XMMATRIX _world, DirectX::XMMATRIX _view, DirectX::XMMATRIX _projection, Light* _lightComponent , Material* _mat)
 	{
 		D3D11_MAPPED_SUBRESOURCE mappedResource;
 		MatrixBuffer* matPtr;
@@ -117,27 +117,28 @@ namespace Nutty
 
 
 
-		matPtr->world =DirectX::XMMatrixTranspose( _data->WorldMatrix);
-		matPtr->view = DirectX::XMMatrixTranspose(_data->viewMatrix);
-		matPtr->projection = DirectX::XMMatrixTranspose(_data->OrthoMatrix);
+		matPtr->world =DirectX::XMMatrixTranspose( _world);
+		matPtr->view = DirectX::XMMatrixTranspose(_view);
+		matPtr->projection = DirectX::XMMatrixTranspose(_projection);
 
 		context->VSSetConstantBuffers(0, 1, matrixBuffer.GetAddressOf());
 		context->Unmap(*matrixBuffer.GetAddressOf(), 0);
 
 		//set params to pass to the shaders
 		
+		//set this objects material in the shader
 
 
 	}
 
-	void DefaultShader::sendMeshData(InstanceData* _data)
+	void DefaultShader::sendMeshData(MeshComponent* _data)
 	{
 		unsigned int stride = sizeof(Vertex) ;
 		unsigned int offset = 0;
 
 		context->IASetVertexBuffers(0, 1, _data->vertexBuffer.GetAddressOf(), &stride, &offset);
 		context->IASetIndexBuffer(*_data->indexBuffer.GetAddressOf(), DXGI_FORMAT_R32_UINT, 0);
-		context->IASetPrimitiveTopology(_data->top);
+		context->IASetPrimitiveTopology(_data->topology);
 
 	}
 

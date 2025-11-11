@@ -24,6 +24,7 @@ namespace Nutty
 
 		void HandleInput(float dt) override;
 		void update(float dt) override;
+		void Render() override;
 		void init() override;
 		
 
@@ -40,6 +41,5 @@ namespace Nutty
 
 	private:
 		//game specific
-		entt::registry world;
 	};
 };

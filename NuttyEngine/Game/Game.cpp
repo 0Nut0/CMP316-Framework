@@ -6,7 +6,6 @@ Nutty::Game::Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input,NuttyE
 	input = _input;
 	ecs = _ecs;
 	meshSystem = _meshSystem;
-	ecs->SetRegistry(&world);
 
 	NuttyEntity obj1 = ecs->create("GameObject1");
 	std::cout << obj1._name << " Has entity : " << static_cast<uint32_t>(obj1.ent);
@@ -22,13 +21,16 @@ Nutty::Game::Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input,NuttyE
 	}
 
 
-	auto* t = ecs->GetComponent<Nutty::TransformComponent>(ecs->Get("GameObject1"));
-	auto* m = ecs->GetComponent<Nutty::MeshComponent>(ecs->Get("GameObject1"));
+	auto* t = ecs->GetComponent<Nutty::TransformComponent>(obj1);
+	auto* m = ecs->GetComponent<Nutty::MeshComponent>(obj1);
 
 	m->type = MeshType::CUBE;
 	m->topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 
-	meshSystem->CreateMesh(&world);
+	meshSystem->CreateMesh(ecs->Registry());
+
+	auto* m2 = ecs->GetComponent<Nutty::MeshComponent>(obj1);
+
 
 
 }
@@ -44,7 +46,6 @@ void Nutty::Game::init()
 {
 
 
-	D3D11_VIEWPORT vp = rInterface->GetViewport();
 
 
 }
@@ -56,12 +57,18 @@ void Nutty::Game::HandleInput(float _dt)
 void Nutty::Game::update(float dt) 
 {
 	//calls the run function for the current scene of the game	
-	rInterface->beginScene();
 	
-	rInterface->endScene();
 }
 
+void Nutty::Game::Render() 
+{
+	rInterface->beginScene();
 
+	rInterface->render(ecs->Registry());
+
+
+	rInterface->endScene();
+}
 
 
 

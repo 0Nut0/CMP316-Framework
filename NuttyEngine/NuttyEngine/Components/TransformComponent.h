@@ -33,8 +33,10 @@ namespace Nutty
 		//used for imGui
 		DirectX::XMFLOAT3 position;
 		DirectX::XMFLOAT3 rotation;
-		DirectX::XMFLOAT3 scale;
+		DirectX::XMFLOAT3 scale = {1.f,1.f,1.f};
 
+
+		DirectX::XMMATRIX WorldMatrix;
 		//used for instance data
 	};
 }

@@ -1,8 +1,10 @@
 #include "BaseShader.h"
 #include "InstanceData.h"
+#include "MeshComponent.h"
 
 namespace Nutty 
 {
+	
 
 
 	class DefaultShader : public BaseShader
@@ -10,8 +12,8 @@ namespace Nutty
 	public:
 		DefaultShader(ID3D11Device* device, ID3D11DeviceContext* context, std::wstring _vShader, std::wstring _pShader);
 		void Init() override;
-		void SetShaderParams(InstanceData* _data);
-		void sendMeshData(InstanceData* _data);
+		void SetShaderParams(DirectX::XMMATRIX _world, DirectX::XMMATRIX _view, DirectX::XMMATRIX _projection, Light* _lightComponent, Material* _mat);
+		void sendMeshData(MeshComponent* _data);
 		void render(int indexCount);
 
 

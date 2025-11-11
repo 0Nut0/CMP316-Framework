@@ -64,6 +64,7 @@ void Nutty::EngineApp::Run()
 		HandleWindowEvents(&quit);
 		game->HandleInput(deltaTime);
 		game->update(deltaTime);
+		game->Render();
 
 	}
 

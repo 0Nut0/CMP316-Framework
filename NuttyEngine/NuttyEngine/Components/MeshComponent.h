@@ -28,8 +28,11 @@ namespace Nutty
 		MeshType type;
 		D3D11_PRIMITIVE_TOPOLOGY topology;
 
-		int indexCount;
-		int vertexCount;
+		char* resourceGUID;
+
+
+		int indexCount = 0;
+		int vertexCount = 0;
 	};
 
 }

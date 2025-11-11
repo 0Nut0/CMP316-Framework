@@ -25,34 +25,23 @@ void Nutty::NuttyMesher::CreateMesh(entt::registry* _reg)
 	for (auto& it : meshComponents) 
 	{
 		auto* mesh = _reg->try_get<Nutty::MeshComponent>(it);
-		auto ent = _reg->try_get<Nutty::NuttyEntity>(it);
 		if (mesh) 
 		{
-			ID3D11Buffer& vBuffer = *mesh->vertexBuffer.Get();
-			ID3D11Buffer& iBuffer = *mesh->indexBuffer.Get();
-
 			switch (mesh->type)
 			{
 			case::Nutty::MeshType::CUBE:
-				CreateCube(*mesh);
+				CreateCube(mesh);
 				break;
 			case::Nutty::MeshType::PLANE:
-				CreatePlane(*mesh);
+				CreatePlane(mesh);
 				break;
 			case ::Nutty::SPHERE:
-				CreateSphere(*mesh);
+				CreateSphere(mesh);
 				break;
 			default:
-				if (ent)
-					std::cout << "Mesh Type not defined for :  " << ent->_name << " entity handle : " << static_cast<uint32_t>(ent->ent);
 				break;
 			}
 			
-		}
-		else if (ent)
-		{
-			std::cout << "Mesh Component not created for :  " << ent->_name << " entity handle : " << static_cast<uint32_t>(ent->ent);
-
 		}
 	}
 }
@@ -67,7 +56,7 @@ void Nutty::NuttyMesher::CreateModel(entt::registry* _reg, wchar_t* _location)
 
 
 
-void Nutty::NuttyMesher::CreateCube(MeshComponent _comp)
+void Nutty::NuttyMesher::CreateCube(MeshComponent* _comp)
 {
 	//create a cube
 	std::vector<Vertex> vertexBuffer
@@ -101,7 +90,7 @@ void Nutty::NuttyMesher::CreateCube(MeshComponent _comp)
 	resource.SysMemSlicePitch = 0;
 
 	//creates new buffer inside the instance data of this Mesh
-	HRESULT HR = device->CreateBuffer(&BufferDesc, &resource, &_comp.vertexBuffer);
+	HRESULT HR = device->CreateBuffer(&BufferDesc, &resource, &_comp->vertexBuffer);
 
 	//change bytewidth for indices
 	BufferDesc.ByteWidth = sizeof(unsigned long) * indexBuffer.size();
@@ -110,22 +99,22 @@ void Nutty::NuttyMesher::CreateCube(MeshComponent _comp)
 	resource.SysMemPitch = 0;
 	resource.SysMemSlicePitch = 0;
 
-	device->CreateBuffer(&BufferDesc, &resource, &_comp.indexBuffer);
+	device->CreateBuffer(&BufferDesc, &resource, &_comp->indexBuffer);
 
 
-	_comp.topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
-	_comp.indexCount = indexBuffer.size();
-	_comp.vertexCount = vertexBuffer.size();
+	_comp->topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+	_comp->indexCount = indexBuffer.size();
+	_comp->vertexCount = vertexBuffer.size();
 	
 
 }
 
-void Nutty::NuttyMesher::CreateSphere(MeshComponent _comp)
+void Nutty::NuttyMesher::CreateSphere(MeshComponent* _comp)
 {
 	//create a sphere
 }
 
-void Nutty::NuttyMesher::CreatePlane(MeshComponent _comp)
+void Nutty::NuttyMesher::CreatePlane(MeshComponent*_comp)
 {
 	//create a plane
 }
