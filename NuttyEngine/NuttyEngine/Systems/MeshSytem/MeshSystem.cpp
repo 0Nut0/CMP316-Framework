@@ -3,10 +3,13 @@
 #include <iostream>
 #include "ECS.h"
 #include "Vertex.h"
+#include "OBJL/OBJ_Loader.h"
+
 Nutty::NuttyMesher::NuttyMesher(ID3D11Device* _dev, ID3D11DeviceContext* _cont)
 {
 	device = _dev;
 	context = _cont;
+	loader = new objl::Loader();
 }
 
 Nutty::NuttyMesher::~NuttyMesher()
@@ -46,10 +49,89 @@ void Nutty::NuttyMesher::CreateMesh(entt::registry* _reg)
 	}
 }
 
-void Nutty::NuttyMesher::CreateModel(entt::registry* _reg, wchar_t* _location)
+void Nutty::NuttyMesher::CreateModel(MeshModelComponent* _meshComp, std::string _location, bool _flipV)
 {
-	//will come back to this later
+	//will replace with the asset manager
+	loader->LoadFile(_location);
+	
+	std::vector<Vertex> vertices;
+	std::vector<uint32_t>indices;
+	
 
+	for (int i = 0; i < loader->LoadedMeshes.size(); ++i) 
+	{
+		//loop over each mesh
+		MeshComponent mesh;
+		//get the loaded mesh and transfer all its things to the engines mesh type
+		objl::Mesh loadedMesh = loader->LoadedMeshes[i];
+
+		for (int v = 0; v < loadedMesh.Vertices.size(); ++v) 
+		{
+			Vertex vert;
+			objl::Vector3 normal, position;
+			objl::Vector2 uv;
+
+			normal = loadedMesh.Vertices[v].Normal;
+			position = loadedMesh.Vertices[v].Position;
+			uv = loadedMesh.Vertices[v].TextureCoordinate;
+
+			vert.normal = DirectX::XMFLOAT3(normal.X, normal.Y, normal.Z);
+			vert.position = DirectX::XMFLOAT4(position.X, position.Y, position.Z,1.f);
+			vert.texCoord = DirectX::XMFLOAT2(uv.X, uv.Y);
+			vert.texCoord.y *= -1;
+
+		}
+
+		for (int k = 0; k < loadedMesh.Indices.size(); ++k) 
+		{
+			indices.push_back(loadedMesh.Indices[k]);
+		}
+
+
+		std::reverse(indices.begin(), indices.end());
+		
+		//call to texture manager to load textures
+
+		//Material mat;
+		//mat.albedo = //texture SRV
+
+
+		D3D11_BUFFER_DESC BufferDesc;
+
+		BufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+		BufferDesc.ByteWidth = sizeof(Vertex) * vertices.size();
+		BufferDesc.CPUAccessFlags = 0;
+		BufferDesc.MiscFlags = 0;
+		BufferDesc.Usage = D3D11_USAGE_DEFAULT;
+
+		D3D11_SUBRESOURCE_DATA resource;
+		resource.pSysMem = vertices.data();
+		resource.SysMemPitch = 0;
+		resource.SysMemSlicePitch = 0;
+
+		//creates new buffer inside the instance data of this Mesh
+		HRESULT HR = device->CreateBuffer(&BufferDesc, &resource, mesh.vertexBuffer.GetAddressOf());
+
+		//change bytewidth for indices
+		BufferDesc.ByteWidth = sizeof(unsigned long) * indices.size();
+
+		resource.pSysMem = indices.data();
+		resource.SysMemPitch = 0;
+		resource.SysMemSlicePitch = 0;
+
+		device->CreateBuffer(&BufferDesc, &resource, mesh.indexBuffer.GetAddressOf());
+
+
+		mesh.topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+		mesh.indexCount = indices.size();
+		mesh.vertexCount = vertices.size();
+
+
+		_meshComp->meshes.push_back(mesh);
+	}
+	
+
+	
 }
 
 

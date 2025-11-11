@@ -34,5 +34,8 @@ namespace Nutty
 		int indexCount = 0;
 		int vertexCount = 0;
 	};
-
+	struct MeshModelComponent 
+	{
+		std::vector<MeshComponent> meshes;
+	};
 }

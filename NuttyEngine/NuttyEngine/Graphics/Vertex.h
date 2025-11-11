@@ -4,6 +4,7 @@
 #include <vector>
 struct Vertex
 {
+	Vertex() = default;
 	Vertex(DirectX::XMFLOAT4 _position,DirectX::XMFLOAT2 _texCoord, DirectX::XMFLOAT3 _normal)
 	{
 		position = _position;

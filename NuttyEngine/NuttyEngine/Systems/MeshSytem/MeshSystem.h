@@ -3,8 +3,13 @@
 #include "NuttyIMesher.h"
 #include "MeshComponent.h"
 #include "d3d11.h"
+namespace objl 
+{
+	class Loader;
+}
 namespace Nutty
 {
+	
 	//Mesh System 
 	class NuttyMesher : public NuttyIMesher
 	{
@@ -13,7 +18,7 @@ namespace Nutty
 		~NuttyMesher();
 
 		void CreateMesh(entt::registry* _reg) override;
-		void CreateModel(entt::registry* _reg, wchar_t* _location);
+		void CreateModel(MeshModelComponent* _meshComp, wchar_t* _location, bool _flipV);
 	private:
 		void CreateCube(MeshComponent* _comp);
 		void CreateSphere(MeshComponent* _comp);
@@ -21,5 +26,6 @@ namespace Nutty
 
 		ID3D11Device* device;
 		ID3D11DeviceContext* context;
+		objl::Loader* loader;
 	};
 }

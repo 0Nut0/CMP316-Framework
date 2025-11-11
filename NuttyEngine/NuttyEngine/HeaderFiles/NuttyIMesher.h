@@ -9,7 +9,7 @@ namespace Nutty
 	{
 	public:
 		virtual void CreateMesh(entt::registry* _reg) = 0;
-		
+		virtual void CreateModel(MeshComponent* _meshComp, wchar_t* _location, bool _flipV) = 0;
 		
 	};
 }
