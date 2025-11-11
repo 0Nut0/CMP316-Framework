@@ -79,13 +79,7 @@ namespace Nutty
 			//rotation.y = rotation.y / XMVectorGetW(CurrentRotVec);
 			//rotation.z = rotation.z / XMVectorGetW(CurrentRotVec);
 
-			rotation.x += newRot.x *dt;
-			rotation.y += newRot.y*dt;
-
-
-			rotation.x = SDL_clamp(rotation.x, -80.f, 80.f);
 			
-			rotation.y = fmod(rotation.y, 360.f);
 
 		/*	if (rotation.y < 0.f)
 			{

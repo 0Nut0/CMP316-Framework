@@ -1,7 +1,7 @@
 #include "D3D11Renderer.h"
 #include <iostream>
 #include "SDL3/SDL_system.h"
-#include "ECS.h"
+
 namespace Nutty 
 {
 
@@ -109,6 +109,11 @@ namespace Nutty
 
 	}
 
+	void D3D11Renderer::SetCameraSystem(Nutty::NuttyCameraSystem* _camSystem)
+	{
+		camSystem = _camSystem;
+	}
+
 	D3D11_VIEWPORT D3D11Renderer::GetViewport()
 	{
 		return viewport;
@@ -129,11 +134,11 @@ namespace Nutty
 		auto meshView = _reg->view<Nutty::MeshComponent, Nutty::TransformComponent>();
 		//auto lightView = _reg->view<Nutty::Light>();
 		
-		//temp view matrix for time being
-		DirectX::XMMATRIX view;
+		//get view matrix from theactive camera
+		DirectX::XMMATRIX view = camSystem->GetViewMatrix();
 		
 
-		view = DirectX::XMMatrixLookAtLH({ 0.f,0.f,-10.f }, { 0.f,0.f,1.f }, { 0.f,1.f,0.f });
+		//view = DirectX::XMMatrixLookAtLH({ 0.f,0.f,-10.f }, { 0.f,0.f,1.f }, { 0.f,1.f,0.f });
 
 
 		for (auto& it : meshView) 

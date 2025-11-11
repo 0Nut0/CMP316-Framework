@@ -2,8 +2,8 @@
 //#include "Singleton.h"
 #include "D3D11Renderer.h"
 #include "MeshSytem/MeshSystem.h"
-#include "Input.h"
 #include "Game.h"
+#include "CameraSystem/CameraSystem.h"
 //#include "ECS.h"
 //Engine entry point class. Responsible for initialiseing core systems that do a lot off allocation and dealocation of memory. can also contain instances of error handlers and loggers
 namespace Nutty 
@@ -26,7 +26,7 @@ namespace Nutty
 		
 		SDL_Window* window;
 		ID3D11Renderer* rInterface;
-		ICamera* camera;
+		NuttyICameraSystem* cInterface;
 		IInput* input;
 		NuttyECS* ecs;
 		NuttyIMesher* meshSystem;

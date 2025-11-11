@@ -3,15 +3,21 @@
 #include "DirectXMath.h"
 struct CameraComponent 
 {
-	DirectX::XMFLOAT3 position;
-	DirectX::XMFLOAT3 rotation;
+	DirectX::XMFLOAT3 position = {0.f,0.f,0.f};
+	DirectX::XMFLOAT3 rotation = {0.f,0.f,0.f};
 
 	DirectX::XMMATRIX view;
 
-	float lookSensitivity;
 	
+	float oldX;
+	float oldY;
+	float newX;
+	float newY;
+	float moveSpeed = 0.5f;
+	float lookSensitivity = 1.f;
 
-	DirectX::XMFLOAT3 forward;
-	DirectX::XMFLOAT3 up;
+	DirectX::XMFLOAT3 lookAt = { 0.f,0.f,1.f };
+	DirectX::XMFLOAT3 forward = { 0.f,0.f,1.f };
+	DirectX::XMFLOAT3 up = { 0.f,1.f,0.f, };
 	DirectX::XMFLOAT3 right;
 };

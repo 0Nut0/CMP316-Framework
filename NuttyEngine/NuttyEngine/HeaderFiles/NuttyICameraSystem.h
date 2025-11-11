@@ -5,13 +5,14 @@
 
 namespace Nutty 
 {
+	//interface class used by the game
 	class NuttyICameraSystem 
 	{
-
-		virtual void HandleInput(float _dt);
-		virtual void Update(float dt);
-
-		virtual void SetCamera();
-		virtual CameraComponent* GetActiveCamera(Nutty::NuttyEntity _entity);
+	public:
+		virtual void HandleInput(float _dt)=0;
+		virtual void Update(float dt)=0;
+		virtual void Init() = 0;
+		virtual void SetCamera(NuttyEntity _ent)=0;
+		virtual CameraComponent* GetActiveCamera(NuttyEntity _entity) = 0;
 	};
 }

@@ -1,12 +1,13 @@
+
 #include "vector"
 #include "IGame.h"
 #include "IInput.h"
 #include <memory>
-#include "ECS.h"
 #include "ID3D11Renderer.h"
 #include "TransformComponent.h"
 #include "NuttyIMesher.h"
 #include "MeshComponent.h"
+#include "NuttyICameraSystem.h"
 //class ID3D11Renderer;
 #include <iostream>
 namespace Nutty
@@ -19,7 +20,7 @@ namespace Nutty
 	{ 
 	public:
 		
-		Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input, NuttyECS* _ecs,Nutty::NuttyIMesher* _meshSystem);
+		Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input, NuttyECS* _ecs,Nutty::NuttyIMesher* _meshSystem, Nutty::NuttyICameraSystem* _camSystem);
 		~Game();
 
 		void HandleInput(float dt) override;
@@ -38,7 +39,7 @@ namespace Nutty
 		IInput* input;
 		NuttyECS* ecs;
 		NuttyIMesher* meshSystem;
-
+		NuttyICameraSystem* camSystem;
 	private:
 		//game specific
 	};

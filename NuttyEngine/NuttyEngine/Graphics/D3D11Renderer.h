@@ -3,15 +3,14 @@
 #include "SDL3/SDL.h"
 #include "ID3D11Renderer.h"
 #include "ShaderClasses/DefaultShader.h"
-#include "DefaultCam.h"
 #include <memory>
 #include "MeshComponent.h"
 #include "TransformComponent.h"
+#include "CameraSystem/CameraSystem.h"
 
 using namespace Microsoft::WRL;
 namespace Nutty
 {
-	class NuttyEntity;
 	//class for 3D Renderer using DirectX11
 	class D3D11Renderer : public ID3D11Renderer
 	{
@@ -25,7 +24,7 @@ namespace Nutty
 		void endScene() override;
 		
 		void SetWindowDimensions(float x , float y) override;
-
+		void SetCameraSystem(Nutty::NuttyCameraSystem* _camSystem);
 		D3D11_VIEWPORT GetViewport() override;
 		GraphicsContext* GetGraphicsContext() override;
 
@@ -45,7 +44,7 @@ namespace Nutty
 	private:
 
 		GraphicsContext gContext;
-
+		NuttyCameraSystem* camSystem;
 		//using Microsoft::wrl::ComPtr as D3d objects are all interfaces and they auto release when out of scope
 		ComPtr<IDXGISwapChain> swapChain;
 		ComPtr<ID3D11Device> device;

@@ -1,25 +1,33 @@
 #pragma once
 
-
+#include "DirectXMath.h"
 #include "NuttyICameraSystem.h"
+#include "Input.h"
+
 namespace Nutty 
 {
+	//system class for managing multiple cameras based on a single active one
 	class NuttyCameraSystem : public NuttyICameraSystem
 	{
 	public:
-		NuttyCameraSystem();
+		NuttyCameraSystem(NuttyECS* _ecs, IInput* _input);
 		~NuttyCameraSystem();
 
 		void HandleInput(float _dt) override;
 		void Update(float dt) override;
+		void Init() override;
+		void SetCamera(NuttyEntity _ent) override;
+		CameraComponent* GetActiveCamera(NuttyEntity _entity) override;
 
-		void SetCamera() override;
-		CameraComponent* GetActiveCamera(Nutty::NuttyEntity _entity) override;
+		DirectX::XMMATRIX GetViewMatrix();
 
 	private:
-		Nutty::NuttyEntity currentCamera;
+		NuttyEntity currentCamera;
 
-
-
+		DirectX::XMMATRIX viewMatrix;
+		NuttyECS* ecs;
+		IInput* input;
+		
+		CameraComponent* activeCamera;
 	};
 }
