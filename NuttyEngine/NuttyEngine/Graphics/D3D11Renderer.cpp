@@ -132,6 +132,7 @@ namespace Nutty
 		//get views to objects with mesh or light
 
 		auto meshView = _reg->view<Nutty::MeshComponent, Nutty::TransformComponent>();
+		//auto modelMeshView = _reg->view<Nutty::MeshModelComponent, Nutty::TransformComponent>();
 		//auto lightView = _reg->view<Nutty::Light>();
 		
 		//get view matrix from theactive camera
@@ -154,9 +155,13 @@ namespace Nutty
 			//only perform rendering for this if both components are present
 			if (m && t ) 
 			{
-				defaultShader->sendMeshData(m);
-				defaultShader->SetShaderParams(t->WorldMatrix, view, projectionMatrix, nullptr, &m->material);
-				defaultShader->render(m->indexCount);
+				for (int k = 0; k < m->meshes.size(); k++) 
+				{
+					defaultShader->sendMeshData(&m->meshes[k]);
+					defaultShader->SetShaderParams(t->WorldMatrix, view, projectionMatrix, nullptr, &m->material);
+					defaultShader->render(m->meshes[k].indexCount);
+				
+				}
 			}
 			
 		}

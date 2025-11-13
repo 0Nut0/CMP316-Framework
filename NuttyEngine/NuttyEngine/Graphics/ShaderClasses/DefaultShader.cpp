@@ -131,7 +131,7 @@ namespace Nutty
 
 	}
 
-	void DefaultShader::sendMeshData(MeshComponent* _data)
+	void DefaultShader::sendMeshData(Mesh* _data)
 	{
 		unsigned int stride = sizeof(Vertex) ;
 		unsigned int offset = 0;

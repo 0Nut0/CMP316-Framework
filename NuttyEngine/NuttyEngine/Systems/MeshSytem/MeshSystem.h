@@ -18,8 +18,8 @@ namespace Nutty
 		~NuttyMesher();
 
 		void CreateMesh(entt::registry* _reg) override;
-		void CreateModel(MeshModelComponent* _meshComp, std::string _location, bool _flipV);
 	private:
+		void CreateModel(MeshComponent* _meshComp, std::string _location, bool _flipV);
 		void CreateCube(MeshComponent* _comp);
 		void CreateSphere(MeshComponent* _comp);
 		void CreatePlane(MeshComponent* _comp);

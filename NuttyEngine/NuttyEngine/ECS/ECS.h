@@ -1,6 +1,7 @@
 
 #include "entt/entt.hpp"
 #include "Component.h"
+#include <iostream>
 #include <memory>
 namespace Nutty 
 {
@@ -85,10 +86,24 @@ namespace Nutty
 		template<typename ComponentType>
 		bool AddComponent(NuttyEntity _entity) 
 		{
+			const std::type_info* componentToAdd = &typeid(ComponentType);
 			if (currentRegistry->valid(_entity.ent)) 
 			{
-				currentRegistry->emplace<ComponentType>(_entity.ent);
-				return true;
+				//if this component isnt already on this entity
+				if (!currentRegistry->try_get<ComponentType>(_entity.ent))
+				{
+						currentRegistry->emplace<ComponentType>(_entity.ent);
+						std::cout << "Added : " << componentToAdd->name() << " to Entity : " << _entity._name << std::endl;
+						return true;
+				}
+				else
+				{
+					std::cout << "COMPONENT : " << componentToAdd->name() << " ALREADY EXISTS ON ENTITY : " << _entity._name << std::endl;
+				}
+			}
+			else 
+			{
+				std::cout << "ENTITY DOES NOT EXIST IN REGISTRY PLEASE USE THE CREATE() METHOD TO CREATE ENTITY IN THE REGISTRY" << std::endl;
 			}
 			return false;
 		}

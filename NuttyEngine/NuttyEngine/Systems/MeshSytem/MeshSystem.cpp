@@ -4,7 +4,6 @@
 #include "ECS.h"
 #include "Vertex.h"
 #include "OBJL/OBJ_Loader.h"
-
 Nutty::NuttyMesher::NuttyMesher(ID3D11Device* _dev, ID3D11DeviceContext* _cont)
 {
 	device = _dev;
@@ -24,32 +23,65 @@ void Nutty::NuttyMesher::CreateMesh(entt::registry* _reg)
 	//get view of all mesh components
 	auto meshComponents = _reg->view<Nutty::MeshComponent>();
 
-	//loop over the view and process mesh data with each
+	//loop over all mesh components, get the mesh and other params and pass it on
 	for (auto& it : meshComponents) 
 	{
-		auto* mesh = _reg->try_get<Nutty::MeshComponent>(it);
-		if (mesh) 
+		auto* mesh = &meshComponents.get<MeshComponent>(it);
+		switch (mesh->type)
 		{
-			switch (mesh->type)
+		case::Nutty::MODEL: 
 			{
-			case::Nutty::MeshType::CUBE:
-				CreateCube(mesh);
-				break;
-			case::Nutty::MeshType::PLANE:
-				CreatePlane(mesh);
-				break;
-			case ::Nutty::SPHERE:
-				CreateSphere(mesh);
-				break;
-			default:
-				break;
+				std::string location = mesh->location;
+				CreateModel(mesh, location, true);
 			}
-			
+				break;
+		case::Nutty::MeshType::CUBE:
+			CreateCube(mesh);
+			break;
+		case::Nutty::MeshType::PLANE:
+			CreatePlane(mesh);
+			break;
+		case ::Nutty::SPHERE:
+			CreateSphere(mesh);
+			break;
+		default:
+			break;
 		}
 	}
+
+
+
+
+	//loop over the view and process mesh data with each
+	/*for (auto& it : meshComponents) 
+	{
+		std::vector<Mesh>* meshes = &_reg->try_get<MeshComponent>(it)->meshes;
+		for (int i = 0; i < meshes->size(); ++i) 
+		{
+			if (mesh) 
+			{
+				switch (mesh->type)
+				{
+				case::Nutty::MeshType::CUBE:
+					CreateCube(mesh);
+					break;
+				case::Nutty::MeshType::PLANE:
+					CreatePlane(mesh);
+					break;
+				case ::Nutty::SPHERE:
+					CreateSphere(mesh);
+					break;
+				default:
+					break;
+				}
+			
+			}
+		
+		}
+	}*/
 }
 
-void Nutty::NuttyMesher::CreateModel(MeshModelComponent* _meshComp, std::string _location, bool _flipV)
+void Nutty::NuttyMesher::CreateModel(MeshComponent* _meshComp, std::string _location, bool _flipV)
 {
 	//will replace with the asset manager
 	bool loaded = loader->LoadFile(_location);
@@ -62,7 +94,7 @@ void Nutty::NuttyMesher::CreateModel(MeshModelComponent* _meshComp, std::string 
 		for (int i = 0; i < loader->LoadedMeshes.size(); ++i) 
 		{
 			//loop over each mesh
-			MeshComponent mesh;
+			Mesh mesh;
 			//get the loaded mesh and transfer all its things to the engines mesh type
 			objl::Mesh loadedMesh = loader->LoadedMeshes[i];
 
@@ -80,6 +112,7 @@ void Nutty::NuttyMesher::CreateModel(MeshModelComponent* _meshComp, std::string 
 				vert.position = DirectX::XMFLOAT4(position.X, position.Y, position.Z,1.f);
 				vert.texCoord = DirectX::XMFLOAT2(uv.X, uv.Y);
 				vert.texCoord.y *= -1;
+				vertices.push_back(vert);
 
 			}
 
@@ -146,6 +179,8 @@ void Nutty::NuttyMesher::CreateModel(MeshModelComponent* _meshComp, std::string 
 
 void Nutty::NuttyMesher::CreateCube(MeshComponent* _comp)
 {
+	Mesh* mesh = new Mesh();
+	//Mesh* mesh = &_comp->meshes.emplace_back(new Mesh());
 	//create a cube
 	std::vector<Vertex> vertexBuffer
 	{
@@ -178,7 +213,7 @@ void Nutty::NuttyMesher::CreateCube(MeshComponent* _comp)
 	resource.SysMemSlicePitch = 0;
 
 	//creates new buffer inside the instance data of this Mesh
-	HRESULT HR = device->CreateBuffer(&BufferDesc, &resource, &_comp->vertexBuffer);
+	HRESULT HR = device->CreateBuffer(&BufferDesc, &resource, mesh->vertexBuffer.GetAddressOf());
 
 	//change bytewidth for indices
 	BufferDesc.ByteWidth = sizeof(unsigned long) * indexBuffer.size();
@@ -187,13 +222,14 @@ void Nutty::NuttyMesher::CreateCube(MeshComponent* _comp)
 	resource.SysMemPitch = 0;
 	resource.SysMemSlicePitch = 0;
 
-	device->CreateBuffer(&BufferDesc, &resource, &_comp->indexBuffer);
+	device->CreateBuffer(&BufferDesc, &resource, mesh->indexBuffer.GetAddressOf());
 
 
-	_comp->topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
-	_comp->indexCount = indexBuffer.size();
-	_comp->vertexCount = vertexBuffer.size();
+	mesh->topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+	mesh->indexCount = indexBuffer.size();
+	mesh->vertexCount = vertexBuffer.size();
 	
+	_comp->meshes.push_back(*mesh);
 
 }
 

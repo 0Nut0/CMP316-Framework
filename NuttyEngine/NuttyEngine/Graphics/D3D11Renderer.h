@@ -73,8 +73,8 @@ namespace Nutty
 		SDL_Window* windowHandle;
 		float fieldOfView = 90.f;
 		float screenAspect;
-		float nearPlane = 1.f;
-		float farPlane =100.f;
+		float nearPlane = 0.1f;
+		float farPlane =1000.f;
 
 		DirectX::XMMATRIX projectionMatrix;
 		DirectX::XMMATRIX worldMatrix;

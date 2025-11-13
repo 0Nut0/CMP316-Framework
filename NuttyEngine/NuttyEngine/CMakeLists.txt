@@ -54,7 +54,7 @@ add_executable (NuttyEngine
     "ECS/ECS.h" 
     "ECS/ECS.cpp"
     "Libs/entt/entt.hpp"
-   "Systems/MeshSytem/MeshSystem.h" "Systems/MeshSytem/MeshSystem.cpp" "HeaderFiles/NuttyIMesher.h" "Components/MeshComponent.h" "Components/CameraComponent.h" "Systems/CameraSystem/CameraSystem.h" "Systems/CameraSystem/CameraSystem.cpp" "HeaderFiles/NuttyICameraSystem.h")
+   "Systems/MeshSytem/MeshSystem.h" "Systems/MeshSytem/MeshSystem.cpp" "HeaderFiles/NuttyIMesher.h" "Components/MeshComponent.h" "Components/CameraComponent.h" "Systems/CameraSystem/CameraSystem.h" "Systems/CameraSystem/CameraSystem.cpp" "HeaderFiles/NuttyICameraSystem.h" "ResourceManager/ResourceManager.h" "ResourceManager/ResourceManager.cpp" "HeaderFiles/INuttyResourceManager.h")
 
 
 

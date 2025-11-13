@@ -74,7 +74,17 @@ namespace Nutty
 				activeCamera->position.z -= activeCamera->right.z* activeCamera->moveSpeed * _dt;
 			}
 
+			if (input->IsKeyDown(SDL_SCANCODE_E))//keycodes used for pressed keys
+			{
+				activeCamera->position.y += activeCamera->up.y * activeCamera->moveSpeed * _dt;
 
+			}
+
+			if (input->IsKeyDown(SDL_SCANCODE_Q))//keycodes used for pressed keys
+			{
+				activeCamera->position.y -= activeCamera->up.y * activeCamera->moveSpeed * _dt;
+
+			}
 		}
 		else 
 		{

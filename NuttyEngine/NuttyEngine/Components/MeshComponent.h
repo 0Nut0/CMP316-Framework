@@ -16,26 +16,27 @@ namespace Nutty
 	struct Material 
 	{
 		//textures
-		ComPtr<ID3D11ShaderResourceView> albedo; // basic colour texture of object
+		//ComPtr<ID3D11ShaderResourceView> albedo; // basic colour texture of object
+		char* resourceGUID;
+
 	};
 	//store pointers to vertexBuffer, indexBuffer and material
-	struct MeshComponent 
+	struct Mesh 
 	{
 		ComPtr<ID3D11Buffer> vertexBuffer;
 		ComPtr<ID3D11Buffer> indexBuffer;
 
-		Material material;
-		MeshType type;
-		D3D11_PRIMITIVE_TOPOLOGY topology;
-
-		char* resourceGUID;
-
+		D3D11_PRIMITIVE_TOPOLOGY topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
 
 		int indexCount = 0;
 		int vertexCount = 0;
 	};
-	struct MeshModelComponent 
+	struct MeshComponent 
 	{
-		std::vector<MeshComponent> meshes;
+		std::vector<Mesh> meshes;
+		MeshType type;
+		Material material;
+		//if model
+		std::string location;
 	};
 }
