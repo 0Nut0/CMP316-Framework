@@ -1,9 +1,10 @@
 #include "ResourceManager.h"
+
 Nutty::ResourceManager::ResourceManager(ID3D11Device* _device,ID3D11DeviceContext* _context)
 {
 	device = _device;
 	context = _context;
-	loader = new objl::Loader();
+	//loader = new objl::Loader();
 
 
 }

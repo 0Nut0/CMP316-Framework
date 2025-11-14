@@ -1,11 +1,11 @@
 #pragma once
 #include "INuttyResourceManager.h"
 #include "d3d11.h"
-#include "OBJL/OBJ_Loader.h"
 #include <map>
 #include <wrl.h>
 #include <DirectXTex.h>
 using namespace Microsoft::WRL;
+
 
 namespace Nutty 
 {
@@ -38,7 +38,6 @@ namespace Nutty
 		void GetModel(wchar_t* _rID);
 		ID3D11Device* device;
 		ID3D11DeviceContext* context;
-		objl::Loader* loader;
 
 		std::map<wchar_t*, std::shared_ptr<TextureResource>> textureMap;
 		std::map<wchar_t*, std::shared_ptr<ModelResource>> modelMap;
