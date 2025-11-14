@@ -5,6 +5,10 @@ include(FetchContent)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/NuttyEngine)
 
+FetchContent_Declare(D3DTEX GIT_REPOSITORY https://github.com/microsoft/DirectXTex GIT_TAG main)
+
+FetchContent_MakeAvailable(D3DTEX)
+
 FetchContent_Declare(SDL3 GIT_REPOSITORY https://github.com/libsdl-org/SDL.git GIT_TAG release-3.2.22)
 
 FetchContent_MakeAvailable(SDL3)
@@ -54,7 +58,18 @@ add_executable (NuttyEngine
     "ECS/ECS.h" 
     "ECS/ECS.cpp"
     "Libs/entt/entt.hpp"
-   "Systems/MeshSytem/MeshSystem.h" "Systems/MeshSytem/MeshSystem.cpp" "HeaderFiles/NuttyIMesher.h" "Components/MeshComponent.h" "Components/CameraComponent.h" "Systems/CameraSystem/CameraSystem.h" "Systems/CameraSystem/CameraSystem.cpp" "HeaderFiles/NuttyICameraSystem.h" "ResourceManager/ResourceManager.h" "ResourceManager/ResourceManager.cpp" "HeaderFiles/INuttyResourceManager.h")
+   "Systems/MeshSytem/MeshSystem.h" 
+   "Systems/MeshSytem/MeshSystem.cpp" 
+   "HeaderFiles/NuttyIMesher.h" 
+   "Components/MeshComponent.h" 
+   "Components/CameraComponent.h" 
+   "Systems/CameraSystem/CameraSystem.h" 
+   "Systems/CameraSystem/CameraSystem.cpp" 
+   "HeaderFiles/NuttyICameraSystem.h" 
+   "ResourceManager/ResourceManager.h" 
+   "ResourceManager/ResourceManager.cpp" 
+   "HeaderFiles/INuttyResourceManager.h"
+)
 
 
 
@@ -108,6 +123,7 @@ endforeach(FILE)
 
 
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
+target_link_libraries(NuttyEngine PRIVATE DirectXTex)
 target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler)
 target_compile_definitions(NuttyEngine PRIVATE ENGINE_EXPORTS)
 
