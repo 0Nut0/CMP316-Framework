@@ -1,6 +1,10 @@
 ﻿# CMakeList.txt : CMake project for NuttyEngine, include source and define
 # project specific logic here.
 #
+#set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
+
+set_property(TARGET NuttyEngine PROPERTY MSVC_RUNTIME_LIBRARY "" )
+
 include(FetchContent)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/NuttyEngine)
@@ -12,6 +16,15 @@ FetchContent_MakeAvailable(D3DTEX)
 FetchContent_Declare(SDL3 GIT_REPOSITORY https://github.com/libsdl-org/SDL.git GIT_TAG release-3.2.22)
 
 FetchContent_MakeAvailable(SDL3)
+
+FETCHCONTENT_DECLARE(JOLT GIT_REPOSITORY https://github.com/jrouwe/JoltPhysics GIT_TAG "v5.4.0"  SOURCE_SUBDIR "Build")
+
+et_property(TARGET Jolt PROPERTY
+    MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
+)
+
+
+FETCHCONTENT_MAKEAVAILABLE(JOLT)
 
 # Add source to this project's executable.
 add_executable (NuttyEngine 
@@ -69,7 +82,7 @@ add_executable (NuttyEngine
    "ResourceManager/ResourceManager.h" 
    "ResourceManager/ResourceManager.cpp" 
    "HeaderFiles/INuttyResourceManager.h"
-)
+ "Systems/PhysicsSystem/PhysicsSystem.h" "Systems/PhysicsSystem/PhysicsSystem.cpp" "HeaderFiles/INuttyPhysics.h" "Systems/PhysicsSystem/JPHIMPLS/BodyActivationListener.h" "Systems/PhysicsSystem/JPHIMPLS/ContactListener.h" "Systems/PhysicsSystem/JPHIMPLS/BodyActivationListener.cpp")
 
 
 
@@ -113,6 +126,7 @@ endforeach(FILE)
 
 
 
+#https://github.com/jrouwe/JoltPhysicsHelloWorld/blob/main/Build/CMakeLists.txt
 
 
 
@@ -120,8 +134,7 @@ endforeach(FILE)
 
 
 
-
-
+target_link_libraries(NuttyEngine PRIVATE Jolt)
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
 target_link_libraries(NuttyEngine PRIVATE DirectXTex)
 target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler)
@@ -131,5 +144,8 @@ target_compile_definitions(NuttyEngine PRIVATE ENGINE_EXPORTS)
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET NuttyEngine PROPERTY CXX_STANDARD 20)
 endif()
+
+
+
 
 # TODO: Add tests and install targets if needed.
