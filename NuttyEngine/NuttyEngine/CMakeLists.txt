@@ -1,9 +1,7 @@
 ﻿# CMakeList.txt : CMake project for NuttyEngine, include source and define
 # project specific logic here.
 #
-#set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")
 
-set_property(TARGET NuttyEngine PROPERTY MSVC_RUNTIME_LIBRARY "" )
 
 include(FetchContent)
 
@@ -17,14 +15,44 @@ FetchContent_Declare(SDL3 GIT_REPOSITORY https://github.com/libsdl-org/SDL.git G
 
 FetchContent_MakeAvailable(SDL3)
 
-FETCHCONTENT_DECLARE(JOLT GIT_REPOSITORY https://github.com/jrouwe/JoltPhysics GIT_TAG "v5.4.0"  SOURCE_SUBDIR "Build")
 
-et_property(TARGET Jolt PROPERTY
-    MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL"
+
+# Include Jolt
+FetchContent_Declare(
+        JoltPhysics
+        GIT_REPOSITORY "https://github.com/jrouwe/JoltPhysics"
+        GIT_TAG "v5.4.0"
+		SOURCE_SUBDIR "Build"
 )
+FetchContent_MakeAvailable(JoltPhysics)
 
 
-FETCHCONTENT_MAKEAVAILABLE(JOLT)
+# Requires C++ 17
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Add source to this project's executable.
 add_executable (NuttyEngine 
@@ -132,13 +160,10 @@ endforeach(FILE)
 
 
 
-
-
 target_link_libraries(NuttyEngine PRIVATE Jolt)
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
 target_link_libraries(NuttyEngine PRIVATE DirectXTex)
 target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler)
-target_compile_definitions(NuttyEngine PRIVATE ENGINE_EXPORTS)
 
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
