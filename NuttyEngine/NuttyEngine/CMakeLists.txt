@@ -85,7 +85,7 @@ add_executable (NuttyEngine
     "HeaderFiles/IInput.h" 
     #"SourceFiles/GameObject.cpp" 
     #"HeaderFiles/GameObject.h" 
-    "Components/Component.h" 
+     
     "Components/TransformComponent.cpp" 
     #"Managers/GameObjectManager.h" 
     #"Managers/GameObjectManager.cpp"
@@ -110,7 +110,7 @@ add_executable (NuttyEngine
    "ResourceManager/ResourceManager.h" 
    "ResourceManager/ResourceManager.cpp" 
    "HeaderFiles/INuttyResourceManager.h"
- "Systems/PhysicsSystem/PhysicsSystem.h" "Systems/PhysicsSystem/PhysicsSystem.cpp" "HeaderFiles/INuttyPhysics.h" "Systems/PhysicsSystem/JPHIMPLS/BodyActivationListener.h" "Systems/PhysicsSystem/JPHIMPLS/ContactListener.h" "Systems/PhysicsSystem/JPHIMPLS/BodyActivationListener.cpp")
+ "Systems/PhysicsSystem/PhysicsSystem.h" "Systems/PhysicsSystem/PhysicsSystem.cpp" "HeaderFiles/INuttyPhysics.h" "Systems/PhysicsSystem/JPHIMPLS/BodyActivationListener.h" "Systems/PhysicsSystem/JPHIMPLS/ContactListener.h" "Systems/PhysicsSystem/JPHIMPLS/BodyActivationListener.cpp" "Components/RigidBody3D.h")
 
 
 

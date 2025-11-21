@@ -16,13 +16,13 @@ namespace Nutty
 		void HandleInput(float _dt) override;
 		void Update(float dt) override;
 		void Init() override;
-		void SetCamera(NuttyEntity _ent) override;
+		void SetCamera(const NuttyEntity& _ent) override;
 		CameraComponent* GetActiveCamera(NuttyEntity _entity) override;
 
 		DirectX::XMMATRIX GetViewMatrix();
 
 	private:
-		NuttyEntity currentCamera;
+		entt::entity currentCamera;
 
 		DirectX::XMMATRIX viewMatrix;
 		NuttyECS* ecs;

@@ -9,7 +9,7 @@ namespace Nutty
 	class INuttyPhysics 
 	{
 	public:
-		virtual ~INuttyPhysics() = 0;
+		virtual ~INuttyPhysics() = default;
 		virtual void Init() = 0;
 		virtual void Shutdown() = 0;
 		virtual void AddBody(RigidBody3D& _bod) = 0;

@@ -19,7 +19,7 @@ namespace Nutty
 	}
 	void NuttyCameraSystem::HandleInput(float _dt)
 	{
-		activeCamera = ecs->Registry()->try_get<CameraComponent>(currentCamera.ent);
+		activeCamera = ecs->Registry()->try_get<CameraComponent>(currentCamera);
 		//handle camera mouse input on the currently active Camera
 		if (activeCamera) 
 		{
@@ -163,9 +163,9 @@ namespace Nutty
 	}
 
 
-	void NuttyCameraSystem::SetCamera(NuttyEntity _entity)
+	void NuttyCameraSystem::SetCamera(const NuttyEntity&  _entity)
 	{
-		currentCamera = _entity;
+		currentCamera = _entity.ent;
 	}
 
 	CameraComponent* NuttyCameraSystem::GetActiveCamera(NuttyEntity _entity)
