@@ -1,6 +1,5 @@
 
 #include "entt/entt.hpp"
-#include "Component.h"
 #include <iostream>
 #include <memory>
 namespace Nutty 
