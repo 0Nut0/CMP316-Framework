@@ -10,7 +10,7 @@
 #include "NuttyICameraSystem.h"
 //class ID3D11Renderer;
 #include <iostream>
-
+#include "LevelScene.h"
 enum class Scene : int
 {
 	LevelScene,
@@ -31,7 +31,7 @@ namespace Nutty
 	{ 
 	public:
 		
-		Game(Nutty::NuttySystem _system);
+		Game(Nutty::NuttySystem* _system);
 		~Game();
 
 		void HandleInput(float dt) override;
@@ -44,6 +44,6 @@ namespace Nutty
 		NuttySystem* nutty_System;
 	private:
 		//game specific
-		LevelScene
+		LevelScene* level;
 	};
 };

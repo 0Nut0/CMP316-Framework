@@ -2,23 +2,30 @@
 #include "Game.h"
 Nutty::NuttySceneManager::NuttySceneManager()
 {
-	gameScenes = nullptr;
+
 }
 
-void Nutty::NuttySceneManager::Init(std::map<Scene, NuttyScene*>* _scenes)
+
+void Nutty::NuttySceneManager::Reset()
 {
-	gameScenes = _scenes;
+	//called when hot reloading
+	gameScenes.clear();
 }
-
 void Nutty::NuttySceneManager::SetScene(Scene _scene)
 {
 	scene = _scene;
 }
 
+void Nutty::NuttySceneManager::AddSceneObject(NuttyScene* _nutty_Scene,Scene _scene)
+{
+	std::cout << "Adding Scene : " << _nutty_Scene->GetName();
+	gameScenes[_scene] = _nutty_Scene;
+}
+
 void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 {
 	//looks at the currently selected scene and calls loop functions of the scene
-	NuttyScene* currentScene = gameScenes->at(scene);
+	NuttyScene* currentScene = gameScenes[scene];
 
 	currentScene->HandleInput(_dt);
 	currentScene->Update(_dt);

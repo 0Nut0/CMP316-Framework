@@ -14,14 +14,16 @@ namespace Nutty
 			
 		NuttySceneManager();
 
-		void Init(std::map<Scene,NuttyScene*>* _scenes);
+		void Init();
+		void Reset();
 		void SetScene(Scene _scene);
+		void AddSceneObject(NuttyScene* _nutty_Scene, Scene _scene);
 
 		void RunCurrentScene(float _dt);
 	private:
 
 		Scene scene;
 
-		std::map<Scene, NuttyScene*>* gameScenes;
+		std::map<Scene, NuttyScene*> gameScenes;
 	};
 }

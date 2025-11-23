@@ -1,8 +1,10 @@
 #include "Game.h"
 
-Nutty::Game::Game(Nutty::NuttySystem _nutty_System)
+Nutty::Game::Game(Nutty::NuttySystem* _nutty_System)
 {
-	
+	nutty_System = _nutty_System;
+
+	level = new LevelScene(_nutty_System);
 }
 
 
@@ -34,7 +36,7 @@ void Nutty::Game::Render()
 
 
 //create game on the DLL's heap
-extern "C" __declspec(dllexport) Nutty::Game* createGame(Nutty::NuttySystem _nutty_System)
+extern "C" __declspec(dllexport) Nutty::Game* createGame(Nutty::NuttySystem* _nutty_System)
 {
 	return new Nutty::Game(_nutty_System);
 }

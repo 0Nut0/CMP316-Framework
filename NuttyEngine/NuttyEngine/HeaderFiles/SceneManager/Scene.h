@@ -16,6 +16,7 @@ public:
 	virtual void HandleInput(float _dt) = 0;
 	virtual void Update(float dt) = 0;
 	virtual void Render() = 0;
+	std::string GetName() { return name; }
 
 private:
 	std::string name;
