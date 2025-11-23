@@ -8,26 +8,10 @@
 
 namespace Nutty 
 {
-	class MeshComponent;
-	class NuttyEntity;
-	struct GraphicsContext 
-	{
-		ID3D11DeviceContext* deviceContext;
-		ID3D11Device* device;
-	};
-	class ID3D11Renderer 
+	class NuttyID3D11Renderer 
 	{
 	public:
-
-
-		virtual GraphicsContext* GetGraphicsContext() = 0;
-		virtual void beginScene() = 0;
-		virtual void endScene() = 0;
-		virtual void SetWindowDimensions(float x, float y) = 0;
-		virtual D3D11_VIEWPORT GetViewport() = 0;
-		virtual void render(entt::registry* _reg) = 0;
-		virtual ~ID3D11Renderer() = default;
-
-
+		virtual void Render(entt::registry* _reg) = 0;
+		virtual ~NuttyID3D11Renderer() = default;
 	};
 }

@@ -12,38 +12,40 @@ using namespace Microsoft::WRL;
 namespace Nutty
 {
 	//class for 3D Renderer using DirectX11
-	class D3D11Renderer : public ID3D11Renderer
+	class NuttyD3D11Renderer : public NuttyID3D11Renderer
 	{
 	public:
 		
-		D3D11Renderer(SDL_Window* wHnd);
-		~D3D11Renderer();
+		NuttyD3D11Renderer(SDL_Window* wHnd);
+		~NuttyD3D11Renderer();
 
-		
-		void beginScene() override;
-		void endScene() override;
-		
-		void SetWindowDimensions(float x , float y) override;
+		//internal use by the engine
+		void SetWindowDimensions(float x , float y);
 		void SetCameraSystem(Nutty::NuttyCameraSystem* _camSystem);
-		D3D11_VIEWPORT GetViewport() override;
-		GraphicsContext* GetGraphicsContext() override;
+		void BindDepthStencilView();
+		D3D11_VIEWPORT GetViewport();
+		
+		ID3D11Device* GetDevice();
+		ID3D11DeviceContext* GetDeviceContext();
+		
 
-		void render(entt::registry* _reg) override;
-
-		//set up functions
-		void createFactory();
-		void createDevice();
-		void createSwapChain();
-		void createRenderTargetView();
-		void createDepthBuffer();
-		void createDepthStencil();
-		void createDepthStencilView();
-		void createRasterStates();
-
+		//called by the game
+		void Render(entt::registry* _reg) override;
 
 	private:
 
-		GraphicsContext gContext;
+		//set up functions
+		void InitialiseSystem();
+
+		void CreateRenderTargetView();
+		void CreateDepthBuffer();
+		void CreateDepthStencil();
+		void CreateDepthStencilView();
+		void CreateRasterStates();
+
+	private:
+
+
 		NuttyCameraSystem* camSystem;
 		//using Microsoft::wrl::ComPtr as D3d objects are all interfaces and they auto release when out of scope
 		ComPtr<IDXGISwapChain> swapChain;

@@ -3,7 +3,7 @@
 
 namespace Nutty 
 {
-	class IInput 
+	class NuttyIInput 
 	{
 	public :
 
@@ -17,6 +17,6 @@ namespace Nutty
 		virtual void SetRelativeMousePositions(float x, float y) = 0;
 		virtual float GetRelativeMousePositionX() = 0;
 		virtual float GetRelativeMousePositionY() = 0;
-		virtual ~IInput() = default;
+		virtual ~NuttyIInput() = default;
 	};
 }

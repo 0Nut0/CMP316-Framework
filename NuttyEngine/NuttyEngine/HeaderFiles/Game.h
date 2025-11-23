@@ -10,37 +10,40 @@
 #include "NuttyICameraSystem.h"
 //class ID3D11Renderer;
 #include <iostream>
+
+enum class Scene : int
+{
+	LevelScene,
+};
+
+
 namespace Nutty
 {
-	enum CurrentScene
+	struct NuttySystem
 	{
-		SCENE_1
+		Nutty::NuttyID3D11Renderer* nutty_IRenderer;
+		Nutty::NuttyICameraSystem* nutty_ICameraSystem;
+		Nutty::NuttyECS* nutty_ECS;
+		Nutty::NuttyIInput* nutty_IInput;
+		Nutty::NuttyIMesher* nutty_IMesher;
 	};
 	class Game : public IGame  
 	{ 
 	public:
 		
-		Game(Nutty::ID3D11Renderer* _renderer, Nutty::IInput* _input, NuttyECS* _ecs,Nutty::NuttyIMesher* _meshSystem, Nutty::NuttyICameraSystem* _camSystem);
+		Game(Nutty::NuttySystem _system);
 		~Game();
 
 		void HandleInput(float dt) override;
 		void update(float dt) override;
 		void Render() override;
-		void init() override;
-		
-
-			
-
+		void Init() override;
 	
-
 	private:
-		//passed by engine
-		ID3D11Renderer* rInterface;
-		IInput* input;
-		NuttyECS* ecs;
-		NuttyIMesher* meshSystem;
-		NuttyICameraSystem* camSystem;
+		//passed in by the engine
+		NuttySystem* nutty_System;
 	private:
 		//game specific
+		LevelScene
 	};
 };

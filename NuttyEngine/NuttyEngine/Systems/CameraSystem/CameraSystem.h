@@ -10,7 +10,7 @@ namespace Nutty
 	class NuttyCameraSystem : public NuttyICameraSystem
 	{
 	public:
-		NuttyCameraSystem(NuttyECS* _ecs, IInput* _input);
+		NuttyCameraSystem(NuttyECS* _ecs, NuttyInput* _input);
 		~NuttyCameraSystem();
 
 		void HandleInput(float _dt) override;
@@ -25,8 +25,8 @@ namespace Nutty
 		entt::entity currentCamera;
 
 		DirectX::XMMATRIX viewMatrix;
-		NuttyECS* ecs;
-		IInput* input;
+		NuttyECS* nutty_ECS;
+		NuttyInput* nutty_Input;
 		
 		CameraComponent* activeCamera;
 	};

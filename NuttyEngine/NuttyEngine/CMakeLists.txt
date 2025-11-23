@@ -77,7 +77,7 @@ add_executable (NuttyEngine
    "ResourceManager/ResourceManager.h" 
    "ResourceManager/ResourceManager.cpp" 
    "HeaderFiles/INuttyResourceManager.h"
- "Systems/PhysicsSystem/PhysicsSystem.h" "Systems/PhysicsSystem/PhysicsSystem.cpp" "HeaderFiles/INuttyPhysics.h" "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.h" "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.h"  "Components/RigidBody3D.h"   "Systems/PhysicsSystem/JPHIMPLS/BphaseLayer.h" "Systems/PhysicsSystem/JPHIMPLS/Layers.h" "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.cpp" "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.cpp" "Components/CollisionComponent.h")
+ "Systems/PhysicsSystem/PhysicsSystem.h" "Systems/PhysicsSystem/PhysicsSystem.cpp" "HeaderFiles/INuttyPhysics.h" "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.h" "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.h"  "Components/RigidBody3D.h"   "Systems/PhysicsSystem/JPHIMPLS/BphaseLayer.h" "Systems/PhysicsSystem/JPHIMPLS/Layers.h" "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.cpp" "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.cpp" "Components/CollisionComponent.h" "HeaderFiles/SceneManager/Scene.h" "HeaderFiles/SceneManager/Scene.cpp" "HeaderFiles/SceneManager/SceneManager.h" "HeaderFiles/SceneManager/SceneManager.cpp")
 
 
 

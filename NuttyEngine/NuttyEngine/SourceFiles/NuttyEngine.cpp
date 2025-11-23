@@ -5,26 +5,36 @@
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
-	input = new n_Input(wHnd);
-	rInterface = new D3D11Renderer(wHnd);
-	ecs = new NuttyECS();
-	cInterface = new NuttyCameraSystem(ecs, input);
+	//input = new n_Input(wHnd);
+	//rInterface = new NuttyD3D11Renderer(wHnd);
+	//ecs = new NuttyECS();
+	//cInterface = new NuttyCameraSystem(ecs, input);
 
-	GraphicsContext* cont = rInterface->GetGraphicsContext();
-	meshSystem = new NuttyMesher(cont->device, cont->deviceContext);
+	//meshSystem = new NuttyMesher(cont->device, cont->deviceContext);
+	
+	nutty_Input = std::make_unique<NuttyInput>(wHnd);
+	nutty_Renderer = std::make_unique<NuttyD3D11Renderer>(wHnd);
+	nutty_ECS = std::make_unique<NuttyECS>();
+	nutty_CameraSystem = std::make_unique<NuttyCameraSystem>(nutty_ECS.get(),nutty_Input.get());
+	nutty_Mesher = std::make_unique<NuttyMesher>(nutty_Renderer->GetDevice(), nutty_Renderer->GetDeviceContext());
+	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 
-
-	int x;
-	int y;
-
-	SDL_GetWindowSize(window, &x, &y);
-	D3D11Renderer* rend = static_cast<D3D11Renderer*>(rInterface);
-	rend->SetCameraSystem(static_cast<NuttyCameraSystem*>(cInterface));
+	//int x;
+	//int y;
+	//SDL_GetWindowSize(window, &x, &y);
+	//NuttyD3D11Renderer* rend = static_cast<NuttyD3D11Renderer*>(rInterface);
+	//rend->SetCameraSystem(static_cast<NuttyCameraSystem*>(cInterface));
 }
 
 void Nutty::EngineApp::Init()
 {
-	//pRenderer = Singleton<D3D11Renderer>::GetInstance(window);
+	//set up the system pointer
+
+	nutty_system->nutty_ECS = nutty_ECS.get();
+	nutty_system->nutty_ICameraSystem = nutty_CameraSystem.get();
+	nutty_system->nutty_IInput = nutty_Input.get();
+	nutty_system->nutty_IMesher = nutty_Mesher.get();
+	nutty_system->nutty_IRenderer = nutty_Renderer.get();
 
 }
 
@@ -37,38 +47,32 @@ void Nutty::EngineApp::ShutDown()
 void Nutty::EngineApp::Run()
 {
 	double deltaTime = 0.f;
-	Uint64 currentTime = 0.f;
-	Uint64 prevTime = 0.f;
+	double currentTime = 0.f;
+	double prevTime = 0.f;
 	bool quit = false;
 
+	Init();
+
+	//load dll file
 	HMODULE gameDLL = LoadLibraryA("Game.dll");
 
 	//create a Nutty::Game pointer Function pointer with param of renderer interface and cast to the address of the extern function in the dll
-	auto createGameFunc = (Nutty::Game * (*)(Nutty::ID3D11Renderer*,Nutty::IInput*,Nutty::NuttyECS*,Nutty::NuttyIMesher*, Nutty::NuttyICameraSystem * _camSystem))GetProcAddress(gameDLL, "createGame");
-	
+	auto createGameFunc = (Nutty::Game * (*)(Nutty::NuttySystem* _nutty_System))GetProcAddress(gameDLL, "createGame");
 	auto destroyGameFunc = (void(*)(Nutty::Game*))GetProcAddress(gameDLL, "destroyGame");
+	
+	Nutty::Game* game = createGameFunc(nutty_system.get());
 
-
-	Nutty::Game* game = createGameFunc(rInterface,input,ecs,meshSystem,cInterface);
-
-
-
-	game->init();
+	game->Init();
 
 	while (!quit)
 	{
 		prevTime = currentTime;
 		currentTime = SDL_GetPerformanceCounter();
 		deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
-		//currentTime = SDL_GetTicksNS();
-		/*deltaTime = (double)currentTime - (double)prevTime;
-		prevTime = currentTime;*/
+
 
 		HandleWindowEvents(&quit);
-		game->HandleInput(deltaTime);
-		game->update(deltaTime);
-		game->Render();
-
+		nutty_SceneManager->RunCurrentScene(deltaTime);
 	}
 
 
@@ -95,7 +99,7 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 	bool handled = false;
 	//used initialy then event for resizing will takeover on a window resize
 	SDL_GetWindowSize(window, &w, &h);
-	input->GetWindowDimensions(w, h);
+	nutty_Input->GetWindowDimensions(w, h);
 
 	while (SDL_PollEvent(&event))
 	{
@@ -110,9 +114,9 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 		{
 			int w = event.window.data1;
 			int h = event.window.data2;
-			input->GetWindowDimensions(w, h);
+			nutty_Input->GetWindowDimensions(w, h);
 			SDL_SetWindowSize(window, w, h);
-			rInterface->SetWindowDimensions(w, h);
+			nutty_Renderer->SetWindowDimensions(w, h);
 		}	//tell renderer new dimensions of the window and other dependant classes
 			break;
 
@@ -122,31 +126,29 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 			SDL_Keycode code;
 
 			code = event.key.scancode;
-			input->setKey(code);
+			nutty_Input->setKey(code);
 
 			break;
 		
 		case::SDL_EVENT_WINDOW_FOCUS_GAINED:
-
 			//call functions that rely on window focus
-			input->SetWindowFocused(true);
+			nutty_Input->SetWindowFocused(true);
 			SDL_SetWindowRelativeMouseMode(window, true);
 
 			break;
 
 		case::SDL_EVENT_WINDOW_FOCUS_LOST:
-			input->SetWindowFocused(false);
+			//event when window is out of focus
+			nutty_Input->SetWindowFocused(false);
 			SDL_SetWindowRelativeMouseMode(window, false);
 
 			break;
 		case::SDL_EVENT_MOUSE_MOTION:
-
-			//if (!handled) 
 			{
+				//event when mouse is moved
 				float xPos = event.motion.xrel;
 				float yPos = event.motion.yrel;
-			//	SDL_Log("X,Y: %f%f", event.motion.x, event.motion.y);
-				input->SetRelativeMousePositions(xPos,yPos);
+				nutty_Input->SetRelativeMousePositions(xPos,yPos);
 				handled = true;
 			
 			}

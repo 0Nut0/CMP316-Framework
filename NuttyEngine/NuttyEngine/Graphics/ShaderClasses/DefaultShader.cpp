@@ -98,25 +98,12 @@ namespace Nutty
 	{
 		D3D11_MAPPED_SUBRESOURCE mappedResource;
 		MatrixBuffer* matPtr;
+		context->Map(*matrixBuffer.GetAddressOf(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
 
-		if (!context) 
-		{
-			std::cout << "context does not exist" << std::endl;
-		}
-
-
-		HRESULT hr = context->Map(*matrixBuffer.GetAddressOf(), 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
-
-		if (FAILED(hr)) 
-		{
-			std::cout << "failed to map constant buffer" << hr << std::endl;
-		}
+		
 
 		matPtr = (MatrixBuffer*)mappedResource.pData;
 		
-
-
-
 		matPtr->world =DirectX::XMMatrixTranspose( _world);
 		matPtr->view = DirectX::XMMatrixTranspose(_view);
 		matPtr->projection = DirectX::XMMatrixTranspose(_projection);
