@@ -7,52 +7,19 @@ include(FetchContent)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/NuttyEngine)
 
-FetchContent_Declare(D3DTEX GIT_REPOSITORY https://github.com/microsoft/DirectXTex GIT_TAG main)
-
-FetchContent_MakeAvailable(D3DTEX)
 
 FetchContent_Declare(SDL3 GIT_REPOSITORY https://github.com/libsdl-org/SDL.git GIT_TAG release-3.2.22)
 
 FetchContent_MakeAvailable(SDL3)
 
-
-
 # Include Jolt
-FetchContent_Declare(
-        JoltPhysics
-        GIT_REPOSITORY "https://github.com/jrouwe/JoltPhysics"
-        GIT_TAG "v5.4.0"
-		SOURCE_SUBDIR "Build"
-)
+FetchContent_Declare(JoltPhysics GIT_REPOSITORY "https://github.com/jrouwe/JoltPhysics" GIT_TAG "v5.4.0" SOURCE_SUBDIR "Build")
+
 FetchContent_MakeAvailable(JoltPhysics)
 
+FetchContent_Declare(DirectXTK GIT_REPOSITORY "https://github.com/microsoft/DirectXTK" GIT_TAG "sept2023" )
 
-# Requires C++ 17
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+FetchContent_MakeAvailable(DirectXTK)
 
 # Add source to this project's executable.
 add_executable (NuttyEngine 
@@ -110,7 +77,7 @@ add_executable (NuttyEngine
    "ResourceManager/ResourceManager.h" 
    "ResourceManager/ResourceManager.cpp" 
    "HeaderFiles/INuttyResourceManager.h"
- "Systems/PhysicsSystem/PhysicsSystem.h" "Systems/PhysicsSystem/PhysicsSystem.cpp" "HeaderFiles/INuttyPhysics.h" "Systems/PhysicsSystem/JPHIMPLS/BodyActivationListener.h" "Systems/PhysicsSystem/JPHIMPLS/ContactListener.h" "Systems/PhysicsSystem/JPHIMPLS/BodyActivationListener.cpp" "Components/RigidBody3D.h")
+ "Systems/PhysicsSystem/PhysicsSystem.h" "Systems/PhysicsSystem/PhysicsSystem.cpp" "HeaderFiles/INuttyPhysics.h" "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.h" "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.h"  "Components/RigidBody3D.h"   "Systems/PhysicsSystem/JPHIMPLS/BphaseLayer.h" "Systems/PhysicsSystem/JPHIMPLS/Layers.h" "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.cpp" "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.cpp" "Components/CollisionComponent.h")
 
 
 
@@ -159,10 +126,9 @@ endforeach(FILE)
 
 
 
-
+target_link_libraries(NuttyEngine PRIVATE DirectXTK)
 target_link_libraries(NuttyEngine PRIVATE Jolt)
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
-target_link_libraries(NuttyEngine PRIVATE DirectXTex)
 target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler)
 
 

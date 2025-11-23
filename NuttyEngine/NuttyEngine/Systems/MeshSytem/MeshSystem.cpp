@@ -180,22 +180,52 @@ void Nutty::NuttyMesher::CreateModel(MeshComponent* _meshComp, std::string _loca
 void Nutty::NuttyMesher::CreateCube(MeshComponent* _comp)
 {
 	Mesh* mesh = new Mesh();
-	//Mesh* mesh = &_comp->meshes.emplace_back(new Mesh());
-	//create a cube
+
 	std::vector<Vertex> vertexBuffer
 	{
-		Vertex({0.f,0.f,0.5f,1.f},{0.f,0.f},{0.f,0.f,0.f}),
-		Vertex({1.f,0.f,0.5f,1.f},{1.f,0.f},{0.f,0.f,0.f}),
-		Vertex({0.f,1.f,0.5f,1.f},{0.f,1.f},{0.f,0.f,0.f}),
+		Vertex({-0.5f, -0.5f, 0.5f ,1.f}, {0.f, 0.f}, {0.f, 0.f, 1.f}),//0
+		Vertex({0.5f, -0.5f, 0.5f,1.f }, {0.f, 1.f}, {0.f, 0.f, 1.f}),//1
+		Vertex({0.5f, 0.5f, 0.5f ,1.f}, {1.f, 1.f }, {0.f, 0.f, 1.f}),//2
+		Vertex({- 0.5f, 0.5f, 0.5f,1.f }, { 1.f, 0.f }, { 0.f, 0.f, 1.f }),//3
+
+		Vertex({-0.5f, -0.5f, -0.5f,1.f}, {0.f, 0.f}, {0.f, 0.f, 1.f}),//0
+		Vertex({-0.5f, -0.5f, 0.5f,1.f }, {0.f, 1.f}, {0.f, 0.f, 1.f}),//1
+		Vertex({-0.5f, 0.5f, 0.5f ,1.f}, {1.f, 1.f }, {0.f, 0.f, 1.f}),//2
+		Vertex({-0.5f, 0.5f, -0.5f,1.f }, { 1.f, 0.f }, { 0.f, 0.f, 1.f }),//3
+
+
+		Vertex({ 0.5f,  -0.5f, -0.5f,1.f}, {0.f, 0.f}, {0.f, 0.f, 1.f}),
+		Vertex({-0.5f, -0.5f,  -0.5f,1.f }, {0.f, 1.f}, {0.f, 0.f, 1.f}),
+		Vertex({-0.5f, 0.5f,   -0.5f,1.f}, {1.f, 1.f }, {0.f, 0.f, 1.f}),
+		Vertex({0.5f,  0.5f,   -0.5f,1.f }, { 1.f, 0.f }, { 0.f, 0.f, 1.f }),
+
+		Vertex({0.5f, -0.5f, 0.5f ,1.f}, {0.f, 0.f}, {0.f, 0.f, 1.f}),
+		Vertex({0.5f, -0.5f, -0.5f,1.f }, {0.f, 1.f}, {0.f, 0.f, 1.f}),
+		Vertex({0.5f, 0.5f,  -0.5f,1.f}, {1.f, 1.f }, {0.f, 0.f, 1.f}),
+		Vertex({0.5f, 0.5f,  0.5f ,1.f }, { 1.f, 0.f }, { 0.f, 0.f, 1.f }),
+
+		Vertex({-0.5f,-0.5f, 0.5f ,1.f}, {0.f, 0.f}, {0.f, 0.f, 1.f}),
+		Vertex({0.5f, -0.5f, 0.5f ,1.f }, {0.f, 1.f}, {0.f, 0.f, 1.f}),
+		Vertex({0.5f, -0.5f, -0.5f,1.f}, {1.f, 1.f }, {0.f, 0.f, 1.f}),
+		Vertex({-0.5f,-0.5f, -0.5f,1.f }, { 1.f, 0.f }, { 0.f, 0.f, 1.f }),
+
+		Vertex({-0.5f,0.5f, 0.5f ,1.f }, {0.f, 0.f}, {0.f, 0.f, 1.f}),
+		Vertex({0.5f, 0.5f, 0.5f ,1.f }, {0.f, 1.f}, {0.f, 0.f, 1.f}),
+		Vertex({0.5f, 0.5f, -0.5f,1.f }, {1.f, 1.f }, {0.f, 0.f, 1.f}),
+		Vertex({-0.5f,0.5f, -0.5f,1.f }, { 1.f, 0.f }, { 0.f, 0.f, 1.f }),
+
+
+
 
 	};
-
-
-
-
 	std::vector<unsigned long> indexBuffer
 	{
-		0,1,2
+		 1,2,0,2,3,0,
+		 5,6,4,6,7,4,
+		 9,10,8,10,11,8,
+		 13,14,12,14,15,12,
+		 16,19,17,19,18,17,
+		 21,22,20,22,23,20
 	};
 
 	//descriptions

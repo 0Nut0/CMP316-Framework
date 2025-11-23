@@ -2,20 +2,19 @@
 #pragma once
 
 #include <vector>
+
+#include "Jolt/Core/Core.h"
+
+
 namespace Nutty 
 {
-	//class BoxCollider3D;
-	class RigidBody3D;
 	class INuttyPhysics 
 	{
 	public:
 		virtual ~INuttyPhysics() = default;
-		virtual void Init() = 0;
-		virtual void Shutdown() = 0;
-		virtual void AddBody(RigidBody3D& _bod) = 0;
-		virtual void RemoveBody(RigidBody3D& _bod) = 0;
-		virtual void BatchAddBodies(std::vector<RigidBody3D>& _bodies) = 0;
-
+		virtual void Init(JPH::uint _maxBodies = 2048, JPH::uint _maxBodyMutexes = 0, JPH::uint _maxBodyPairs = 1024, JPH::uint _maxContactConstraints = 1024) = 0;
+		virtual void Reset() = 0;
+		virtual void GetBody() = 0;
 
 	};
 }

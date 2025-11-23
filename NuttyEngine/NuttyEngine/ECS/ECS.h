@@ -108,6 +108,24 @@ namespace Nutty
 		}
 
 		template<typename ComponentType>
+		bool AddComponent(entt::entity _entity)
+		{
+			const std::type_info* componentToAdd = &typeid(ComponentType);
+			if (currentRegistry->valid(_entity))
+			{
+				//if this component isnt already on this entity
+				if (!currentRegistry->try_get<ComponentType>(_entity))
+				{
+					currentRegistry->emplace<ComponentType>(_entity);
+					return true;
+				}
+			}
+			return false;
+		}
+
+
+
+		template<typename ComponentType>
 		ComponentType* GetComponent(NuttyEntity _entity) 
 		{
 			//again check if it exists and use try get to return a pointer to the component, if the component doesnt exist it will be a nullptr
@@ -117,6 +135,22 @@ namespace Nutty
 				return currentRegistry->try_get<ComponentType>(ent);
 			}
 		}
+
+		template<typename ComponentType>
+		ComponentType* GetComponent(entt::entity _entity)
+		{
+			//again check if it exists and use try get to return a pointer to the component, if the component doesnt exist it will be a nullptr
+			if (currentRegistry->valid(_entity))
+			{
+				return currentRegistry->try_get<ComponentType>(_entity);
+			}
+		}
+
+
+		
+
+
+
 
 	private:
 		std::unique_ptr<entt::registry> currentRegistry;
