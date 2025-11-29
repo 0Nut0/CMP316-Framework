@@ -1,5 +1,4 @@
 #include "SceneManager.h"
-#include "Game.h"
 Nutty::NuttySceneManager::NuttySceneManager()
 {
 
@@ -16,11 +15,17 @@ void Nutty::NuttySceneManager::SetScene(Scene _scene)
 	scene = _scene;
 }
 
-void Nutty::NuttySceneManager::AddSceneObject(NuttyScene* _nutty_Scene,Scene _scene)
+//void Nutty::NuttySceneManager::AddSceneObject(NuttyScene* _nutty_Scene,Scene _scene)
+//{
+//	std::cout << "Adding Scene : " << _nutty_Scene->GetName();
+//	gameScenes[_scene] = _nutty_Scene;
+//}
+void Nutty::NuttySceneManager::AddSceneObject(NuttyScene* _nutty_Scene, Scene _scene)
 {
 	std::cout << "Adding Scene : " << _nutty_Scene->GetName();
 	gameScenes[_scene] = _nutty_Scene;
 }
+
 
 void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 {

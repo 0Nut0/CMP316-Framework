@@ -10,13 +10,14 @@ Nutty::Game::Game(Nutty::NuttySystem* _nutty_System)
 
 Nutty::Game::~Game() 
 {
-
+	delete level;
 
 }
 
 void Nutty::Game::Init() 
 {
-	
+	//register scenes with the scene manager 
+
 }
 
 void Nutty::Game::HandleInput(float _dt) 

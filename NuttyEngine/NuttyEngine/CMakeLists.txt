@@ -25,7 +25,7 @@ FetchContent_MakeAvailable(DirectXTK)
 add_executable (NuttyEngine 
     "SourceFiles/NuttyEngine.cpp" 
     "HeaderFiles/NuttyEngine.h" 
-    "HeaderFiles/Game.h" 
+    "../Game/Game.h" 
     "HeaderFiles/Singleton.h" 
     "SourceFiles/Singleton.cpp" 
     "Graphics/D3D11Renderer.h" 
@@ -40,7 +40,8 @@ add_executable (NuttyEngine
     "Graphics/ShaderClasses/DefaultShader.cpp" 
     "Graphics/ResourceFiles/Default_vs.hlsl" 
     "Graphics/ResourceFiles/Default_ps.hlsl" 
-    "Graphics/Vertex.h" "HeaderFiles/DefaultCam.h" 
+    "Graphics/Vertex.h" 
+    "HeaderFiles/DefaultCam.h" 
     "SourceFiles/DefaultCam.cpp" 
     "HeaderFiles/ICamera.h" 
     "Graphics/InstanceData.h"  
@@ -88,10 +89,9 @@ add_executable (NuttyEngine
    "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.cpp" 
    "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.cpp" 
    "Components/CollisionComponent.h" 
-   "HeaderFiles/SceneManager/Scene.h" 
-   "HeaderFiles/SceneManager/Scene.cpp" 
-   "HeaderFiles/SceneManager/SceneManager.h" 
-   "HeaderFiles/SceneManager/SceneManager.cpp")
+   "Systems/SceneManager/SceneManager.h" 
+   "Systems/SceneManager/SceneManager.cpp" 
+   "HeaderFiles/NuttyISceneManager.h")
 
 
 
@@ -105,6 +105,7 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Comp
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/ECS")
 target_include_directories(NuttyEngine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Libs")
 target_include_directories(NuttyEngine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Systems")
+target_include_directories(NuttyEngine PUBLIC "${CMAKE_SOURCE_DIR}/Game")
 
 
 

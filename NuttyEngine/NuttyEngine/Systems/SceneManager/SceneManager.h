@@ -3,7 +3,7 @@
 
 #include <map>
 #include "Scene.h"
-
+#include "Game.h"
 enum class Scene;
 
 namespace Nutty 
