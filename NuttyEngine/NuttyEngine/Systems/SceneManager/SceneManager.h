@@ -1,14 +1,14 @@
 
 #pragma once 
-
+#include "NuttyISceneManager.h"
 #include <map>
-#include "Scene.h"
-#include "Game.h"
-enum class Scene;
-
+#include <vector>
+#include <memory>
 namespace Nutty 
 {
-	class NuttySceneManager 
+	enum class Scene;
+	class NuttySystem;
+	class NuttySceneManager : public NuttyISceneManager
 	{
 	public:
 			
@@ -17,13 +17,17 @@ namespace Nutty
 		void Init();
 		void Reset();
 		void SetScene(Scene _scene);
-		void AddSceneObject(NuttyScene* _nutty_Scene, Scene _scene);
+		void setSystem(NuttySystem* system);
+		void RegisterScene(NuttyScene* _scenePtr) override;
 
 		void RunCurrentScene(float _dt);
 	private:
 
 		Scene scene;
 
-		std::map<Scene, NuttyScene*> gameScenes;
+		//std::map<Scene, NuttyScene*> gameScenes;
+		std::vector<std::unique_ptr<NuttyScene>> scenes;
+
+		NuttySystem* system;
 	};
 }

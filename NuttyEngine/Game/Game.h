@@ -27,7 +27,7 @@ namespace Nutty
 		Nutty::NuttyECS* nutty_ECS;
 		Nutty::NuttyIInput* nutty_IInput;
 		Nutty::NuttyIMesher* nutty_IMesher;
-		Nutty::NuttyISceneManager* nutty_SceneManager;
+		//Nutty::NuttyISceneManager* nutty_SceneManager;
 	};
 	class Game : public IGame  
 	{ 
@@ -36,9 +36,6 @@ namespace Nutty
 		Game(Nutty::NuttySystem* _system);
 		~Game();
 
-		void HandleInput(float dt) override;
-		void update(float dt) override;
-		void Render() override;
 		void Init() override;
 	
 	private:
@@ -46,6 +43,6 @@ namespace Nutty
 		NuttySystem* nutty_System;
 	private:
 		//game specific ONLY CHANGE THESE : 
-		LevelScene* level;
+		//LevelScene* level;
 	};
 };

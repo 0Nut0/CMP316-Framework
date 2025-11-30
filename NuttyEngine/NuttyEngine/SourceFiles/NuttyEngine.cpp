@@ -18,7 +18,7 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_CameraSystem = std::make_unique<NuttyCameraSystem>(nutty_ECS.get(),nutty_Input.get());
 	nutty_Mesher = std::make_unique<NuttyMesher>(nutty_Renderer->GetDevice(), nutty_Renderer->GetDeviceContext());
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
-
+	nutty_system = std::make_unique<NuttySystem>();
 	//int x;
 	//int y;
 	//SDL_GetWindowSize(window, &x, &y);

@@ -1,4 +1,7 @@
 #include "SceneManager.h"
+#include "Scene.h"
+#include "Game.h"
+
 Nutty::NuttySceneManager::NuttySceneManager()
 {
 
@@ -8,33 +11,35 @@ Nutty::NuttySceneManager::NuttySceneManager()
 void Nutty::NuttySceneManager::Reset()
 {
 	//called when hot reloading
-	gameScenes.clear();
+	scenes.clear();
 }
 void Nutty::NuttySceneManager::SetScene(Scene _scene)
 {
 	scene = _scene;
+	//maybe also call transition func here?
 }
 
-//void Nutty::NuttySceneManager::AddSceneObject(NuttyScene* _nutty_Scene,Scene _scene)
-//{
-//	std::cout << "Adding Scene : " << _nutty_Scene->GetName();
-//	gameScenes[_scene] = _nutty_Scene;
-//}
-void Nutty::NuttySceneManager::AddSceneObject(NuttyScene* _nutty_Scene, Scene _scene)
+void Nutty::NuttySceneManager::setSystem(NuttySystem* _system)
 {
-	std::cout << "Adding Scene : " << _nutty_Scene->GetName();
-	gameScenes[_scene] = _nutty_Scene;
+	system = _system;
 }
+
+void Nutty::NuttySceneManager::RegisterScene(NuttyScene* _scenePtr)
+{
+	//scenes.emplace_back(std::make_unique<NuttyScene>(system));
+}
+
+
 
 
 void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 {
 	//looks at the currently selected scene and calls loop functions of the scene
-	NuttyScene* currentScene = gameScenes[scene];
+	int index = static_cast<int>(scene);
+	
+	
 
-	currentScene->HandleInput(_dt);
-	currentScene->Update(_dt);
-	currentScene->Render();
+
 }
 
 

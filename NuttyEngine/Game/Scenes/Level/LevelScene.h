@@ -1,8 +1,11 @@
 
 #pragma once
-#include "SceneManager/Scene.h"
+
+#include "Scene.h"
+
 #include "entt/entt.hpp"
-class LevelScene : public NuttyScene 
+
+class LevelScene : public Nutty::NuttyScene 
 {
 public:
 	LevelScene(Nutty::NuttySystem* _system);
