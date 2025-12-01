@@ -8,6 +8,7 @@ namespace Nutty
 	{
 	public:
 		virtual void RegisterScene(NuttyScene* _scenePtr) = 0;
+		virtual void SetScene(int _int ) = 0;
 		virtual ~NuttyISceneManager() = default;
 	};
 

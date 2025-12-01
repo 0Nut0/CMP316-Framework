@@ -13,9 +13,13 @@ void Nutty::NuttySceneManager::Reset()
 	//called when hot reloading
 	scenes.clear();
 }
-void Nutty::NuttySceneManager::SetScene(Scene _scene)
+void Nutty::NuttySceneManager::SetScene(int _ind)
 {
-	scene = _scene;
+	
+	//scenes[static_cast<int>(scene)]->Init();
+	scene = _ind;
+	scenes[scene]->Init();
+	
 	//maybe also call transition func here?
 }
 
@@ -26,7 +30,10 @@ void Nutty::NuttySceneManager::setSystem(NuttySystem* _system)
 
 void Nutty::NuttySceneManager::RegisterScene(NuttyScene* _scenePtr)
 {
-	//scenes.emplace_back(std::make_unique<NuttyScene>(system));
+
+
+	scenes.push_back(_scenePtr);
+	//scenes.push_back(std::make_unique<NuttyScene*>());
 }
 
 
@@ -35,7 +42,12 @@ void Nutty::NuttySceneManager::RegisterScene(NuttyScene* _scenePtr)
 void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 {
 	//looks at the currently selected scene and calls loop functions of the scene
-	int index = static_cast<int>(scene);
+
+	scenes[scene]->HandleInput(_dt);
+	
+	scenes[scene]->Update(_dt);
+	
+	scenes[scene]->Render();
 	
 	
 

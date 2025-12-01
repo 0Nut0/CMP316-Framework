@@ -2,6 +2,10 @@
 #include <iostream>
 #include "NuttySystem.h"
 #include "ECS.h"
+
+#include "TransformComponent.h"
+#include "MeshComponent.h"
+
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 {
 	std::cout << "I am level" << std::endl;
@@ -11,20 +15,50 @@ LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 
 void LevelScene::Init()
 {
-	//init the level here	
+	//init the level here
+	auto Obj1 = ecs->create("Object 1");
+	ecs->AddComponent<Nutty::TransformComponent>(Obj1.ent);
+	auto* t = ecs->GetComponent<Nutty::TransformComponent>(Obj1.ent);
+	t->scale = DirectX::XMFLOAT3(20, 20, 20);	
+	ecs->AddComponent<Nutty::MeshComponent>(Obj1.ent);
+	auto* mesh = ecs->GetComponent<Nutty::MeshComponent>(Obj1.ent);
+	mesh->type = Nutty::CUBE;
+
+
+	auto Camera = ecs->create("Camera");
+	ecs->AddComponent<CameraComponent>(Camera.ent);
+	
+	auto camComp = ecs->GetComponent<CameraComponent>(Camera.ent);
+	camComp->lookSensitivity = 2.f;
+	camComp->moveSpeed = 1.f;
+	
+
+
+	
+	
+	
+	
+
+
+
+	//sets the active camera
+	nutty_System->nutty_ICameraSystem->SetCamera(&Camera);
+	//creates all meshes
+	nutty_System->nutty_IMesher->CreateMesh(ecs->Registry());
 }
 
 void LevelScene::HandleInput(float _dt)
 {
-
+	nutty_System->nutty_ICameraSystem->HandleInput(_dt);
 }
 
-void LevelScene::Update(float dt)
+void LevelScene::Update(float _dt)
 {
-
+	nutty_System->nutty_ICameraSystem->Update(_dt);
+	
 }
 
 void LevelScene::Render()
 {
-
+	nutty_System->nutty_IRenderer->Render(ecs->Registry());
 }

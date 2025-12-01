@@ -19,6 +19,9 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_Mesher = std::make_unique<NuttyMesher>(nutty_Renderer->GetDevice(), nutty_Renderer->GetDeviceContext());
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
+
+	nutty_Renderer->SetCameraSystem(nutty_CameraSystem.get());
+
 	//int x;
 	//int y;
 	//SDL_GetWindowSize(window, &x, &y);
@@ -52,7 +55,7 @@ void Nutty::EngineApp::Run()
 	double prevTime = 0.f;
 	bool quit = false;
 
-	Init();
+	//Init();
 
 	//load dll file
 	HMODULE gameDLL = LoadLibraryA("Game.dll");

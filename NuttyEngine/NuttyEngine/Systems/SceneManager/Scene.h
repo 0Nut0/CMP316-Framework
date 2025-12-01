@@ -8,12 +8,12 @@ namespace Nutty
 	{
 	public:
 		NuttyScene(Nutty::NuttySystem* _system) : nutty_System(_system){}
-		virtual ~NuttyScene() = default;
+		~NuttyScene() {};
 
-		virtual void Init() = 0;
-		virtual void HandleInput(float _dt) = 0;
-		virtual void Update(float dt) = 0;
-		virtual void Render() = 0;
+		virtual void Init() {};
+		virtual void HandleInput(float _dt) {};
+		virtual void Update(float dt) {};
+		virtual void Render() {};
 
 	protected:
 		Nutty::NuttySystem* nutty_System;

@@ -16,17 +16,17 @@ namespace Nutty
 
 		void Init();
 		void Reset();
-		void SetScene(Scene _scene);
+		void SetScene(int _int) override;
 		void setSystem(NuttySystem* system);
 		void RegisterScene(NuttyScene* _scenePtr) override;
 
 		void RunCurrentScene(float _dt);
 	private:
 
-		Scene scene;
+		int scene;
 
 		//std::map<Scene, NuttyScene*> gameScenes;
-		std::vector<std::unique_ptr<NuttyScene>> scenes;
+		std::vector<NuttyScene*> scenes;
 
 		NuttySystem* system;
 	};
