@@ -7,6 +7,7 @@
 #include "Jolt/RegisterTypes.h"
 #include "JPHIMPLS/BphaseLayer.h"
 #include "Jolt/Physics/PhysicsSettings.h"
+#include "entt/entt.hpp"
 namespace JPH 
 {
 	class TempAllocatorImpl;

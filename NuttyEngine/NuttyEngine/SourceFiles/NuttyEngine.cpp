@@ -1,8 +1,8 @@
 ﻿#include "SDL3/SDL.h"
-#include <iostream>
 #include "NuttyEngine.h"
-#include <functional>
-
+#include "Game.h"
+#include "NuttySystem.h"
+#include "ECS.h"
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
 	//input = new n_Input(wHnd);
@@ -35,6 +35,7 @@ void Nutty::EngineApp::Init()
 	nutty_system->nutty_IInput = nutty_Input.get();
 	nutty_system->nutty_IMesher = nutty_Mesher.get();
 	nutty_system->nutty_IRenderer = nutty_Renderer.get();
+	nutty_system->nutty_SceneManager = nutty_SceneManager.get();
 
 }
 

@@ -1,22 +1,19 @@
 #include "Game.h"
-
+#include "NuttySystem.h"
 Nutty::Game::Game(Nutty::NuttySystem* _nutty_System)
 {
-	nutty_System = _nutty_System;
-
-	//level = new LevelScene(_nutty_System);
+	system = _nutty_System;
+	level = new LevelScene(_nutty_System);
 }
 
 
-Nutty::Game::~Game() 
-{
-	//delete level;
 
-}
 
 void Nutty::Game::Init() 
 {
 	//register scenes with the scene manager 
+	system->nutty_SceneManager->RegisterScene(level);
+
 
 }
 

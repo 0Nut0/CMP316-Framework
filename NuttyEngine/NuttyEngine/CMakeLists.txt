@@ -21,7 +21,9 @@ FetchContent_Declare(DirectXTK GIT_REPOSITORY "https://github.com/microsoft/Dire
 
 FetchContent_MakeAvailable(DirectXTK)
 
-# Add source to this project's executable.
+
+
+
 add_executable (NuttyEngine 
     "SourceFiles/NuttyEngine.cpp" 
     "HeaderFiles/NuttyEngine.h" 
@@ -91,7 +93,15 @@ add_executable (NuttyEngine
    "Components/CollisionComponent.h" 
    "Systems/SceneManager/SceneManager.h" 
    "Systems/SceneManager/SceneManager.cpp" 
-   "HeaderFiles/NuttyISceneManager.h")
+   "Systems/SceneManager/Scene.h"
+   "Systems/SceneManager/Scene.cpp"
+   "HeaderFiles/NuttyISceneManager.h"
+ "HeaderFiles/NuttySystem.h")
+
+
+
+# Add source to this project's executable.
+
 
 
 
@@ -103,9 +113,9 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Inpu
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Managers")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Components")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/ECS")
-target_include_directories(NuttyEngine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Libs")
-target_include_directories(NuttyEngine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Systems")
-target_include_directories(NuttyEngine PUBLIC "${CMAKE_SOURCE_DIR}/Game")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Libs")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Systems")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_SOURCE_DIR}/Game")
 
 
 

@@ -1,5 +1,6 @@
 #include "CameraSystem.h"
 #include <iostream>
+#include "ECS.h"
 namespace Nutty 
 {
 	NuttyCameraSystem::NuttyCameraSystem(NuttyECS* _nutty_ECS, NuttyInput* _nutty_Input)
@@ -135,9 +136,9 @@ namespace Nutty
 	}
 
 
-	void NuttyCameraSystem::SetCamera(const NuttyEntity&  _entity)
+	void NuttyCameraSystem::SetCamera(NuttyEntity*  _entity)
 	{
-		currentCamera = _entity.ent;
+		currentCamera = _entity->ent;
 	}
 
 	CameraComponent* NuttyCameraSystem::GetActiveCamera(NuttyEntity _entity)

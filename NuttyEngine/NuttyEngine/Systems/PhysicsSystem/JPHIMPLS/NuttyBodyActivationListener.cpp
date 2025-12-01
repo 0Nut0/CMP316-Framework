@@ -1,8 +1,10 @@
 #include "NuttyBodyActivationListener.h"
+#include "ECS.h"
 
-Nutty::NuttyBodyActivationListener::NuttyBodyActivationListener(entt::registry* _reg)
+
+Nutty::NuttyBodyActivationListener::NuttyBodyActivationListener(Nutty::NuttyECS* _ecs)
 {
-	currentRegistry = _reg;
+	ecs = _ecs;
 }
 
 
@@ -12,7 +14,7 @@ void Nutty::NuttyBodyActivationListener::OnBodyActivated(const JPH::BodyID& inBo
 	//use user data to get the entity and get info for this object
 	entt::entity ent = static_cast<entt::entity>(inBodyUserData);
 
-	Nutty::NuttyEntity* entity = currentRegistry->try_get<Nutty::NuttyEntity>(ent);
+	Nutty::NuttyEntity* entity = ecs->Registry()->try_get<Nutty::NuttyEntity>(ent);
 
 	if (entity)
 	{
@@ -25,7 +27,7 @@ void Nutty::NuttyBodyActivationListener::OnBodyDeactivated(const JPH::BodyID& in
 	//again use user data to get entity
 	entt::entity ent = static_cast<entt::entity>(inBodyUserData);
 
-	Nutty::NuttyEntity* entity = currentRegistry->try_get<Nutty::NuttyEntity>(ent);
+	Nutty::NuttyEntity* entity = ecs->Registry()->try_get<Nutty::NuttyEntity>(ent);
 
 	if (entity)
 	{

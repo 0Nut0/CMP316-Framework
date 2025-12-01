@@ -1,11 +1,10 @@
 
 #pragma once
 
-#include "Scene.h"
-
+#include "SceneManager/Scene.h"
 #include "entt/entt.hpp"
 
-class LevelScene : public Nutty::NuttyScene 
+class LevelScene : public Nutty::NuttyScene
 {
 public:
 	LevelScene(Nutty::NuttySystem* _system);
@@ -16,5 +15,5 @@ public:
 	virtual void Render() override;
 
 private:
-	entt::registry World;
+	Nutty::NuttyECS* ecs;
 };

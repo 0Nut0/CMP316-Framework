@@ -2,7 +2,8 @@
 #include <string>
 namespace Nutty 
 {
-	struct NuttySystem;
+	class NuttyECS;
+	class NuttySystem;
 	class NuttyScene 
 	{
 	public:
@@ -14,7 +15,7 @@ namespace Nutty
 		virtual void Update(float dt) = 0;
 		virtual void Render() = 0;
 
-	private:
+	protected:
 		Nutty::NuttySystem* nutty_System;
 
 	};

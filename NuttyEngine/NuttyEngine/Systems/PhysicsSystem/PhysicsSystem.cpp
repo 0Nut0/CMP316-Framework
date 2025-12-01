@@ -6,6 +6,7 @@
 #include "Jolt/Physics/PhysicsSystem.h"
 #include "Jolt/Core/JobSystemThreadPool.h"
 #include "TransformComponent.h"
+#include "ECS.h"
 //static initialisations
 namespace Nutty 
 {
@@ -36,7 +37,7 @@ Nutty::NuttyPhysics::NuttyPhysics(NuttyECS*  _ecs, JPH::PhysicsSettings _worldSe
 
 	objectPairInterface = std::make_unique<ObjectPairFilter>();
 
-	activationListener = std::make_unique<NuttyBodyActivationListener>(ecs->Registry());
+	activationListener = std::make_unique<NuttyBodyActivationListener>(ecs);
 
 
 

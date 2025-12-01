@@ -59,6 +59,7 @@ set(USE_TZCNT ON)
 set(USE_F16C ON)
 set(USE_FMADD ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(USE_STATIC_MSVC_RUNTIME_LIBRARY ON)
 
 if (MSVC)
 	# 64 bit architecture

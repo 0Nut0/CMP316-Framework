@@ -3,7 +3,7 @@
 #include "Jolt/Jolt.h"
 #include "Jolt/Physics/Body/BodyActivationListener.h"
 #include <iostream>
-#include "ECS.h"
+
 
 
 namespace JPH 
@@ -14,11 +14,12 @@ namespace JPH
 
 namespace Nutty 
 {
+	class NuttyECS;
 	class NuttyBodyActivationListener : public JPH::BodyActivationListener
 	{
 	public:
 
-		NuttyBodyActivationListener(entt::registry* _reg);
+		NuttyBodyActivationListener(Nutty::NuttyECS* _ecs);
 
 		void OnBodyActivated(const JPH::BodyID& inBodyID, JPH::uint64 inBodyUserData) override;
 
@@ -26,7 +27,7 @@ namespace Nutty
 
 
 	private:
-		entt::registry* currentRegistry;
+		Nutty::NuttyECS* ecs;
 	};
 
 

@@ -63,6 +63,7 @@ namespace Nutty
 
 			default:
 				JPH_ASSERT(false, "INVALID OBJECT LAYER");
+				return false;
 				break;
 			}
 		}
