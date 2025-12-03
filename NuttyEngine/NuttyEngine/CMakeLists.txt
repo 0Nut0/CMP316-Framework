@@ -96,7 +96,7 @@ add_executable (NuttyEngine
    "Systems/SceneManager/Scene.h"
    "Systems/SceneManager/Scene.cpp"
    "HeaderFiles/NuttyISceneManager.h"
- "HeaderFiles/NuttySystem.h")
+ "HeaderFiles/NuttySystem.h" "Systems/TransformSystem/TransformSystem.h" "Systems/TransformSystem/TransformSystem.cpp" "HeaderFiles/NuttyITransformer.h")
 
 
 

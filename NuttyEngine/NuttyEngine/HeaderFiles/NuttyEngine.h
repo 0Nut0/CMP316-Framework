@@ -2,6 +2,7 @@
 #include <iostream>
 
 #include "D3D11Renderer.h"
+#include "TransformSystem/TransformSystem.h"
 #include "MeshSytem/MeshSystem.h"
 #include "SceneManager/SceneManager.h"
 
@@ -38,6 +39,7 @@ namespace Nutty
 		std::unique_ptr<NuttyECS> nutty_ECS;
 		std::unique_ptr<NuttyMesher> nutty_Mesher;
 		std::unique_ptr<NuttySceneManager> nutty_SceneManager;
+		std::unique_ptr<NuttyTransformer> nutty_transformer;
 	};
 }
 

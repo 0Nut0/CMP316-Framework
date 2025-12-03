@@ -14,7 +14,7 @@ struct CameraComponent
 	float newX;
 	float newY;
 	float moveSpeed = 0.5f;
-	float lookSensitivity = 1.f;
+	float lookSensitivity = 0.5f;
 
 	DirectX::XMFLOAT3 lookAt = { 0.f,0.f,1.f };
 	DirectX::XMFLOAT3 forward = { 0.f,0.f,1.f };

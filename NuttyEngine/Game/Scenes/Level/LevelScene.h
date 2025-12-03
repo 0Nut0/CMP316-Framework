@@ -7,6 +7,7 @@
 class LevelScene : public Nutty::NuttyScene
 {
 public:
+	
 	LevelScene(Nutty::NuttySystem* _system);
 
 	virtual void Init() override;

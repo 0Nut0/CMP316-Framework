@@ -19,7 +19,7 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_Mesher = std::make_unique<NuttyMesher>(nutty_Renderer->GetDevice(), nutty_Renderer->GetDeviceContext());
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
-
+	nutty_transformer = std::make_unique<NuttyTransformer>(nutty_ECS.get());
 	nutty_Renderer->SetCameraSystem(nutty_CameraSystem.get());
 
 	//int x;
@@ -39,6 +39,7 @@ void Nutty::EngineApp::Init()
 	nutty_system->nutty_IMesher = nutty_Mesher.get();
 	nutty_system->nutty_IRenderer = nutty_Renderer.get();
 	nutty_system->nutty_SceneManager = nutty_SceneManager.get();
+	nutty_system->nutty_Transformer = nutty_transformer.get();
 
 }
 

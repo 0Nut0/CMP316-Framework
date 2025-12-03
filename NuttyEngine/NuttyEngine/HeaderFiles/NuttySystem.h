@@ -3,7 +3,7 @@
 #include "IInput.h"
 #include "NuttyIMesher.h"
 #include "NuttyISceneManager.h"
-
+#include "NuttyITransformer.h"
 
 namespace Nutty 
 {
@@ -16,5 +16,6 @@ namespace Nutty
 		NuttyIInput* nutty_IInput;
 		NuttyIMesher* nutty_IMesher;
 		NuttyISceneManager* nutty_SceneManager;
+		NuttyITransformer* nutty_Transformer;
 	};
 }
