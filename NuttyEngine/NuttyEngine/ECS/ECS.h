@@ -58,15 +58,19 @@ namespace Nutty
 		inline NuttyEntity create(std::string _name) 
 		{
 			//create the entity and add to the current registry
-			NuttyEntity entity;
-			entity._name = _name;
-			entity.ent = currentRegistry->create();
+
+			entt::entity e = currentRegistry->create();
+
+			Nutty::NuttyEntity* entity = AddComponent<Nutty::NuttyEntity>(e);
+			entity->ent = e;
+			entity->_name = _name;
+
 
 			//add to tracking map 
-			trackingMap[_name] = entity;
+			trackingMap[_name] = *entity;
 
 
-			return entity;
+			return *entity;
 
 		}
 		inline bool destroy(Nutty::NuttyEntity _entity) 
@@ -83,7 +87,7 @@ namespace Nutty
 		}
 	
 		template<typename ComponentType>
-		bool AddComponent(NuttyEntity _entity) 
+		ComponentType* AddComponent(NuttyEntity _entity) 
 		{
 			const std::type_info* componentToAdd = &typeid(ComponentType);
 			if (currentRegistry->valid(_entity.ent)) 
@@ -93,7 +97,7 @@ namespace Nutty
 				{
 						currentRegistry->emplace<ComponentType>(_entity.ent);
 						std::cout << "Added : " << componentToAdd->name() << " to Entity : " << _entity._name << std::endl;
-						return true;
+						return currentRegistry->get<ComponentType>(_entity.ent);
 				}
 				else
 				{
@@ -104,11 +108,11 @@ namespace Nutty
 			{
 				std::cout << "ENTITY DOES NOT EXIST IN REGISTRY PLEASE USE THE CREATE() METHOD TO CREATE ENTITY IN THE REGISTRY" << std::endl;
 			}
-			return false;
+			return nullptr;
 		}
 
 		template<typename ComponentType>
-		bool AddComponent(entt::entity _entity)
+		ComponentType* AddComponent(entt::entity _entity)
 		{
 			const std::type_info* componentToAdd = &typeid(ComponentType);
 			if (currentRegistry->valid(_entity))
@@ -117,10 +121,10 @@ namespace Nutty
 				if (!currentRegistry->try_get<ComponentType>(_entity))
 				{
 					currentRegistry->emplace<ComponentType>(_entity);
-					return true;
+					return &currentRegistry->get<ComponentType>(_entity);
 				}
 			}
-			return false;
+			return nullptr;
 		}
 
 

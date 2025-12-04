@@ -1,6 +1,7 @@
 #include "CameraSystem.h"
 #include <iostream>
 #include "ECS.h"
+#include "TransformComponent.h"
 namespace Nutty 
 {
 	NuttyCameraSystem::NuttyCameraSystem(NuttyECS* _nutty_ECS, NuttyInput* _nutty_Input)
@@ -51,45 +52,45 @@ namespace Nutty
 
 			}
 		
-			if (nutty_Input->IsKeyDown(SDL_SCANCODE_W))//scancodes used for held keys
-			{
-				activeCamera->position.z += (activeCamera->lookAt.z * activeCamera->moveSpeed) * _dt;
-				activeCamera->position.x += (activeCamera->lookAt.x * activeCamera->moveSpeed) * _dt;
-			}
+		//	if (nutty_Input->IsKeyDown(SDL_SCANCODE_W))//scancodes used for held keys
+		//	{
+		//		activeCamera->position.z += (activeCamera->lookAt.z * activeCamera->moveSpeed) * _dt;
+		//		activeCamera->position.x += (activeCamera->lookAt.x * activeCamera->moveSpeed) * _dt;
+		//	}
 
-			if (nutty_Input->IsKeyDown(SDL_SCANCODE_S))//keycodes used for pressed keys
-			{
-				activeCamera->position.z -= activeCamera->lookAt.z * activeCamera->moveSpeed * _dt;
-				activeCamera->position.x -= activeCamera->lookAt.x * activeCamera->moveSpeed * _dt;
-			}
+		//	if (nutty_Input->IsKeyDown(SDL_SCANCODE_S))//keycodes used for pressed keys
+		//	{
+		//		activeCamera->position.z -= activeCamera->lookAt.z * activeCamera->moveSpeed * _dt;
+		//		activeCamera->position.x -= activeCamera->lookAt.x * activeCamera->moveSpeed * _dt;
+		//	}
 
-			if (nutty_Input->IsKeyDown(SDL_SCANCODE_A))//keycodes used for pressed keys
-			{
-				activeCamera->position.x += activeCamera->right.x * activeCamera->moveSpeed * _dt;
-				activeCamera->position.z += activeCamera->right.z * activeCamera->moveSpeed * _dt;
-			}
+		//	if (nutty_Input->IsKeyDown(SDL_SCANCODE_A))//keycodes used for pressed keys
+		//	{
+		//		activeCamera->position.x += activeCamera->right.x * activeCamera->moveSpeed * _dt;
+		//		activeCamera->position.z += activeCamera->right.z * activeCamera->moveSpeed * _dt;
+		//	}
 
-			if (nutty_Input->IsKeyDown(SDL_SCANCODE_D))//keycodes used for pressed keys
-			{
-				activeCamera->position.x -= activeCamera->right.x* activeCamera->moveSpeed * _dt;
-				activeCamera->position.z -= activeCamera->right.z* activeCamera->moveSpeed * _dt;
-			}
+		//	if (nutty_Input->IsKeyDown(SDL_SCANCODE_D))//keycodes used for pressed keys
+		//	{
+		//		activeCamera->position.x -= activeCamera->right.x* activeCamera->moveSpeed * _dt;
+		//		activeCamera->position.z -= activeCamera->right.z* activeCamera->moveSpeed * _dt;
+		//	}
 
-			if (nutty_Input->IsKeyDown(SDL_SCANCODE_E))//keycodes used for pressed keys
-			{
-				activeCamera->position.y += activeCamera->up.y * activeCamera->moveSpeed * _dt;
+		//	if (nutty_Input->IsKeyDown(SDL_SCANCODE_E))//keycodes used for pressed keys
+		//	{
+		//		activeCamera->position.y += activeCamera->up.y * activeCamera->moveSpeed * _dt;
 
-			}
+		//	}
 
-			if (nutty_Input->IsKeyDown(SDL_SCANCODE_Q))//keycodes used for pressed keys
-			{
-				activeCamera->position.y -= activeCamera->up.y * activeCamera->moveSpeed * _dt;
+		//	if (nutty_Input->IsKeyDown(SDL_SCANCODE_Q))//keycodes used for pressed keys
+		//	{
+		//		activeCamera->position.y -= activeCamera->up.y * activeCamera->moveSpeed * _dt;
 
-			}
-		}
-		else 
-		{
-			std::cout << "THERE IS NO SET ACTIVE CAMERA. PLEASE SET AN ACTIVE CAMERA" << std::endl;
+		//	}
+		//}
+		//else 
+		//{
+		//	std::cout << "THERE IS NO SET ACTIVE CAMERA. PLEASE SET AN ACTIVE CAMERA" << std::endl;
 		}
 
 
@@ -99,33 +100,27 @@ namespace Nutty
 	{
 		if (!activeCamera)
 			return;
+		//get local rotation of the camera and rotate by the rotation delta
+		//then apply it
 
-		//DirectX::XMVECTOR lookAt = DirectX::XMLoadFloat3(&activeCamera->lookAt);
-		DirectX::XMVECTOR lookAt = DirectX::XMLoadFloat3(&activeCamera->lookAt);
-		DirectX::XMVECTOR position = DirectX::XMLoadFloat3(&activeCamera->position);
-		DirectX::XMVECTOR up = DirectX::XMLoadFloat3(&activeCamera->up);
-		DirectX::XMVECTOR right =  DirectX::XMLoadFloat3(&activeCamera->right);
-		DirectX::XMFLOAT3 rotation = activeCamera->rotation;
-		
-		//DirectX::XMVECTOR RPY = DirectX::XMQuaternionRotationRollPitchYaw(rotation.x, rotation.y, rotation.z);
+		Nutty::TransformComponent* t = nutty_ECS->GetComponent<TransformComponent>(currentCamera);
 
-		//DirectX::XMVECTOR pitch = DirectX::XMQuaternionRotationAxis({1,0,0}, rotation.x);
-		//DirectX::XMVECTOR yaw = DirectX::XMQuaternionRotationAxis({0,1,0}, rotation.y);
-		//DirectX::XMVECTOR roll = DirectX::XMQuaternionRotationAxis({0,0,1}, rotation.z);
+		if (!t) 
+			return;
 
 
-		DirectX::XMVECTOR rotationQuat = DirectX::XMQuaternionRotationAxis({ 0,1,0,0 }, rotation.y);
-		DirectX::XMVECTOR localRight = DirectX::XMVector3Rotate({ 1,0,0,0 }, rotationQuat);
-		DirectX::XMVECTOR pitch = DirectX::XMQuaternionRotationAxis(localRight, rotation.x);
+		DirectX::XMVECTOR rot = t->rotationQuat;
+		DirectX::XMVECTOR pos = {0,0,0,1};
+		DirectX::XMStoreFloat3(&activeCamera->position, pos);
 
-		rotationQuat = DirectX::XMQuaternionMultiply(rotationQuat, pitch);
+		DirectX::XMVECTOR lookAt = activeCamera->lookAt;
+		DirectX::XMVECTOR up = activeCamera->up;
 
-		DirectX::XMVECTOR localForward = DirectX::XMVector3Rotate({ 0,0,1,0 }, rotationQuat);
-		DirectX::XMVECTOR forward = DirectX::XMQuaternionRotationAxis(localForward, rotation.z);
+		lookAt = DirectX::XMVectorMultiply(lookAt, rot);
+		up = DirectX::XMVectorMultiply(up, rot);
 
-		rotationQuat = DirectX::XMQuaternionMultiply(rotationQuat, forward);
 
-		rotationQuat = DirectX::XMQuaternionNormalize(rotationQuat);
+		viewMatrix = DirectX::XMMatrixLookAtLH(pos, DirectX::XMVector3Normalize(DirectX::XMVectorAdd(pos, activeCamera->lookAt)), activeCamera->up);
 
 
 
@@ -154,9 +149,9 @@ namespace Nutty
 
 
 
-		DirectX::XMStoreFloat3(&activeCamera->lookAt, lookAt);
-		DirectX::XMStoreFloat3(&activeCamera->up, up);
-		DirectX::XMStoreFloat3(&activeCamera->right, right);
+		//DirectX::XMStoreFloat3(&activeCamera->lookAt, lookAt);
+		//DirectX::XMStoreFloat3(&activeCamera->up, up);
+		//DirectX::XMStoreFloat3(&activeCamera->right, right);
 
 
 		//if (activeCamera) 

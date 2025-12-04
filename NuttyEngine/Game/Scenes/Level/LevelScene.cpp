@@ -26,8 +26,8 @@ void LevelScene::Init()
 
 
 	auto Camera = ecs->create("Camera");
-	ecs->AddComponent<CameraComponent>(Camera.ent);
-	
+	ecs->AddComponent<CameraComponent>(Camera);
+	ecs->AddComponent<Nutty::TransformComponent>(Camera);
 	auto camComp = ecs->GetComponent<CameraComponent>(Camera.ent);
 	camComp->lookSensitivity = 2.f;
 	camComp->moveSpeed = 1.f;
@@ -56,6 +56,7 @@ void LevelScene::HandleInput(float _dt)
 void LevelScene::Update(float _dt)
 {
 	nutty_System->nutty_ICameraSystem->Update(_dt);
+	nutty_System->nutty_Transformer->Update(_dt);
 	
 }
 

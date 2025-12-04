@@ -4,7 +4,7 @@
 
 Nutty::NuttyTransformer::NuttyTransformer(NuttyECS* _ecs)
 {
-	_ecs = _ecs;
+	ecs = _ecs;
 }
 
 Nutty::NuttyTransformer::~NuttyTransformer()
@@ -18,9 +18,9 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity _entity)
 	XMVECTOR wY = { 0,1,0,0 };
 	XMVECTOR wZ = { 0,0,1,0 };
 
-	XMVECTOR localRight;
-	XMVECTOR localUp;
-	XMVECTOR localForward;
+	XMVECTOR localRight = { 1,0,0,0 };
+	XMVECTOR localUp = {0,1,0,0};
+	XMVECTOR localForward = {0,0,1,0};
 	
 	XMVECTOR Pitch;
 	XMVECTOR Yaw;
@@ -29,7 +29,10 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity _entity)
 
 
 	//set the local rotation quaternion of the object based on the imgui or current float3 transform
-	Nutty::TransformComponent* t = ecs->Registry()->try_get<Nutty::TransformComponent>(_entity.ent);
+	Nutty::TransformComponent* t = ecs->GetComponent<Nutty::TransformComponent>(_entity);
+
+	if (!t)
+		return;
 	
 	//calculate the local axes of the shape using its rotation floats against the globals
 
