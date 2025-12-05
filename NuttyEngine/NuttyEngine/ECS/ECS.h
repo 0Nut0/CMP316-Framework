@@ -97,7 +97,7 @@ namespace Nutty
 				{
 						currentRegistry->emplace<ComponentType>(_entity.ent);
 						std::cout << "Added : " << componentToAdd->name() << " to Entity : " << _entity._name << std::endl;
-						return currentRegistry->get<ComponentType>(_entity.ent);
+						return &currentRegistry->get<ComponentType>(_entity.ent);
 				}
 				else
 				{

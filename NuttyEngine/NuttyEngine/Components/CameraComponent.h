@@ -4,7 +4,9 @@
 struct CameraComponent 
 {
 	DirectX::XMFLOAT3 position = {0.f,0.f,0.f};
-	DirectX::XMFLOAT3 rotation = {0.f,0.f,0.f};
+	DirectX::XMFLOAT3 angles = {0.f,0.f,0.f};
+	DirectX::XMVECTOR orientation = { 0.f,0.f,0.f,1.f };
+
 
 	DirectX::XMMATRIX view;
 
@@ -14,10 +16,12 @@ struct CameraComponent
 	float newX;
 	float newY;
 	float moveSpeed = 0.5f;
-	float lookSensitivity = 0.5f;
+	float lookSensitivity = 1.f;
 
-	DirectX::XMVECTOR lookAt = { 0.f,0.f,1.f };
-	DirectX::XMFLOAT3 forward = { 0.f,0.f,1.f };
-	DirectX::XMVECTOR up = { 0.f,1.f,0.f, };
-	DirectX::XMFLOAT3 right;
+
+
+	DirectX::XMVECTOR forward = { 0.f,0.f,1.f,0.f };
+	DirectX::XMVECTOR up = { 0.f,1.f,0.f,0.f };
+	DirectX::XMVECTOR right = { 1.f,0.f,0.f,0.f };
+
 };

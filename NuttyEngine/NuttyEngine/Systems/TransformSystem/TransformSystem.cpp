@@ -26,8 +26,6 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity _entity)
 	XMVECTOR Yaw;
 	XMVECTOR Roll;
 
-
-
 	//set the local rotation quaternion of the object based on the imgui or current float3 transform
 	Nutty::TransformComponent* t = ecs->GetComponent<Nutty::TransformComponent>(_entity);
 
@@ -40,20 +38,22 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity _entity)
 	
 	//use initial rotation of the y to properly orient the x and z
 
-	localUp = XMVector3Rotate(wY, t->rotationQuat);
+		
 
-	Yaw = DirectX::XMQuaternionRotationAxis(localUp, t->rotation.y);
+	//localUp = XMVector3Rotate(wY, t->rotationQuat);
 
-	localRight = XMVector3Rotate(wX, t->rotationQuat);
-	Pitch = DirectX::XMQuaternionRotationAxis(localRight, t->rotation.x);
+	//Yaw = DirectX::XMQuaternionRotationAxis(localUp, t->rotation.y);
+
+	//localRight = XMVector3Rotate(wX, t->rotationQuat);
+	//Pitch = DirectX::XMQuaternionRotationAxis(localRight, t->rotation.x);
 
 
-	localForward = XMVector3Rotate(wZ, t->rotationQuat);
-	Roll = DirectX::XMQuaternionRotationAxis(wZ, t->rotation.z);
+	//localForward = XMVector3Rotate(wZ, t->rotationQuat);
+	//Roll = DirectX::XMQuaternionRotationAxis(wZ, t->rotation.z);
 
-	XMVECTOR YPR = Yaw * Pitch * Roll;
+	//XMVECTOR YPR = Yaw * Pitch * Roll;
 
-	t->rotationQuat = XMQuaternionNormalize(XMVectorMultiply(t->rotationQuat, YPR));
+	//t->rotationQuat = XMQuaternionNormalize(XMVectorMultiply(t->rotationQuat, YPR));
 
 
 
