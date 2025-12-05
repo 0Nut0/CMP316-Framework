@@ -53,27 +53,33 @@ namespace Nutty
 			
 			DirectX::XMVECTOR direction = { 0,0,0,1 };
 
-	/*		if (nutty_Input->IsKeyDown(SDL_Scancode::SDL_SCANCODE_W)) 
+			if (nutty_Input->IsKeyDown(SDL_Scancode::SDL_SCANCODE_W)) 
 			{
-				DirectX::XMVectorAdd(direction, activeCamera->lookAt);
+				DirectX::XMVECTOR newPos = DirectX::XMVectorScale(activeCamera->forward, (activeCamera->moveSpeed * _dt));
+
+				activeCamera->position = DirectX::XMVectorAdd(activeCamera->position, newPos);
+			
 			}
 			if (nutty_Input->IsKeyDown(SDL_Scancode::SDL_SCANCODE_D)) 
 			{
-				DirectX::XMVectorAdd(direction, activeCamera->right);
+				DirectX::XMVECTOR newPos = DirectX::XMVectorScale(activeCamera->right, (activeCamera->moveSpeed * _dt));
+
+				activeCamera->position = DirectX::XMVectorAdd(activeCamera->position, newPos);
 			}
 			if(nutty_Input->IsKeyDown(SDL_Scancode::SDL_SCANCODE_A))
 			{
-				DirectX::XMVectorSubtract(direction, activeCamera->right);
+				DirectX::XMVECTOR newPos = DirectX::XMVectorScale(activeCamera->right, (activeCamera->moveSpeed * _dt));
+
+				activeCamera->position = DirectX::XMVectorSubtract(activeCamera->position, newPos);
 			}
 			if (nutty_Input->IsKeyDown(SDL_Scancode::SDL_SCANCODE_S))
 			{
-				DirectX::XMVectorSubtract(direction, activeCamera->lookAt);
+				DirectX::XMVECTOR newPos = DirectX::XMVectorScale(activeCamera->forward, (activeCamera->moveSpeed * _dt));
 
+				activeCamera->position = DirectX::XMVectorSubtract(activeCamera->position, newPos);
 			}
 
-			direction = DirectX::XMVector3Normalize(direction);
-			direction = DirectX::XMVectorMultiply(direction, { activeCamera->moveSpeed,activeCamera->moveSpeed ,activeCamera->moveSpeed });
-			direction = DirectX::XMVectorMultiply(direction, { _dt,_dt,_dt});*/
+			
 
 			
 
@@ -89,11 +95,17 @@ namespace Nutty
 		if (!activeCamera)
 			return;
 		//construct yaw and pitch based on rotation deltas
-		DirectX::XMVECTOR yaw = DirectX::XMQuaternionRotationAxis({ 0,1,0,1 }, activeCamera->angles.y);
+		/*DirectX::XMVECTOR yaw = DirectX::XMQuaternionRotationAxis({ 0,1,0,1 }, activeCamera->angles.y);
 		DirectX::XMVECTOR pitch = DirectX::XMQuaternionRotationAxis({1,0,0,1}, activeCamera->angles.x);
+		*/
+
+		DirectX::XMVECTOR yaw = DirectX::XMQuaternionRotationAxis({ 0,1,0,1 }, activeCamera->angles.y);
+		DirectX::XMVECTOR right = DirectX::XMVector3Rotate({ 1,0,0,1 }, yaw);
+		DirectX::XMVECTOR pitch = DirectX::XMQuaternionRotationAxis(right, activeCamera->angles.x);
+
 
 		//describe a complete orientation delta of the camera
-		DirectX::XMVECTOR delta = DirectX::XMQuaternionMultiply(pitch,yaw);
+		DirectX::XMVECTOR delta = DirectX::XMQuaternionMultiply(yaw,pitch);
 
 		delta = DirectX::XMQuaternionNormalize(delta);
 
@@ -113,9 +125,9 @@ namespace Nutty
 		//if no rotation then we are aligned with the globa axes so just use them instead
 		if (!DirectX::XMVector4Equal(activeCamera->orientation, { 0,0,0,1 })) 
 		{
-			activeCamera->forward = DirectX::XMQuaternionMultiply(gZ, activeCamera->orientation);
-			activeCamera->right = DirectX::XMQuaternionMultiply(gX, activeCamera->orientation);
-			activeCamera->up = DirectX::XMQuaternionMultiply(gY, activeCamera->orientation);
+			activeCamera->forward = DirectX::XMVector3Rotate(gZ, activeCamera->orientation);
+			activeCamera->right = DirectX::XMVector3Rotate(gX, activeCamera->orientation);
+			activeCamera->up = DirectX::XMVector3Rotate(gY, activeCamera->orientation);
 
 			activeCamera->forward = DirectX::XMVector3Normalize(activeCamera->forward);
 			activeCamera->right = DirectX::XMVector3Normalize(activeCamera->right);
@@ -123,19 +135,16 @@ namespace Nutty
 
 		}
 		//position taken from camera , this would have been changed by input		
-		DirectX::XMVECTOR position = {0,0,20,1};
-		DirectX::XMStoreFloat3(&activeCamera->position, position);
 
-		//look at created using the local forward direction of the camera plus the position
-		// 
-		DirectX::XMVECTOR lookAt = DirectX::XMVectorAdd(position, activeCamera->forward);
+		//look at created using the local forward direction of the camera plus the position 
+		DirectX::XMVECTOR lookAt = DirectX::XMVectorAdd(activeCamera->position, activeCamera->forward);
 
 
 		//calculate view matrix 
 		//lookAt = DirectX::XMVectorSetW(lookAt, 1);
 		//if the rotation of the camera is zero then we are looking straight along the z axis so we will set a defualt to calculate the view safely
 	
-		viewMatrix = DirectX::XMMatrixLookAtLH(position, lookAt, gY);
+		viewMatrix = DirectX::XMMatrixLookAtLH(activeCamera->position, lookAt, gY);
 		
 		std::cout << "Orientation : " << " x : " << DirectX::XMVectorGetX(activeCamera->orientation) << " | " << " y : " << DirectX::XMVectorGetY(activeCamera->orientation) << " | " << " z : " << DirectX::XMVectorGetZ(activeCamera->orientation) << std::endl;
 
