@@ -8,7 +8,7 @@
 
 
 #include "imgui.h"
-
+#include "bgfx/bgfx.h"
 namespace Nutty 
 {
 	class Game;
