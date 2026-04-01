@@ -25,6 +25,9 @@ FetchContent_Declare(ImGui GIT_REPOSITORY "https://github.com/ocornut/imgui" GIT
 
 FetchContent_MakeAvailable(ImGui)
 
+FetchContent_Declare(BGFX GIT_REPOSITORY "https://github.com/bkaradzic/bgfx.cmake-archived")
+
+FetchContent_MakeAvailable(BGFX)
 
 
 
@@ -149,6 +152,7 @@ target_link_libraries(NuttyEngine PRIVATE DirectXTK) #Might remove
 target_link_libraries(NuttyEngine PRIVATE Jolt)
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
 target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler) #might remove
+target_link_libraries(NuttyEngine PRIVATE bgfx) #might remove
 
 # Define ImGui source files
 set(IMGUI_SOURCE_DIR
@@ -167,8 +171,10 @@ add_library(imgui STATIC
 )
 
 target_include_directories(imgui PUBLIC ${IMGUI_SOURCE_DIR})
-# Link ImGui to your main executable
+
 target_link_libraries(NuttyEngine PRIVATE imgui)
+
+
 
 
 
