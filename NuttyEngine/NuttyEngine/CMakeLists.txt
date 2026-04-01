@@ -21,6 +21,10 @@ FetchContent_Declare(DirectXTK GIT_REPOSITORY "https://github.com/microsoft/Dire
 
 FetchContent_MakeAvailable(DirectXTK)
 
+FetchContent_Declare(ImGui GIT_REPOSITORY "https://github.com/ocornut/imgui" GIT_TAG "v1.92.5")
+
+FetchContent_MakeAvailable(ImGui)
+
 
 
 
@@ -30,40 +34,30 @@ add_executable (NuttyEngine
     "../Game/Game.h" 
     "HeaderFiles/Singleton.h" 
     "SourceFiles/Singleton.cpp" 
-    "Graphics/D3D11Renderer.h" 
-    "Graphics/D3D11Renderer.cpp" 
+    "Graphics/NuttyRendererD3D11/D3D11Renderer.h" 
+    "Graphics/NuttyRendererD3D11/D3D11Renderer.cpp" 
     "SourceFiles/main.cpp" 
-    "Graphics/ID3D11Renderer.h" 
+    "Graphics/NuttyRendererD3D11/ID3D11Renderer.h" 
     "HeaderFiles/IGame.h" 
     "BaseClasses/BaseShader.h" 
     "BaseClasses/BaseShader.cpp" 
-    "Graphics/MatrixBuffer.h" 
-    "Graphics/ShaderClasses/DefaultShader.h" 
-    "Graphics/ShaderClasses/DefaultShader.cpp" 
-    "Graphics/ResourceFiles/Default_vs.hlsl" 
-    "Graphics/ResourceFiles/Default_ps.hlsl" 
-    "Graphics/Vertex.h" 
+    "Graphics/NuttyRendererD3D11/MatrixBuffer.h" 
+    "Graphics/NuttyRendererD3D11/ShaderClasses/DefaultShader.h" 
+    "Graphics/NuttyRendererD3D11/ShaderClasses/DefaultShader.cpp" 
+    "Graphics/NuttyRendererD3D11/ResourceFiles/Default_vs.hlsl" 
+    "Graphics/NuttyRendererD3D11/ResourceFiles/Default_ps.hlsl" 
+    "Graphics/NuttyRendererD3D11/Vertex.h" 
     "HeaderFiles/DefaultCam.h" 
     "SourceFiles/DefaultCam.cpp" 
     "HeaderFiles/ICamera.h" 
-    "Graphics/InstanceData.h"  
+    "Graphics/NuttyRendererD3D11/InstanceData.h"  
     "HeaderFiles/Cube.h" 
-    "Graphics/Geometry/Cube.cpp" 
+    "Graphics/NuttyRendererD3D11/Geometry/Cube.cpp" 
     "BaseClasses/BaseMesh.h" 
     "BaseClasses/BaseMesh.cpp" 
     "Input/Input.cpp"  
     "HeaderFiles/IInput.h" 
-    #"SourceFiles/GameObject.cpp" 
-    #"HeaderFiles/GameObject.h" 
-     
     "Components/TransformComponent.cpp" 
-    #"Managers/GameObjectManager.h" 
-    #"Managers/GameObjectManager.cpp"
-    #"BaseClasses/ObjectPool.h" 
-    #"BaseClasses/ObjectPool.cpp" 
-    #"HeaderFiles/IGameObject.h" 
-    #"Managers/ComponentManager.h" 
-    #"Managers/ComponentManager.cpp"
     "Components/TransformComponent.h"
     "Components/TransformComponent.cpp"   
     "ECS/ECS.h" 
@@ -124,24 +118,24 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_SOURCE_DIR}/Game")
 
 
 
-set(HLSL_FILES "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_vs.hlsl" "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_ps.hlsl")
+#set(HLSL_FILES "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_vs.hlsl" "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_ps.hlsl")
 
 
-set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_vs.hlsl" PROPERTIES ShaderType "vs")
-set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_ps.hlsl" PROPERTIES ShaderType "ps")
-set_source_files_properties(${HLSL_FILES} PROPERTIES ShaderModel "5_0")
+#set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_vs.hlsl" PROPERTIES ShaderType "vs")
+#set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/Graphics/ResourceFiles/Default_ps.hlsl" PROPERTIES ShaderType "ps")
+#set_source_files_properties(${HLSL_FILES} PROPERTIES ShaderModel "5_0")
 
-foreach(FILE ${HLSL_FILES})
-  get_filename_component(FILE_WE ${FILE} NAME_WE)
-  list(APPEND CSO_SHADER_FILES ${CMAKE_BINARY_DIR}/${FILE_WE}.cso)
-  get_source_file_property(shadertype ${FILE} ShaderType)
-  get_source_file_property(shadermodel ${FILE} ShaderModel)
-  add_custom_command(TARGET ${PROJECT_NAME} PRE_LINK
-                     COMMAND fxc.exe /nologo /Emain /T${shadertype}_${shadermodel} $<IF:$<CONFIG:DEBUG>,/Od,/O1> /Zi /Fo ${CMAKE_BINARY_DIR}/NuttyEngine/${FILE_WE}.cso /Fd ${CMAKE_BINARY_DIR}/${FILE_WE}.pdb ${FILE}
-                     COMMENT "HLSL ${FILE}"
-                     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-                     VERBATIM)
-endforeach(FILE)
+#foreach(FILE ${HLSL_FILES})
+ # get_filename_component(FILE_WE ${FILE} NAME_WE)
+  #list(APPEND CSO_SHADER_FILES ${CMAKE_BINARY_DIR}/${FILE_WE}.cso)
+  #get_source_file_property(shadertype ${FILE} ShaderType)
+  #get_source_file_property(shadermodel ${FILE} ShaderModel)
+  #add_custom_command(TARGET ${PROJECT_NAME} PRE_LINK
+   #                  COMMAND fxc.exe /nologo /Emain /T${shadertype}_${shadermodel} $<IF:$<CONFIG:DEBUG>,/Od,/O1> /Zi /Fo ${CMAKE_BINARY_DIR}/NuttyEngine/${FILE_WE}.cso /Fd ${CMAKE_BINARY_DIR}/${FILE_WE}.pdb ${FILE}
+    #                 COMMENT "HLSL ${FILE}"
+     #                WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+      #               VERBATIM)
+#endforeach(FILE)
 
 
 
@@ -151,10 +145,31 @@ endforeach(FILE)
 
 
 
-target_link_libraries(NuttyEngine PRIVATE DirectXTK)
+target_link_libraries(NuttyEngine PRIVATE DirectXTK) #Might remove
 target_link_libraries(NuttyEngine PRIVATE Jolt)
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
-target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler)
+target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler) #might remove
+
+# Define ImGui source files
+set(IMGUI_SOURCE_DIR
+    ${CMAKE_BINARY_DIR}/_deps/imgui-src
+    # Add your specific backends here
+)
+
+# Create a static library for ImGui
+add_library(imgui STATIC 
+"${IMGUI_SOURCE_DIR}/imgui.cpp"
+"${IMGUI_SOURCE_DIR}/imgui_draw.cpp" 
+"${IMGUI_SOURCE_DIR}/imgui_widgets.cpp"
+"${IMGUI_SOURCE_DIR}/imgui_tables.cpp"
+
+"${IMGUI_SOURCE_DIR}/backends/imgui_impl_dx12.cpp"
+)
+
+target_include_directories(imgui PUBLIC ${IMGUI_SOURCE_DIR})
+# Link ImGui to your main executable
+target_link_libraries(NuttyEngine PRIVATE imgui)
+
 
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)

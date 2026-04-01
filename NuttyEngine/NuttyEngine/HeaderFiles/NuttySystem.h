@@ -1,4 +1,6 @@
-#include "ID3D11Renderer.h"
+
+
+#include "NuttyRendererD3D11/ID3D11Renderer.h"
 #include "NuttyICameraSystem.h"
 #include "IInput.h"
 #include "NuttyIMesher.h"

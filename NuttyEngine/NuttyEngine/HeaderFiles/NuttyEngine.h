@@ -1,16 +1,16 @@
 ﻿#pragma once
 #include <iostream>
 
-#include "D3D11Renderer.h"
+#include "NuttyRendererD3D11/D3D11Renderer.h"
 #include "TransformSystem/TransformSystem.h"
 #include "MeshSytem/MeshSystem.h"
 #include "SceneManager/SceneManager.h"
 
 
+#include "imgui.h"
 
 namespace Nutty 
 {
-	
 	class Game;
 	
 	class EngineApp 
@@ -32,7 +32,7 @@ namespace Nutty
 		//used by game
 		std::unique_ptr<NuttySystem> nutty_system;
 
-		//used by engine
+		//used by engine. These are the actual system instances tied to the engines heap.
 		std::unique_ptr<NuttyD3D11Renderer> nutty_Renderer;
 		std::unique_ptr<NuttyCameraSystem> nutty_CameraSystem;
 		std::unique_ptr<NuttyInput> nutty_Input;

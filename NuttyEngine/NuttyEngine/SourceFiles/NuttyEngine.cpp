@@ -49,6 +49,7 @@ void Nutty::EngineApp::ShutDown()
 
 }
 
+//runs the Engines main loop
 void Nutty::EngineApp::Run()
 {
 	double deltaTime = 0.f;
@@ -73,14 +74,12 @@ void Nutty::EngineApp::Run()
 	{
 		prevTime = currentTime;
 		currentTime = SDL_GetPerformanceCounter();
+		//calculate delta time in seconds
 		deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
-
 
 		HandleWindowEvents(&quit);
 		nutty_SceneManager->RunCurrentScene(deltaTime);
 	}
-
-
 
 
 	if (!window)
@@ -90,9 +89,6 @@ void Nutty::EngineApp::Run()
 
 	destroyGameFunc(game);
 	FreeLibrary(gameDLL);
-
-
-	//runs the sdl main loop
 
 }
 

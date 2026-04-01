@@ -1,5 +1,5 @@
 #include "BaseShader.h"
-#include "InstanceData.h"
+#include "NuttyRendererD3D11/InstanceData.h"
 #include "MeshComponent.h"
 
 namespace Nutty 

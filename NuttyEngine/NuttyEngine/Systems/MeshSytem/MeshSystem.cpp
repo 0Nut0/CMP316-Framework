@@ -2,7 +2,7 @@
 #include "entt/entt.hpp"
 #include <iostream>
 #include "ECS.h"
-#include "Vertex.h"
+#include "NuttyRendererD3D11/Vertex.h"
 #include "OBJL/OBJ_Loader.h"
 Nutty::NuttyMesher::NuttyMesher(ID3D11Device* _dev, ID3D11DeviceContext* _cont)
 {
