@@ -1,0 +1,9 @@
+
+
+namespace Nutty 
+{
+	struct INuttyLogger 
+	{
+	
+	};
+}
