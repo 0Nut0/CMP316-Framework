@@ -31,15 +31,6 @@ void LevelScene::Init()
 	camComp->lookSensitivity = 2.f;
 	camComp->moveSpeed = 1.f;
 	
-
-
-	
-	
-	
-	
-
-
-
 	//sets the active camera
 	nutty_System->nutty_ICameraSystem->SetCamera(&Camera);
 	//creates all meshes

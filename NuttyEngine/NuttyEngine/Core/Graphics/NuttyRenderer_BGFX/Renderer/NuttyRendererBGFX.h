@@ -23,8 +23,13 @@ namespace Nutty
 
 		void Render(entt::registry* _reg) override;
 
-
+		void SetRenderWidth(float width);
+		void SetRenderHeight(float height);
+		void SetDebug(bool _debug);
 	private:
-		
+		float n_renderWidth;
+		float n_renderHeight;
+		bool n_debug;
+		SDL_Window* window;
 	};
 }
