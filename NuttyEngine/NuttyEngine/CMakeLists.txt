@@ -30,88 +30,13 @@ FetchContent_Declare(BGFX GIT_REPOSITORY "https://github.com/bkaradzic/bgfx.cmak
 FetchContent_MakeAvailable(BGFX)
 
 
+file(GLOB_RECURSE SRC_FILES ${CMAKE_CURRENT_SOURCE_DIR}/Core/*.cpp)
 
-add_executable (NuttyEngine 
-    "SourceFiles/NuttyEngine.cpp" 
-    "HeaderFiles/NuttyEngine.h" 
-    "../Game/Game.h" 
-    "HeaderFiles/Singleton.h" 
-    "SourceFiles/Singleton.cpp" 
-    "Graphics/NuttyRendererD3D11/D3D11Renderer.h" 
-    "Graphics/NuttyRendererD3D11/D3D11Renderer.cpp" 
-    "SourceFiles/main.cpp" 
-    "Graphics/NuttyRendererD3D11/ID3D11Renderer.h" 
-    "HeaderFiles/IGame.h" 
-    "BaseClasses/BaseShader.h" 
-    "BaseClasses/BaseShader.cpp" 
-    "Graphics/NuttyRendererD3D11/MatrixBuffer.h" 
-    "Graphics/NuttyRendererD3D11/ShaderClasses/DefaultShader.h" 
-    "Graphics/NuttyRendererD3D11/ShaderClasses/DefaultShader.cpp" 
-    "Graphics/NuttyRendererD3D11/ResourceFiles/Default_vs.hlsl" 
-    "Graphics/NuttyRendererD3D11/ResourceFiles/Default_ps.hlsl" 
-    "Graphics/NuttyRendererD3D11/Vertex.h" 
-    "HeaderFiles/DefaultCam.h" 
-    "SourceFiles/DefaultCam.cpp" 
-    "HeaderFiles/ICamera.h" 
-    "Graphics/NuttyRendererD3D11/InstanceData.h"  
-    "HeaderFiles/Cube.h" 
-    "Graphics/NuttyRendererD3D11/Geometry/Cube.cpp" 
-    "BaseClasses/BaseMesh.h" 
-    "BaseClasses/BaseMesh.cpp" 
-    "Input/Input.cpp"  
-    "HeaderFiles/IInput.h" 
-    "Components/TransformComponent.cpp" 
-    "Components/TransformComponent.h"
-    "Components/TransformComponent.cpp"   
-    "ECS/ECS.h" 
-    "ECS/ECS.cpp"
-    "Libs/entt/entt.hpp"
-   "Systems/MeshSytem/MeshSystem.h" 
-   "Systems/MeshSytem/MeshSystem.cpp" 
-   "HeaderFiles/NuttyIMesher.h" 
-   "Components/MeshComponent.h" 
-   "Components/CameraComponent.h" 
-   "Systems/CameraSystem/CameraSystem.h" 
-   "Systems/CameraSystem/CameraSystem.cpp" 
-   "HeaderFiles/NuttyICameraSystem.h" 
-   "ResourceManager/ResourceManager.h" 
-   "ResourceManager/ResourceManager.cpp" 
-   "HeaderFiles/INuttyResourceManager.h"
-   "Systems/PhysicsSystem/PhysicsSystem.h" 
-   "Systems/PhysicsSystem/PhysicsSystem.cpp" 
-   "HeaderFiles/INuttyPhysics.h" 
-   "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.h" 
-   "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.h"  
-   "Components/RigidBody3D.h"   
-   "Systems/PhysicsSystem/JPHIMPLS/BphaseLayer.h" 
-   "Systems/PhysicsSystem/JPHIMPLS/Layers.h" 
-   "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.cpp" 
-   "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.cpp" 
-   "Components/CollisionComponent.h" 
-   "Systems/SceneManager/SceneManager.h" 
-   "Systems/SceneManager/SceneManager.cpp" 
-   "Systems/SceneManager/Scene.h"
-   "Systems/SceneManager/Scene.cpp"
-   "HeaderFiles/NuttyISceneManager.h"
- "HeaderFiles/NuttySystem.h" "Systems/TransformSystem/TransformSystem.h" "Systems/TransformSystem/TransformSystem.cpp" "HeaderFiles/NuttyITransformer.h" "Core/GUI/INuttyGui.h" "Core/GUI/NuttyImGui.h" "Core/Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.cpp")
-
-
+add_executable (NuttyEngine ${SRC_FILES})
 
 # Add source to this project's executable.
 
-
-
-
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/HeaderFiles")
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/SourceFiles")
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Graphics")
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/BaseClasses")
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Input")
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Managers")
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Components")
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/ECS")
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Libs")
-target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Systems")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Core")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_SOURCE_DIR}/Game")
 
 

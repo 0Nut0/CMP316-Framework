@@ -1,4 +1,4 @@
-#include "NuttyImGui.h"
+#include "GUI/NuttyImGui.h"
 
 namespace Nutty
 {
@@ -25,7 +25,7 @@ namespace Nutty
 	{
 	
 	}
-	void NuttyImGui::Update() 
+	void NuttyImGui::Update(float _dt)
 	{
 	
 	}

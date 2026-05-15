@@ -1,12 +1,10 @@
-#include "BaseShader.h"
-#include "NuttyRendererD3D11/InstanceData.h"
-#include "MeshComponent.h"
+#include "Graphics/NuttyRendererD3D11/BaseShader.h"
+#include "Graphics/NuttyRendererD3D11/InstanceData.h"
+#include "Components/MeshComponent.h"
 
 namespace Nutty 
 {
 	
-
-
 	class DefaultShader : public BaseShader
 	{
 	public:

@@ -1,10 +1,9 @@
 #include "LevelScene.h"
 #include <iostream>
-#include "NuttySystem.h"
-#include "ECS.h"
-
-#include "TransformComponent.h"
-#include "MeshComponent.h"
+#include "Engine/NuttySystem.h"
+#include "Systems/ECS/ECS.h"
+#include "Components/TransformComponent.h"
+#include "Components/MeshComponent.h"
 
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 {

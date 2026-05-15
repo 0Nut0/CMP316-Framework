@@ -1,12 +1,21 @@
-#include "Graphics/NuttyRendererD3D11/ID3D11Renderer.h"
-#include "bgfx/bgfx.h"
+#pragma once
+
+#include "Graphics/INuttyRenderer.h"
+
+struct SDL_Window;
+
 namespace Nutty 
 {
-	class NuttyRendererBGFX : public NuttyID3D11Renderer 
+
+	//https://bkaradzic.github.io/bgfx/build.html#quick-start bgfx quick start guide
+
+
+	class NuttyRendererBGFX : public INuttyRenderer
 	{
 	public:
 
 		NuttyRendererBGFX();
+		NuttyRendererBGFX(SDL_Window* _whnd);
 		~NuttyRendererBGFX();
 
 		void Init();

@@ -1,5 +1,5 @@
 #include "Game.h"
-#include "NuttySystem.h"
+#include "Engine/NuttySystem.h"
 Nutty::Game::Game(Nutty::NuttySystem* _nutty_System)
 {
 	system = _nutty_System;

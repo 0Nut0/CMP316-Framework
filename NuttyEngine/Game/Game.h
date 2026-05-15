@@ -1,9 +1,9 @@
 
 #include "vector"
-#include "IGame.h"
+#include "SharedInterfaces/IGame.h"
 #include <memory>
-#include "TransformComponent.h"
-#include "MeshComponent.h"
+#include "Components/TransformComponent.h"
+#include "Components/MeshComponent.h"
 #include <iostream>
 #include "Scenes/Level/LevelScene.h"
 

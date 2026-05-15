@@ -1,5 +1,5 @@
 #include "NuttyRendererBGFX.h"
-
+#include "SDL3/SDL.h"
 namespace Nutty 
 {
 	NuttyRendererBGFX::NuttyRendererBGFX() 
@@ -7,7 +7,12 @@ namespace Nutty
 	
 	}
 
-	NuttyRendererBGFX::~NuttyRendererBGFX() 
+	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd)
+	{
+
+	}
+
+	NuttyRendererBGFX::~NuttyRendererBGFX()
 	{
 	
 	}
