@@ -3,6 +3,7 @@
 #include "Graphics/INuttyRenderer.h"
 
 struct SDL_Window;
+struct MeshComponent;
 
 namespace Nutty 
 {

@@ -29,6 +29,10 @@ FetchContent_Declare(BGFX GIT_REPOSITORY "https://github.com/bkaradzic/bgfx.cmak
 
 FetchContent_MakeAvailable(BGFX)
 
+FetchContent_Declare(GLM GIT_REPOSITORY "https://github.com/g-truc/glm" GIT_TAG "1.0.2")
+
+FetchContent_MakeAvailable(GLM)
+
 
 file(GLOB_RECURSE SRC_FILES ${CMAKE_CURRENT_SOURCE_DIR}/Core/*.cpp)
 
@@ -78,6 +82,7 @@ target_link_libraries(NuttyEngine PRIVATE Jolt)
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
 target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler) #might remove
 target_link_libraries(NuttyEngine PRIVATE bgfx) #might remove
+target_link_libraries(NuttyEngine PRIVATE GLM)
 
 # Define ImGui source files
 set(IMGUI_SOURCE_DIR
@@ -93,7 +98,7 @@ add_library(imgui STATIC
 "${IMGUI_SOURCE_DIR}/imgui_tables.cpp"
 
 "${IMGUI_SOURCE_DIR}/backends/imgui_impl_dx12.cpp"
-)
+ "Core/Systems/MeshSytem/Mesh.h")
 
 target_include_directories(imgui PUBLIC ${IMGUI_SOURCE_DIR})
 

@@ -3,7 +3,6 @@
 #include "SharedInterfaces/IGame.h"
 #include <memory>
 #include "Components/TransformComponent.h"
-#include "Components/MeshComponent.h"
 #include <iostream>
 #include "Scenes/Level/LevelScene.h"
 

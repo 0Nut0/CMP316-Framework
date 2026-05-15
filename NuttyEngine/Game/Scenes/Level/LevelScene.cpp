@@ -3,7 +3,6 @@
 #include "Engine/NuttySystem.h"
 #include "Systems/ECS/ECS.h"
 #include "Components/TransformComponent.h"
-#include "Components/MeshComponent.h"
 
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 {
@@ -14,25 +13,25 @@ LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 
 void LevelScene::Init()
 {
-	//init the level here
-	auto Obj1 = ecs->create("Object 1");
-	ecs->AddComponent<Nutty::TransformComponent>(Obj1.ent);
-	auto* t = ecs->GetComponent<Nutty::TransformComponent>(Obj1.ent);
-	t->scale = DirectX::XMFLOAT3(20, 20, 20);	
-	ecs->AddComponent<Nutty::MeshComponent>(Obj1.ent);
-	auto* mesh = ecs->GetComponent<Nutty::MeshComponent>(Obj1.ent);
-	mesh->type = Nutty::CUBE;
+	////init the level here
+	//auto Obj1 = ecs->create("Object 1");
+	//ecs->AddComponent<Nutty::TransformComponent>(Obj1.ent);
+	//auto* t = ecs->GetComponent<Nutty::TransformComponent>(Obj1.ent);
+	//t->scale = DirectX::XMFLOAT3(20, 20, 20);	
+	//ecs->AddComponent<Nutty::MeshComponent>(Obj1.ent);
+	//auto* mesh = ecs->GetComponent<Nutty::MeshComponent>(Obj1.ent);
+	//mesh->type = Nutty::CUBE;
 
 
-	auto Camera = ecs->create("Camera");
-	ecs->AddComponent<CameraComponent>(Camera);
-	ecs->AddComponent<Nutty::TransformComponent>(Camera);
-	auto camComp = ecs->GetComponent<CameraComponent>(Camera.ent);
-	camComp->lookSensitivity = 2.f;
-	camComp->moveSpeed = 1.f;
-	
+	//auto Camera = ecs->create("Camera");
+	//ecs->AddComponent<CameraComponent>(Camera);
+	//ecs->AddComponent<Nutty::TransformComponent>(Camera);
+	//auto camComp = ecs->GetComponent<CameraComponent>(Camera.ent);
+	//camComp->lookSensitivity = 2.f;
+	//camComp->moveSpeed = 1.f;
+	//
 	//sets the active camera
-	nutty_System->nutty_ICameraSystem->SetCamera(&Camera);
+	//nutty_System->nutty_ICameraSystem->SetCamera(&Camera);
 	//creates all meshes
 	nutty_System->nutty_IMesher->CreateMesh(ecs->Registry());
 }
