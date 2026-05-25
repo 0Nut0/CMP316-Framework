@@ -3,7 +3,7 @@
 #include "Engine/NuttySystem.h"
 #include "Systems/ECS/ECS.h"
 #include "Components/TransformComponent.h"
-
+#include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 {
 	std::cout << "I am level" << std::endl;

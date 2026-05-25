@@ -8,7 +8,8 @@ namespace Nutty
 
 	NuttyRendererBGFX::NuttyRendererBGFX() 
 	{
-	
+		/*vertexLayout = new bgfx::VertexLayout();
+		programHandle = new bgfx::ProgramHandle();*/
 	}
 
 	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd)
@@ -32,6 +33,7 @@ namespace Nutty
 		res.maxFrameLatency = 10.f;
 		res.debugTextScale = 1.f;
 		
+		init.platformData.nwh = window;
 		init.resolution = res;
 		init.deviceId = 0;
 		init.type = bgfx::RendererType::Direct3D12;
@@ -39,21 +41,34 @@ namespace Nutty
 		bgfx::init(init);
 
 
+		//setup the vertex layout for the renderer
+		vertexLayout->begin()
+			.add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
+			.add(bgfx::Attrib::Normal, 3, bgfx::AttribType::Float, true)
+			.add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float, true)
+			.add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Float, true)
+			.end();
+
+		//clear the viewport, depth buffer and depth stencil
+		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x303030ff, 1.0f, 0);
+
+
+
 	}
 	void NuttyRendererBGFX::Shutdown() 
 	{
 		bgfx::shutdown();
+		delete vertexLayout;
 	}
 
 	void NuttyRendererBGFX::Render(entt::registry* _reg) 
 	{
 		auto meshes = _reg->view<MeshComponent>();
 
-		/*for (auto& it : meshes) 
-		{
-			it
-		}*/
-
+		//perform shader calls, passing renderer ref
+		
+		
+		bgfx::frame();
 	}
 
 

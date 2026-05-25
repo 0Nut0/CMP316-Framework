@@ -17,9 +17,9 @@ FetchContent_Declare(JoltPhysics GIT_REPOSITORY "https://github.com/jrouwe/JoltP
 
 FetchContent_MakeAvailable(JoltPhysics)
 
-FetchContent_Declare(DirectXTK GIT_REPOSITORY "https://github.com/microsoft/DirectXTK" GIT_TAG "sept2023" )
+##FetchContent_Declare(DirectXTK GIT_REPOSITORY "https://github.com/microsoft/DirectXTK" GIT_TAG "sept2023" )
 
-FetchContent_MakeAvailable(DirectXTK)
+##FetchContent_MakeAvailable(DirectXTK)
 
 FetchContent_Declare(ImGui GIT_REPOSITORY "https://github.com/ocornut/imgui" GIT_TAG "v1.92.5")
 
@@ -35,17 +35,52 @@ FetchContent_MakeAvailable(GLM)
 
 
 file(GLOB_RECURSE SRC_FILES ${CMAKE_CURRENT_SOURCE_DIR}/Core/*.cpp)
+file(GLOB_RECURSE HDR_FILES ${CMAKE_CURRENT_SOURCE_DIR}/Core/*.h)
 
-add_executable (NuttyEngine ${SRC_FILES})
+file(GLOB_RECURSE VERTEX_SHADERS "${CMAKE_CURRENT_SOURCE_DIR}/Core/Graphics/NuttyRenderer_BGFX/Shaders/ResourceFiles/VertexShaders/*.sc")
+file(GLOB_RECURSE FRAGMENT_SHADERS "${CMAKE_CURRENT_SOURCE_DIR}/Core/Graphics/NuttyRenderer_BGFX/Shaders/ResourceFiles/PixelShaders/*.sc")
+set(vDefFile "${CMAKE_CURRENT_SOURCE_DIR}/Core/Graphics/NuttyRenderer_BGFX/Shaders/ResourceFiles/Global/vDef.sc")
+#compiling shaders
+BGFX_COMPILE_SHADERS(
+    TYPE VERTEX
+    SHADERS VERTEX_SHADERS
+    VARYING_DEF vDefFile
+    OUTPUT_DIR ${CMAKE_BINARY_DIR}/GeneratedShaders
+    AS_HEADERS
+)
+
+BGFX_COMPILE_SHADERS(
+    TYPE FRAGMENT
+    SHADERS FRAGMENT_SHADERS
+    VARYING_DEF vDefFile
+    OUTPUT_DIR ${CMAKE_BINARY_DIR}/GeneratedShaders
+    AS_HEADERS
+)
+
+file(GLOB_RECURSE GENERATED_SHADERS ${CMAKE_BINARY_DIR}/GeneratedShaders)
+
+add_executable (NuttyEngine ${SRC_FILES} ${HDR_FILES} ${GENERATED_SHADERS})
 
 # Add source to this project's executable.
 
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Core")
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_SOURCE_DIR}/Game")
+target_include_directories(NuttyEngine PRIVATE "${CMAKE_BINARY_DIR}/GeneratedShaders")
 
 
 
 #https://stackoverflow.com/questions/71299716/how-to-compile-hlsl-shaders-during-build-with-cmake
+#https://github.com/jrouwe/JoltPhysicsHelloWorld/blob/main/Build/CMakeLists.txt
+
+target_link_libraries(NuttyEngine PRIVATE Jolt)
+target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
+target_link_libraries(NuttyEngine PRIVATE bgfx) #might remove
+target_link_libraries(NuttyEngine PRIVATE bx)
+target_link_libraries(NuttyEngine PRIVATE glslang)
+target_link_libraries(NuttyEngine PRIVATE glsl-optimizer)
+target_link_libraries(NuttyEngine PRIVATE bimg)
+target_link_libraries(NuttyEngine PRIVATE glm)
+
 
 
 
@@ -72,23 +107,14 @@ target_include_directories(NuttyEngine PRIVATE "${CMAKE_SOURCE_DIR}/Game")
 
 
 
-#https://github.com/jrouwe/JoltPhysicsHelloWorld/blob/main/Build/CMakeLists.txt
 
 
 
+##target_link_libraries(NuttyEngine PRIVATE DirectXTK) #Might remove
+##target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler) #might remove
 
-target_link_libraries(NuttyEngine PRIVATE DirectXTK) #Might remove
-target_link_libraries(NuttyEngine PRIVATE Jolt)
-target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
-target_link_libraries(NuttyEngine PRIVATE d3d11 dxgi d3dcompiler) #might remove
-target_link_libraries(NuttyEngine PRIVATE bgfx) #might remove
-target_link_libraries(NuttyEngine PRIVATE GLM)
 
-# Define ImGui source files
-set(IMGUI_SOURCE_DIR
-    ${CMAKE_BINARY_DIR}/_deps/imgui-src
-    # Add your specific backends here
-)
+Set(IMGUI_SOURCE_DIR ${CMAKE_BINARY_DIR}/_deps/imgui-src)
 
 # Create a static library for ImGui
 add_library(imgui STATIC 
@@ -96,10 +122,8 @@ add_library(imgui STATIC
 "${IMGUI_SOURCE_DIR}/imgui_draw.cpp" 
 "${IMGUI_SOURCE_DIR}/imgui_widgets.cpp"
 "${IMGUI_SOURCE_DIR}/imgui_tables.cpp"
-
 "${IMGUI_SOURCE_DIR}/backends/imgui_impl_dx12.cpp"
- "Core/Systems/MeshSytem/Mesh.h")
-
+)
 target_include_directories(imgui PUBLIC ${IMGUI_SOURCE_DIR})
 
 target_link_libraries(NuttyEngine PRIVATE imgui)
@@ -108,9 +132,9 @@ target_link_libraries(NuttyEngine PRIVATE imgui)
 
 
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET NuttyEngine PROPERTY CXX_STANDARD 20)
-endif()
+##if (CMAKE_VERSION VERSION_GREATER 3.12)
+  ##set_property(TARGET NuttyEngine PROPERTY CXX_STANDARD 20)
+##endif()
 
 
 

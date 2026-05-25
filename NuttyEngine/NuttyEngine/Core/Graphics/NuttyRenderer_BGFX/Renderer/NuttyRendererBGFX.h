@@ -1,9 +1,14 @@
 #pragma once
 
 #include "Graphics/INuttyRenderer.h"
-
 struct SDL_Window;
 struct MeshComponent;
+
+namespace bgfx
+{
+	struct VertexLayout;
+	struct ProgramHandle;
+}
 
 namespace Nutty 
 {
@@ -32,5 +37,10 @@ namespace Nutty
 		float n_renderHeight;
 		bool n_debug;
 		SDL_Window* window;
+
+		bgfx::VertexLayout* vertexLayout;
+		bgfx::ProgramHandle* programHandle;
 	};
 }
+
+

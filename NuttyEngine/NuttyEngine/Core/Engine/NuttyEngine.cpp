@@ -47,6 +47,12 @@ void Nutty::EngineApp::Init()
 	nutty_system->nutty_SceneManager = nutty_SceneManager.get();
 	nutty_system->nutty_Transformer = nutty_transformer.get();
 
+	nutty_Renderer->SetRenderHeight(1920.f);
+	nutty_Renderer->SetRenderWidth(1080.f);
+	nutty_Renderer->Init();
+
+
+
 }
 
 void Nutty::EngineApp::ShutDown()
@@ -73,6 +79,8 @@ void Nutty::EngineApp::Run()
 	auto destroyGameFunc = (void(*)(Nutty::Game*))GetProcAddress(gameDLL, "destroyGame");
 	
 	Nutty::Game* game = createGameFunc(nutty_system.get());
+
+
 
 	game->Init();
 
