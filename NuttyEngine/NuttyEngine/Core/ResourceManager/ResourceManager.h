@@ -1,10 +1,11 @@
 #pragma once
-#include "INuttyResourceManager.h"
+//#include "INuttyResourceManager.h"
 
 #include "bgfx/bgfx.h"
 #include <map>
 #include "External/OBJL/OBJ_Loader.h"
 #include "Systems/MeshSytem/Mesh.h"
+#include "External/OBJL/NuttyOBJL/NuttyOBJL.h"
 namespace Nutty 
 {
 	struct NuttyMeshComponent;
@@ -26,5 +27,6 @@ namespace Nutty
 	private:
 		std::multimap<char*, NuttyMesh, NuttyMaterial> resources;
 
+		Nutty::NuttyOBJLoader* nutty_OBJLoader;
 	};
 }
