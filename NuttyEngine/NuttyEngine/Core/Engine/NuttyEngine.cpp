@@ -47,8 +47,9 @@ void Nutty::EngineApp::Init()
 	nutty_system->nutty_SceneManager = nutty_SceneManager.get();
 	nutty_system->nutty_Transformer = nutty_transformer.get();
 
-	nutty_Renderer->SetRenderHeight(1920.f);
-	nutty_Renderer->SetRenderWidth(1080.f);
+	nutty_Renderer->SetRenderWidth(1920.f);
+	nutty_Renderer->SetRenderHeight(1080.f);
+	nutty_Renderer->SetDebug(true);
 	nutty_Renderer->Init();
 
 

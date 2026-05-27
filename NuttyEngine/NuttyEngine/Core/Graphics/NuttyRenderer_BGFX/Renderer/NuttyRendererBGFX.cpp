@@ -2,7 +2,7 @@
 #include "SDL3/SDL.h"
 #include "bgfx/bgfx.h"
 #include "Components/MeshComponent.h"
-
+#include "Windows.h"
 namespace Nutty 
 {
 
@@ -26,21 +26,30 @@ namespace Nutty
 	{
 		bgfx::Init init;
 		bgfx::Resolution res;
-		res.format = bgfx::TextureFormat::RGBA32F;
+		res.format = bgfx::TextureFormat::RGBA8;
 		res.height = n_renderHeight;
 		res.width = n_renderWidth;
-		res.numBackBuffers = 2;
-		res.maxFrameLatency = 10.f;
-		res.debugTextScale = 1.f;
+		res.numBackBuffers = 1u;
+		res.maxFrameLatency = 10u;
+		res.debugTextScale = 1u;
 		
-		init.platformData.nwh = window;
+		
+		init.platformData.nwh = (HWND)SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr);
 		init.resolution = res;
 		init.deviceId = 0;
-		init.type = bgfx::RendererType::Direct3D12;
-		init.vendorId = BGFX_PCI_ID_NONE;
+		init.type = bgfx::RendererType::Direct3D11;
+		init.vendorId = BGFX_PCI_ID_NVIDIA;
+		
+		
 		bgfx::init(init);
+		bgfx::setDebug(n_debug);
 
+		//clear the viewport, depth buffer and depth stencil
+		
+		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
+		
 
+		vertexLayout = new bgfx::VertexLayout();
 		//setup the vertex layout for the renderer
 		vertexLayout->begin()
 			.add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
@@ -49,8 +58,6 @@ namespace Nutty
 			.add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Float, true)
 			.end();
 
-		//clear the viewport, depth buffer and depth stencil
-		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x303030ff, 1.0f, 0);
 
 
 
@@ -65,9 +72,15 @@ namespace Nutty
 	{
 		auto meshes = _reg->view<MeshComponent>();
 
-		//perform shader calls, passing renderer ref
+		bgfx::setState(BGFX_STATE_DEFAULT);
+
+		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x3333FF, 1.0f, 0u);
+
+		bgfx::touch(0);
+
 		
-		
+		//perform shader calls, passing renderer ref here
+
 		bgfx::frame();
 	}
 

@@ -33,7 +33,7 @@ void LevelScene::Init()
 	//sets the active camera
 	//nutty_System->nutty_ICameraSystem->SetCamera(&Camera);
 	//creates all meshes
-	nutty_System->nutty_IMesher->CreateMesh(ecs->Registry());
+	//nutty_System->nutty_IMesher->CreateMesh(ecs->Registry());
 }
 
 void LevelScene::HandleInput(float _dt)

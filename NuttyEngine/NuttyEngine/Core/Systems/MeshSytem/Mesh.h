@@ -4,17 +4,26 @@
 namespace Nutty 
 {
 
-	enum class NuttyMeshType 
+	/*enum class NuttyMeshType 
 	{
 		CUBE
-	};
+	};*/
 
 	struct NuttyMaterial 
 	{
-		//will need to use resource manager
+		bgfx::TextureHandle albedo;
+		bgfx::TextureHandle normal;
+		bgfx::TextureHandle reflection;
+		bgfx::TextureHandle roughness;
+		bgfx::TextureHandle occlusion;
+
 	};
 
 	struct NuttyMesh 
 	{
+		bgfx::VertexBufferHandle vertexBuffer;
+		bgfx::VertexBufferHandle indexBuffer;
+		bgfx::Topology topology;
+		NuttyMaterial  material;
 	};
 }
