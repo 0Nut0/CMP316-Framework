@@ -97,4 +97,8 @@ namespace Nutty
 	{
 		n_debug = _debug;
 	}
+	const bgfx::VertexLayout* NuttyRendererBGFX::GetVertexLayout()
+	{
+		return vertexLayout;
+	}
 }

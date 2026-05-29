@@ -32,6 +32,9 @@ namespace Nutty
 		void SetRenderWidth(float width);
 		void SetRenderHeight(float height);
 		void SetDebug(bool _debug);
+
+		const bgfx::VertexLayout* GetVertexLayout();
+
 	private:
 		float n_renderWidth;
 		float n_renderHeight;

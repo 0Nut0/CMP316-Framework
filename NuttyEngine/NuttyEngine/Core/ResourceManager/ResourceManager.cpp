@@ -11,26 +11,24 @@ namespace Nutty
 		delete nutty_OBJLoader;
 	}
 
-	void Nutty::NuttyResourceManager::LoadTexture(char* _resourceID, NuttyMaterialComponent* _materialComp, bool _isMemoryPersistent)
+	void Nutty::NuttyResourceManager::LoadTexture(char* _resourceID, char* _fileLocation, NuttyMaterialComponent* _materialComp, bool _isMemoryPersistent)
 	{
 	}
 	
-	void Nutty::NuttyResourceManager::LoadModel(char* _resourceID, NuttyMeshComponent* _meshComp, bool _isMemoryPersistent)
+	void Nutty::NuttyResourceManager::LoadModel(char* _resourceID, char* _fileLocation, NuttyMeshComponent* _meshComp, bool _isMemoryPersistent)
 	{
-		nutty_OBJLoader->LoadModel(_resourceID);
+		nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&resourceMap);
 		
-		
-
 	}
 
-	std::shared_ptr<NuttyMesh> Nutty::NuttyResourceManager::GetTexture(char* _resourceID)
+	NuttyResourcePointer<NuttyMaterial>* Nutty::NuttyResourceManager::GetTexture(char* _resourceID)
 	{
-		return ;
+		return resourceMap[_resourceID].second;
 	}
 
-	std::shared_ptr<NuttyMaterial> Nutty::NuttyResourceManager::GetModel(char* _resourceID)
+	NuttyResourcePointer<NuttyMesh>* Nutty::NuttyResourceManager::GetModel(char* _resourceID)
 	{
-		return std::shared_ptr<NuttyMaterial>();
+		return resourceMap[_resourceID].first;
 	}
 
 	void NuttyResourceManager::ScanForUnusedAssets()
@@ -41,7 +39,10 @@ namespace Nutty
 
 		for (auto& it : resourceMap) 
 		{
-
+			if (it.second.first->refCount() <= 0 && it.second.first->canBeDeleted) 
+			{
+				resourceMap.erase(it.first);
+			}
 		}
 
 	}

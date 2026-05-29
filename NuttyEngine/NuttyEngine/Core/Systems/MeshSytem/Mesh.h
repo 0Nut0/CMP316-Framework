@@ -22,7 +22,7 @@ namespace Nutty
 	struct NuttyMesh 
 	{
 		bgfx::VertexBufferHandle vertexBuffer;
-		bgfx::VertexBufferHandle indexBuffer;
+		bgfx::IndexBufferHandle indexBuffer;
 		bgfx::Topology topology;
 		NuttyMaterial  material;
 	};
