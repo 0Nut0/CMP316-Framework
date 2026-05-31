@@ -3,7 +3,7 @@ namespace Nutty
 {
 	Nutty::NuttyResourceManager::NuttyResourceManager()
 	{
-		nutty_OBJLoader = new Nutty::NuttyOBJLoader();
+		nutty_OBJLoader = new Nutty::NuttyOBJLoader()
 	}
 
 	Nutty::NuttyResourceManager::~NuttyResourceManager()
@@ -11,24 +11,31 @@ namespace Nutty
 		delete nutty_OBJLoader;
 	}
 
-	void Nutty::NuttyResourceManager::LoadTexture(char* _resourceID, char* _fileLocation, NuttyMaterialComponent* _materialComp, bool _isMemoryPersistent)
+	void Nutty::NuttyResourceManager::LoadTexture(char* _resourceID, char* _fileLocation,bool _isMemoryPersistent)
 	{
+		//nutty_TextureLoader->LoadTexture(_fileLocation, 1024, 1024);
 	}
 	
-	void Nutty::NuttyResourceManager::LoadModel(char* _resourceID, char* _fileLocation, NuttyMeshComponent* _meshComp, bool _isMemoryPersistent)
+	void Nutty::NuttyResourceManager::LoadModel(char* _resourceID, char* _fileLocation, bool _isMemoryPersistent)
 	{
-		nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&resourceMap);
+		nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&modelMap);
+
+		if (modelMap.contains(_resourceID)) 
+		{
+			modelMap[_resourceID].canBeDeleted = _isMemoryPersistent;
+		
+		}
 		
 	}
 
 	NuttyResourcePointer<NuttyMaterial>* Nutty::NuttyResourceManager::GetTexture(char* _resourceID)
 	{
-		return resourceMap[_resourceID].second;
+		return &textureMap[_resourceID];
 	}
 
 	NuttyResourcePointer<NuttyMesh>* Nutty::NuttyResourceManager::GetModel(char* _resourceID)
 	{
-		return resourceMap[_resourceID].first;
+		return &modelMap[_resourceID];
 	}
 
 	void NuttyResourceManager::ScanForUnusedAssets()
@@ -37,13 +44,23 @@ namespace Nutty
 		//This means that they are only referenced by the resource map
 		//so delete them
 
-		for (auto& it : resourceMap) 
+		for (auto& it : modelMap) 
 		{
-			if (it.second.first->refCount() <= 0 && it.second.first->canBeDeleted) 
+			if (it.second.refCount() <= 0 && it.second.canBeDeleted) 
 			{
-				resourceMap.erase(it.first);
+				textureMap.erase(it.first);
+				modelMap.erase(it.first);
 			}
 		}
+
+		for (auto& it : textureMap) 
+		{
+			if (it.second.refCount() <= 0 && it.second.canBeDeleted)
+			{
+				textureMap.erase(it.first);
+			}
+		}
+
 
 	}
 

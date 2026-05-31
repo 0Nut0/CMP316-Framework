@@ -12,13 +12,7 @@ namespace Nutty
 	struct NuttyMeshComponent;
 	struct NuttyMaterialComponent;
 
-
-
-
-
 	//custome shared pointer like class to enable ref counts for some objects that need it and allow persistence for others
-
-
 
 	class NuttyResourceManager 
 	{
@@ -27,8 +21,8 @@ namespace Nutty
 		~NuttyResourceManager();
 
 		//loads data directly into the model/texture map
-		void LoadTexture(char* _resourceID, char* _fileLocation, NuttyMaterialComponent* _materialComp,bool _isMemoryPersistent);
-		void LoadModel(char* _resourceID, char* _fileLocation, NuttyMeshComponent* _meshComp, bool _isMemoryPersistent);
+		void LoadTexture(char* _resourceID, char* _fileLocation, bool _isMemoryPersistent);
+		void LoadModel(char* _resourceID, char* _fileLocation, bool _isMemoryPersistent);
 
 		NuttyResourcePointer<NuttyMaterial>* GetTexture(char* _resourceID);
 		NuttyResourcePointer<NuttyMesh>* GetModel(char* _resourceID);
@@ -37,10 +31,12 @@ namespace Nutty
 		float GetLastScanTimeSeconds();
 
 	private:
-		std::map<char*, NuttyResourcePointer<NuttyMesh>*> modelMap;
-		std::map<char*, NuttyResourcePointer<NuttyMaterial>*> textureMap;
+		std::map<char*, NuttyResourcePointer<NuttyMesh>> modelMap;
+		std::map<char*, NuttyResourcePointer<NuttyMaterial>> textureMap;
 
 		Nutty::NuttyOBJLoader* nutty_OBJLoader;
+		Nutty::NuttyTextureLoader* nutty_TextureLoader;
+
 		float timeSinceLastScan;
 	};
 }
