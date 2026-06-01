@@ -8,6 +8,8 @@
 #include "Systems/PhysicsSystem/PhysicsSystem.h"
 #include "Systems/SceneManager/SceneManager.h"
 #include "Systems/TransformSystem/TransformSystem.h"
+#include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
+#include "ResourceManager/ResourceManager.h"
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
@@ -26,6 +28,8 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
 	nutty_transformer = std::make_unique<NuttyTransformer>(nutty_ECS.get());
+	nutty_TextureLoader = std::make_unique<NuttyTextureLoader>();
+	nutty_ResourceManager = std::make_unique<NuttyResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
 	//nutty_Renderer->SetCameraSystem(nutty_CameraSystem.get());
 
 	//int x;
@@ -46,6 +50,7 @@ void Nutty::EngineApp::Init()
 	nutty_system->nutty_IRenderer = nutty_Renderer.get();
 	nutty_system->nutty_SceneManager = nutty_SceneManager.get();
 	nutty_system->nutty_Transformer = nutty_transformer.get();
+	nutty_system->nutty_ResourceManager = nutty_ResourceManager.get();
 
 	nutty_Renderer->SetRenderWidth(1920.f);
 	nutty_Renderer->SetRenderHeight(1080.f);

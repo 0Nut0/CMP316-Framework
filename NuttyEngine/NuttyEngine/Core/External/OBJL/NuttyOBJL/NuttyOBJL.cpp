@@ -2,6 +2,8 @@
 #include "Systems/MeshSytem/Mesh.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
+#include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
+
 namespace Nutty 
 {
 	Nutty::NuttyOBJLoader::NuttyOBJLoader(NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader)
@@ -25,7 +27,7 @@ namespace Nutty
 		//call to logger
 	}
 
-	void Nutty::NuttyOBJLoader::LoadModel(char* _resourceID ,char* _filePath, std::map<char*, NuttyResourcePointer<NuttyMesh>>* _modelContainer)
+	void Nutty::NuttyOBJLoader::LoadModel(char* _resourceID ,char* _filePath, std::map<char*, NuttyResource<NuttyMesh>*>* _modelContainer)
 	{
 		if (_modelContainer->contains(_resourceID)) 
 		{
@@ -73,25 +75,18 @@ namespace Nutty
 		std::memcpy(vertexbuffer->data, newVertices->data(), size);
 
 	
-		_modelContainer->at(_resourceID).GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexbuffer);
-		_modelContainer->at(_resourceID).GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexbuffer,*renderer->GetVertexLayout());
+		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexbuffer);
+		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexbuffer,*renderer->GetVertexLayout());
 
-		Nutty::NuttyMaterial material;
-		objl::Material objlMaterial = objloader->LoadedMaterials.at(0);
-
-
-
-
-
-
+	
 	}
 
-	void NuttyOBJLoader::LoadModelTexture(char* _resourceID, char* _filePath, std::map<char*, NuttyResourcePointer<NuttyMaterial>>* _textureContainer)
+	void NuttyOBJLoader::LoadModelTexture(char* _resourceID,std::map<char*, NuttyResource<NuttyMaterial>*>* _textureContainer)
 	{
 		if (_textureContainer->contains(_resourceID)) 
 		{
 			//call to log to make aware of attempt at creating a duped asset
-			return;
+			return; 
 		}
 
 		objl::Material objlMaterial = objloader->LoadedMaterials.at(0);
@@ -102,11 +97,11 @@ namespace Nutty
 		bgfx::TextureHandle occlusionTexture = textureLoader->LoadTexture(objlMaterial.map_Ka.c_str(), 1024, 1024);
 		bgfx::TextureHandle roughnessTexture = textureLoader->LoadTexture(objlMaterial.map_Ks.c_str(), 1024, 1024);
 
-		_textureContainer->at(_resourceID).GetPtr()->albedo = albedoTexture;
-		_textureContainer->at(_resourceID).GetPtr()->normal= bumpTexture;
-		_textureContainer->at(_resourceID).GetPtr()->reflection = specularTexture;
-		_textureContainer->at(_resourceID).GetPtr()->occlusion = occlusionTexture;
-		_textureContainer->at(_resourceID).GetPtr()->roughness = roughnessTexture;
+		_textureContainer->at(_resourceID)->GetPtr()->albedo = albedoTexture;
+		_textureContainer->at(_resourceID)->GetPtr()->normal = bumpTexture;
+		_textureContainer->at(_resourceID)->GetPtr()->reflection = specularTexture;
+		_textureContainer->at(_resourceID)->GetPtr()->occlusion = occlusionTexture;
+		_textureContainer->at(_resourceID)->GetPtr()->roughness = roughnessTexture;
 	
 	}
 
@@ -118,24 +113,6 @@ namespace Nutty
 		//might not need
 	}
 
-	//std::vector<objl::Mesh>* NuttyOBJLoader::GetLoadedMeshes()
-	//{
-	//	return loadedMeshes;
-	//}
 
-	//std::vector<objl::Vertex>* NuttyOBJLoader::GetLoadedVertices()
-	//{
-	//	return loadedVertices;
-	//}
-
-	//std::vector<uint32_t>* NuttyOBJLoader::GetLoadedIndices()
-	//{
-	//	return loadedIndices;
-	//}
-
-	//std::vector<objl::Material>* NuttyOBJLoader::GetLoadedMaterials()
-	//{
-	//	return loadedMaterials;
-	//}
 
 }

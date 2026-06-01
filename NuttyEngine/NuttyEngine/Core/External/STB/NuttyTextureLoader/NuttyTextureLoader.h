@@ -1,8 +1,12 @@
 #pragma once
 #include "bgfx/bgfx.h"
-#include "External/TinyDDS/tinyddsloader.h"
 #include <map>
 #include "ResourceManager/ResourcePointer.h"
+#define TINYDDSLOADER_IMPLEMENTATION
+#include "External/TinyDDS/tinyddsloader.h"
+
+
+
 namespace Nutty 
 {
 	struct NuttyMaterial;

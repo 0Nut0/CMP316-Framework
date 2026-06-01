@@ -1,53 +1,46 @@
 #pragma once
-
+#include <typeinfo>
 template <typename T>
-class NuttyResourcePointer
+class NuttyResource
 {
 public:
-	NuttyResourcePointer(bool _isPersistent)
+	NuttyResource(T& _instance)
 	{
-		init = true;
-		resource = new T();
-		base = resource;
-		canBeDeleted = _isPersistent;
-
+		resource = _instance;
 	};
-	~NuttyResourcePointer()
+	~NuttyResource()
 	{
-		delete base;
 	};
 	//remember to deref
-	T* GetPtr() { return T };
+	T* GetPtr() { return &resource; }
 	uint64_t refCount() { return refs; }
+	void StepUp() { refs++; }
+	void StepDown() { refs--; }
 
-	void operator =(T* _resource)
-	{
-		if (init)
-		{
-			init = false;
-			return;
-		}
-
-		std::type_info info = typeid(_resource);
-		std::type_info this_info = typeid(this);
-
-		//here we make sure we arent attempting to assign a mesh to a material and vice versa
-
-		if ((info.name() == "NuttyMesh" && this_info.name() == "NuttyMaterial") || (info.name == "NuttyMaterial" && this_info.name == "NuttyMesh"))
-		{
-			return;
-		}
-
-		resource = _resource;
-		refs++;
-
-	}
-
-	bool canBeDeleted;
 private:
-	T* resource;
-	T* base;
+	T resource;
 	uint64_t refs;
-	bool init;
+};	
 
-};
+//void operator =(T* _resource)
+//{
+//	if (init)
+//	{
+//		init = false;
+//		return;
+//	}
+
+//	const std::type_info& info = typeid(_resource);
+//	const std::type_info& this_info = typeid(this);
+
+//	//here we make sure we arent attempting to assign a mesh to a material and vice versa
+
+//	if ((info.name() == "NuttyMesh" && this_info.name() == "NuttyMaterial") || (info.name() == "NuttyMaterial" && this_info.name() == "NuttyMesh"))
+//	{
+//		return;
+//	}
+
+//	resource = _resource;
+//	refs++;
+
+//}

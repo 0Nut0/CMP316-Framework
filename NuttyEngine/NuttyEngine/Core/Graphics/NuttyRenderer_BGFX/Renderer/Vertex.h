@@ -8,7 +8,7 @@ namespace Nutty
 		{
 			
 		}
-		Vertex(Vertex& _inVertex) 
+		Vertex(const Vertex& _inVertex) 
 		{
 			position = _inVertex.position;
 			colour = _inVertex.colour;

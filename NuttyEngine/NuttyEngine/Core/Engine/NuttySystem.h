@@ -6,6 +6,7 @@
 #include "PrivateInterfaces/NuttyIMesher.h"
 #include "PrivateInterfaces/NuttyISceneManager.h"
 #include "PrivateInterfaces/NuttyITransformer.h"
+#include "PrivateInterfaces/IResourceManager.h"
 
 namespace Nutty 
 {
@@ -22,5 +23,6 @@ namespace Nutty
 		NuttyIMesher* nutty_IMesher;
 		NuttyISceneManager* nutty_SceneManager;
 		NuttyITransformer* nutty_Transformer;
+		INuttyResourceManager* nutty_ResourceManager;
 	};
 }

@@ -4,7 +4,7 @@
 #include "ResourceManager/ResourcePointer.h"
 #include <map>
 //#include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
-#include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
+
 namespace Nutty 
 {
 	class Vertex;
@@ -12,7 +12,7 @@ namespace Nutty
 
 	struct NuttyMesh;
 	struct NuttyMaterial;
-
+	class NuttyTextureLoader;
 	class NuttyOBJLoader 
 	{
 	public:
@@ -23,8 +23,8 @@ namespace Nutty
 		void Init();
 		void Shutdown();
 		
-		void LoadModel(char* _resourceID, char* _filePath, std::map<char*, NuttyResourcePointer<NuttyMesh>>* _modelContainer);
-		void LoadModelTexture(char* _resourceID, char* _filePath, std::map<char*, NuttyResourcePointer<NuttyMaterial>>* _textureContainer);
+		void LoadModel(char* _resourceID, char* _filePath, std::map<char*, NuttyResource<NuttyMesh>*>* _modelContainer);
+		void LoadModelTexture(char* _resourceID, std::map<char*, NuttyResource<NuttyMaterial>*>* _textureContainer);
 
 		void UnloadModel(std::string _filePath);
 

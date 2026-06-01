@@ -3,14 +3,14 @@
 #include <iostream>
 #include "Systems/ECS/ECS.h"
 #include "Graphics/NuttyRendererD3D11/Vertex.h"
-#include "External/OBJL/OBJ_Loader.h"
+//#include "External/OBJL/OBJ_Loader.h"
 
 
 Nutty::NuttyMesher::NuttyMesher(ID3D11Device* _dev, ID3D11DeviceContext* _cont)
 {
 	device = _dev;
 	context = _cont;
-	loader = new objl::Loader();
+	//loader = new objl::Loader();
 }
 
 Nutty::NuttyMesher::NuttyMesher()
