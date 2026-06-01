@@ -26,12 +26,12 @@ namespace Nutty
 		~NuttyResourceManager();
 
 		//loads data directly into the model/texture map
-		void LoadSingleTexture(char* _resourceID, char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity) override;
-		void LoadModel(char* _resourceID, char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity) override;
+		void LoadSingleTexture(const char* _resourceID, const char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity) override;
+		void LoadModel(const char* _resourceID, const char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity) override;
 
-		NuttyResource<bgfx::TextureHandle>* GetTexture(char* _resourceID);
-		NuttyResource<NuttyMesh>* GetModel(char*_resourceID);
-		NuttyResource<NuttyMaterial>* GetModelMaterial(char* _resourceID);
+		NuttyResource<bgfx::TextureHandle>* GetTexture(const char* _resourceID);
+		NuttyResource<NuttyMesh>* GetModel(const char*_resourceID);
+		NuttyResource<NuttyMaterial>* GetModelMaterial(const char* _resourceID);
 
 		void OnEntityDestroy(entt::entity entity, entt::registry* _reg);
 
@@ -40,14 +40,14 @@ namespace Nutty
 
 	private:
 		//used for models
-		std::map<char*, NuttyResource<NuttyMesh>*> modelMap;
-		std::map<char*, NuttyResource<NuttyMaterial>*> materialMap;
+		std::map<const char*, NuttyResource<NuttyMesh>*> modelMap;
+		std::map<const char*, NuttyResource<NuttyMaterial>*> materialMap;
 
 		//used for other textures like UI textures
-		std::map<char*, NuttyResource<bgfx::TextureHandle>*> textureMap;
+		std::map<const char*, NuttyResource<bgfx::TextureHandle>*> textureMap;
 
 		//using multimap allows for multiple elements to have the same key, when accessed it will return all data associated with the key;
-		std::multimap<char*, char*> fileLocations;
+		std::multimap<const char*,const char*> fileLocations;
 
 
 		Nutty::NuttyOBJLoader* nutty_OBJLoader;

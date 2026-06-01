@@ -2,8 +2,8 @@
 #include "bgfx/bgfx.h"
 #include <map>
 #include "ResourceManager/ResourcePointer.h"
-#define TINYDDSLOADER_IMPLEMENTATION
-#include "External/TinyDDS/tinyddsloader.h"
+//#define TINYDDSLOADER_IMPLEMENTATION
+//#include "External/TinyDDS/tinyddsloader.h"
 
 
 

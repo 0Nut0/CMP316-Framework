@@ -27,7 +27,7 @@ namespace Nutty
 		//call to logger
 	}
 
-	void Nutty::NuttyOBJLoader::LoadModel(char* _resourceID ,char* _filePath, std::map<char*, NuttyResource<NuttyMesh>*>* _modelContainer)
+	void Nutty::NuttyOBJLoader::LoadModel(const char* _resourceID , const char* _filePath, std::map<const char*, NuttyResource<NuttyMesh>*>* _modelContainer)
 	{
 		if (_modelContainer->contains(_resourceID)) 
 		{
@@ -35,7 +35,9 @@ namespace Nutty
 			return;
 		}
 		//load model
-		bool loaded = objloader->LoadFile(_filePath);
+
+		std::string filepath = _filePath;
+		bool loaded = objloader->LoadFile(filepath);
 
 		if (!loaded) 
 		{
@@ -48,7 +50,7 @@ namespace Nutty
 		uint32_t size = 0;
 		std::vector<uint32_t>* indices = &objloader->LoadedIndices;
 		std::vector<objl::Vertex>* vertices = &objloader->LoadedVertices;
-		std::vector<Vertex>* newVertices;
+		std::vector<Vertex> newVertices;
 
 		size = sizeof(*indices);
 		const bgfx::Memory* indexbuffer = bgfx::alloc(size);
@@ -66,22 +68,24 @@ namespace Nutty
 			v.normal = glm::vec3(oV.Normal.X, oV.Normal.Y, oV.Normal.Z);
 			v.UV = glm::vec2(oV.TextureCoordinate.X, oV.TextureCoordinate.Y * -1.f);
 
-			newVertices->push_back(v);
+			newVertices.push_back(v);
 		}
 
 
 		size = sizeof(newVertices);
 		const bgfx::Memory* vertexbuffer = bgfx::alloc(size);
-		std::memcpy(vertexbuffer->data, newVertices->data(), size);
+		std::memcpy(vertexbuffer->data, newVertices.data(), size);
 
 	
+		_modelContainer->insert(std::pair<const char*, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
+
 		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexbuffer);
 		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexbuffer,*renderer->GetVertexLayout());
 
 	
 	}
 
-	void NuttyOBJLoader::LoadModelTexture(char* _resourceID,std::map<char*, NuttyResource<NuttyMaterial>*>* _textureContainer)
+	void NuttyOBJLoader::LoadModelTexture(const char* _resourceID,std::map<const char*, NuttyResource<NuttyMaterial>*>* _textureContainer)
 	{
 		if (_textureContainer->contains(_resourceID)) 
 		{
@@ -92,9 +96,13 @@ namespace Nutty
 		objl::Material objlMaterial = objloader->LoadedMaterials.at(0);
 
 		bgfx::TextureHandle albedoTexture = textureLoader->LoadTexture(objlMaterial.map_Kd.c_str(), 1024, 1024);
+
 		bgfx::TextureHandle bumpTexture = textureLoader->LoadTexture(objlMaterial.map_bump.c_str(), 1024, 1024);
+		
 		bgfx::TextureHandle specularTexture = textureLoader->LoadTexture(objlMaterial.map_Ns.c_str(), 1024, 1024);
+		
 		bgfx::TextureHandle occlusionTexture = textureLoader->LoadTexture(objlMaterial.map_Ka.c_str(), 1024, 1024);
+		
 		bgfx::TextureHandle roughnessTexture = textureLoader->LoadTexture(objlMaterial.map_Ks.c_str(), 1024, 1024);
 
 		_textureContainer->at(_resourceID)->GetPtr()->albedo = albedoTexture;
@@ -107,11 +115,6 @@ namespace Nutty
 
 
 
-
-	void Nutty::NuttyOBJLoader::UnloadModel(std::string _filePath)
-	{
-		//might not need
-	}
 
 
 

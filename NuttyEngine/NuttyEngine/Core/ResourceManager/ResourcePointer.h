@@ -4,6 +4,10 @@ template <typename T>
 class NuttyResource
 {
 public:
+	NuttyResource()
+	{
+
+	};
 	NuttyResource(T& _instance)
 	{
 		resource = _instance;

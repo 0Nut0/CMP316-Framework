@@ -34,6 +34,10 @@ void LevelScene::Init()
 	//nutty_System->nutty_ICameraSystem->SetCamera(&Camera);
 	//creates all meshes
 	//nutty_System->nutty_IMesher->CreateMesh(ecs->Registry());
+	auto pikachu = ecs->create("Pikachu");
+	nutty_System->nutty_ResourceManager->LoadModel("Pikachu", "Assets/Pikachu_B.obj",false,pikachu);
+
+
 }
 
 void LevelScene::HandleInput(float _dt)

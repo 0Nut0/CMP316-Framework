@@ -18,20 +18,20 @@ namespace Nutty
 		delete nutty_OBJLoader;
 	}
 
-	void Nutty::NuttyResourceManager::LoadSingleTexture(char* _resourceID, char* _fileLocation,bool _canBeDeleted,Nutty::NuttyEntity& _entity)
+	void Nutty::NuttyResourceManager::LoadSingleTexture(const char* _resourceID, const char* _fileLocation,bool _canBeDeleted,Nutty::NuttyEntity& _entity)
 	{
 
 		*textureMap[_resourceID]->GetPtr() = nutty_TextureLoader->LoadTexture(_fileLocation, 1024, 1024);
 
 		if (!fileLocations.contains(_resourceID)) 
 		{
-			fileLocations.insert(std::pair<char*, char*>(_resourceID, _fileLocation));
+			fileLocations.insert(std::pair<const char*,const char*>(_resourceID, _fileLocation));
 		}
 
 
 	}
 	
-	void Nutty::NuttyResourceManager::LoadModel(char* _resourceID, char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity)
+	void Nutty::NuttyResourceManager::LoadModel(const char* _resourceID, const char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity)
 	{
 		nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&modelMap);
 		nutty_OBJLoader->LoadModelTexture(_resourceID, &materialMap);
@@ -45,13 +45,13 @@ namespace Nutty
 
 		if (!fileLocations.contains(_resourceID))
 		{
-			fileLocations.insert(std::pair<char*, char*>(_resourceID, _fileLocation));
+			fileLocations.insert(std::pair<const char*,const char*>(_resourceID, _fileLocation));
 		}
 
 
 	}
 
-	NuttyResource<bgfx::TextureHandle>* NuttyResourceManager::GetTexture(char* _resourceID)
+	NuttyResource<bgfx::TextureHandle>* NuttyResourceManager::GetTexture(const char* _resourceID)
 	{
 		if (textureMap.contains(_resourceID)) 
 		{
@@ -60,7 +60,7 @@ namespace Nutty
 		return textureMap[_resourceID];
 	}
 
-	NuttyResource<NuttyMesh>* NuttyResourceManager::GetModel(char* _resourceID)
+	NuttyResource<NuttyMesh>* NuttyResourceManager::GetModel(const char* _resourceID)
 	{
 		if (modelMap.contains(_resourceID))
 		{
@@ -69,7 +69,7 @@ namespace Nutty
 		return modelMap[_resourceID];
 	}
 
-	NuttyResource<NuttyMaterial>* NuttyResourceManager::GetModelMaterial(char* _resourceID)
+	NuttyResource<NuttyMaterial>* NuttyResourceManager::GetModelMaterial(const char* _resourceID)
 	{
 		if (materialMap.contains(_resourceID))
 		{
