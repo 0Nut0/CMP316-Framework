@@ -57,9 +57,23 @@ BGFX_COMPILE_SHADERS(
     AS_HEADERS
 )
 
-file(GLOB_RECURSE GENERATED_SHADERS ${CMAKE_BINARY_DIR}/GeneratedShaders)
+
+set(SHADER_DIR "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/GeneratedShaders")
+set(ASSET_DIR "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/Assets")
+
+file(GLOB_RECURSE GENERATED_SHADERS ${SHADER_DIR})
 
 add_executable (NuttyEngine ${SRC_FILES} ${HDR_FILES} ${GENERATED_SHADERS})
+
+make_directory("${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/Assets")
+make_directory("${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/GeneratedShaders")
+
+#get the previous directory level
+get_filename_component(PARENT_DIR "${CMAKE_CURRENT_SOURCE_DIR}" DIRECTORY)
+
+#runs a cmake command after building the engine to copy the asset directory of the game into the engines runtime asset folder
+add_custom_command(TARGET NuttyEngine POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory "${PARENT_DIR}/Game/Assets" "${ASSET_DIR}" COMMENT "Copying directory "${CMAKE_CURRENT_SOURCE_DIR}/Game/Assets" into "${ASSET_DIR}"")
+
 
 # Add source to this project's executable.
 

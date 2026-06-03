@@ -2,6 +2,7 @@
 #include "External/entt/entt.hpp"
 #include <iostream>
 #include <memory>
+#include "Components/ResourceInfoComponent.h"
 namespace Nutty 
 {
 	//brief:
@@ -24,6 +25,8 @@ namespace Nutty
 		std::string _name;
 		entt::entity ent;
 	};
+
+
 	//Entity Component System Abstraction using Entt
 	class NuttyECS 
 	{
@@ -65,6 +68,7 @@ namespace Nutty
 			entity->ent = e;
 			entity->_name = _name;
 
+			AddComponent<Nutty::NuttyResourceInfoComponent>(e);
 
 			//add to tracking map 
 			trackingMap[_name] = *entity;

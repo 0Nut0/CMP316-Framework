@@ -1,11 +1,20 @@
 #pragma once
-#include "bgfx/bgfx.h"
+
+#include <string>
 #include <map>
-#include "ResourceManager/ResourcePointer.h"
 //#define TINYDDSLOADER_IMPLEMENTATION
 //#include "External/TinyDDS/tinyddsloader.h"
 
-
+namespace bx 
+{
+	struct AllocatorI;
+	struct FileReaderI;
+	class FileReader;
+}
+namespace bgfx
+{
+	class TextureHandle;
+}
 
 namespace Nutty 
 {
@@ -20,5 +29,9 @@ namespace Nutty
 		bgfx::TextureHandle LoadTexture(const char* _fileLocation, int textureWidth,int textureHeight);
 	
 	private:
+		bx::AllocatorI* alloc;
+		bx::FileReaderI* opener;
+		bx::FileReader* fileReader;
+
 	};
 }

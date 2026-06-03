@@ -105,6 +105,8 @@ namespace Nutty
 		
 		bgfx::TextureHandle roughnessTexture = textureLoader->LoadTexture(objlMaterial.map_Ks.c_str(), 1024, 1024);
 
+		_textureContainer->insert(std::pair<const char*, NuttyResource<NuttyMaterial>*>(_resourceID, new NuttyResource<NuttyMaterial>()));
+
 		_textureContainer->at(_resourceID)->GetPtr()->albedo = albedoTexture;
 		_textureContainer->at(_resourceID)->GetPtr()->normal = bumpTexture;
 		_textureContainer->at(_resourceID)->GetPtr()->reflection = specularTexture;
