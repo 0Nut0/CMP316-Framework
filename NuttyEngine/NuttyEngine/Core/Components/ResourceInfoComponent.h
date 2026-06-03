@@ -6,6 +6,5 @@ namespace Nutty
 	struct NuttyResourceInfoComponent 
 	{
 		const char* resourceID;
-		size_t resourceSize;
 	};
 }
