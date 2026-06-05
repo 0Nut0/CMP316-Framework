@@ -1,37 +1,42 @@
 #include "GUI/NuttyImGui.h"
-
+#include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 namespace Nutty
 {
 
-	NuttyImGui::NuttyImGui() 
+	NuttyImGui::NuttyImGui(NuttyRendererBGFX* _renderer)
 	{
-	
+		renderer = _renderer;
 	}
 
 	NuttyImGui::~NuttyImGui() 
 	{
 	
 	}
+	void NuttyImGui::Init() 
+	{
+		//https://github.com/ocornut/imgui/wiki/Getting-Started
+		IMGUI_CHECKVERSION();
+		ImGui::CreateContext();
+		ImGui::StyleColorsDark();
 
-	void NuttyImGui::Init()
-	{
+		ImGuiIO& io = ImGui::GetIO();
+		io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+
+
+
 
 	}
-	void NuttyImGui::Shutdown() 
+
+	void NuttyImGui::NuttyGUIBegin(const char* _name)
 	{
-	
+		ImGui::Begin(_name);
 	}
-	void NuttyImGui::HandleInput() 
+
+	void NuttyImGui::NuttyGUIEnd()
 	{
-	
+		ImGui::End();
 	}
-	void NuttyImGui::Update(float _dt)
-	{
 	
-	}
-	void NuttyImGui::RenderGUI() 
-	{
 	
-	}
 	
 }

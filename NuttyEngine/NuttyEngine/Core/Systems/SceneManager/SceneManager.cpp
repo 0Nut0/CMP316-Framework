@@ -31,7 +31,6 @@ void Nutty::NuttySceneManager::setSystem(NuttySystem* _system)
 void Nutty::NuttySceneManager::RegisterScene(NuttyScene* _scenePtr)
 {
 
-
 	scenes.push_back(_scenePtr);
 	//scenes.push_back(std::make_unique<NuttyScene*>());
 }
@@ -49,6 +48,7 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	
 	scenes[scene]->Render();
 	
+	scenes[scene]->HandleGUI();
 	
 
 

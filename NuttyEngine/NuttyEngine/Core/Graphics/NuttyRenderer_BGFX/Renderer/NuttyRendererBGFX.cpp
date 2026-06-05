@@ -3,6 +3,8 @@
 #include "bgfx/bgfx.h"
 #include "Components/MeshComponent.h"
 #include "Windows.h"
+#include "imgui.h"
+#include "FrameBuffer.h"
 namespace Nutty 
 {
 
@@ -26,7 +28,8 @@ namespace Nutty
 	{
 		bgfx::Init init;
 		bgfx::Resolution res;
-		res.format = bgfx::TextureFormat::RGBA8;
+		
+		res.formatColor = bgfx::TextureFormat::RGBA8;
 		res.height = n_renderHeight;
 		res.width = n_renderWidth;
 		res.numBackBuffers = 1u;
@@ -40,12 +43,18 @@ namespace Nutty
 		init.type = bgfx::RendererType::Direct3D11;
 		init.vendorId = BGFX_PCI_ID_NVIDIA;
 		
-		
 		bgfx::init(init);
+		
+		const bgfx::Caps* caps = bgfx::getCaps();
+		
+		frameBuffer = new NuttyFrameBuffer(1024.f, 1024.f);
+
 		bgfx::setDebug(n_debug);
 
-		//clear the viewport, depth buffer and depth stencil
+		//set the view with id 0's frame buffer
+		bgfx::setViewFrameBuffer(0, frameBuffer->GetFrameBufferHandle());
 		
+		//clear the viewport, depth buffer and depth stencil
 		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 		
 
@@ -54,8 +63,8 @@ namespace Nutty
 		vertexLayout->begin()
 			.add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
 			.add(bgfx::Attrib::Normal, 3, bgfx::AttribType::Float, true)
-			.add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float, true)
 			.add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Float, true)
+			.add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float, true)
 			.end();
 
 
@@ -66,6 +75,7 @@ namespace Nutty
 	{
 		bgfx::shutdown();
 		delete vertexLayout;
+		delete frameBuffer;
 	}
 
 	void NuttyRendererBGFX::Render(entt::registry* _reg) 
@@ -81,7 +91,16 @@ namespace Nutty
 		
 		//perform shader calls, passing renderer ref here
 
+		RenderImGui();
+
 		bgfx::frame();
+
+		ImGui::NewFrame();
+	}
+
+	void NuttyRendererBGFX::RenderImGui()
+	{
+		//render im gui stuff 
 	}
 
 

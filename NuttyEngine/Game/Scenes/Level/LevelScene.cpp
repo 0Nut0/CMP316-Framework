@@ -11,6 +11,11 @@ LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 	ecs = _system->nutty_ECS;
 }
 
+LevelScene::~LevelScene()
+{
+
+}
+
 void LevelScene::Init()
 {
 	////init the level here
@@ -56,4 +61,10 @@ void LevelScene::Update(float _dt)
 void LevelScene::Render()
 {
 	nutty_System->nutty_IRenderer->Render(ecs->Registry());
+}
+void LevelScene::HandleGUI() 
+{
+	nutty_System->nutty_ImGui->NuttyGUIBegin("IM GAME: ");
+
+	nutty_System->nutty_ImGui->NuttyGUIEnd();
 }

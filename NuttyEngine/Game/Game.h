@@ -1,19 +1,19 @@
+#pragma once
 
-#include "vector"
 #include "SharedInterfaces/IGame.h"
-#include <memory>
-#include "Components/TransformComponent.h"
-#include <iostream>
 #include "Scenes/Level/LevelScene.h"
 
 enum class Scene : int
 {
-	LevelScene,
+	Level,
 };
+
 
 
 namespace Nutty
 {
+	//class LevelScene;
+	struct NuttySystem;
 	class Game : public IGame  
 	{ 
 	public:
@@ -27,6 +27,7 @@ namespace Nutty
 		Nutty::NuttySystem* system;
 	private:
 		//game specific ONLY CHANGE THESE : 
+		//LevelScene* level;
 		LevelScene* level;
 	};
 };

@@ -7,13 +7,13 @@
 #include "PrivateInterfaces/NuttyISceneManager.h"
 #include "PrivateInterfaces/NuttyITransformer.h"
 #include "PrivateInterfaces/IResourceManager.h"
+#include "PrivateInterfaces/INuttyGui.h"
 
 namespace Nutty 
 {
 	class NuttyECS;
 	class NuttyRendererBGFX;
-
-
+	//struct INuttyGui;
 	struct NuttySystem
 	{
 		NuttyRendererBGFX* nutty_IRenderer;
@@ -24,5 +24,6 @@ namespace Nutty
 		NuttyISceneManager* nutty_SceneManager;
 		NuttyITransformer* nutty_Transformer;
 		INuttyResourceManager* nutty_ResourceManager;
+		INuttyGui* nutty_ImGui;
 	};
 }

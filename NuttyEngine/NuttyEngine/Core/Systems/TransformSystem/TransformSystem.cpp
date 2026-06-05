@@ -27,10 +27,10 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity _entity)
 	XMVECTOR Roll;
 
 	//set the local rotation quaternion of the object based on the imgui or current float3 transform
-	Nutty::TransformComponent* t = ecs->GetComponent<Nutty::TransformComponent>(_entity);
+	//Nutty::TransformComponent* t = ecs->GetComponent<Nutty::TransformComponent>(_entity);
 
-	if (!t)
-		return;
+	/*if (!t)
+		return;*/
 	
 	//calculate the local axes of the shape using its rotation floats against the globals
 

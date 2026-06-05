@@ -15,6 +15,7 @@ namespace Nutty
 
 	//https://bkaradzic.github.io/bgfx/build.html#quick-start bgfx quick start guide
 
+	class NuttyFrameBuffer;
 
 	class NuttyRendererBGFX : public INuttyRenderer
 	{
@@ -28,7 +29,7 @@ namespace Nutty
 		void Shutdown();
 
 		void Render(entt::registry* _reg) override;
-
+		void RenderImGui();
 		void SetRenderWidth(float width);
 		void SetRenderHeight(float height);
 		void SetDebug(bool _debug);
@@ -41,8 +42,12 @@ namespace Nutty
 		bool n_debug;
 		SDL_Window* window;
 
+		NuttyFrameBuffer* frameBuffer;
+
 		bgfx::VertexLayout* vertexLayout;
 		bgfx::ProgramHandle* programHandle;
+
+
 	};
 }
 

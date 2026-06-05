@@ -1,22 +1,28 @@
-#include "INuttyGui.h"
+#pragma once
+#include "PrivateInterfaces/INuttyGui.h"
 #include "imgui.h"
 
 namespace Nutty 
 {
+	//abstracted imgui class to tie UI to a single system instance to be passed into the dll
+	class NuttyRendererBGFX;
 	class NuttyImGui : public INuttyGui 
 	{
 	public:
-		NuttyImGui();
+		NuttyImGui(NuttyRendererBGFX* _renderer);
 		~NuttyImGui();
 
-		void Init() override;
-		void Shutdown() override;
+		void Init();//initialises imgui context and other params
 
-		void HandleInput() override;
-		void Update(float _dt) override;
-		void RenderGUI() override;
+		//creates ImGui Window
+		void NuttyGUIBegin(const char* _name) override;
+
+		//Ends Imgui Window
+		void NuttyGUIEnd() override;
+
 
 	private:
-
+		bool isEnabled;
+		NuttyRendererBGFX* renderer;
 	};
 }

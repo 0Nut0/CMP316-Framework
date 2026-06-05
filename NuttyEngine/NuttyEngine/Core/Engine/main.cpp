@@ -1,6 +1,9 @@
 #include "SDL3/SDL_main.h"
 #include "NuttyEngine.h"
 
+
+
+
 int main(int argc, char* argv[])
 {
 	SDL_Window* window; //pointer to window handle
