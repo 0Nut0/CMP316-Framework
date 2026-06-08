@@ -1,6 +1,7 @@
 
 
 //#include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
+#include "PrivateInterfaces/INuttyRenderer.h"
 #include "PrivateInterfaces/NuttyICameraSystem.h"
 #include "PrivateInterfaces/IInput.h"
 #include "PrivateInterfaces/NuttyIMesher.h"
@@ -12,11 +13,10 @@
 namespace Nutty 
 {
 	class NuttyECS;
-	class NuttyRendererBGFX;
 	//struct INuttyGui;
 	struct NuttySystem
 	{
-		NuttyRendererBGFX* nutty_IRenderer;
+		INuttyRenderer* nutty_IRenderer;
 		NuttyICameraSystem* nutty_ICameraSystem;
 		NuttyECS* nutty_ECS;
 		NuttyIInput* nutty_IInput;

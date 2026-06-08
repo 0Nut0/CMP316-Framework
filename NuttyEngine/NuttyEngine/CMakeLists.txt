@@ -94,8 +94,10 @@ add_library(imgui STATIC
 "${IMGUI_SOURCE_DIR}/imgui_draw.cpp" 
 "${IMGUI_SOURCE_DIR}/imgui_widgets.cpp"
 "${IMGUI_SOURCE_DIR}/imgui_tables.cpp"
-"${IMGUI_SOURCE_DIR}/backends/imgui_impl_dx12.cpp"
+"${IMGUI_SOURCE_DIR}/backends/imgui_impl_dx11.cpp"
+"${IMGUI_SOURCE_DIR}/backends/imgui_impl_win32.cpp"
+"${IMGUI_SOURCE_DIR}/backends/imgui_impl_win32.cpp"
+
 )
 target_include_directories(imgui PUBLIC ${IMGUI_SOURCE_DIR})
-
 target_link_libraries(NuttyEngine PRIVATE imgui)

@@ -20,8 +20,8 @@ namespace Nutty
 		//Ends Imgui Window
 		void NuttyGUIEnd() override;
 
-		void SetDisaplaySize(int width, int height);
-		void ResizeWindow();
+		void SetDisaplaySize(float width, float height);
+		void ResizeGui();
 
 	private:
 

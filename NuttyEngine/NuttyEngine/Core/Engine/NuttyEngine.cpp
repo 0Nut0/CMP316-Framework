@@ -60,11 +60,13 @@ void Nutty::EngineApp::Init()
 	nutty_system->nutty_ImGui = nutty_ImGui.get();
 
 	nutty_ImGui->Init();
+	nutty_ImGui->SetDisaplaySize(1920, 1080);
+	nutty_ImGui->ResizeGui();
+
 	nutty_Renderer->SetRenderWidth(1920.f);
 	nutty_Renderer->SetRenderHeight(1080.f);
 	nutty_Renderer->SetDebug(true);
 	nutty_Renderer->Init();
-
 
 
 }
@@ -128,7 +130,7 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 	bool handled = false;
 	//used initialy then event for resizing will takeover on a window resize
 	SDL_GetWindowSize(window, &w, &h);
-	nutty_Input->GetWindowDimensions(w, h);
+	nutty_Input->SetWindowDimensions(w, h);
 
 	while (SDL_PollEvent(&event))
 	{

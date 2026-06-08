@@ -3,7 +3,6 @@
 #include "Engine/NuttySystem.h"
 #include "Systems/ECS/ECS.h"
 #include "Components/TransformComponent.h"
-#include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 {
 	std::cout << "I am level" << std::endl;
@@ -64,7 +63,10 @@ void LevelScene::Render()
 }
 void LevelScene::HandleGUI() 
 {
+	nutty_System->nutty_IRenderer->BeginImGui();
+
 	nutty_System->nutty_ImGui->NuttyGUIBegin("IM GAME: ");
 
 	nutty_System->nutty_ImGui->NuttyGUIEnd();
+
 }

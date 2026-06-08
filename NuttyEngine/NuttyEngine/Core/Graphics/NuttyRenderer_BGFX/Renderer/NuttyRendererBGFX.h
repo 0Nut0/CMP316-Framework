@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Graphics/INuttyRenderer.h"
+#include "PrivateInterfaces/INuttyRenderer.h"
 struct SDL_Window;
 struct MeshComponent;
 
@@ -29,7 +29,7 @@ namespace Nutty
 		void Shutdown();
 
 		void Render(entt::registry* _reg) override;
-		void RenderImGui();
+		void BeginImGui() override;
 		void SetRenderWidth(float width);
 		void SetRenderHeight(float height);
 		void SetDebug(bool _debug);

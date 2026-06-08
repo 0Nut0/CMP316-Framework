@@ -5,6 +5,11 @@
 #include "Windows.h"
 #include "imgui.h"
 #include "FrameBuffer.h"
+#include "backends/imgui_impl_dx11.h"
+#include "backends/imgui_impl_win32.h"
+#include "d3d11.h"
+
+
 namespace Nutty 
 {
 
@@ -37,7 +42,9 @@ namespace Nutty
 		res.debugTextScale = 1u;
 		
 		
-		init.platformData.nwh = (HWND)SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr);
+		HWND hwnd = (HWND)SDL_GetPointerProperty(SDL_GetWindowProperties(window), SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr);
+
+		init.platformData.nwh = hwnd;
 		init.resolution = res;
 		init.deviceId = 0;
 		init.type = bgfx::RendererType::Direct3D11;
@@ -47,12 +54,12 @@ namespace Nutty
 		
 		const bgfx::Caps* caps = bgfx::getCaps();
 		
-		frameBuffer = new NuttyFrameBuffer(1024.f, 1024.f);
+		//frameBuffer = new NuttyFrameBuffer(1024.f, 1024.f);
 
 		bgfx::setDebug(n_debug);
 
 		//set the view with id 0's frame buffer
-		bgfx::setViewFrameBuffer(0, frameBuffer->GetFrameBufferHandle());
+		//bgfx::setViewFrameBuffer(0, frameBuffer->GetFrameBufferHandle());
 		
 		//clear the viewport, depth buffer and depth stencil
 		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
@@ -67,40 +74,68 @@ namespace Nutty
 			.add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float, true)
 			.end();
 
+		const bgfx::InternalData* dat = bgfx::getInternalData();
+		ID3D11Device* device = (ID3D11Device*)dat->context;
+		ID3D11DeviceContext* context;
+		device->GetImmediateContext(&context);
+
+		ImGui_ImplWin32_Init(hwnd);
+		ImGui_ImplDX11_Init(device, context);
 
 
 
 	}
 	void NuttyRendererBGFX::Shutdown() 
 	{
+		ImGui_ImplDX11_Shutdown();
+		ImGui_ImplWin32_Shutdown();
 		bgfx::shutdown();
 		delete vertexLayout;
 		delete frameBuffer;
 	}
 
-	void NuttyRendererBGFX::Render(entt::registry* _reg) 
+	void NuttyRendererBGFX::Render(entt::registry* _reg)	
 	{
 		auto meshes = _reg->view<MeshComponent>();
 
 		bgfx::setState(BGFX_STATE_DEFAULT);
 
-		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x3333FF, 1.0f, 0u);
+		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
 
 		bgfx::touch(0);
 
-		
 		//perform shader calls, passing renderer ref here
+		ImGui::Render();
+		//ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+		
+		//ImDrawData* dat = ImGui::GetDrawData();
 
-		RenderImGui();
+		
+		//bgfx::TransientIndexBuffer indexBuffer;
+		//bgfx::TransientVertexBuffer vertexBuffer;
+
+		//for (size_t i = 0; i < dat->CmdListsCount; i++) 
+		//{
+		//	//copy vertices and indices of imgui draw data into bgfx buffers then submit to render them
+		//}
+
+
+		
 
 		bgfx::frame();
 
-		ImGui::NewFrame();
+	
+		//ImGui::ShowDemoWindow();
 	}
 
-	void NuttyRendererBGFX::RenderImGui()
+	void NuttyRendererBGFX::BeginImGui()
 	{
 		//render im gui stuff 
+		ImGui_ImplWin32_NewFrame();
+		//ImGui_ImplDX11_NewFrame();
+
+		ImGui::NewFrame();
+
 	}
 
 	void NuttyRendererBGFX::resize()

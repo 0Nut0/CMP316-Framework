@@ -46,9 +46,11 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	
 	scenes[scene]->Update(_dt);
 	
-	scenes[scene]->Render();
-	
 	scenes[scene]->HandleGUI();
+
+	scenes[scene]->Render();
+
+	
 	
 
 

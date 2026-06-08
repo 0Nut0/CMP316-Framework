@@ -16,12 +16,12 @@ namespace Nutty
 	{
 		//https://github.com/ocornut/imgui/wiki/Getting-Started
 		IMGUI_CHECKVERSION();
-		ImGui::CreateContext();
+		ImGuiContext* context = ImGui::CreateContext();
+		ImGui::SetCurrentContext(context);
 		ImGui::StyleColorsDark();
 
-		io = ImGui::GetIO();
-		io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-
+		io = &ImGui::GetIO();
+		io->ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
 
 	}
@@ -36,16 +36,16 @@ namespace Nutty
 		ImGui::End();
 	}
 
-	void NuttyImGui::SetDisaplaySize(int _width, int _height)
+	void NuttyImGui::SetDisaplaySize(float _width, float _height)
 	{
-		windowWidth = width;
-		windowHeight = height;
+		windowWidth = _width;
+		windowHeight = _height;
 	}
 
-	void NuttyImGui::ResizeWindow()
+	void NuttyImGui::ResizeGui()
 	{
-		io->DisplaySize.x = width;
-		io->DisplaySize.y = height;
+		io->DisplaySize.x = windowWidth;
+		io->DisplaySize.y = windowHeight;
 	}
 	
 	
