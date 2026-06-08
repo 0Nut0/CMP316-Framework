@@ -75,7 +75,7 @@ namespace Nutty
 		return rY;
 	}
 
-	void NuttyInput::GetWindowDimensions(int _w, int _h)
+	void NuttyInput::SetWindowDimensions(int _w, int _h)
 	{
 		windowWidth = _w;
 		windowHeight = _h;

@@ -103,6 +103,11 @@ namespace Nutty
 		//render im gui stuff 
 	}
 
+	void NuttyRendererBGFX::resize()
+	{
+		//resize swapchain/backbuffer
+		bgfx::reset(n_renderWidth, n_renderHeight);
+	}
 
 	void NuttyRendererBGFX::SetRenderWidth(float _width)
 	{

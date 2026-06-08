@@ -20,8 +20,15 @@ namespace Nutty
 		//Ends Imgui Window
 		void NuttyGUIEnd() override;
 
+		void SetDisaplaySize(int width, int height);
+		void ResizeWindow();
 
 	private:
+
+		int windowWidth;
+		int windowHeight;
+
+		ImGuiIO* io;
 		bool isEnabled;
 		NuttyRendererBGFX* renderer;
 	};

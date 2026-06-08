@@ -36,6 +36,8 @@ namespace Nutty
 
 		const bgfx::VertexLayout* GetVertexLayout();
 
+		void resize();
+
 	private:
 		float n_renderWidth;
 		float n_renderHeight;

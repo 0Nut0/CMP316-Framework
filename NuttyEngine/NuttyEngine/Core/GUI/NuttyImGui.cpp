@@ -19,9 +19,8 @@ namespace Nutty
 		ImGui::CreateContext();
 		ImGui::StyleColorsDark();
 
-		ImGuiIO& io = ImGui::GetIO();
+		io = ImGui::GetIO();
 		io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-
 
 
 
@@ -35,6 +34,18 @@ namespace Nutty
 	void NuttyImGui::NuttyGUIEnd()
 	{
 		ImGui::End();
+	}
+
+	void NuttyImGui::SetDisaplaySize(int _width, int _height)
+	{
+		windowWidth = width;
+		windowHeight = height;
+	}
+
+	void NuttyImGui::ResizeWindow()
+	{
+		io->DisplaySize.x = width;
+		io->DisplaySize.y = height;
 	}
 	
 	
