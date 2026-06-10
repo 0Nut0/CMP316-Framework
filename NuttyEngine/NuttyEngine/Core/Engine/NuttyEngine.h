@@ -17,6 +17,7 @@ namespace Nutty
 	class NuttySystem;
 	class NuttyTextureLoader;
 	class NuttyImGui;
+	class NuttyFileLoader;
 
 	class EngineApp 
 	{
@@ -48,6 +49,7 @@ namespace Nutty
 		std::unique_ptr<NuttyResourceManager> nutty_ResourceManager;
 		std::unique_ptr<NuttyTextureLoader> nutty_TextureLoader;
 		std::unique_ptr<NuttyImGui> nutty_ImGui;
+		std::unique_ptr<NuttyFileLoader>nutty_FileLoader;
 		
 	};
 }

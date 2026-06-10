@@ -1,16 +1,13 @@
 #include "NuttyTextureLoader.h"
 #include "bgfx/bgfx.h"
-//#include "bx/bx.h"
-//#include "bx.inl"
-#include "bx/readerwriter.h"
 #include "bx/file.h"
-#include "bx/allocator.h"
+#include "ResourceManager/NuttyFileLoader.h"
 
-Nutty::NuttyTextureLoader::NuttyTextureLoader()
+
+
+Nutty::NuttyTextureLoader::NuttyTextureLoader(NuttyFileLoader* _fileLoader)
 {
-	fileReader = new bx::FileReader();
-	opener = fileReader;
-	alloc = new bx::DefaultAllocator();
+	fileLoader = _fileLoader;
 }
 
 Nutty::NuttyTextureLoader::~NuttyTextureLoader()
@@ -18,11 +15,10 @@ Nutty::NuttyTextureLoader::~NuttyTextureLoader()
 
 }
 
-
-
 bgfx::TextureHandle Nutty::NuttyTextureLoader::LoadTexture(const char* _fileLocation, int textureWidth, int textureHeight)
 {
-	if (_fileLocation[0] == '\0')
+	//checking that the filepath is not empty or null value
+	if (_fileLocation && _fileLocation[0] == '\0')
 	{
 		return bgfx::TextureHandle();
 	}
@@ -31,25 +27,14 @@ bgfx::TextureHandle Nutty::NuttyTextureLoader::LoadTexture(const char* _fileLoca
 	bgfx::TextureFormat textureFormat;
 	bgfx::TextureInfo* textureInfo = nullptr;
 
-
 	std::string fullPath = "Assets/" + (std::string)_fileLocation;
 
 	bx::FilePath filepath;
 	filepath.set(fullPath.c_str());
 
+	fileLoader->LoadFile(&filepath);
 
-
-	uint32_t imageSize = 0;
-	bx::Error err;
-	
-	//using file reader interface, open the file, get the size and also populate a pointer to the image sata using bx::read()
-	bx::open(opener, filepath, &err);
-	imageSize = bx::getSize(opener);
-
-	void* imageData = bx::alloc(alloc, imageSize);
-	bx::read(opener,imageData,imageSize,&err);
-
-	const bgfx::Memory* imageDataMem = bgfx::makeRef(imageData,imageSize);
+	const bgfx::Memory* imageDataMem = fileLoader->GetLoadedFile();
 
 	loadedTexture = bgfx::createTexture(imageDataMem,BGFX_TEXTURE_NONE | BGFX_SAMPLER_NONE, 0, textureInfo);
 

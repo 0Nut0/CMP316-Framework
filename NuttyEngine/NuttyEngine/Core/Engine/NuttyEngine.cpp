@@ -11,16 +11,10 @@
 #include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
 #include "ResourceManager/ResourceManager.h"
 #include "GUI/NuttyImGui.h"
+#include "ResourceManager/NuttyFileLoader.h"
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
-	//input = new n_Input(wHnd);
-	//rInterface = new NuttyD3D11Renderer(wHnd);
-	//ecs = new NuttyECS();
-	//cInterface = new NuttyCameraSystem(ecs, input);
-
-	//meshSystem = new NuttyMesher(cont->device, cont->deviceContext);
-	
 	nutty_Input = std::make_unique<NuttyInput>(wHnd);
 	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd);
 	nutty_ECS = std::make_unique<NuttyECS>();
@@ -29,25 +23,16 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
 	nutty_transformer = std::make_unique<NuttyTransformer>(nutty_ECS.get());
-	nutty_TextureLoader = std::make_unique<NuttyTextureLoader>();
+	nutty_FileLoader = std::make_unique<NuttyFileLoader>();
+	nutty_TextureLoader = std::make_unique<NuttyTextureLoader>(nutty_FileLoader.get());
 	nutty_ResourceManager = std::make_unique<NuttyResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
 	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get());
 	
-
-	
-	
-	//nutty_Renderer->SetCameraSystem(nutty_CameraSystem.get());
-
-	//int x;
-	//int y;
-	//SDL_GetWindowSize(window, &x, &y);
-	//NuttyD3D11Renderer* rend = static_cast<NuttyD3D11Renderer*>(rInterface);
-	//rend->SetCameraSystem(static_cast<NuttyCameraSystem*>(cInterface));
 }
 
 void Nutty::EngineApp::Init()
 {
-	//set up the system pointer
+	//set up the system pointer thats passed over the dll boundary
 
 	nutty_system->nutty_ECS = nutty_ECS.get();
 	nutty_system->nutty_ICameraSystem = nutty_CameraSystem.get();
