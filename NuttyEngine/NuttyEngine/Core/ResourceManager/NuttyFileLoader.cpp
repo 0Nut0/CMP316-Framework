@@ -20,19 +20,25 @@ void Nutty::NuttyFileLoader::LoadFile(bx::FilePath* _filePath)
 {
 	//using file reader interface, open the file, get the size and also populate a pointer to the image sata using bx::read()
 	
-	imageSize = 0;
+	//clean up previously loaded data, makeref makes a copy of the data pointer so this is safe
+	if (fileData) 
+	{
+		delete fileData;
+	}
+
+	fileSize = 0;
 	bx::Error err;
 
 	bx::open(opener, *_filePath, &err);
-	imageSize = bx::getSize(opener);
+	fileSize = bx::getSize(opener);
 
-	imageData = bx::alloc(alloc, imageSize);
-	bx::read(opener, imageData, imageSize, &err);
+	fileData = bx::alloc(alloc, fileSize);
+	bx::read(opener, fileData, fileSize, &err);
 
 }
 
 const bgfx::Memory* Nutty::NuttyFileLoader::GetLoadedFile()
 {
-	//return bgfx allocated memory of the loaded image
-	return bgfx::makeRef(imageData, imageSize);
+	//return bgfx allocated memory of the file as a copy
+	return bgfx::makeRef(fileData, fileSize);
 }

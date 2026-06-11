@@ -30,8 +30,8 @@ namespace Nutty
 		bx::AllocatorI* alloc;
 		bx::FileReaderI* opener;
 		bx::FileReader* fileReader;
-		uint32_t imageSize;
-		void* imageData;
+		uint32_t fileSize;
+		void* fileData;
 		
 	};
 }
