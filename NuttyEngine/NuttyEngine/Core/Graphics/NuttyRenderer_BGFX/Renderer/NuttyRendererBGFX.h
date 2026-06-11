@@ -1,6 +1,7 @@
 #pragma once
 
 #include "PrivateInterfaces/INuttyRenderer.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BaseShader/BaseShader.h"
 struct SDL_Window;
 struct MeshComponent;
 
@@ -16,6 +17,8 @@ namespace Nutty
 	//https://bkaradzic.github.io/bgfx/build.html#quick-start bgfx quick start guide
 
 	class NuttyFrameBuffer;
+
+	struct NuttyRenderInfoComponent;
 
 	class NuttyRendererBGFX : public INuttyRenderer
 	{
@@ -48,6 +51,11 @@ namespace Nutty
 
 		bgfx::VertexLayout* vertexLayout;
 		bgfx::ProgramHandle* programHandle;
+
+
+
+		//change this for manager
+		BaseShader testShader;
 
 
 	};

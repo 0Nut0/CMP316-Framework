@@ -19,10 +19,12 @@ namespace Nutty
 
 	void BaseShader::Init() 
 	{
-		matrixArray = bgfx::createUniform("u_Matrices", bgfx::UniformType::Mat4, 4U);
+		//create shaderUniforms
+		u_worldMatrix = bgfx::createUniform("u_worldMatrix", bgfx::UniformType::Mat4);
+		u_viewMatrix = bgfx::createUniform("u_viewMatrix", bgfx::UniformType::Mat4);
+		u_projectionMatrix = bgfx::createUniform("u_projectionMatrix", bgfx::UniformType::Mat4);
 
-		
-
+		u_sampler = bgfx::createUniform("u_Sampler", bgfx::UniformType::Sampler);
 
 	}
 
@@ -52,12 +54,7 @@ namespace Nutty
 		program = bgfx::createProgram(vsh, psh, true);
 
 
-		//create shaderUniforms
-		u_worldMatrix = bgfx::createUniform("u_worldMatrix", bgfx::UniformType::Mat4);
-		u_viewMatrix = bgfx::createUniform("u_viewMatrix", bgfx::UniformType::Mat4);
-		u_projectionMatrix = bgfx::createUniform("u_projectionMatrix", bgfx::UniformType::Mat4);
-		
-
+	
 
 	}
 
@@ -67,6 +64,7 @@ namespace Nutty
 		bgfx::setUniform(u_worldMatrix, &_world);
 		bgfx::setUniform(u_viewMatrix, &_view);
 		bgfx::setUniform(u_worldMatrix, &_projection);
+		
 	}
 	void BaseShader::SubmitToRenderer(NuttyEntity* _entity,NuttyResourceManager* _resourceManager,NuttyRendererBGFX* _renderer, NuttyECS* _ecs)
 	{
@@ -74,14 +72,29 @@ namespace Nutty
 
 		NuttyEntity* entity = _entity;
 
+		auto* resourceInfo = _ecs->GetComponent<NuttyResourceInfoComponent>(entity->ent);
 		
 
 		//obtain any mesh, material or single texture related to this entities resource ID and submit to the shader
-		NuttyMesh* mesh = _resourceManager->GetModel(_resourceInfo->resourceID)->GetPtr();
-		NuttyMaterial* meshMaterial = _resourceManager->GetModelMaterial(_resourceInfo->resourceID)->GetPtr();
-		bgfx::TextureHandle* singleTexture = _resourceManager->GetTexture(_resourceInfo->resourceID)->GetPtr();
+		NuttyMesh* mesh = _resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
+		NuttyMaterial* meshMaterial = _resourceManager->GetModelMaterial(resourceInfo->resourceID)->GetPtr();
+		//bgfx::TextureHandle* singleTexture = _resourceManager->GetTexture(resourceInfo->resourceID)->GetPtr();
 
-		
+		if (mesh && meshMaterial) 
+		{
+			bgfx::setVertexBuffer(0, mesh->vertexBuffer);
+			bgfx::setIndexBuffer(mesh->indexBuffer);
+			bgfx::setTexture(0, u_sampler, mesh->material.albedo);
+			bgfx::setTexture(1, u_sampler, mesh->material.normal);
+			bgfx::setTexture(2, u_sampler, mesh->material.occlusion);
+			bgfx::setTexture(3, u_sampler, mesh->material.reflection);
+			bgfx::setTexture(4, u_sampler, mesh->material.roughness);
+			
+			bgfx::submit(0, program);
+		}
+			
+
+
 
 
 

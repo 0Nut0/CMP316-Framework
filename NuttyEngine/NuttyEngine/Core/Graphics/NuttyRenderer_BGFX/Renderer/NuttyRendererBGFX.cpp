@@ -8,7 +8,8 @@
 #include "backends/imgui_impl_dx11.h"
 #include "backends/imgui_impl_win32.h"
 #include "d3d11.h"
-
+#include "Components/RenderInfoComponent.h"
+#include "Systems/ECS/ECS.h"
 
 namespace Nutty 
 {
@@ -84,6 +85,7 @@ namespace Nutty
 
 
 
+
 	}
 	void NuttyRendererBGFX::Shutdown() 
 	{
@@ -96,7 +98,7 @@ namespace Nutty
 
 	void NuttyRendererBGFX::Render(entt::registry* _reg)	
 	{
-		auto meshes = _reg->view<MeshComponent>();
+		auto renderables = _reg->view<NuttyRenderInfoComponent>();
 
 		bgfx::setState(BGFX_STATE_DEFAULT);
 
@@ -104,23 +106,18 @@ namespace Nutty
 
 		bgfx::touch(0);
 
-		//perform shader calls, passing renderer ref here
-		ImGui::Render();
-		//ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 		
-		//ImDrawData* dat = ImGui::GetDrawData();
-
+		for (auto it : renderables) 
+		{
+			NuttyRenderInfoComponent* renderable = &renderables->get(it);
+			NuttyEntity entity = _reg->get<NuttyEntity>(it);
 		
-		//bgfx::TransientIndexBuffer indexBuffer;
-		//bgfx::TransientVertexBuffer vertexBuffer;
-
-		//for (size_t i = 0; i < dat->CmdListsCount; i++) 
-		//{
-		//	//copy vertices and indices of imgui draw data into bgfx buffers then submit to render them
-		//}
 
 
-		
+		}
+
+
+
 
 		bgfx::frame();
 

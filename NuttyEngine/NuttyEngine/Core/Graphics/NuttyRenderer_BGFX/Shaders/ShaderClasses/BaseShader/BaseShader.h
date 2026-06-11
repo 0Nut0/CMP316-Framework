@@ -10,6 +10,7 @@ namespace Nutty
 	class NuttyRendererBGFX;
 	class NuttyFileLoader;
 	class NuttyResourceManager;
+	class NuttyECS;
 
 	struct NuttyResourceInfoComponent;
 	struct NuttyEntity;
@@ -20,7 +21,7 @@ namespace Nutty
 		BaseShader();
 		~BaseShader();
 		void SetParameters(glm::mat4 _world, glm::mat4 _view, glm::mat4 _projection);
-		void SubmitToRenderer(NuttyEntity* _entity,NuttyResourceManager* _resourceManager, NuttyRendererBGFX* _renderer);
+		void SubmitToRenderer(NuttyEntity* _entity,NuttyResourceManager* _resourceManager, NuttyRendererBGFX* _renderer, NuttyECS* _ecs);
 		void Init();
 		void ShutDown();
 		void loadShaders(const char* _vs, const char* _ps, NuttyFileLoader* _fileLoader);
@@ -31,6 +32,8 @@ namespace Nutty
 		bgfx::UniformHandle u_worldMatrix;
 		bgfx::UniformHandle u_viewMatrix;
 		bgfx::UniformHandle u_projectionMatrix;
+
+		bgfx::UniformHandle u_sampler;
 
 
 		bgfx::ShaderHandle vsh;
