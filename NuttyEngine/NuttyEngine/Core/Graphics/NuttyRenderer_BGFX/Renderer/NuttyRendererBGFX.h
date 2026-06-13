@@ -17,6 +17,8 @@ namespace Nutty
 	//https://bkaradzic.github.io/bgfx/build.html#quick-start bgfx quick start guide
 
 	class NuttyFrameBuffer;
+	class NuttyShaderManager;
+	class NuttyResourceManager;
 
 	struct NuttyRenderInfoComponent;
 
@@ -25,7 +27,7 @@ namespace Nutty
 	public:
 
 		NuttyRendererBGFX();
-		NuttyRendererBGFX(SDL_Window* _whnd);
+		NuttyRendererBGFX(SDL_Window* _whnd, NuttyShaderManager* _shaderManager);
 		~NuttyRendererBGFX();
 
 		void Init();
@@ -36,6 +38,7 @@ namespace Nutty
 		void SetRenderWidth(float width);
 		void SetRenderHeight(float height);
 		void SetDebug(bool _debug);
+		void SetResourceManager(NuttyResourceManager* _resourceManager);
 
 		const bgfx::VertexLayout* GetVertexLayout();
 
@@ -53,9 +56,10 @@ namespace Nutty
 		bgfx::ProgramHandle* programHandle;
 
 
-
-		//change this for manager
-		BaseShader testShader;
+		NuttyShaderManager* shaderManager;
+		NuttyResourceManager* resourceManager;
+		
+		
 
 
 	};

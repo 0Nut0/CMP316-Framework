@@ -33,7 +33,7 @@ namespace Nutty
 	void Nutty::NuttyResourceManager::LoadModel(const char* _resourceID, const char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity)
 	{
 		nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&modelMap);
-		nutty_OBJLoader->LoadModelTexture(_resourceID, &materialMap);
+		//nutty_OBJLoader->LoadModelTexture(_resourceID, &materialMap);
 
 		
 		NuttyResourceInfoComponent* info = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);

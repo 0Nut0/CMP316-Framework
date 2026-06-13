@@ -10,8 +10,18 @@ namespace Nutty
 {
 	BaseShader::BaseShader() 
 	{
-	
+		vsh.idx = 0;
+		psh.idx = 0;
 	}
+
+	void BaseShader::U_SetMVP(glm::mat4 _world, glm::mat4 _view, glm::mat4 _projection)
+	{
+	
+		glm::mat4 mvp = _world * _view * _projection;
+		bgfx::setUniform(u_mvp, &mvp);
+	}
+
+
 	BaseShader::~BaseShader() 
 	{
 
@@ -20,12 +30,8 @@ namespace Nutty
 	void BaseShader::Init() 
 	{
 		//create shaderUniforms
-		u_worldMatrix = bgfx::createUniform("u_worldMatrix", bgfx::UniformType::Mat4);
-		u_viewMatrix = bgfx::createUniform("u_viewMatrix", bgfx::UniformType::Mat4);
-		u_projectionMatrix = bgfx::createUniform("u_projectionMatrix", bgfx::UniformType::Mat4);
-
+		u_mvp = bgfx::createUniform("u_modelViewProj", bgfx::UniformType::Mat4);
 		u_sampler = bgfx::createUniform("u_Sampler", bgfx::UniformType::Sampler);
-
 	}
 
 	void BaseShader::ShutDown() 
@@ -57,27 +63,16 @@ namespace Nutty
 	
 
 	}
-
-	void BaseShader::SetParameters(glm::mat4 _world, glm::mat4 _view, glm::mat4 _projection)
-	{
-		//might need transposition, pack matrices into a uniform for the shader
-		bgfx::setUniform(u_worldMatrix, &_world);
-		bgfx::setUniform(u_viewMatrix, &_view);
-		bgfx::setUniform(u_worldMatrix, &_projection);
-		
-	}
-	void BaseShader::SubmitToRenderer(NuttyEntity* _entity,NuttyResourceManager* _resourceManager,NuttyRendererBGFX* _renderer, NuttyECS* _ecs)
+	void BaseShader::SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyResourceManager* _resourceManager)
 	{
 		//using the resource info, communicate with the resource manager to get all meshes/textures associated with the ID and use for render pass
 
-		NuttyEntity* entity = _entity;
 
-		auto* resourceInfo = _ecs->GetComponent<NuttyResourceInfoComponent>(entity->ent);
 		
 
 		//obtain any mesh, material or single texture related to this entities resource ID and submit to the shader
-		NuttyMesh* mesh = _resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
-		NuttyMaterial* meshMaterial = _resourceManager->GetModelMaterial(resourceInfo->resourceID)->GetPtr();
+		NuttyMesh* mesh = _resourceManager->GetModel(_resourceInfo->resourceID)->GetPtr();
+		NuttyMaterial* meshMaterial = _resourceManager->GetModelMaterial(_resourceInfo->resourceID)->GetPtr();
 		//bgfx::TextureHandle* singleTexture = _resourceManager->GetTexture(resourceInfo->resourceID)->GetPtr();
 
 		if (mesh && meshMaterial) 

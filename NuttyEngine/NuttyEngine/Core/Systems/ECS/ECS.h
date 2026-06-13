@@ -3,6 +3,7 @@
 #include <iostream>
 #include <memory>
 #include "Components/ResourceInfoComponent.h"
+#include "Components/RenderInfoComponent.h"
 namespace Nutty 
 {
 	//brief:
@@ -68,7 +69,9 @@ namespace Nutty
 			entity->ent = e;
 			entity->_name = _name;
 
-			AddComponent<Nutty::NuttyResourceInfoComponent>(e);
+			NuttyResourceInfoComponent* resourceComp = AddComponent<Nutty::NuttyResourceInfoComponent>(e);
+			NuttyRenderInfoComponent* renderComp = AddComponent<Nutty::NuttyRenderInfoComponent>(e);
+
 
 			//add to tracking map 
 			trackingMap[_name] = *entity;

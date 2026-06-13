@@ -20,8 +20,13 @@ namespace Nutty
 	public:
 		BaseShader();
 		~BaseShader();
-		void SetParameters(glm::mat4 _world, glm::mat4 _view, glm::mat4 _projection);
-		void SubmitToRenderer(NuttyEntity* _entity,NuttyResourceManager* _resourceManager, NuttyRendererBGFX* _renderer, NuttyECS* _ecs);
+		// "U" means Uniform
+		
+		void U_SetMVP(glm::mat4 _world,glm::mat4 _view, glm::mat4 _projection);
+
+
+		//void SetParameters(glm::mat4 _world, glm::mat4 _view, glm::mat4 _projection);
+		void SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyResourceManager* _resourceManager);
 		void Init();
 		void ShutDown();
 		void loadShaders(const char* _vs, const char* _ps, NuttyFileLoader* _fileLoader);
@@ -29,9 +34,7 @@ namespace Nutty
 
 		uint64_t renderStates;
 
-		bgfx::UniformHandle u_worldMatrix;
-		bgfx::UniformHandle u_viewMatrix;
-		bgfx::UniformHandle u_projectionMatrix;
+		bgfx::UniformHandle u_mvp;
 
 		bgfx::UniformHandle u_sampler;
 
@@ -40,6 +43,8 @@ namespace Nutty
 		bgfx::ShaderHandle psh;
 
 		bgfx::ProgramHandle program;
+
+		bool isActive;
 
 
 	};

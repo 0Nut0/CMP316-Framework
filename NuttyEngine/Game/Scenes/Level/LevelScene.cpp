@@ -3,6 +3,7 @@
 #include "Engine/NuttySystem.h"
 #include "Systems/ECS/ECS.h"
 #include "Components/TransformComponent.h"
+#include "Components/RenderInfoComponent.h"
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 {
 	std::cout << "I am level" << std::endl;
@@ -41,7 +42,9 @@ void LevelScene::Init()
 	auto pikachu = ecs->create("Pikachu");
 	nutty_System->nutty_ResourceManager->LoadModel("Pikachu", "Assets/Pikachu_B.obj",false,pikachu);
 
-
+	auto r = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(pikachu.ent);
+	r->shader = "DefaultShader";
+	r->visible = true;
 }
 
 void LevelScene::HandleInput(float _dt)
@@ -63,10 +66,10 @@ void LevelScene::Render()
 }
 void LevelScene::HandleGUI() 
 {
-	nutty_System->nutty_IRenderer->BeginImGui();
+	//nutty_System->nutty_IRenderer->BeginImGui();
 
-	nutty_System->nutty_ImGui->NuttyGUIBegin("IM GAME: ");
+	//nutty_System->nutty_ImGui->NuttyGUIBegin("IM GAME: ");
 
-	nutty_System->nutty_ImGui->NuttyGUIEnd();
+	//nutty_System->nutty_ImGui->NuttyGUIEnd();
 
 }

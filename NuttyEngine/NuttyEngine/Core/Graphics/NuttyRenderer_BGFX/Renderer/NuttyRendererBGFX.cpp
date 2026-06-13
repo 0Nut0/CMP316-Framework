@@ -10,6 +10,9 @@
 #include "d3d11.h"
 #include "Components/RenderInfoComponent.h"
 #include "Systems/ECS/ECS.h"
+#include "Graphics/ShaderManager/ShaderManager.h"
+#include "glm/gtc/matrix_transform.hpp"
+#include "ResourceManager/ResourceManager.h"
 
 namespace Nutty 
 {
@@ -20,9 +23,10 @@ namespace Nutty
 		programHandle = new bgfx::ProgramHandle();*/
 	}
 
-	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd)
+	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd, NuttyShaderManager* _shaderManager)
 	{
 		window = _whnd;
+		shaderManager = _shaderManager;
 	}
 
 	NuttyRendererBGFX::~NuttyRendererBGFX()
@@ -110,18 +114,24 @@ namespace Nutty
 		for (auto it : renderables) 
 		{
 			NuttyRenderInfoComponent* renderable = &renderables->get(it);
+			NuttyResourceInfoComponent* resourceInfo = _reg->try_get<NuttyResourceInfoComponent>(it);
 			NuttyEntity entity = _reg->get<NuttyEntity>(it);
 		
-
+			if (renderable->visible) 
+			{
+				std::shared_ptr<BaseShader>shader = shaderManager->GetShader(renderable->shader);
+				
+				glm::mat4 proj = (glm::perspective(glm::radians(45.f), 45.f / 2.f, 0.1f, 1000.f));
+				glm::mat4 view = (glm::lookAtLH(glm::vec3{ 0,0,0 }, glm::vec3{ 0,0,1 }, glm::vec3{ 0,1,0 }));
+				glm::mat4 world = (glm::identity<glm::mat4>());
+				
+				shader->U_SetMVP(world, view, proj);
+				shader->SubmitToRenderer(resourceInfo, resourceManager);
+			}
 
 		}
-
-
-
-
 		bgfx::frame();
 
-	
 		//ImGui::ShowDemoWindow();
 	}
 
@@ -152,6 +162,10 @@ namespace Nutty
 	void NuttyRendererBGFX::SetDebug(bool _debug)
 	{
 		n_debug = _debug;
+	}
+	void NuttyRendererBGFX::SetResourceManager(NuttyResourceManager* _resourceManager)
+	{
+		resourceManager = _resourceManager;
 	}
 	const bgfx::VertexLayout* NuttyRendererBGFX::GetVertexLayout()
 	{

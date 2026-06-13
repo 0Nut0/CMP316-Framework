@@ -12,12 +12,13 @@
 #include "ResourceManager/ResourceManager.h"
 #include "GUI/NuttyImGui.h"
 #include "ResourceManager/NuttyFileLoader.h"
-
+#include "Graphics/ShaderManager/ShaderManager.h"
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
 	nutty_Input = std::make_unique<NuttyInput>(wHnd);
-	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd);
-	nutty_ECS = std::make_unique<NuttyECS>();
+	nutty_ShaderManager = std::make_unique<NuttyShaderManager>();
+	nutty_ECS = std::make_unique<NuttyECS>(); 
+	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd,nutty_ShaderManager.get());
 	nutty_CameraSystem = std::make_unique<NuttyCameraSystem>(nutty_ECS.get(),nutty_Input.get());
 	nutty_Mesher = std::make_unique<NuttyMesher>();
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
@@ -27,7 +28,7 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_TextureLoader = std::make_unique<NuttyTextureLoader>(nutty_FileLoader.get());
 	nutty_ResourceManager = std::make_unique<NuttyResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
 	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get());
-	
+
 }
 
 void Nutty::EngineApp::Init()
@@ -44,6 +45,8 @@ void Nutty::EngineApp::Init()
 	nutty_system->nutty_ResourceManager = nutty_ResourceManager.get();
 	nutty_system->nutty_ImGui = nutty_ImGui.get();
 
+	//create shaders and init any of their parameters
+
 	nutty_ImGui->Init();
 	nutty_ImGui->SetDisaplaySize(1920, 1080);
 	nutty_ImGui->ResizeGui();
@@ -51,8 +54,18 @@ void Nutty::EngineApp::Init()
 	nutty_Renderer->SetRenderWidth(1920.f);
 	nutty_Renderer->SetRenderHeight(1080.f);
 	nutty_Renderer->SetDebug(true);
+	nutty_Renderer->SetResourceManager(nutty_ResourceManager.get());
 	nutty_Renderer->Init();
 
+	std::string test = "DefaultShader";
+
+
+	nutty_ShaderManager->CreateShader(test.c_str());
+	
+	std::shared_ptr<BaseShader> defaultShader = nutty_ShaderManager->GetShader(test.c_str());
+
+	defaultShader->loadShaders("GeneratedShaderFiles/dxbc/Vertex.sc.bin", "GeneratedShaderFiles/dxbc/Pixel.sc.bin", nutty_FileLoader.get());
+	defaultShader->Init();
 
 }
 

@@ -18,6 +18,7 @@ namespace Nutty
 	class NuttyTextureLoader;
 	class NuttyImGui;
 	class NuttyFileLoader;
+	class NuttyShaderManager;
 
 	class EngineApp 
 	{
@@ -35,7 +36,7 @@ namespace Nutty
 	private:
 		SDL_Window* window;
 
-		//used by game
+		//used by game, contains interface pointers to the concrete systems. passed over the dll boundary
 		std::unique_ptr<NuttySystem> nutty_system;
 
 		//used by engine. These are the actual system instances tied to the engines heap.
@@ -50,7 +51,7 @@ namespace Nutty
 		std::unique_ptr<NuttyTextureLoader> nutty_TextureLoader;
 		std::unique_ptr<NuttyImGui> nutty_ImGui;
 		std::unique_ptr<NuttyFileLoader>nutty_FileLoader;
-		
+		std::unique_ptr<NuttyShaderManager> nutty_ShaderManager;
 	};
 }
 

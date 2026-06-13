@@ -10,6 +10,7 @@ Nutty::NuttyFileLoader::NuttyFileLoader()
 	fileReader = new bx::FileReader();
 	opener = fileReader;
 	alloc = new bx::DefaultAllocator();
+	fileData = nullptr;
 }
 
 Nutty::NuttyFileLoader::~NuttyFileLoader()
@@ -21,7 +22,7 @@ void Nutty::NuttyFileLoader::LoadFile(bx::FilePath* _filePath)
 	//using file reader interface, open the file, get the size and also populate a pointer to the image sata using bx::read()
 	
 	//clean up previously loaded data, makeref makes a copy of the data pointer so this is safe
-	if (fileData) 
+	if (fileData != nullptr) 
 	{
 		delete fileData;
 	}
