@@ -36,6 +36,8 @@ void Nutty::NuttyFileLoader::LoadFile(bx::FilePath* _filePath)
 	fileData = bx::alloc(alloc, fileSize);
 	bx::read(opener, fileData, fileSize, &err);
 
+	bx::close(opener);
+
 }
 
 const bgfx::Memory* Nutty::NuttyFileLoader::GetLoadedFile()

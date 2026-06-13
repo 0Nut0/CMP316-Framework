@@ -33,7 +33,7 @@ namespace Nutty
 	void Nutty::NuttyResourceManager::LoadModel(const char* _resourceID, const char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity)
 	{
 		nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&modelMap);
-		//nutty_OBJLoader->LoadModelTexture(_resourceID, &materialMap);
+		nutty_OBJLoader->LoadModelTexture(_resourceID, &materialMap);
 
 		
 		NuttyResourceInfoComponent* info = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);
@@ -46,7 +46,7 @@ namespace Nutty
 	{
 		if (textureMap.contains(_resourceID)) 
 		{
-			textureMap[_resourceID]->StepUp();
+			//textureMap[_resourceID]->StepUp();
 		}
 		return textureMap[_resourceID];
 	}
@@ -55,7 +55,7 @@ namespace Nutty
 	{
 		if (modelMap.contains(_resourceID))
 		{
-			modelMap[_resourceID]->StepUp();
+			//modelMap[_resourceID]->StepUp();
 		}
 		return modelMap[_resourceID];
 	}
@@ -64,7 +64,7 @@ namespace Nutty
 	{
 		if (materialMap.contains(_resourceID))
 		{
-			materialMap[_resourceID]->StepUp();
+			//materialMap[_resourceID]->StepUp();
 		}
 		return materialMap[_resourceID];
 	}

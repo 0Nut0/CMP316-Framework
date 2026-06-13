@@ -1,8 +1,8 @@
 
 #pragma once
+#define GLM_FORCE_DEPTH_ZERO_TO_ONE // brings ndc from -1 to 1 to 0 to 1 which directx uses
 #include "bgfx/bgfx.h"
 #include "glm/glm.hpp"
-
 
 
 namespace Nutty 
@@ -20,12 +20,10 @@ namespace Nutty
 	public:
 		BaseShader();
 		~BaseShader();
-		// "U" means Uniform
 		
-		void U_SetMVP(glm::mat4 _world,glm::mat4 _view, glm::mat4 _projection);
+		void SetWorldMatrix(glm::mat4& _world);
+		void SetViewTransform(glm::mat4& _view, glm::mat4& _proj);
 
-
-		//void SetParameters(glm::mat4 _world, glm::mat4 _view, glm::mat4 _projection);
 		void SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyResourceManager* _resourceManager);
 		void Init();
 		void ShutDown();
@@ -46,7 +44,8 @@ namespace Nutty
 
 		bool isActive;
 
-
+		const bgfx::Memory* vMem;
+		const bgfx::Memory* pMem;
 	};
 
 }

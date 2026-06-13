@@ -24,6 +24,5 @@ namespace Nutty
 		bgfx::VertexBufferHandle vertexBuffer;
 		bgfx::IndexBufferHandle indexBuffer;
 		bgfx::Topology topology;
-		NuttyMaterial  material;
 	};
 }

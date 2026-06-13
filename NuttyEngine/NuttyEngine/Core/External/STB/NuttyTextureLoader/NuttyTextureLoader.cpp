@@ -22,8 +22,7 @@ bgfx::TextureHandle Nutty::NuttyTextureLoader::LoadTexture(const char* _fileLoca
 	{
 		return bgfx::TextureHandle();
 	}
-
-	bgfx::TextureHandle loadedTexture;
+	bgfx::TextureHandle loadedTexture(bgfx::kInvalidHandle);
 	bgfx::TextureFormat textureFormat;
 	bgfx::TextureInfo* textureInfo = nullptr;
 
@@ -36,7 +35,10 @@ bgfx::TextureHandle Nutty::NuttyTextureLoader::LoadTexture(const char* _fileLoca
 
 	const bgfx::Memory* imageDataMem = fileLoader->GetLoadedFile();
 
-	loadedTexture = bgfx::createTexture(imageDataMem,BGFX_TEXTURE_SRGB | BGFX_SAMPLER_NONE, 0, textureInfo);
+	
+	loadedTexture = bgfx::createTexture(imageDataMem,BGFX_TEXTURE_NONE | BGFX_SAMPLER_NONE, 0, textureInfo);
+
+
 
 	return loadedTexture;
 

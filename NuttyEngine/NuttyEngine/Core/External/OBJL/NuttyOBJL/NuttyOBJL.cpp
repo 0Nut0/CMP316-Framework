@@ -52,7 +52,7 @@ namespace Nutty
 		std::vector<objl::Vertex>* vertices = &objloader->LoadedVertices;
 		std::vector<Vertex> newVertices;
 
-		size = sizeof(*indices);
+		size = sizeof(uint32_t) * indices->size();
 		const bgfx::Memory* indexbuffer = bgfx::alloc(size);
 		std::memcpy(indexbuffer->data, indices->data(), size);
 
@@ -61,8 +61,8 @@ namespace Nutty
 		for (size_t i = 0; i < vertices->size(); ++i)
 		{
 			Vertex v;
-			objl::Vertex oV;
-
+			objl::Vertex oV = vertices->at(i);
+		
 
 			v.position = glm::vec3(oV.Position.X, oV.Position.Y, oV.Position.Z);
 			v.normal = glm::vec3(oV.Normal.X, oV.Normal.Y, oV.Normal.Z);
@@ -72,7 +72,7 @@ namespace Nutty
 		}
 
 
-		size = sizeof(newVertices);
+		size = sizeof(Vertex) * newVertices.size();
 		const bgfx::Memory* vertexbuffer = bgfx::alloc(size);
 		std::memcpy(vertexbuffer->data, newVertices.data(), size);
 

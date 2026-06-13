@@ -12,6 +12,7 @@
 #include "Systems/ECS/ECS.h"
 #include "Graphics/ShaderManager/ShaderManager.h"
 #include "glm/gtc/matrix_transform.hpp"
+
 #include "ResourceManager/ResourceManager.h"
 
 namespace Nutty 
@@ -123,9 +124,10 @@ namespace Nutty
 				
 				glm::mat4 proj = (glm::perspective(glm::radians(45.f), 45.f / 2.f, 0.1f, 1000.f));
 				glm::mat4 view = (glm::lookAtLH(glm::vec3{ 0,0,0 }, glm::vec3{ 0,0,1 }, glm::vec3{ 0,1,0 }));
-				glm::mat4 world = (glm::identity<glm::mat4>());
-				
-				shader->U_SetMVP(world, view, proj);
+				glm::mat4 world = glm::translate(world, glm::vec3(0, 0, 10)) * glm::scale(world, glm::vec3(100, 100, 100));
+
+				shader->SetWorldMatrix(world);
+				shader->SetViewTransform(view, proj);
 				shader->SubmitToRenderer(resourceInfo, resourceManager);
 			}
 
