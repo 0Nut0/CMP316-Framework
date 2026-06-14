@@ -84,6 +84,7 @@ target_link_libraries(NuttyEngine PRIVATE bx)
 target_link_libraries(NuttyEngine PRIVATE bimg)
 target_link_libraries(NuttyEngine PRIVATE glm)
 
+
 Set(IMGUI_SOURCE_DIR ${CMAKE_BINARY_DIR}/_deps/imgui-src)
 
 # Create a static lib for imgui as its required for runtime use, manually targetting source is not enough for it to work
@@ -92,10 +93,9 @@ add_library(imgui STATIC
 "${IMGUI_SOURCE_DIR}/imgui_draw.cpp" 
 "${IMGUI_SOURCE_DIR}/imgui_widgets.cpp"
 "${IMGUI_SOURCE_DIR}/imgui_tables.cpp"
-"${IMGUI_SOURCE_DIR}/backends/imgui_impl_dx11.cpp"
-"${IMGUI_SOURCE_DIR}/backends/imgui_impl_win32.cpp"
-"${IMGUI_SOURCE_DIR}/backends/imgui_impl_win32.cpp"
-
+"${IMGUI_SOURCE_DIR}/backends/imgui_impl_sdl3.cpp"
 )
 target_include_directories(imgui PUBLIC ${IMGUI_SOURCE_DIR})
+target_include_directories(imgui PUBLIC "${IMGUI_SOURCE_DIR}/backends")
+target_link_libraries(imgui PUBLIC SDL3::SDL3)
 target_link_libraries(NuttyEngine PRIVATE imgui)

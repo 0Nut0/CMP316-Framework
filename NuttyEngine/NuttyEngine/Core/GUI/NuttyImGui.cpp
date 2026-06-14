@@ -1,11 +1,14 @@
 #include "GUI/NuttyImGui.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
+#include "imgui_impl_sdl3.h"
+#include "SDL3/SDL.h"
 namespace Nutty
 {
 
-	NuttyImGui::NuttyImGui(NuttyRendererBGFX* _renderer)
+	NuttyImGui::NuttyImGui(NuttyRendererBGFX* _renderer, SDL_Window* _window)
 	{
 		renderer = _renderer;
+		window = _window;
 	}
 
 	NuttyImGui::~NuttyImGui() 
@@ -16,14 +19,23 @@ namespace Nutty
 	{
 		//https://github.com/ocornut/imgui/wiki/Getting-Started
 		IMGUI_CHECKVERSION();
-		ImGuiContext* context = ImGui::CreateContext();
+		context = ImGui::CreateContext();
 		ImGui::SetCurrentContext(context);
 		ImGui::StyleColorsDark();
 
 		io = &ImGui::GetIO();
 		io->ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
+		ResizeGui();
 
+		ImGui_ImplSDL3_InitForD3D(window);
+
+	}
+
+	void NuttyImGui::Shutdown() 
+	{
+		ImGui_ImplSDL3_Shutdown();
+		ImGui::DestroyContext();
 	}
 
 	void NuttyImGui::NuttyGUIBegin(const char* _name)

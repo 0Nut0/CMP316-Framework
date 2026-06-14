@@ -66,10 +66,10 @@ void LevelScene::Render()
 }
 void LevelScene::HandleGUI() 
 {
-	//nutty_System->nutty_IRenderer->BeginImGui();
+	nutty_System->nutty_IRenderer->BeginImGui();
 
-	//nutty_System->nutty_ImGui->NuttyGUIBegin("IM GAME: ");
+	nutty_System->nutty_ImGui->NuttyGUIBegin("IM GAME: ");
 
-	//nutty_System->nutty_ImGui->NuttyGUIEnd();
+	nutty_System->nutty_ImGui->NuttyGUIEnd();
 
 }

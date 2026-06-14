@@ -8,18 +8,27 @@ namespace Nutty
 	//simple class to contain any shader instances used so the renderer is not responsible for them
 	//this can later allow for custom shader implementations but for the time being will be kept simple
 	
-	class NuttyShaderManager 
+	class NuttyShaderManager
 	{
 	public:
 
-		NuttyShaderManager();
-		~NuttyShaderManager();
+		NuttyShaderManager() {};
+		~NuttyShaderManager() {};
 
-		void CreateShader(std::string _name);
-		std::shared_ptr<BaseShader> GetShader(std::string _name);
 
+		template<typename T>
+		inline void CreateShader(std::string _name)
+		{
+			shaders.insert(std::pair<std::string, std::shared_ptr<T>>(_name, std::make_shared<T>()));
+		}
+
+		template<typename T>
+		inline T* GetShader(std::string _name)
+		{
+			return (T*)shaders.at(_name).get();
+		}
+	
 	private:
-
 		std::map<std::string, std::shared_ptr<BaseShader>> shaders;
 	};
 }

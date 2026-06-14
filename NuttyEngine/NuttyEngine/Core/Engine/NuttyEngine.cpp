@@ -13,6 +13,9 @@
 #include "GUI/NuttyImGui.h"
 #include "ResourceManager/NuttyFileLoader.h"
 #include "Graphics/ShaderManager/ShaderManager.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
+#include "imgui_impl_sdl3.h"
+
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
 	nutty_Input = std::make_unique<NuttyInput>(wHnd);
@@ -27,7 +30,7 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_FileLoader = std::make_unique<NuttyFileLoader>();
 	nutty_TextureLoader = std::make_unique<NuttyTextureLoader>(nutty_FileLoader.get());
 	nutty_ResourceManager = std::make_unique<NuttyResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
-	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get());
+	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),wHnd);
 
 }
 
@@ -47,25 +50,33 @@ void Nutty::EngineApp::Init()
 
 	//create shaders and init any of their parameters
 
-	nutty_ImGui->Init();
 	nutty_ImGui->SetDisaplaySize(1920, 1080);
-	nutty_ImGui->ResizeGui();
+	nutty_ImGui->Init();
 
 	nutty_Renderer->SetRenderWidth(1920.f);
 	nutty_Renderer->SetRenderHeight(1080.f);
 	nutty_Renderer->SetDebug(false);
 	nutty_Renderer->SetResourceManager(nutty_ResourceManager.get());
+
+
+	//create shader types
+	nutty_ShaderManager->CreateShader<NuttyGUIShader>("ImGuiShader");
+	nutty_ShaderManager->CreateShader<BaseShader>("DefaultShader");
+
+
 	nutty_Renderer->Init();
 
-	std::string test = "DefaultShader";
-
-
-	nutty_ShaderManager->CreateShader(test.c_str());
-	
-	std::shared_ptr<BaseShader> defaultShader = nutty_ShaderManager->GetShader(test.c_str());
-
+	//after renderer init we can actually load the shader bytecode
+	BaseShader* defaultShader = nutty_ShaderManager->GetShader<BaseShader>("DefaultShader");
 	defaultShader->loadShaders("GeneratedShaderFiles/dxbc/Vertex.sc.bin", "GeneratedShaderFiles/dxbc/Pixel.sc.bin", nutty_FileLoader.get());
 	defaultShader->Init();
+
+	NuttyGUIShader* guiShader = nutty_ShaderManager->GetShader<NuttyGUIShader>("ImGuiShader");
+	guiShader->loadShaders("GeneratedShaderFiles/dxbc/Gui_vs.sc.bin", "GeneratedShaderFiles/dxbc/Gui_ps.sc.bin", nutty_FileLoader.get());
+	guiShader->Init();
+	guiShader->CreateFontAtlasHandle();
+
+
 
 }
 
@@ -130,8 +141,12 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 	SDL_GetWindowSize(window, &w, &h);
 	nutty_Input->SetWindowDimensions(w, h);
 
+
+	
+
 	while (SDL_PollEvent(&event))
 	{
+		ImGui_ImplSDL3_ProcessEvent(&event);
 		//window dimensions
 		switch (event.type)
 		{

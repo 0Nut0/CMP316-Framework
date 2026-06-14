@@ -5,15 +5,14 @@
 #include "Windows.h"
 #include "imgui.h"
 #include "FrameBuffer.h"
-#include "backends/imgui_impl_dx11.h"
-#include "backends/imgui_impl_win32.h"
 #include "d3d11.h"
 #include "Components/RenderInfoComponent.h"
 #include "Systems/ECS/ECS.h"
 #include "Graphics/ShaderManager/ShaderManager.h"
 #include "glm/gtc/matrix_transform.hpp"
-
 #include "ResourceManager/ResourceManager.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
+#include "imgui_impl_sdl3.h"
 
 namespace Nutty 
 {
@@ -69,7 +68,7 @@ namespace Nutty
 		
 		//clear the viewport, depth buffer and depth stencil
 		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
-		
+		bgfx::setViewRect(1, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 
 		vertexLayout = new bgfx::VertexLayout();
 		//setup the vertex layout for the renderer
@@ -85,17 +84,13 @@ namespace Nutty
 		ID3D11DeviceContext* context;
 		device->GetImmediateContext(&context);
 
-		ImGui_ImplWin32_Init(hwnd);
-		ImGui_ImplDX11_Init(device, context);
 
+		shaderManager->GetShader<NuttyGUIShader>("ImGuiShader")->SetVertexLayout(*vertexLayout);
 
-
-
+	
 	}
 	void NuttyRendererBGFX::Shutdown() 
 	{
-		ImGui_ImplDX11_Shutdown();
-		ImGui_ImplWin32_Shutdown();
 		bgfx::shutdown();
 		delete vertexLayout;
 		delete frameBuffer;
@@ -105,7 +100,13 @@ namespace Nutty
 	{
 		auto renderables = _reg->view<NuttyRenderInfoComponent>();
 
-		bgfx::setState(BGFX_STATE_DEFAULT | BGFX_STATE_WRITE_A|BGFX_STATE_WRITE_Z| BGFX_STATE_DEPTH_TEST_LESS);
+		bgfx::setState( 
+			  BGFX_STATE_WRITE_RGB
+			| BGFX_STATE_WRITE_A
+			| BGFX_STATE_WRITE_Z
+			| BGFX_STATE_DEPTH_TEST_LESS
+		
+		);
 
 		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
 
@@ -120,20 +121,49 @@ namespace Nutty
 		
 			if (renderable->visible) 
 			{
-				std::shared_ptr<BaseShader>shader = shaderManager->GetShader(renderable->shader);
+				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 				
 				glm::mat4 proj = (glm::perspective(glm::radians(45.f), 1.777f, 0.1f, 1000.f));
 				glm::mat4 view = (glm::lookAtLH(glm::vec3{ 0,0,0 }, glm::vec3{ 0,0,1 }, glm::vec3{ 0,1,0 }));
 				glm::mat4 world = glm::identity<glm::mat4>();
 
-				world = glm::translate(world, glm::vec3(0, 0, -2)) * glm::scale(world, glm::vec3(1, 1, 1));
+				world = glm::translate(world, glm::vec3(0, 0, -2)) *glm::scale(world, glm::vec3(1, 1, 1));
+
 
 				shader->SetWorldMatrix(world);
-				shader->SetViewTransform(view, proj);
+				shader->SetViewTransform(view, proj,0);
 				shader->SubmitToRenderer(resourceInfo, resourceManager);
 			}
-
+			
 		}
+
+		
+		//bgfx::setState(BGFX_STATE_DEPTH_TEST_ALWAYS);
+		bgfx::setState(
+			BGFX_STATE_WRITE_RGB
+			| BGFX_STATE_WRITE_A
+			| BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_SRC_ALPHA, BGFX_STATE_BLEND_INV_SRC_ALPHA)
+		);
+
+		NuttyGUIShader* guiShader = shaderManager->GetShader<NuttyGUIShader>("ImGuiShader");
+
+		glm::mat4 guiWorld = glm::identity<glm::mat4>();
+		glm::mat4 guiView = glm::identity<glm::mat4>();
+		//glm::mat4 guiView = glm::orthoLH(0.f, 1920.f, 1080.f, 0.f, 0.1f, 1000.f);
+
+		ImGuiIO& io = ImGui::GetIO();
+
+
+		glm::mat4 guiProj = glm::ortho(0.f, io.DisplaySize.x, io.DisplaySize.y, 0.f, -1.f, 1.f);
+
+		guiShader->SetWorldMatrix(guiWorld);
+		guiShader->SetViewTransform(guiView, guiProj,1);
+		ImGui::Render();
+		guiShader->SubmitToRenderer(nullptr, nullptr);
+
+
+
+
 		bgfx::frame();
 
 		//ImGui::ShowDemoWindow();
@@ -142,10 +172,10 @@ namespace Nutty
 	void NuttyRendererBGFX::BeginImGui()
 	{
 		//render im gui stuff 
-		ImGui_ImplWin32_NewFrame();
 		//ImGui_ImplDX11_NewFrame();
-
+		ImGuiIO& io = ImGui::GetIO();
 		ImGui::NewFrame();
+		ImGui_ImplSDL3_NewFrame();
 
 	}
 
