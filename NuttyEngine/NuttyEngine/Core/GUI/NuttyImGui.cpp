@@ -43,6 +43,21 @@ namespace Nutty
 		ImGui::Begin(_name);
 	}
 
+	void NuttyImGui::NuttyGUICreateText(const char* _text)
+	{
+		ImGui::Text(_text);
+	}
+
+	void NuttyImGui::NuttyGUICreateCheckbox(const char* _name ,bool* _bool)
+	{
+		ImGui::Checkbox(_name, _bool);
+	}
+
+	void NuttyImGui::NuttyGUIShowPerformanceStats(bool _state)
+	{
+		renderer->SetDebug(_state);
+	}
+
 	void NuttyImGui::NuttyGUIEnd()
 	{
 		ImGui::End();

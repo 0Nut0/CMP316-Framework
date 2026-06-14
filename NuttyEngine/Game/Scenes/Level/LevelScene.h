@@ -20,4 +20,5 @@ public:
 
 private:
 	Nutty::NuttyECS* ecs;
+	bool isDebug;
 };

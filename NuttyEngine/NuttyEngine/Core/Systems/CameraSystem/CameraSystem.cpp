@@ -25,7 +25,7 @@ namespace Nutty
 		//handle camera mouse input on the currently active Camera
 		if (activeCamera) 
 		{
-			if (nutty_Input->WindowFocused())
+			if (nutty_Input->WindowFocused() && nutty_Input->IsKeyPressed(SDL_SCANCODE_E))
 			{
 			/*	activeCamera->oldX = activeCamera->newX;
 				activeCamera->oldY = activeCamera->newY;*/

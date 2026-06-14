@@ -40,6 +40,8 @@ namespace Nutty
 		void SetDebug(bool _debug);
 		void SetResourceManager(NuttyResourceManager* _resourceManager);
 
+		const bgfx::Stats* GetStats();
+
 		const bgfx::VertexLayout* GetVertexLayout();
 
 		void resize();

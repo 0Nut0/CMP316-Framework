@@ -20,6 +20,17 @@ namespace Nutty
 		//creates ImGui Window
 		void NuttyGUIBegin(const char* _name) override;
 
+		//creates imgui text inside of a valid window
+		void NuttyGUICreateText(const char* _text) override;
+
+		//create a checkbox 
+		void NuttyGUICreateCheckbox(const char* _name,bool* _bool) override;
+
+
+		//toggles performance information
+		void NuttyGUIShowPerformanceStats(bool _state) override;
+		
+
 		//Ends Imgui Window
 		void NuttyGUIEnd() override;
 

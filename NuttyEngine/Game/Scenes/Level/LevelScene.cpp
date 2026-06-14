@@ -7,7 +7,7 @@
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 {
 	std::cout << "I am level" << std::endl;
-	
+	isDebug = false;
 	ecs = _system->nutty_ECS;
 }
 
@@ -57,7 +57,8 @@ void LevelScene::Update(float _dt)
 {
 	nutty_System->nutty_ICameraSystem->Update(_dt);
 	//nutty_System->nutty_Transformer->Update(_dt);
-	
+	nutty_System->nutty_ImGui->NuttyGUIShowPerformanceStats(isDebug);
+
 }
 
 void LevelScene::Render()
@@ -69,6 +70,8 @@ void LevelScene::HandleGUI()
 	nutty_System->nutty_IRenderer->BeginImGui();
 
 	nutty_System->nutty_ImGui->NuttyGUIBegin("IM GAME: ");
+
+	nutty_System->nutty_ImGui->NuttyGUICreateCheckbox("Enable Debug", &isDebug);
 
 	nutty_System->nutty_ImGui->NuttyGUIEnd();
 

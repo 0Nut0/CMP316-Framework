@@ -55,7 +55,7 @@ void Nutty::EngineApp::Init()
 
 	nutty_Renderer->SetRenderWidth(1920.f);
 	nutty_Renderer->SetRenderHeight(1080.f);
-	nutty_Renderer->SetDebug(false);
+	nutty_Renderer->SetDebug(true);
 	nutty_Renderer->SetResourceManager(nutty_ResourceManager.get());
 
 
@@ -179,14 +179,15 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 		case::SDL_EVENT_WINDOW_FOCUS_GAINED:
 			//call functions that rely on window focus
 			nutty_Input->SetWindowFocused(true);
-			SDL_SetWindowRelativeMouseMode(window, true);
+
+			//SDL_SetWindowRelativeMouseMode(window, true);
 
 			break;
 
 		case::SDL_EVENT_WINDOW_FOCUS_LOST:
 			//event when window is out of focus
 			nutty_Input->SetWindowFocused(false);
-			SDL_SetWindowRelativeMouseMode(window, false);
+			//SDL_SetWindowRelativeMouseMode(window, false);
 
 			break;
 		case::SDL_EVENT_MOUSE_MOTION:

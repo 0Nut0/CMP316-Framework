@@ -61,10 +61,8 @@ namespace Nutty
 		
 		//frameBuffer = new NuttyFrameBuffer(1024.f, 1024.f);
 
-		bgfx::setDebug(n_debug);
 
 		//set the view with id 0's frame buffer
-		//bgfx::setViewFrameBuffer(0, frameBuffer->GetFrameBufferHandle());
 		
 		//clear the viewport, depth buffer and depth stencil
 		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
@@ -111,7 +109,15 @@ namespace Nutty
 		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
 
 		//bgfx::touch(0);
+		if (n_debug)
+		{
+			bgfx::setDebug(BGFX_DEBUG_STATS);
+		}
+		else 
+		{
+			bgfx::setDebug(BGFX_DEBUG_NONE);
 
+		}
 		
 		for (auto it : renderables) 
 		{
@@ -174,8 +180,8 @@ namespace Nutty
 		//render im gui stuff 
 		//ImGui_ImplDX11_NewFrame();
 		ImGuiIO& io = ImGui::GetIO();
-		ImGui::NewFrame();
 		ImGui_ImplSDL3_NewFrame();
+		ImGui::NewFrame();
 
 	}
 
@@ -200,6 +206,10 @@ namespace Nutty
 	void NuttyRendererBGFX::SetResourceManager(NuttyResourceManager* _resourceManager)
 	{
 		resourceManager = _resourceManager;
+	}
+	const bgfx::Stats* NuttyRendererBGFX::GetStats()
+	{
+		return bgfx::getStats();
 	}
 	const bgfx::VertexLayout* NuttyRendererBGFX::GetVertexLayout()
 	{
