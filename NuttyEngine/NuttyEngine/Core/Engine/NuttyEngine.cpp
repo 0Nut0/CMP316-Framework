@@ -34,7 +34,7 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 
 }
 
-void Nutty::EngineApp::Init()
+void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 {
 	//set up the system pointer thats passed over the dll boundary
 
@@ -50,11 +50,16 @@ void Nutty::EngineApp::Init()
 
 	//create shaders and init any of their parameters
 
-	nutty_ImGui->SetDisaplaySize(1920, 1080);
+	nutty_ImGui->SetDisaplaySize(_displayWidth, _displayHeight);
 	nutty_ImGui->Init();
 
-	nutty_Renderer->SetRenderWidth(1920.f);
-	nutty_Renderer->SetRenderHeight(1080.f);
+	nutty_Renderer->SetRenderWidth(_displayWidth);
+	nutty_Renderer->SetRenderHeight(_displayHeight);
+
+	//these would need to be from the camera
+	nutty_Renderer->SetPerspectiveNearPlane(0.1f);
+	nutty_Renderer->SetPerspectiveFarPlane(1000.f);
+	
 	nutty_Renderer->SetDebug(true);
 	nutty_Renderer->SetResourceManager(nutty_ResourceManager.get());
 
@@ -162,6 +167,8 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 			SDL_SetWindowSize(window, w, h);
 			nutty_Renderer->SetRenderHeight(h);
 			nutty_Renderer->SetRenderWidth(w);
+			nutty_ImGui->SetDisaplaySize(w, h);
+			nutty_ImGui->ResizeGui();
 			nutty_Renderer->resize();
 		}	//tell renderer new dimensions of the window and other dependant classes
 			break;

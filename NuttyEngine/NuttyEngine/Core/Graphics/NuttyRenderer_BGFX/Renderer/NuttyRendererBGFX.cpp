@@ -84,7 +84,12 @@ namespace Nutty
 
 
 		shaderManager->GetShader<NuttyGUIShader>("ImGuiShader")->SetVertexLayout(*vertexLayout);
+	
 
+		io = &ImGui::GetIO();
+
+		perspectiveProjectionMat = (glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
+		orthoProjectionMat = glm::ortho(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
 	
 	}
 	void NuttyRendererBGFX::Shutdown() 
@@ -128,7 +133,6 @@ namespace Nutty
 			{
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 				
-				glm::mat4 proj = (glm::perspective(glm::radians(45.f), n_renderWidth/n_renderHeight, 0.1f, 1000.f));
 				glm::mat4 view = (glm::lookAtLH(glm::vec3{ 0,0,0 }, glm::vec3{ 0,0,1 }, glm::vec3{ 0,1,0 }));
 				glm::mat4 world = glm::identity<glm::mat4>();
 
@@ -136,7 +140,7 @@ namespace Nutty
 
 
 				shader->SetWorldMatrix(world);
-				shader->SetViewTransform(view, proj,0);
+				shader->SetViewTransform(view, perspectiveProjectionMat,0);
 				shader->SubmitToRenderer(resourceInfo, resourceManager);
 			}
 			
@@ -154,12 +158,10 @@ namespace Nutty
 		glm::mat4 guiWorld = glm::identity<glm::mat4>();
 		glm::mat4 guiView = glm::identity<glm::mat4>();
 
-		ImGuiIO& io = ImGui::GetIO();
-		glm::mat4 guiProj = glm::ortho(0.f, io.DisplaySize.x, io.DisplaySize.y, 0.f, -1.f, 1.f);
 
 
 		guiShader->SetWorldMatrix(guiWorld);
-		guiShader->SetViewTransform(guiView, guiProj,1);
+		guiShader->SetViewTransform(guiView, orthoProjectionMat,1);
 		ImGui::Render();
 		guiShader->SubmitToRenderer(nullptr, nullptr);
 
@@ -176,10 +178,14 @@ namespace Nutty
 
 	void NuttyRendererBGFX::resize()
 	{
-		//resize swapchain/backbuffer
+		//resize views and backbuffer
 		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 		bgfx::setViewRect(1, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 		bgfx::reset(n_renderWidth, n_renderHeight);
+
+		//also recalculate projection matrices
+		perspectiveProjectionMat = (glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
+		orthoProjectionMat = glm::ortho(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
 	}
 
 	void NuttyRendererBGFX::SetRenderWidth(float _width)
@@ -190,6 +196,14 @@ namespace Nutty
 	{
 		n_renderHeight = _height;
 	}
+	void NuttyRendererBGFX::SetPerspectiveNearPlane(float _near)
+	{
+		nearPlane = _near;
+	}
+	void NuttyRendererBGFX::SetPerspectiveFarPlane(float _far)
+	{
+		farPlane = _far;
+	}
 	void NuttyRendererBGFX::SetDebug(bool _debug)
 	{
 		n_debug = _debug;
@@ -197,6 +211,14 @@ namespace Nutty
 	void NuttyRendererBGFX::SetResourceManager(NuttyResourceManager* _resourceManager)
 	{
 		resourceManager = _resourceManager;
+	}
+	const glm::mat4 NuttyRendererBGFX::GetPerspectiveProjectionMatrix()
+	{
+		return perspectiveProjectionMat;
+	}
+	const glm::mat4 NuttyRendererBGFX::GetOrthoProjectionMatrix()
+	{
+		return orthoProjectionMat;
 	}
 	const bgfx::Stats* NuttyRendererBGFX::GetStats()
 	{

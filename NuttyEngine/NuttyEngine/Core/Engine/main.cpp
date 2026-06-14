@@ -1,6 +1,8 @@
 #include "SDL3/SDL_main.h"
 #include "NuttyEngine.h"
 
+#define WINDOW_WIDTH 1920.f
+#define WINDOW_HEIGHT 1080.f
 
 
 
@@ -12,13 +14,13 @@ int main(int argc, char* argv[])
 
 	SDL_Init(SDL_INIT_VIDEO);
 
-	window = SDL_CreateWindow("Engine", 1920, 1080, SDL_WINDOW_RESIZABLE);
+	window = SDL_CreateWindow("Engine", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE);
 	//SDL_SetWindowRelativeMouseMode(window, true);
 
 
 
 	Nutty::EngineApp* App = new Nutty::EngineApp(window);
-	App->Init();
+	App->Init(WINDOW_WIDTH, WINDOW_HEIGHT);
 	App->Run();
 
 	return 0;

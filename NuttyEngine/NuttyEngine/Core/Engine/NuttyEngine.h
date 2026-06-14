@@ -27,7 +27,7 @@ namespace Nutty
 		EngineApp(SDL_Window* wHnd);
 
 
-		void Init();
+		void Init(float _displayWidth, float _displayHeight);
 		void ShutDown();
 
 		void Run();

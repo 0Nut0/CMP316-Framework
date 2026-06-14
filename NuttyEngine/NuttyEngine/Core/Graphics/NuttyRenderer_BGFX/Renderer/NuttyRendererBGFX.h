@@ -11,6 +11,8 @@ namespace bgfx
 	struct ProgramHandle;
 }
 
+struct ImGuiIO;
+
 namespace Nutty 
 {
 
@@ -37,9 +39,14 @@ namespace Nutty
 		void BeginImGui() override;
 		void SetRenderWidth(float width);
 		void SetRenderHeight(float height);
+		void SetPerspectiveNearPlane(float _near);
+		void SetPerspectiveFarPlane(float _far);
+
 		void SetDebug(bool _debug);
 		void SetResourceManager(NuttyResourceManager* _resourceManager);
 
+		const glm::mat4 GetPerspectiveProjectionMatrix();
+		const glm::mat4 GetOrthoProjectionMatrix();
 		const bgfx::Stats* GetStats();
 
 		const bgfx::VertexLayout* GetVertexLayout();
@@ -51,6 +58,7 @@ namespace Nutty
 		float n_renderHeight;
 		bool n_debug;
 		SDL_Window* window;
+		ImGuiIO* io;
 
 		NuttyFrameBuffer* frameBuffer;
 
@@ -61,8 +69,11 @@ namespace Nutty
 		NuttyShaderManager* shaderManager;
 		NuttyResourceManager* resourceManager;
 		
-		
+		glm::mat4 perspectiveProjectionMat;
+		glm::mat4 orthoProjectionMat;
 
+		float nearPlane;
+		float farPlane;
 
 	};
 }
