@@ -52,21 +52,22 @@ namespace Nutty
 		std::vector<objl::Vertex>* vertices = &objloader->LoadedVertices;
 		std::vector<Vertex> newVertices;
 
+		//std::reverse(indices->begin(), indices->end());
+
 		size = sizeof(uint32_t) * indices->size();
 		const bgfx::Memory* indexbuffer = bgfx::alloc(size);
 		std::memcpy(indexbuffer->data, indices->data(), size);
 
 
 
-		for (size_t i = 0; i < vertices->size(); ++i)
+		for (size_t i = 0; i < vertices->size(); i++)
 		{
 			Vertex v;
 			objl::Vertex oV = vertices->at(i);
 		
-
 			v.position = glm::vec3(oV.Position.X, oV.Position.Y, oV.Position.Z);
 			v.normal = glm::vec3(oV.Normal.X, oV.Normal.Y, oV.Normal.Z);
-			v.UV = glm::vec2(oV.TextureCoordinate.X, oV.TextureCoordinate.Y * -1.f);
+			v.UV = glm::vec2(oV.TextureCoordinate.X,  1.f - oV.TextureCoordinate.Y);
 
 			newVertices.push_back(v);
 		}
@@ -79,10 +80,10 @@ namespace Nutty
 	
 		_modelContainer->insert(std::pair<const char*, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
 
-		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexbuffer);
+		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexbuffer, BGFX_BUFFER_INDEX32);
 		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexbuffer,*renderer->GetVertexLayout());
 
-	
+		
 	}
 
 	void NuttyOBJLoader::LoadModelTexture(const char* _resourceID,std::map<const char*, NuttyResource<NuttyMaterial>*>* _textureContainer)

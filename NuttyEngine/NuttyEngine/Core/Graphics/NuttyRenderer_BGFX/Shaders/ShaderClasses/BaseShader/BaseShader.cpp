@@ -99,9 +99,13 @@ namespace Nutty
 			
 			bgfx::setIndexBuffer(mesh->indexBuffer);
 			
-			if(bgfx::isValid(meshMaterial->albedo))
+			if (bgfx::isValid(meshMaterial->albedo)) 
+			{
+
 				bgfx::setTexture(0, u_sampler, meshMaterial->albedo);
 			
+			}
+
 	/*		if (bgfx::isValid(meshMaterial->normal))
 				bgfx::setTexture(1, u_sampler, meshMaterial->normal);
 			

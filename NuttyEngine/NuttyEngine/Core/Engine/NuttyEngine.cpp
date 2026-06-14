@@ -53,7 +53,7 @@ void Nutty::EngineApp::Init()
 
 	nutty_Renderer->SetRenderWidth(1920.f);
 	nutty_Renderer->SetRenderHeight(1080.f);
-	nutty_Renderer->SetDebug(true);
+	nutty_Renderer->SetDebug(false);
 	nutty_Renderer->SetResourceManager(nutty_ResourceManager.get());
 	nutty_Renderer->Init();
 

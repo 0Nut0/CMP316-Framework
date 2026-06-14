@@ -75,9 +75,9 @@ namespace Nutty
 		//setup the vertex layout for the renderer
 		vertexLayout->begin()
 			.add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
-			.add(bgfx::Attrib::Normal, 3, bgfx::AttribType::Float, true)
-			.add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Float, true)
-			.add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float, true)
+			.add(bgfx::Attrib::Normal, 3, bgfx::AttribType::Float)
+			.add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float)
+			.add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Float)
 			.end();
 
 		const bgfx::InternalData* dat = bgfx::getInternalData();
@@ -105,11 +105,11 @@ namespace Nutty
 	{
 		auto renderables = _reg->view<NuttyRenderInfoComponent>();
 
-		bgfx::setState(BGFX_STATE_DEFAULT);
+		bgfx::setState(BGFX_STATE_DEFAULT | BGFX_STATE_WRITE_A|BGFX_STATE_WRITE_Z| BGFX_STATE_DEPTH_TEST_LESS);
 
 		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
 
-		bgfx::touch(0);
+		//bgfx::touch(0);
 
 		
 		for (auto it : renderables) 
@@ -122,9 +122,11 @@ namespace Nutty
 			{
 				std::shared_ptr<BaseShader>shader = shaderManager->GetShader(renderable->shader);
 				
-				glm::mat4 proj = (glm::perspective(glm::radians(45.f), 45.f / 2.f, 0.1f, 1000.f));
+				glm::mat4 proj = (glm::perspective(glm::radians(45.f), 1.777f, 0.1f, 1000.f));
 				glm::mat4 view = (glm::lookAtLH(glm::vec3{ 0,0,0 }, glm::vec3{ 0,0,1 }, glm::vec3{ 0,1,0 }));
-				glm::mat4 world = glm::translate(world, glm::vec3(0, 0, 10)) * glm::scale(world, glm::vec3(100, 100, 100));
+				glm::mat4 world = glm::identity<glm::mat4>();
+
+				world = glm::translate(world, glm::vec3(0, 0, -2)) * glm::scale(world, glm::vec3(1, 1, 1));
 
 				shader->SetWorldMatrix(world);
 				shader->SetViewTransform(view, proj);
