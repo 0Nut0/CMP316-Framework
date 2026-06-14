@@ -108,7 +108,6 @@ namespace Nutty
 
 		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
 
-		//bgfx::touch(0);
 		if (n_debug)
 		{
 			bgfx::setDebug(BGFX_DEBUG_STATS);
@@ -129,7 +128,7 @@ namespace Nutty
 			{
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 				
-				glm::mat4 proj = (glm::perspective(glm::radians(45.f), 1.777f, 0.1f, 1000.f));
+				glm::mat4 proj = (glm::perspective(glm::radians(45.f), n_renderWidth/n_renderHeight, 0.1f, 1000.f));
 				glm::mat4 view = (glm::lookAtLH(glm::vec3{ 0,0,0 }, glm::vec3{ 0,0,1 }, glm::vec3{ 0,1,0 }));
 				glm::mat4 world = glm::identity<glm::mat4>();
 
@@ -142,9 +141,8 @@ namespace Nutty
 			}
 			
 		}
-
 		
-		//bgfx::setState(BGFX_STATE_DEPTH_TEST_ALWAYS);
+		//render Gui
 		bgfx::setState(
 			BGFX_STATE_WRITE_RGB
 			| BGFX_STATE_WRITE_A
@@ -155,30 +153,21 @@ namespace Nutty
 
 		glm::mat4 guiWorld = glm::identity<glm::mat4>();
 		glm::mat4 guiView = glm::identity<glm::mat4>();
-		//glm::mat4 guiView = glm::orthoLH(0.f, 1920.f, 1080.f, 0.f, 0.1f, 1000.f);
 
 		ImGuiIO& io = ImGui::GetIO();
-
-
 		glm::mat4 guiProj = glm::ortho(0.f, io.DisplaySize.x, io.DisplaySize.y, 0.f, -1.f, 1.f);
+
 
 		guiShader->SetWorldMatrix(guiWorld);
 		guiShader->SetViewTransform(guiView, guiProj,1);
 		ImGui::Render();
 		guiShader->SubmitToRenderer(nullptr, nullptr);
 
-
-
-
 		bgfx::frame();
-
-		//ImGui::ShowDemoWindow();
 	}
 
 	void NuttyRendererBGFX::BeginImGui()
 	{
-		//render im gui stuff 
-		//ImGui_ImplDX11_NewFrame();
 		ImGuiIO& io = ImGui::GetIO();
 		ImGui_ImplSDL3_NewFrame();
 		ImGui::NewFrame();
@@ -188,6 +177,8 @@ namespace Nutty
 	void NuttyRendererBGFX::resize()
 	{
 		//resize swapchain/backbuffer
+		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
+		bgfx::setViewRect(1, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 		bgfx::reset(n_renderWidth, n_renderHeight);
 	}
 
