@@ -15,14 +15,15 @@
 #include "Graphics/ShaderManager/ShaderManager.h"
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
 #include "imgui_impl_sdl3.h"
+#include "Input/Input.h"
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
 	nutty_Input = std::make_unique<NuttyInput>(wHnd);
 	nutty_ShaderManager = std::make_unique<NuttyShaderManager>();
 	nutty_ECS = std::make_unique<NuttyECS>(); 
-	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd,nutty_ShaderManager.get());
 	nutty_CameraSystem = std::make_unique<NuttyCameraSystem>(nutty_ECS.get(),nutty_Input.get());
+	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd,nutty_ShaderManager.get(),nutty_CameraSystem.get());
 	nutty_Mesher = std::make_unique<NuttyMesher>();
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();

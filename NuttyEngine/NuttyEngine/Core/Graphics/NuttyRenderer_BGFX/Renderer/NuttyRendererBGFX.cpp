@@ -13,6 +13,7 @@
 #include "ResourceManager/ResourceManager.h"
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
 #include "imgui_impl_sdl3.h"
+#include "Systems/CameraSystem/CameraSystem.h"
 
 namespace Nutty 
 {
@@ -23,10 +24,11 @@ namespace Nutty
 		programHandle = new bgfx::ProgramHandle();*/
 	}
 
-	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd, NuttyShaderManager* _shaderManager)
+	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd, NuttyShaderManager* _shaderManager ,NuttyCameraSystem* _cameraSystem)
 	{
 		window = _whnd;
 		shaderManager = _shaderManager;
+		camSystem = _cameraSystem;
 	}
 
 	NuttyRendererBGFX::~NuttyRendererBGFX()
@@ -134,6 +136,9 @@ namespace Nutty
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 				
 				glm::mat4 view = (glm::lookAtLH(glm::vec3{ 0,0,0 }, glm::vec3{ 0,0,1 }, glm::vec3{ 0,1,0 }));
+
+				//glm::mat4 view = camSystem->GetViewMatrix();
+				
 				glm::mat4 world = glm::identity<glm::mat4>();
 
 				world = glm::translate(world, glm::vec3(0, 0, -2)) *glm::scale(world, glm::vec3(1, 1, 1));
@@ -204,6 +209,7 @@ namespace Nutty
 	{
 		farPlane = _far;
 	}
+
 	void NuttyRendererBGFX::SetDebug(bool _debug)
 	{
 		n_debug = _debug;

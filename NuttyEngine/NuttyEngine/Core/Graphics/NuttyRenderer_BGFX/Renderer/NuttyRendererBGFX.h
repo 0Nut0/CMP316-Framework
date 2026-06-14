@@ -21,6 +21,7 @@ namespace Nutty
 	class NuttyFrameBuffer;
 	class NuttyShaderManager;
 	class NuttyResourceManager;
+	class NuttyCameraSystem;
 
 	struct NuttyRenderInfoComponent;
 
@@ -29,7 +30,7 @@ namespace Nutty
 	public:
 
 		NuttyRendererBGFX();
-		NuttyRendererBGFX(SDL_Window* _whnd, NuttyShaderManager* _shaderManager);
+		NuttyRendererBGFX(SDL_Window* _whnd, NuttyShaderManager* _shaderManager, NuttyCameraSystem* _cameraSystem);
 		~NuttyRendererBGFX();
 
 		void Init();
@@ -41,6 +42,7 @@ namespace Nutty
 		void SetRenderHeight(float height);
 		void SetPerspectiveNearPlane(float _near);
 		void SetPerspectiveFarPlane(float _far);
+		
 
 		void SetDebug(bool _debug);
 		void SetResourceManager(NuttyResourceManager* _resourceManager);
@@ -68,6 +70,7 @@ namespace Nutty
 
 		NuttyShaderManager* shaderManager;
 		NuttyResourceManager* resourceManager;
+		NuttyCameraSystem* camSystem;
 		
 		glm::mat4 perspectiveProjectionMat;
 		glm::mat4 orthoProjectionMat;
