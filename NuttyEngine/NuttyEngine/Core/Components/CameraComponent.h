@@ -39,7 +39,9 @@ struct NuttyCameraComponent
 	glm::mat4 view = glm::lookAtLH(glm::vec3(0.f,0.f,0.f),glm::vec3(0.f,0.f,-1.f),glm::vec3(0.f,1.f,0.f));
 
 	
+	//change update code to rads later to avoid small sens values
 	float sensitivity = 0.001f;
+	float moveSpeed = 1.f;
 
 	bool isActive;
 	bool freeCamMode;

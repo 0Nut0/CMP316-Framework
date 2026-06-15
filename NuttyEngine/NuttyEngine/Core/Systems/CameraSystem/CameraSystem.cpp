@@ -25,6 +25,7 @@ namespace Nutty
 	void NuttyCameraSystem::HandleInput(float _dt)
 	{
 		//handle camera mouse input and locomotion
+		NuttyCameraComponent* activeCam = nutty_ECS->Registry()->try_get<NuttyCameraComponent>(activeCamera.ent);
 
 		//when e is hit, capture the mouse delta
 	
@@ -37,9 +38,30 @@ namespace Nutty
 		}
 
 
-
-
-
+		if (nutty_Input->IsKeyDown(SDL_SCANCODE_A)) 
+		{
+			//move along the inverse right vector
+		}
+		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_D)) 
+		{
+			//move along the right vector
+		}
+		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_W)) 
+		{
+			//move along the forward vector for the x and z
+		}
+		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_S)) 
+		{
+			//move along the inverse foward x and z
+		}
+		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_SPACE)) 
+		{
+			//move up
+		}
+		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_LSHIFT)) 
+		{
+			//move down
+		}
 
 
 
