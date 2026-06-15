@@ -21,6 +21,7 @@ namespace Nutty
 		bool WindowFocused()override;
 		void SetWindowFocused(bool _isFocused) override;
 
+		void EnableRelativeMouseMode(bool _state);
 
 		void SetRelativeMousePositions(float x , float y)override;
 		float GetRelativeMousePositionX()override;

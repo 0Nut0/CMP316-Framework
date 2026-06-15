@@ -83,7 +83,9 @@ namespace Nutty
 	
 	void BaseShader::SetViewTransform(glm::mat4& _view, glm::mat4& _proj, bgfx::ViewId _id)
 	{
-		bgfx::setViewTransform(_id, glm::value_ptr(_view), glm::value_ptr(_proj));
+	
+
+		bgfx::setViewTransform(_id, glm::value_ptr(_view),glm::value_ptr(_proj));
 	}
 
 	void BaseShader::SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyResourceManager* _resourceManager)

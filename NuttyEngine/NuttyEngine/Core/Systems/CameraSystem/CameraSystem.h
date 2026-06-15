@@ -3,6 +3,7 @@
 #include "PrivateInterfaces/NuttyICameraSystem.h"
 #include "External/entt/entt.hpp"
 #include "glm/glm.hpp"
+#include "Systems/ECS/NuttyEntity.h"
 
 
 
@@ -20,7 +21,7 @@ namespace Nutty
 		void HandleInput(float _dt) override;
 		void Update(float dt) override;
 		void Init() override;
-		void SetCamera(NuttyEntity* _ent) override;
+		void SetCamera(NuttyEntity& _ent) override;
 		void SetFreeCamera(bool _state) override;
 
 		NuttyCameraComponent* CreateCamera(const char* _name); 
@@ -36,8 +37,11 @@ namespace Nutty
 		NuttyInput* nutty_Input;
 		
 		
-		NuttyEntity* activeCamera;
+		NuttyEntity activeCamera;
 		std::map<const char*, NuttyEntity> cameras;
+
+		bool freeCamToggled;
+
 
 
 		

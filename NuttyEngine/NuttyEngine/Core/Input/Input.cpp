@@ -59,6 +59,11 @@ namespace Nutty
 		isFocused = _isFocused;
 	}
 
+	void NuttyInput::EnableRelativeMouseMode(bool _state)
+	{
+		SDL_SetWindowRelativeMouseMode(window,_state);
+	}
+
 	void NuttyInput::SetRelativeMousePositions(float x, float y)
 	{
 		rX = x;

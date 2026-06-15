@@ -4,6 +4,7 @@
 #include <memory>
 #include "Components/ResourceInfoComponent.h"
 #include "Components/RenderInfoComponent.h"
+#include "Systems/ECS/NuttyEntity.h"
 namespace Nutty 
 {
 	//brief:
@@ -19,13 +20,6 @@ namespace Nutty
 
 		
 	*/
-
-	struct NuttyEntity 
-	{
-		//wraps an entt entity for extra information
-		std::string _name;
-		entt::entity ent;
-	};
 
 
 	//Entity Component System Abstraction using Entt

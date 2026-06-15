@@ -9,6 +9,8 @@
 #include "Components/RenderInfoComponent.h"
 #include "Systems/ECS/ECS.h"
 #include "Graphics/ShaderManager/ShaderManager.h"
+
+#define GLM_FORCE_DEPTH_ZERO_TO_ONE
 #include "glm/gtc/matrix_transform.hpp"
 #include "ResourceManager/ResourceManager.h"
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
@@ -90,8 +92,8 @@ namespace Nutty
 
 		io = &ImGui::GetIO();
 
-		perspectiveProjectionMat = (glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
-		orthoProjectionMat = glm::ortho(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
+		perspectiveProjectionMat = (glm::perspectiveLH(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
+		orthoProjectionMat = glm::orthoLH(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
 	
 	}
 	void NuttyRendererBGFX::Shutdown() 
@@ -135,14 +137,12 @@ namespace Nutty
 			{
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 				
-				glm::mat4 view = (glm::lookAtLH(glm::vec3{ 0,0,0 }, glm::vec3{ 0,0,1 }, glm::vec3{ 0,1,0 }));
-
-				//glm::mat4 view = camSystem->GetViewMatrix();
-				
 				glm::mat4 world = glm::identity<glm::mat4>();
-
 				world = glm::translate(world, glm::vec3(0, 0, -2)) *glm::scale(world, glm::vec3(1, 1, 1));
 
+				glm::mat4 view = camSystem->GetViewMatrix();
+
+				//glm::mat4 view = (glm::lookAtLH(glm::vec3{ 0,0,0 }, glm::vec3{ 0,0,1 }, glm::vec3{ 0,1,0 }));
 
 				shader->SetWorldMatrix(world);
 				shader->SetViewTransform(view, perspectiveProjectionMat,0);

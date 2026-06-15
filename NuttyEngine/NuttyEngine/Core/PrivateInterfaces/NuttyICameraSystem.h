@@ -13,7 +13,7 @@ namespace Nutty
 		virtual void HandleInput(float _dt)=0;
 		virtual void Update(float dt)=0;
 		virtual void Init() = 0;
-		virtual void SetCamera(NuttyEntity* _ent)=0;
+		virtual void SetCamera(NuttyEntity& _ent)=0;
 		virtual void SetFreeCamera(bool _state) = 0;
 		virtual NuttyEntity* GetActiveCameraEntity() = 0;
 	};
