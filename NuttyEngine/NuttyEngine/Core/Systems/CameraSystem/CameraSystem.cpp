@@ -118,14 +118,7 @@ namespace Nutty
 
 
 		}
-
-
-
-
-
-
 	}
-
 
 	void NuttyCameraSystem::SetCamera(NuttyEntity&  _entity)
 	{
@@ -143,9 +136,6 @@ namespace Nutty
 			activeCam->freeCamMode = _state;
 	}
 
-
-	
-
 	NuttyEntity* NuttyCameraSystem::GetActiveCameraEntity()
 	{
 		return &activeCamera;
@@ -161,7 +151,4 @@ namespace Nutty
 
 		return glm::identity<glm::mat4>();
 	}
-
-
-
 }
