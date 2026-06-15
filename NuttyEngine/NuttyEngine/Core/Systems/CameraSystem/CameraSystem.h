@@ -3,6 +3,9 @@
 #include "PrivateInterfaces/NuttyICameraSystem.h"
 #include "External/entt/entt.hpp"
 #include "glm/glm.hpp"
+
+
+
 namespace Nutty 
 {
 	class NuttyInput;
@@ -18,6 +21,7 @@ namespace Nutty
 		void Update(float dt) override;
 		void Init() override;
 		void SetCamera(NuttyEntity* _ent) override;
+		void SetFreeCamera(bool _state) override;
 
 		NuttyCameraComponent* CreateCamera(const char* _name); 
 

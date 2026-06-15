@@ -28,7 +28,9 @@
 
 struct NuttyCameraComponent 
 {
-	glm::mat4 position;
-	glm::mat4 rotation;
+	glm::vec3 position;
+	glm::vec3 rotation;
+	glm::mat4 view;
 	
+	bool isActive;
 };

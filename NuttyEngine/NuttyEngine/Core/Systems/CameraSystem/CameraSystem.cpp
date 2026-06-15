@@ -30,13 +30,38 @@ namespace Nutty
 		if (!activeCamera)
 			return;
 		//using the input axis values from the mouse. update the cameras up forward and right vector. then recalculate its view matrix
+
+		
+
+
+
+
+
+
+
 	}
 
 
 	void NuttyCameraSystem::SetCamera(NuttyEntity*  _entity)
 	{
 		//disable current active camera and set the new one as active
+		NuttyCameraComponent* activeCam = nutty_ECS->Registry()->try_get<NuttyCameraComponent>(activeCamera->ent);
+
+		if (activeCam)
+			activeCam->isActive = false;
+	
+		NuttyCameraComponent* newCam = nutty_ECS->Registry()->try_get<NuttyCameraComponent>(_entity->ent);
+
+		if (newCam)
+			newCam->isActive = true;
+
 	}
+
+	void NuttyCameraSystem::SetFreeCamera(bool _state)
+	{
+		//get the active camera component and set it to free cam mode
+	}
+
 
 	NuttyCameraComponent* NuttyCameraSystem::CreateCamera(const char* _name)
 	{
