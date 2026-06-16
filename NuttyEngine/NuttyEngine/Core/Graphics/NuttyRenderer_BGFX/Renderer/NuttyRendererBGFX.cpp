@@ -57,16 +57,14 @@ namespace Nutty
 		init.resolution = res;
 		init.deviceId = 0;
 		init.type = bgfx::RendererType::Direct3D11;
-		init.vendorId = BGFX_PCI_ID_NVIDIA;
+		init.vendorId  = BGFX_PCI_ID_NONE;
 		
 		bgfx::init(init);
 		
 		const bgfx::Caps* caps = bgfx::getCaps();
 		
-		//frameBuffer = new NuttyFrameBuffer(1024.f, 1024.f);
 
 
-		//set the view with id 0's frame buffer
 		
 		//clear the viewport, depth buffer and depth stencil
 		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
@@ -142,7 +140,6 @@ namespace Nutty
 
 				glm::mat4 view = camSystem->GetViewMatrix();
 
-				//glm::mat4 view = (glm::lookAtLH(glm::vec3{ 0,0,0 }, glm::vec3{ 0,0,1 }, glm::vec3{ 0,1,0 }));
 
 				shader->SetWorldMatrix(world);
 				shader->SetViewTransform(view, perspectiveProjectionMat,0);
