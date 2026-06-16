@@ -138,7 +138,7 @@ namespace Nutty
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 				
 				glm::mat4 world = glm::identity<glm::mat4>();
-				world = glm::translate(world, glm::vec3(0, 0, -2)) *glm::scale(world, glm::vec3(1, 1, 1));
+				world = glm::translate(world, glm::vec3(0, 0, -2)) *glm::scale(world, glm::vec3(100, 100, 100));
 
 				glm::mat4 view = camSystem->GetViewMatrix();
 

@@ -36,6 +36,8 @@ struct NuttyCameraComponent
 	glm::vec3 up = glm::vec3(0, 1, 0);
 	glm::vec3 right;
 	
+	glm::vec3 moveDir = glm::vec3(0, 0, 0);
+
 	glm::mat4 view = glm::lookAtLH(glm::vec3(0.f,0.f,0.f),glm::vec3(0.f,0.f,-1.f),glm::vec3(0.f,1.f,0.f));
 
 	

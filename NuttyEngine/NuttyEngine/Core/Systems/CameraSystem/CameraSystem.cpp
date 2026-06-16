@@ -38,33 +38,66 @@ namespace Nutty
 		}
 
 
-		if (nutty_Input->IsKeyDown(SDL_SCANCODE_A)) 
+		if (freeCamToggled)
 		{
-			//move along the inverse right vector
-		}
-		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_D)) 
-		{
-			//move along the right vector
-		}
-		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_W)) 
-		{
-			//move along the forward vector for the x and z
-		}
-		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_S)) 
-		{
-			//move along the inverse foward x and z
-		}
-		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_SPACE)) 
-		{
-			//move up
-		}
-		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_LSHIFT)) 
-		{
-			//move down
-		}
+			glm::vec3 forward = activeCam->forward;
+			glm::vec3 right = activeCam->right;
+			glm::vec3 up = activeCam->up;
+			forward.y = 0;
+			right.y = 0;
+
+			glm::vec3 moveDir = { 0,0,0 };
+
+			bool isMoving = false;
+			//calculate combined direction vector based on input
+			if (nutty_Input->IsKeyDown(SDL_SCANCODE_A)) 
+			{
+				isMoving = true;
+				moveDir += glm::vec3{1, 0, 0};
+			}
+			if (nutty_Input->IsKeyDown(SDL_SCANCODE_D))
+			{
+				isMoving = true;
+				moveDir += glm::vec3{-1, 0, 0 };
+			}
+			if (nutty_Input->IsKeyDown(SDL_SCANCODE_W))
+			{
+				isMoving = true;
+				moveDir += glm::vec3{ 0, 0, 1 };
+			}
+			if (nutty_Input->IsKeyDown(SDL_SCANCODE_S))
+			{
+				isMoving = true;
+				moveDir += glm::vec3{ 0, 0, -1 };
+			}
+			if (nutty_Input->IsKeyDown(SDL_SCANCODE_SPACE))
+			{
+				isMoving = true;
+				moveDir += glm::vec3{ 0, 1, 0 };
+			}
+			if (nutty_Input->IsKeyDown(SDL_SCANCODE_LSHIFT))
+			{
+				isMoving = true;
+				moveDir += glm::vec3{ 0, -1, 0 };
+			}
+
+			//moveDir = glm::normalize(moveDir);
+
+			//calculate the weighted sum of the move direction with the forward, right and up vector to get movement relative to the view
+			moveDir = (right * moveDir.x) +(up * moveDir.y) + (forward * moveDir.z);
+
+			//normalize final move direction
+			moveDir = glm::normalize(moveDir);
+
+			activeCam->moveDir = moveDir;
+
+			if(isMoving)
+				activeCam->position += (activeCam->moveDir * activeCam->moveSpeed) * _dt;
+
+			std::cout << "\rPosition : " << activeCam->position.x << " | " << activeCam->position.y << " | " << activeCam->position.z << std::flush;
 
 
-
+		}
 
 
 	}
@@ -77,6 +110,8 @@ namespace Nutty
 		
 		if (freeCamToggled) 
 		{
+			
+
 			//use mouse deltas and update camera view matrix
 
 			float mouseDeltaX = nutty_Input->GetRelativeMousePositionX();
@@ -112,6 +147,8 @@ namespace Nutty
 				//construct view matrix
 				activeCam->view = glm::lookAtLH(activeCam->position,activeCam->position + activeCam->forward, activeCam->up);
 			}
+
+
 
 			//reset delta positions to prevent spinning
 			nutty_Input->SetRelativeMousePositions(0, 0);
