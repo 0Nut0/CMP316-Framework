@@ -164,6 +164,7 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 		{
 			int w = event.window.data1;
 			int h = event.window.data2;
+
 			nutty_Input->SetWindowDimensions(w, h);
 			SDL_SetWindowSize(window, w, h);
 			nutty_Renderer->SetRenderHeight(h);
