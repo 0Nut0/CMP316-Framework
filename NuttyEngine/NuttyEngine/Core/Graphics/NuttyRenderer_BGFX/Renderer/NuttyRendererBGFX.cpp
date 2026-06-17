@@ -184,8 +184,12 @@ namespace Nutty
 		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 		bgfx::setViewRect(1, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 
-		bgfx::reset(n_renderWidth, n_renderHeight);
 
+		//also recalculate projection matrices
+		perspectiveProjectionMat = (glm::perspectiveLH(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
+		orthoProjectionMat = glm::ortho(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
+
+		bgfx::reset(n_renderWidth, n_renderHeight);
 	}
 
 	void NuttyRendererBGFX::SetRenderWidth(float _width)
