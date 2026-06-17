@@ -1,8 +1,8 @@
 #include "SDL3/SDL_main.h"
 #include "NuttyEngine.h"
 
-#define WINDOW_WIDTH 1920.f
-#define WINDOW_HEIGHT 1080.f
+#define WINDOW_WIDTH 800.f
+#define WINDOW_HEIGHT 600.f
 
 
 
