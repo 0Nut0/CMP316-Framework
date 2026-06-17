@@ -75,3 +75,65 @@
 //
 //	};
 //}
+
+#pragma once
+
+#include "PrivateInterfaces/INuttyPhysics.h"
+#include "External/entt/entt.hpp"
+
+namespace JPH 
+{
+	class TempAllocatorImpl;
+	class PhysicsSystem;
+	class JobSystem;
+	class BodyID;
+	class PhysicsSettings;
+
+}
+
+namespace Nutty
+{
+	class NuttyBodyActivationListener;
+	class NuttyContactListener;
+	class BroadPhaseLayerInterface;
+	class ObjectVsBroadPhaseLayerFilter;
+	class ObjectPairFilter;             
+
+	class NuttyECS;
+
+	struct NuttyEntity;
+
+	class NuttyPhysics : public INuttyPhysics 
+	{
+	public:
+		NuttyPhysics(NuttyECS* _ecs, JPH::PhysicsSettings& _settings);
+		~NuttyPhysics();
+
+		void Init(JPH::uint _maxBodies, JPH::uint _maxBodyMutexes, JPH::uint _maxBodyPairs, JPH::uint _maxContactConstraints) override;
+		void Shutdown() override;
+
+
+		//component creation listeners
+		static void OnRigidBody3DConstruct(entt::registry& _reg, entt::entity _entity);
+		static void OnRigidBody3DDestruct(entt::registry& _reg, entt::entity _entity);
+		
+		
+
+
+	private:
+		JPH::TempAllocatorImpl* allocator;
+		JPH::PhysicsSystem* system;
+		JPH::JobSystem* jobSystem;
+
+
+		NuttyBodyActivationListener* bodyActivationListener;
+		NuttyContactListener* contactListener;
+
+		BroadPhaseLayerInterface* IbroadPhaseLayer;
+		ObjectVsBroadPhaseLayerFilter* ObjectVsBroadphaseFilter;
+		ObjectPairFilter* objectPairFilter;
+
+
+		std::map<JPH::BodyID, NuttyEntity> bodyMap;
+	};
+}

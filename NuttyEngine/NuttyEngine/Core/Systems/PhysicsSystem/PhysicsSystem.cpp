@@ -1,3 +1,4 @@
+#include "PhysicsSystem.h"
 //#include "PhysicsSystem.h"
 //#include "Jolt/Jolt.h"
 //#include "Jolt/Physics/Body/BodyCreationSettings.h"
@@ -218,3 +219,28 @@
 //
 //}
 //
+
+#include "Jolt/Jolt.h"
+#include "Jolt/Physics/Body/BodyCreationSettings.h"
+#include "Systems/ECS/NuttyEntity.h"
+namespace Nutty 
+{
+	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs, JPH::PhysicsSettings& _settings)
+	{
+	}
+	NuttyPhysics::~NuttyPhysics()
+	{
+	}
+	void NuttyPhysics::Init(JPH::uint _maxBodies, JPH::uint _maxBodyMutexes, JPH::uint _maxBodyPairs, JPH::uint _maxContactConstraints)
+	{
+	}
+	void NuttyPhysics::Shutdown()
+	{
+	}
+	void NuttyPhysics::OnRigidBody3DConstruct(entt::registry& _reg, entt::entity _entity)
+	{
+	}
+	void NuttyPhysics::OnRigidBody3DDestruct(entt::registry& _reg, entt::entity _entity)
+	{
+	}
+}
