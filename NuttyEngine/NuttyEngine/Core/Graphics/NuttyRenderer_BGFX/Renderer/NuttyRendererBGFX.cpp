@@ -106,14 +106,7 @@ namespace Nutty
 	{
 		auto renderables = _reg->view<NuttyRenderInfoComponent>();
 
-		bgfx::setState( 
-			  BGFX_STATE_WRITE_RGB
-			| BGFX_STATE_WRITE_A
-			| BGFX_STATE_WRITE_Z
-			| BGFX_STATE_DEPTH_TEST_LESS
-			| BGFX_STATE_CULL_CW
-		
-		);
+
 
 		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
 
@@ -134,12 +127,24 @@ namespace Nutty
 			NuttyTransformComponent* transform = _reg->try_get<NuttyTransformComponent>(it);
 			NuttyEntity entity = _reg->get<NuttyEntity>(it);
 		
+
+			bgfx::setState(
+				BGFX_STATE_WRITE_RGB
+				| BGFX_STATE_WRITE_A
+				| BGFX_STATE_WRITE_Z
+				| BGFX_STATE_DEPTH_TEST_LESS
+				| BGFX_STATE_PT_TRISTRIP
+
+			);
+
+
 			if ((renderable && resourceInfo && transform) && renderable->visible) 
 			{
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 				
+				shader->SetState(renderable->renderState);
+
 				glm::mat4 world = glm::identity<glm::mat4>();
-				//world = glm::translate(world, glm::vec3(0, 0, -2)) *glm::scale(world, glm::vec3(100, 100, 100));
 
 				world = glm::translate(world, transform->position) * glm::scale(world,transform->scale);
 
@@ -148,19 +153,15 @@ namespace Nutty
 
 				shader->SetWorldMatrix(world);
 				shader->SetViewTransform(view, perspectiveProjectionMat,0);
-				shader->SubmitToRenderer(resourceInfo, resourceManager);
+				shader->SubmitToRenderer(resourceInfo, resourceManager,0);
 			}
 			
 		}
 		
 		//render Gui
-		bgfx::setState(
-			BGFX_STATE_WRITE_RGB
-			| BGFX_STATE_WRITE_A
-			| BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_SRC_ALPHA, BGFX_STATE_BLEND_INV_SRC_ALPHA)
-		);
-
 		NuttyGUIShader* guiShader = shaderManager->GetShader<NuttyGUIShader>("ImGuiShader");
+
+		guiShader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A | BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_SRC_ALPHA, BGFX_STATE_BLEND_INV_SRC_ALPHA);
 
 		glm::mat4 guiWorld = glm::identity<glm::mat4>();
 		glm::mat4 guiView = glm::identity<glm::mat4>();
@@ -170,7 +171,7 @@ namespace Nutty
 		guiShader->SetWorldMatrix(guiWorld);
 		guiShader->SetViewTransform(guiView, orthoProjectionMat,1);
 		ImGui::Render();
-		guiShader->SubmitToRenderer(nullptr, nullptr);
+		guiShader->SubmitToRenderer(nullptr, nullptr,0);
 
 		bgfx::frame();
 	}

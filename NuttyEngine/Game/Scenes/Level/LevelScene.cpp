@@ -30,7 +30,7 @@ void LevelScene::Init()
 	auto r = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(pikachu.ent);
 	r->shader = "DefaultShader";
 	r->visible = true;
-	
+
 	pPhysics->bodyShape = JPH::EShapeSubType::Box;
 	pPhysics->bodyType = JPH::EBodyType::RigidBody;
 	pPhysics->motionQuality = JPH::EMotionQuality::Discrete;

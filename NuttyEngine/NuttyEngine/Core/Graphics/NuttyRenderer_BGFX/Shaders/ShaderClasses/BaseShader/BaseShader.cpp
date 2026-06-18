@@ -88,7 +88,12 @@ namespace Nutty
 		bgfx::setViewTransform(_id, glm::value_ptr(_view),glm::value_ptr(_proj));
 	}
 
-	void BaseShader::SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyResourceManager* _resourceManager)
+	void BaseShader::SetState(uint64_t _state)
+	{
+		bgfx::setState(_state);
+	}
+
+	void BaseShader::SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyResourceManager* _resourceManager, int _stream)
 	{
 		//using the resource info, communicate with the resource manager to get all meshes/textures associated with the ID and use for render pass
 		//obtain any mesh, material or single texture related to this entities resource ID and submit to the shader
@@ -98,15 +103,13 @@ namespace Nutty
 
 		if (mesh) 
 		{
-			bgfx::setVertexBuffer(0, mesh->vertexBuffer);
+			bgfx::setVertexBuffer(_stream, mesh->vertexBuffer);
 			
 			bgfx::setIndexBuffer(mesh->indexBuffer);
 			
 			if ( meshMaterial && bgfx::isValid(meshMaterial->albedo)) 
 			{
-
 				bgfx::setTexture(0, u_sampler, meshMaterial->albedo);
-			
 			}
 
 	/*		if (bgfx::isValid(meshMaterial->normal))
@@ -121,9 +124,6 @@ namespace Nutty
 			if (bgfx::isValid(meshMaterial->roughness))
 				bgfx::setTexture(4, u_sampler, meshMaterial->roughness);*/
 			
-			
-
-
 			bgfx::submit(0, program);
 		}
 			

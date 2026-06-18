@@ -23,8 +23,8 @@ namespace Nutty
 		
 		void SetWorldMatrix(glm::mat4& _world);
 		void SetViewTransform(glm::mat4& _view, glm::mat4& _proj, bgfx::ViewId _id);
-
-		virtual void SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyResourceManager* _resourceManager);
+		void SetState(uint64_t _state);
+		virtual void SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyResourceManager* _resourceManager, int _stream);
 		void Init();
 		void ShutDown();
 		void loadShaders(const char* _vs, const char* _ps, NuttyFileLoader* _fileLoader);
