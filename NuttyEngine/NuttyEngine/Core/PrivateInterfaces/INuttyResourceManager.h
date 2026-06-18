@@ -6,9 +6,10 @@ namespace Nutty
 	class INuttyResourceManager 
 	{
 	public:
-		virtual void LoadTexture2D(wchar_t* _rID, wchar_t* _location)=0;
-		virtual void LoadModel(wchar_t* _rID, wchar_t* _location)=0;
-		virtual std::shared_ptr<TextureResource> GetTexture(wchar_t* _rID)=0;
+		virtual void LoadTexture2D(const char* _rID, const char* _location)=0;
+		virtual void LoadModel(const char* _rID, const char* _location)=0;
+		virtual void LoadPlane(const char* _rID, int _rows, int _columns) = 0;
+		virtual std::shared_ptr<TextureResource> GetTexture(const char* _rID)=0;
 
 		
 	};

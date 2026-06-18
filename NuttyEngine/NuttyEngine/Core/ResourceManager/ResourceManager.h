@@ -31,10 +31,7 @@ namespace Nutty
 		NuttyResource<NuttyMesh>* GetModel(const char*_resourceID);
 		NuttyResource<NuttyMaterial>* GetModelMaterial(const char* _resourceID);
 
-		//void OnEntityDestroy(entt::entity entity, entt::registry* _reg);
-
-		//void ScanForUnusedAssets();
-		//float GetLastScanTimeSeconds();
+		void LoadPlane(const char* _resourceID, int rows, int columns, Nutty::NuttyEntity& _entity) override;
 
 	private:
 		//used for models

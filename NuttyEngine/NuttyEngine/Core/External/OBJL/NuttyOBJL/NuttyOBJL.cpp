@@ -117,7 +117,69 @@ namespace Nutty
 	}
 
 
+	void NuttyOBJLoader::LoadPlane(const char* _resourceID,int _rows, int _columns, std::map<const char*, NuttyResource<NuttyMesh>*>* _modelContainer)
+	{
+		std::vector<Vertex> vertices;
+		std::vector<uint32_t> indices;
 
+		//plane will be centred on the origin, based on this value if the size is set to 1 the plane will run from -0.5 to 0.5, if set to 2 it will run from -1 to 1
+		float size = 2;
+		float step = size / _columns;//step size used to make sure each grid square is the same size (distance between each vertex)
+
+		for (size_t i = 0; i < _columns + 1; i++)
+		{
+			for (size_t j = 0; j < _rows + 1; j++)
+			{
+				Vertex v;
+				float x, y, z;
+
+				//each position is just the step size offset with the current positions based on i and j
+				x = step * i - (size / 2);
+				z = step * j - (size / 2);
+				v.position = { x,0,z };
+				v.UV = { 1.f / float(_rows) * i, 1.f / float(_rows) * j };
+
+				//push the vertex back into the buffer, this plane uses shared vertices as we want to make use of smooth shading when calculating normals later after the plane is deformed
+				vertices.push_back(v);
+			}
+		}
+
+		for (size_t i = 0; i < _columns; i++)
+		{
+			for (size_t j = 0; j < _rows; j++)
+			{
+				int a1 = i * (_rows + 1) + j;//top left of the quad
+				int a2 = (i * (_rows + 1) + j) + 1;//top right
+				int a3 = (i + 1) * (_rows + 1) + j;//bottom Left
+				int a4 = (i + 1) * (_rows + 1) + j + 1;//bottomRight
+
+				//first triangle
+				indices.push_back(a1);
+				indices.push_back(a3);
+				indices.push_back(a4);
+
+				//second triangle
+				indices.push_back(a4);
+				indices.push_back(a2);
+				indices.push_back(a1);
+
+			}
+		}
+
+		//copy vertex and index data into bgfx types
+
+		uint32_t vertexSize = sizeof(Vertex) * vertices.size();
+		const bgfx::Memory* vertexMem = bgfx::alloc(vertexSize);
+		memcpy(vertexMem->data, vertices.data(), vertexSize);
+
+		uint32_t indexSize = sizeof(uint32_t) * indices.size();
+		const bgfx::Memory* indexMem = bgfx::alloc(indexSize);
+		memcpy(indexMem->data, indices.data(), indexSize);
+
+		_modelContainer->insert(std::pair<const char*, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
+		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexMem, *renderer->GetVertexLayout());
+		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexMem);
+	}
 
 
 

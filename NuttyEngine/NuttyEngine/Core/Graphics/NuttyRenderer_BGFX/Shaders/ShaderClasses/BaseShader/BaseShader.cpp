@@ -96,13 +96,13 @@ namespace Nutty
 		NuttyMaterial* meshMaterial = _resourceManager->GetModelMaterial(_resourceInfo->resourceID)->GetPtr();
 		//bgfx::TextureHandle* singleTexture = _resourceManager->GetTexture(resourceInfo->resourceID)->GetPtr();
 
-		if (mesh && meshMaterial) 
+		if (mesh) 
 		{
 			bgfx::setVertexBuffer(0, mesh->vertexBuffer);
 			
 			bgfx::setIndexBuffer(mesh->indexBuffer);
 			
-			if (bgfx::isValid(meshMaterial->albedo)) 
+			if ( meshMaterial && bgfx::isValid(meshMaterial->albedo)) 
 			{
 
 				bgfx::setTexture(0, u_sampler, meshMaterial->albedo);

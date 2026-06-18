@@ -40,9 +40,35 @@ void LevelScene::Init()
 	nutty_System->nutty_IPhysics->CreateBody(pikachu, glm::vec3{ 1.f,1.f,1.f }, 0.5f, ObjectLayers::MOVING);
 
 
+
+	auto ground = ecs->create("Ground");
+	nutty_System->nutty_ResourceManager->LoadPlane("Ground", 50, 50, ground);
+	auto transform = ecs->AddComponent<Nutty::NuttyTransformComponent>(ground.ent);
+	
+	auto groundRenderInfo = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(ground.ent);
+	groundRenderInfo->shader = "DefaultShader";
+	groundRenderInfo->visible = true;
+
+	transform->position = { 0,-10,0 };
+	transform->scale = { 200,200,200 };
+
+	auto physics = ecs->AddComponent<Nutty::NuttyPhysicsComponent>(ground.ent);
+	physics->bodyShape = JPH::EShapeSubType::Plane;
+	physics->bodyType = JPH::EBodyType::RigidBody;
+	physics->mass = 1.f;
+	physics->motionQuality = JPH::EMotionQuality::Discrete;
+	physics->motionType = JPH::EMotionType::Static;
+	nutty_System->nutty_IPhysics->CreateBody(ground, transform->scale / 2.f, 1.f, ObjectLayers::NON_MOVING);
+
+
+
+
 	auto camEntity = ecs->create("Camera");
 	auto camComp = ecs->AddComponent<NuttyCameraComponent>(camEntity.ent);
 	nutty_System->nutty_ICameraSystem->SetCamera(camEntity);
+
+
+
 
 }
 
