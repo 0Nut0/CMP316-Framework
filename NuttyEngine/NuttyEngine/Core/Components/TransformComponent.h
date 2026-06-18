@@ -1,18 +1,14 @@
 #pragma once
 //#include "DirectXMath.h"
+#include "glm/glm.hpp"
+#include "glm/gtc/quaternion.hpp"
 namespace Nutty 
 {
-	struct TransformComponent 
+	struct NuttyTransformComponent 
 	{
-		////used for imGui
-		//DirectX::XMFLOAT3 position;
-		//DirectX::XMFLOAT3 rotation;
-		//DirectX::XMFLOAT3 scale = {1.f,1.f,1.f};
-
-		//DirectX::XMVECTOR rotationQuat;
-
-
-		//DirectX::XMMATRIX WorldMatrix;
-		////used for instance data
+		glm::vec3 position;
+		glm::quat rotation;
+		glm::vec3 scale;
+		glm::mat4 world;
 	};
 }

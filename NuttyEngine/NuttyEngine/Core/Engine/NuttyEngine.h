@@ -19,6 +19,7 @@ namespace Nutty
 	class NuttyImGui;
 	class NuttyFileLoader;
 	class NuttyShaderManager;
+	class NuttyPhysics;
 
 	class EngineApp 
 	{
@@ -41,6 +42,7 @@ namespace Nutty
 
 		//used by engine. These are the actual system instances tied to the engines heap.
 		std::unique_ptr<NuttyRendererBGFX> nutty_Renderer;
+		std::unique_ptr<NuttyPhysics> nutty_Physics;
 		std::unique_ptr<NuttyCameraSystem> nutty_CameraSystem;
 		std::unique_ptr<NuttyInput> nutty_Input;
 		std::unique_ptr<NuttyECS> nutty_ECS;

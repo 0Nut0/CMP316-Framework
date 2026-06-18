@@ -22,6 +22,7 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_Input = std::make_unique<NuttyInput>(wHnd);
 	nutty_ShaderManager = std::make_unique<NuttyShaderManager>();
 	nutty_ECS = std::make_unique<NuttyECS>(); 
+	nutty_Physics = std::make_unique<NuttyPhysics>(nutty_ECS.get(), 64 * 1024 * 1024);
 	nutty_CameraSystem = std::make_unique<NuttyCameraSystem>(nutty_ECS.get(),nutty_Input.get());
 	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd,nutty_ShaderManager.get(),nutty_CameraSystem.get());
 	nutty_Mesher = std::make_unique<NuttyMesher>();
@@ -44,12 +45,17 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 	nutty_system->nutty_IInput = nutty_Input.get();
 	nutty_system->nutty_IMesher = nutty_Mesher.get();
 	nutty_system->nutty_IRenderer = nutty_Renderer.get();
+	nutty_system->nutty_IPhysics = nutty_Physics.get();
 	nutty_system->nutty_SceneManager = nutty_SceneManager.get();
 	nutty_system->nutty_Transformer = nutty_transformer.get();
 	nutty_system->nutty_ResourceManager = nutty_ResourceManager.get();
 	nutty_system->nutty_ImGui = nutty_ImGui.get();
 
+	
 	//create shaders and init any of their parameters
+	nutty_Physics->Init(1024, 512, 200, 200);
+
+
 
 	nutty_ImGui->SetDisaplaySize(_displayWidth, _displayHeight);
 	nutty_ImGui->Init();
@@ -89,7 +95,6 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 void Nutty::EngineApp::ShutDown()
 {
 
-
 }
 
 //runs the Engines main loop
@@ -124,6 +129,7 @@ void Nutty::EngineApp::Run()
 
 		HandleWindowEvents(&quit);
 		nutty_SceneManager->RunCurrentScene(deltaTime);
+		nutty_Physics->Update(deltaTime);
 	}
 
 

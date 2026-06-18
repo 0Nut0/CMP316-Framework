@@ -26,10 +26,13 @@ namespace Nutty
 		//create a checkbox 
 		void NuttyGUICreateCheckbox(const char* _name,bool* _bool) override;
 
-
 		//toggles performance information
 		void NuttyGUIShowPerformanceStats(bool _state) override;
-		
+	
+		//create a slider. pass name and Ptr to floating point value
+		void NuttyGUICreateSliderFloat(const char* _name, float* _value, float _min, float _max) override;
+		void NuttyGUICreateSliderFloat2(const char* _name, float* _value, float _min, float _max) override;
+		void NuttyGUICreateSliderFloat3(const char* _name, float* _value, float _min, float _max) override;
 
 		//Ends Imgui Window
 		void NuttyGUIEnd() override;

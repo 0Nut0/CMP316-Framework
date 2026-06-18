@@ -16,6 +16,7 @@
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
 #include "imgui_impl_sdl3.h"
 #include "Systems/CameraSystem/CameraSystem.h"
+#include "Components/TransformComponent.h"
 
 namespace Nutty 
 {
@@ -129,14 +130,17 @@ namespace Nutty
 		{
 			NuttyRenderInfoComponent* renderable = &renderables->get(it);
 			NuttyResourceInfoComponent* resourceInfo = _reg->try_get<NuttyResourceInfoComponent>(it);
+			NuttyTransformComponent* transform = _reg->try_get<NuttyTransformComponent>(it);
 			NuttyEntity entity = _reg->get<NuttyEntity>(it);
 		
-			if (renderable->visible) 
+			if ((renderable && resourceInfo && transform) && renderable->visible) 
 			{
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 				
 				glm::mat4 world = glm::identity<glm::mat4>();
-				world = glm::translate(world, glm::vec3(0, 0, -2)) *glm::scale(world, glm::vec3(100, 100, 100));
+				//world = glm::translate(world, glm::vec3(0, 0, -2)) *glm::scale(world, glm::vec3(100, 100, 100));
+
+				world = glm::translate(world, transform->position) * glm::scale(world,transform->scale);
 
 				glm::mat4 view = camSystem->GetViewMatrix();
 

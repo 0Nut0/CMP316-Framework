@@ -1,0 +1,22 @@
+#pragma once
+#include "Jolt/Jolt.h"
+#include "Jolt/Physics/Body/BodyType.h"
+#include "Jolt/Physics/Body/MotionType.h"
+#include "Jolt/Physics/Body/MotionQuality.h"
+#include "Jolt/Physics/Collision/Shape/Shape.h"
+
+
+
+namespace Nutty 
+{
+	struct NuttyPhysicsComponent 
+	{
+		JPH::EBodyType bodyType;
+		JPH::EShapeSubType bodyShape;
+		JPH::EMotionQuality motionQuality;
+		JPH::EMotionType motionType;
+		float mass;
+		JPH::BodyID id;
+
+	};
+}

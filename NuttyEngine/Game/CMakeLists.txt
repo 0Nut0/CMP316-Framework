@@ -8,6 +8,7 @@ add_library(Game SHARED
 target_include_directories(Game PRIVATE "${CMAKE_SOURCE_DIR}/Game")
 target_include_directories(Game PRIVATE "${CMAKE_SOURCE_DIR}/NuttyEngine/Core")
 target_link_libraries(Game PRIVATE glm-header-only)
+target_link_libraries(Game PRIVATE Jolt)
 
 
 

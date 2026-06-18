@@ -4,7 +4,10 @@
 #include "Systems/SceneManager/Scene.h"
 #include "External/entt/entt.hpp"
 
-
+namespace Nutty 
+{
+	struct NuttyTransformComponent;
+}
 
 class LevelScene : public Nutty::NuttyScene
 {
@@ -20,5 +23,6 @@ public:
 
 private:
 	Nutty::NuttyECS* ecs;
+	Nutty::NuttyTransformComponent* t;
 	bool isDebug;
 };

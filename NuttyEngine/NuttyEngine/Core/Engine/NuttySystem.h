@@ -8,6 +8,7 @@
 #include "PrivateInterfaces/NuttyISceneManager.h"
 #include "PrivateInterfaces/NuttyITransformer.h"
 #include "PrivateInterfaces/IResourceManager.h"
+#include "PrivateInterfaces/INuttyPhysics.h"
 #include "PrivateInterfaces/INuttyGui.h"
 
 namespace Nutty 
@@ -17,6 +18,7 @@ namespace Nutty
 	struct NuttySystem
 	{
 		INuttyRenderer* nutty_IRenderer;
+		INuttyPhysics* nutty_IPhysics;
 		NuttyICameraSystem* nutty_ICameraSystem;
 		NuttyECS* nutty_ECS;
 		NuttyIInput* nutty_IInput;

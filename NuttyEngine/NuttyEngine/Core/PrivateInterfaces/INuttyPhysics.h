@@ -2,18 +2,25 @@
 #pragma once
 
 #include <vector>
+#include "glm/glm.hpp"
+namespace JPH 
+{
+	class PhysicsSettings;
+	using ObjectLayer = unsigned short;
 
-#include "Jolt/Core/Core.h"
-
-
+}
 namespace Nutty 
 {
+	struct NuttyPhysicsComponent;
+	struct NuttyEntity;
 	class INuttyPhysics 
 	{
 	public:
 		virtual ~INuttyPhysics() = default;
-		virtual void Init(JPH::uint _maxBodies = 2048, JPH::uint _maxBodyMutexes = 0, JPH::uint _maxBodyPairs = 1024, JPH::uint _maxContactConstraints = 1024) = 0;
+		virtual void Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints) = 0;
 		virtual void Shutdown() = 0;
+		virtual void CreateBody(NuttyEntity& _entity, glm::vec3 _halfExtent, float convexRadius, JPH::ObjectLayer _layer) = 0;
+
 
 	};
 }

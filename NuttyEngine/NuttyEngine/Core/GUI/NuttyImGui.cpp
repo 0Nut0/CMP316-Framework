@@ -58,6 +58,21 @@ namespace Nutty
 		renderer->SetDebug(_state);
 	}
 
+	void NuttyImGui::NuttyGUICreateSliderFloat(const char* _name, float* _value, float _min, float _max)
+	{
+		ImGui::SliderFloat(_name, _value, _min, _max);
+	}
+
+	void NuttyImGui::NuttyGUICreateSliderFloat2(const char* _name, float* _value, float _min, float _max)
+	{
+		ImGui::SliderFloat2(_name, _value, _min, _max);
+	}
+
+	void NuttyImGui::NuttyGUICreateSliderFloat3(const char* _name, float* _value, float _min, float _max)
+	{
+		ImGui::SliderFloat3(_name, _value, _min, _max);
+	}
+
 	void NuttyImGui::NuttyGUIEnd()
 	{
 		ImGui::End();
