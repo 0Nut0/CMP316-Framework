@@ -6,6 +6,7 @@
 #include "Components/RenderInfoComponent.h"
 #include "Components/PhysicsComponent.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/Layers.h"
+#include "Systems/MeshSytem/NuttyMaterialStage.h"
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 {
 	std::cout << "I am level" << std::endl;
@@ -20,7 +21,7 @@ LevelScene::~LevelScene()
 
 void LevelScene::Init()
 {
-	
+
 	auto pikachu = ecs->create("Pikachu");
 	nutty_System->nutty_ResourceManager->LoadModel("Pikachu", "Assets/Pikachu_B.obj",false,pikachu);
 	auto pPhysics = ecs->AddComponent<Nutty::NuttyPhysicsComponent>(pikachu.ent);
@@ -30,6 +31,7 @@ void LevelScene::Init()
 	auto r = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(pikachu.ent);
 	r->shader = "DefaultShader";
 	r->visible = true;
+	r->topology = Nutty::NuttyTopology::TRI_LIST;
 
 	pPhysics->bodyShape = JPH::EShapeSubType::Box;
 	pPhysics->bodyType = JPH::EBodyType::RigidBody;
@@ -39,16 +41,19 @@ void LevelScene::Init()
 
 	nutty_System->nutty_IPhysics->CreateBody(pikachu, glm::vec3{ 1.f,1.f,1.f }, 0.5f, ObjectLayers::MOVING);
 
-
-
 	auto ground = ecs->create("Ground");
 	nutty_System->nutty_ResourceManager->LoadPlane("Ground", 50, 50, ground);
 	auto transform = ecs->AddComponent<Nutty::NuttyTransformComponent>(ground.ent);
+
+	auto groundResource = ecs->GetComponent<Nutty::NuttyResourceInfoComponent>(ground);
+
+	nutty_System->nutty_ResourceManager->LoadSingleTexture("Ground", "DebugTexture.dds", false,Nutty::NuttyMaterialStage::ALBEDO);
+	groundResource->resourceID = "Ground";
 	
 	auto groundRenderInfo = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(ground.ent);
 	groundRenderInfo->shader = "DefaultShader";
 	groundRenderInfo->visible = true;
-
+	groundRenderInfo->topology = Nutty::NuttyTopology::TRI_STRIP;
 	transform->position = { 0,-10,0 };
 	transform->scale = { 200,200,200 };
 

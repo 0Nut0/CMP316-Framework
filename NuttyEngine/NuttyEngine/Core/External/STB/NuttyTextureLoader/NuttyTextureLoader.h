@@ -27,7 +27,7 @@ namespace Nutty
 		NuttyTextureLoader(NuttyFileLoader* _fileLoader);
 		~NuttyTextureLoader();
 
-		bgfx::TextureHandle LoadTexture(const char* _fileLocation, int textureWidth,int textureHeight);
+		bgfx::TextureHandle LoadTexture(const std::string& _fileLocation, int textureWidth,int textureHeight);
 	
 	private:
 		NuttyFileLoader* fileLoader;

@@ -15,14 +15,15 @@ Nutty::NuttyTextureLoader::~NuttyTextureLoader()
 
 }
 
-bgfx::TextureHandle Nutty::NuttyTextureLoader::LoadTexture(const char* _fileLocation, int textureWidth, int textureHeight)
+bgfx::TextureHandle Nutty::NuttyTextureLoader::LoadTexture(const std::string& _fileLocation, int textureWidth, int textureHeight)
 {
 	//checking that the filepath is not empty or null value
-	if (_fileLocation && _fileLocation[0] == '\0')
-	{
-		return bgfx::TextureHandle();
-	}
 	bgfx::TextureHandle loadedTexture(bgfx::kInvalidHandle);
+
+	if (_fileLocation.empty())
+	{
+		return loadedTexture;
+	}
 	bgfx::TextureFormat textureFormat;
 	bgfx::TextureInfo* textureInfo = nullptr;
 
@@ -35,7 +36,6 @@ bgfx::TextureHandle Nutty::NuttyTextureLoader::LoadTexture(const char* _fileLoca
 
 	const bgfx::Memory* imageDataMem = fileLoader->GetLoadedFile();
 
-	
 	loadedTexture = bgfx::createTexture(imageDataMem,BGFX_TEXTURE_SRGB, 0, textureInfo);
 
 

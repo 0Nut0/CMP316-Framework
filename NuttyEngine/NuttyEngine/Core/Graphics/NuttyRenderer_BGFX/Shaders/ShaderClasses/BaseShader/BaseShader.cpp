@@ -83,8 +83,6 @@ namespace Nutty
 	
 	void BaseShader::SetViewTransform(glm::mat4& _view, glm::mat4& _proj, bgfx::ViewId _id)
 	{
-	
-
 		bgfx::setViewTransform(_id, glm::value_ptr(_view),glm::value_ptr(_proj));
 	}
 
@@ -99,7 +97,6 @@ namespace Nutty
 		//obtain any mesh, material or single texture related to this entities resource ID and submit to the shader
 		NuttyMesh* mesh = _resourceManager->GetModel(_resourceInfo->resourceID)->GetPtr();
 		NuttyMaterial* meshMaterial = _resourceManager->GetModelMaterial(_resourceInfo->resourceID)->GetPtr();
-		//bgfx::TextureHandle* singleTexture = _resourceManager->GetTexture(resourceInfo->resourceID)->GetPtr();
 
 		if (mesh) 
 		{
@@ -107,32 +104,25 @@ namespace Nutty
 			
 			bgfx::setIndexBuffer(mesh->indexBuffer);
 			
-			if ( meshMaterial && bgfx::isValid(meshMaterial->albedo)) 
+			if ( meshMaterial) 
 			{
-				bgfx::setTexture(0, u_sampler, meshMaterial->albedo);
-			}
+				if(bgfx::isValid(meshMaterial->albedo))
+					bgfx::setTexture(0, u_sampler, meshMaterial->albedo);
 
-	/*		if (bgfx::isValid(meshMaterial->normal))
-				bgfx::setTexture(1, u_sampler, meshMaterial->normal);
-			
-			if (bgfx::isValid(meshMaterial->occlusion))
-				bgfx::setTexture(2, u_sampler, meshMaterial->occlusion);
-			
-			if (bgfx::isValid(meshMaterial->reflection))
-				bgfx::setTexture(3, u_sampler, meshMaterial->reflection);
-			
-			if (bgfx::isValid(meshMaterial->roughness))
-				bgfx::setTexture(4, u_sampler, meshMaterial->roughness);*/
-			
+				if (bgfx::isValid(meshMaterial->normal))
+					bgfx::setTexture(1, u_sampler, meshMaterial->normal);
+
+				if (bgfx::isValid(meshMaterial->reflection))
+					bgfx::setTexture(2, u_sampler, meshMaterial->reflection);
+
+				if (bgfx::isValid(meshMaterial->roughness))
+					bgfx::setTexture(3, u_sampler, meshMaterial->roughness);
+
+				if (bgfx::isValid(meshMaterial->occlusion))
+					bgfx::setTexture(4, u_sampler, meshMaterial->occlusion);
+
+			}
 			bgfx::submit(0, program);
 		}
-			
-
-
-
-
-
-
-
 	}
 }

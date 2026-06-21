@@ -24,25 +24,27 @@ namespace Nutty
 		~NuttyResourceManager();
 
 		//loads data directly into the model/texture map
-		void LoadSingleTexture(const char* _resourceID, const char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity) override;
-		void LoadModel(const char* _resourceID, const char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity) override;
+		void LoadSingleTexture(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, NuttyMaterialStage _stage) override;
+		void LoadModel(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity) override;
 
-		NuttyResource<bgfx::TextureHandle>* GetTexture(const char* _resourceID);
-		NuttyResource<NuttyMesh>* GetModel(const char*_resourceID);
-		NuttyResource<NuttyMaterial>* GetModelMaterial(const char* _resourceID);
+		NuttyResource<bgfx::TextureHandle>* GetTexture(std::string& _resourceID);
+		NuttyResource<NuttyMesh>* GetModel(std::string& _resourceID);
+		NuttyResource<NuttyMaterial>* GetModelMaterial(std::string& _resourceID);
 
-		void LoadPlane(const char* _resourceID, int rows, int columns, Nutty::NuttyEntity& _entity) override;
+		void LoadPlane(const std::string& _resourceID, int rows, int columns, Nutty::NuttyEntity& _entity) override;
+
+
 
 	private:
 		//used for models
-		std::map<const char*, NuttyResource<NuttyMesh>*> modelMap;
-		std::map<const char*, NuttyResource<NuttyMaterial>*> materialMap;
+		std::map<std::string, NuttyResource<NuttyMesh>*> modelMap;
+		std::map<std::string, NuttyResource<NuttyMaterial>*> materialMap;
 
 		//used for other textures like UI textures
-		std::map<const char*, NuttyResource<bgfx::TextureHandle>*> textureMap;
+		std::map<std::string, NuttyResource<bgfx::TextureHandle>*> textureMap;
 
 		//using multimap allows for multiple elements to have the same key, when accessed it will return all data associated with the key;
-		std::multimap<const char*,const char*> fileLocations;
+		std::multimap<std::string, std::string> fileLocations;
 
 
 		Nutty::NuttyOBJLoader* nutty_OBJLoader;

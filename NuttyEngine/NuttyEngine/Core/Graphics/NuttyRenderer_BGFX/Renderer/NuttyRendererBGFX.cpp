@@ -127,22 +127,30 @@ namespace Nutty
 			NuttyTransformComponent* transform = _reg->try_get<NuttyTransformComponent>(it);
 			NuttyEntity entity = _reg->get<NuttyEntity>(it);
 		
-
-			bgfx::setState(
-				BGFX_STATE_WRITE_RGB
-				| BGFX_STATE_WRITE_A
-				| BGFX_STATE_WRITE_Z
-				| BGFX_STATE_DEPTH_TEST_LESS
-				| BGFX_STATE_PT_TRISTRIP
-
-			);
-
-
 			if ((renderable && resourceInfo && transform) && renderable->visible) 
 			{
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 				
-				shader->SetState(renderable->renderState);
+				uint64_t renderState = BGFX_STATE_WRITE_RGB
+					| BGFX_STATE_WRITE_A
+					| BGFX_STATE_WRITE_Z
+					| BGFX_STATE_DEPTH_TEST_LESS;
+
+				switch (renderable->topology)
+				{
+				case NuttyTopology::TRI_STRIP:
+					renderState |= BGFX_STATE_PT_TRISTRIP;
+					break;
+				case NuttyTopology::POINT:
+					renderState |= BGFX_STATE_PT_POINTS;
+					break;
+				case NuttyTopology::LINE:
+					renderState |= BGFX_STATE_PT_LINES;
+					break;
+				};
+
+
+				shader->SetState(renderState);
 
 				glm::mat4 world = glm::identity<glm::mat4>();
 
@@ -161,7 +169,7 @@ namespace Nutty
 		//render Gui
 		NuttyGUIShader* guiShader = shaderManager->GetShader<NuttyGUIShader>("ImGuiShader");
 
-		guiShader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A | BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_SRC_ALPHA, BGFX_STATE_BLEND_INV_SRC_ALPHA);
+		guiShader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A | BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_SRC_ALPHA, BGFX_STATE_BLEND_INV_SRC_ALPHA));
 
 		glm::mat4 guiWorld = glm::identity<glm::mat4>();
 		glm::mat4 guiView = glm::identity<glm::mat4>();

@@ -15,6 +15,7 @@ namespace Nutty
 	struct NuttyResourceInfoComponent;
 	struct NuttyEntity;
 
+
 	class BaseShader 
 	{
 	public:
@@ -23,7 +24,9 @@ namespace Nutty
 		
 		void SetWorldMatrix(glm::mat4& _world);
 		void SetViewTransform(glm::mat4& _view, glm::mat4& _proj, bgfx::ViewId _id);
+
 		void SetState(uint64_t _state);
+
 		virtual void SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyResourceManager* _resourceManager, int _stream);
 		void Init();
 		void ShutDown();

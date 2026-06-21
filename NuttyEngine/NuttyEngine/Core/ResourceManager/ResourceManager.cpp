@@ -4,6 +4,7 @@
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "Components/ResourceInfoComponent.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
+#include "Systems/MeshSytem/NuttyMaterialStage.h"
 namespace Nutty
 {
 	Nutty::NuttyResourceManager::NuttyResourceManager(NuttyECS* _ecs, NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader)
@@ -19,19 +20,45 @@ namespace Nutty
 		delete nutty_OBJLoader;
 	}
 
-	void Nutty::NuttyResourceManager::LoadSingleTexture(const char* _resourceID, const char* _fileLocation,bool _canBeDeleted, Nutty::NuttyEntity& _entity)
+	void Nutty::NuttyResourceManager::LoadSingleTexture(const std::string& _resourceID, const std::string& _fileLocation,bool _canBeDeleted, NuttyMaterialStage _stage)
 	{
+	/*	if (!textureMap.contains(_resourceID))
+		{
+			textureMap.insert(std::pair<std::string, NuttyResource<bgfx::TextureHandle>*>(_resourceID, new NuttyResource<bgfx::TextureHandle>()));
+		}
+		*textureMap[_resourceID]->GetPtr() = nutty_TextureLoader->LoadTexture(_fileLocation, 1024, 1024);*/
 
-		*textureMap[_resourceID]->GetPtr() = nutty_TextureLoader->LoadTexture(_fileLocation, 1024, 1024);
+		//create material instance and place at the resourceID
+		if (!materialMap.contains(_resourceID))
+		{
+			materialMap.insert(std::pair<std::string, NuttyResource<NuttyMaterial>*>(_resourceID, new NuttyResource<NuttyMaterial>()));
+		}
 
-		NuttyResourceInfoComponent* info = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);
-
-		info->resourceID = _resourceID;
+		NuttyMaterial* mat = materialMap[_resourceID]->GetPtr();
+		bgfx::TextureHandle tex = nutty_TextureLoader->LoadTexture(_fileLocation, 1024, 1024);
+		switch (_stage)
+		{
+		case NuttyMaterialStage::ALBEDO://albedo
+			mat->albedo = tex;
+			break;
+		case NuttyMaterialStage::NORMAL://normal
+			mat->normal = tex;
+			break;
+		case NuttyMaterialStage::RELFECTION://reflection
+			mat->reflection = tex;
+			break;
+		case NuttyMaterialStage::ROUGHNESS://roughness
+			mat->roughness = tex;
+			break;
+		case NuttyMaterialStage::OCCLUSION://occlusion
+			mat->occlusion = tex;
+			break;
+		}
 
 
 	}
 	
-	void Nutty::NuttyResourceManager::LoadModel(const char* _resourceID, const char* _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity)
+	void Nutty::NuttyResourceManager::LoadModel(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity)
 	{
 		nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&modelMap);
 		nutty_OBJLoader->LoadModelTexture(_resourceID, &materialMap);
@@ -43,7 +70,7 @@ namespace Nutty
 
 	}
 
-	void Nutty::NuttyResourceManager::LoadPlane(const char* _resourceID, int rows, int columns, NuttyEntity& _entity) 
+	void Nutty::NuttyResourceManager::LoadPlane(const std::string& _resourceID, int rows, int columns, NuttyEntity& _entity)
 	{
 		nutty_OBJLoader->LoadPlane(_resourceID, rows, columns, &modelMap);
 
@@ -54,7 +81,8 @@ namespace Nutty
 		
 	}
 
-	NuttyResource<bgfx::TextureHandle>* NuttyResourceManager::GetTexture(const char* _resourceID)
+
+	NuttyResource<bgfx::TextureHandle>* NuttyResourceManager::GetTexture(std::string& _resourceID)
 	{
 		if (textureMap.contains(_resourceID)) 
 		{
@@ -63,7 +91,7 @@ namespace Nutty
 		return textureMap[_resourceID];
 	}
 
-	NuttyResource<NuttyMesh>* NuttyResourceManager::GetModel(const char* _resourceID)
+	NuttyResource<NuttyMesh>* NuttyResourceManager::GetModel(std::string& _resourceID)
 	{
 		if (modelMap.contains(_resourceID))
 		{
@@ -72,7 +100,7 @@ namespace Nutty
 		return modelMap[_resourceID];
 	}
 
-	NuttyResource<NuttyMaterial>* NuttyResourceManager::GetModelMaterial(const char* _resourceID)
+	NuttyResource<NuttyMaterial>* NuttyResourceManager::GetModelMaterial(std::string& _resourceID)
 	{
 		if (materialMap.contains(_resourceID))
 		{

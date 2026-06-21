@@ -27,7 +27,7 @@ namespace Nutty
 		//call to logger
 	}
 
-	void Nutty::NuttyOBJLoader::LoadModel(const char* _resourceID , const char* _filePath, std::map<const char*, NuttyResource<NuttyMesh>*>* _modelContainer)
+	void Nutty::NuttyOBJLoader::LoadModel(const std::string& _resourceID , const std::string& _filePath, std::map<std::string, NuttyResource<NuttyMesh>*>* _modelContainer)
 	{
 		if (_modelContainer->contains(_resourceID)) 
 		{
@@ -78,7 +78,7 @@ namespace Nutty
 		std::memcpy(vertexbuffer->data, newVertices.data(), size);
 
 	
-		_modelContainer->insert(std::pair<const char*, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
+		_modelContainer->insert(std::pair<std::string, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
 
 		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexbuffer, BGFX_BUFFER_INDEX32);
 		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexbuffer,*renderer->GetVertexLayout());
@@ -86,7 +86,7 @@ namespace Nutty
 		
 	}
 
-	void NuttyOBJLoader::LoadModelTexture(const char* _resourceID,std::map<const char*, NuttyResource<NuttyMaterial>*>* _textureContainer)
+	void NuttyOBJLoader::LoadModelTexture(const std::string& _resourceID,std::map<std::string, NuttyResource<NuttyMaterial>*>* _textureContainer)
 	{
 		if (_textureContainer->contains(_resourceID)) 
 		{
@@ -106,7 +106,7 @@ namespace Nutty
 		
 		bgfx::TextureHandle roughnessTexture = textureLoader->LoadTexture(objlMaterial.map_Ks.c_str(), 1024, 1024);
 
-		_textureContainer->insert(std::pair<const char*, NuttyResource<NuttyMaterial>*>(_resourceID, new NuttyResource<NuttyMaterial>()));
+		_textureContainer->insert(std::pair<std::string, NuttyResource<NuttyMaterial>*>(_resourceID, new NuttyResource<NuttyMaterial>()));
 
 		_textureContainer->at(_resourceID)->GetPtr()->albedo = albedoTexture;
 		_textureContainer->at(_resourceID)->GetPtr()->normal = bumpTexture;
@@ -117,7 +117,7 @@ namespace Nutty
 	}
 
 
-	void NuttyOBJLoader::LoadPlane(const char* _resourceID,int _rows, int _columns, std::map<const char*, NuttyResource<NuttyMesh>*>* _modelContainer)
+	void NuttyOBJLoader::LoadPlane(const std::string& _resourceID,int _rows, int _columns, std::map<std::string, NuttyResource<NuttyMesh>*>* _modelContainer)
 	{
 		std::vector<Vertex> vertices;
 		std::vector<uint32_t> indices;
@@ -176,9 +176,11 @@ namespace Nutty
 		const bgfx::Memory* indexMem = bgfx::alloc(indexSize);
 		memcpy(indexMem->data, indices.data(), indexSize);
 
-		_modelContainer->insert(std::pair<const char*, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
+		_modelContainer->insert(std::pair<std::string, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
 		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexMem, *renderer->GetVertexLayout());
 		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexMem);
+
+
 	}
 
 

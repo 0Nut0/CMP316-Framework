@@ -43,5 +43,5 @@ void Nutty::NuttyFileLoader::LoadFile(bx::FilePath* _filePath)
 const bgfx::Memory* Nutty::NuttyFileLoader::GetLoadedFile()
 {
 	//return bgfx allocated memory of the file as a copy
-	return bgfx::makeRef(fileData, fileSize);
+	return bgfx::copy(fileData, fileSize);
 }
