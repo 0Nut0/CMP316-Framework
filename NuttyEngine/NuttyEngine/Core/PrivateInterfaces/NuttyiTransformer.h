@@ -1,5 +1,5 @@
 #pragma once
-#include "DirectXMath.h"
+#include "glm/glm.hpp"
 
 namespace Nutty 
 {
@@ -7,8 +7,14 @@ namespace Nutty
 	class NuttyITransformer 
 	{
 	public:
+		virtual void Init() = 0;
 		virtual void Update(float _dt) = 0;
 		virtual ~NuttyITransformer() = default;
 
+		virtual void SetEntityPosition(glm::vec3 position, NuttyEntity& _entity) =0;
+		virtual void SetEntityRotation(glm::vec3 position, NuttyEntity& _entity) =0;
+		virtual void SetEntityScale(glm::vec3 position, NuttyEntity& _entity) = 0;
+
+		
 	};
 }

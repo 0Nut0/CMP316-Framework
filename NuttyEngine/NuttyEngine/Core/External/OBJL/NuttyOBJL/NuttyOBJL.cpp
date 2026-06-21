@@ -1,9 +1,10 @@
+
 #include "NuttyOBJL.h"
 #include "Systems/MeshSytem/Mesh.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
 #include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
-
+#include "Systems/MeshSytem/BoundingBox.h"
 namespace Nutty 
 {
 	Nutty::NuttyOBJLoader::NuttyOBJLoader(NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader)
@@ -52,13 +53,9 @@ namespace Nutty
 		std::vector<objl::Vertex>* vertices = &objloader->LoadedVertices;
 		std::vector<Vertex> newVertices;
 
-		//std::reverse(indices->begin(), indices->end());
-
 		size = sizeof(uint32_t) * indices->size();
 		const bgfx::Memory* indexbuffer = bgfx::alloc(size);
 		std::memcpy(indexbuffer->data, indices->data(), size);
-
-
 
 		for (size_t i = 0; i < vertices->size(); i++)
 		{
@@ -83,7 +80,8 @@ namespace Nutty
 		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexbuffer, BGFX_BUFFER_INDEX32);
 		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexbuffer,*renderer->GetVertexLayout());
 
-		
+		GenerateBoundingVolume(newVertices, _modelContainer->at(_resourceID)->GetPtr());
+
 	}
 
 	void NuttyOBJLoader::LoadModelTexture(const std::string& _resourceID,std::map<std::string, NuttyResource<NuttyMaterial>*>* _textureContainer)
@@ -180,9 +178,32 @@ namespace Nutty
 		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexMem, *renderer->GetVertexLayout());
 		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexMem);
 
-
+		GenerateBoundingVolume(vertices, _modelContainer->at(_resourceID)->GetPtr());
 	}
 
+	void NuttyOBJLoader::GenerateBoundingVolume(std::vector<Vertex>& _vertices, NuttyMesh* _mesh)
+	{
+		//loop over each vertex, perform shrinkwrapping on the positions until a suitable boundary is formed
+		NuttyBoundingBox boundBox;
 
+		for (auto& it : _vertices) 
+		{
+			//use max and min of vertex positions to "shrinkwrap" the boundary around the object
+			boundBox.maxX = std::max (it.position.x, boundBox.maxX);
+			boundBox.minX = std::min(it.position.x, boundBox.minX);
+			
+			boundBox.maxY = std::max(it.position.y, boundBox.maxY);
+			boundBox.minY = std::min(it.position.y, boundBox.minY);
+			
+			boundBox.maxZ = std::max(it.position.z, boundBox.maxZ);
+			boundBox.minZ = std::min(it.position.z,boundBox.minZ);
+			
 
+		}
+		//size of the bounding box gained from max - min, size vector is the diagonal running from the smallest corner to farthest
+		boundBox.size = glm::vec3(boundBox.maxX - boundBox.minX, boundBox.maxY - boundBox.minY, boundBox.maxZ - boundBox.minZ);
+		
+		_mesh->boundingBox = boundBox;
+		
+	}
 }

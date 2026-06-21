@@ -5,8 +5,10 @@
 //broadphase layers, our object layers eventualy get catagorised into these Broadphase layers to jolt can skip unnescassary checks
 namespace Layers
 {
-	constexpr JPH::BroadPhaseLayer MOVING(0u);
-	constexpr JPH::BroadPhaseLayer NON_MOVING(1u);
+	constexpr JPH::BroadPhaseLayer NON_MOVING(0u);
+	constexpr JPH::BroadPhaseLayer MOVING(1u);
+	constexpr JPH::BroadPhaseLayer PLAYER(2u);
+	constexpr JPH::BroadPhaseLayer COUNT(3u);
 }
 //object layers. for now refers to moving and non moving objects
 namespace ObjectLayers

@@ -16,16 +16,17 @@
 #include "Systems/ECS/ECS.h"
 #include "Components/TransformComponent.h"
 #include "Components/PhysicsComponent.h"
+#include "ResourceManager/ResourceManager.h"
 
 namespace Nutty 
 {
-	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs, size_t _mem)
+	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs,NuttyResourceManager* _resourceManager, size_t _mem)
 	{
 		JPH::RegisterDefaultAllocator();
 		JPH::Factory::sInstance = new JPH::Factory();
 		JPH::RegisterTypes();
 		ecs = _ecs;
-
+		resourceManager = _resourceManager;
 		allocator = new JPH::TempAllocatorImpl(_mem);
 		system = new JPH::PhysicsSystem();
 		jobSystem = new JPH::JobSystemThreadPool(1024, 128, std::thread::hardware_concurrency());
@@ -94,6 +95,7 @@ namespace Nutty
 			transform.rotation = glm::quat(rotation.GetX(), rotation.GetY(), rotation.GetZ(), rotation.GetW());
 		}
 
+		system->OptimizeBroadPhase();
 		system->Update(_dt, 2, allocator, jobSystem);
 
 	}
@@ -104,15 +106,22 @@ namespace Nutty
 	}
 
 	//for Half Extent, if its a sphere just pass radius into the x component of the vector, _conves radius is the internal radius inside of the shape used as a backup for collision just in case, layer is the layer the object belongs to. e.g Moving
-	void NuttyPhysics::CreateBody(NuttyEntity& _entity, glm::vec3 _halfExtent, float _convexRadius, JPH::ObjectLayer _layer)
+	void NuttyPhysics::CreateBody(NuttyEntity& _entity,float _convexRadius, JPH::ObjectLayer _layer)
 	{
-		NuttyPhysicsComponent* physicsComponent = &ecs->Registry()->get<NuttyPhysicsComponent>(_entity.ent);
-		NuttyTransformComponent* transformComponent = &ecs->Registry()->get<NuttyTransformComponent>(_entity.ent);
+		NuttyPhysicsComponent* physicsComponent = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
+		NuttyTransformComponent* transformComponent = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
+		NuttyResourceInfoComponent* resourceInfo = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);
+		NuttyMesh* mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
+
+		if (!mesh || !physicsComponent || !transformComponent) 
+		{
+			return;
+		}
 
 		glm::vec3 pos = transformComponent->position;
 		glm::quat rot = transformComponent->rotation;
 		
-		JPH::Vec3 position = {pos.x,pos.y,pos.z};
+		JPH::Vec3 position = {pos.x - transformComponent->origin.x,pos.y - transformComponent->origin.y,pos.z-transformComponent->origin.z};
 		JPH::Quat rotation = JPH::Quat::sIdentity();
 		
 		//if theres any no zero value in provided rotation then pass it on
@@ -127,8 +136,8 @@ namespace Nutty
 		case JPH::EShapeSubType::Box:
 		{
 			JPH::BoxShapeSettings shape;
-			shape.mHalfExtent = JPH::Vec3(_halfExtent.x, _halfExtent.y, _halfExtent.z);
-			shape.mConvexRadius = _convexRadius;
+			shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x/2.f) * transformComponent->scale.x, (mesh->boundingBox.size.y / 2.f)* transformComponent->scale.y, (mesh->boundingBox.size.z / 2.f) * transformComponent->scale.z);
+			shape.mConvexRadius = 0.0f;
 
 			JPH::Shape::ShapeResult ref = shape.Create();
 
@@ -153,6 +162,45 @@ namespace Nutty
 
 
 		}
+	}
+
+	void NuttyPhysics::SetBodyPosition(glm::vec3 _position, NuttyPhysicsComponent* _physicsComp)
+	{
+		JPH::BodyID id = _physicsComp->id;
+		JPH::Vec3 pos = { _position.x,_position.y,_position.z };
+		bodyInterface->SetPosition(id, pos, JPH::EActivation::Activate);
+	}
+
+	void NuttyPhysics::SetBodyRotation(glm::quat _rotation, NuttyPhysicsComponent* _physicsComp)
+	{
+		JPH::BodyID id = _physicsComp->id;
+		JPH::Quat rot = { _rotation.x,_rotation.y,_rotation.z,_rotation.w };
+		bodyInterface->SetRotation(id, rot, JPH::EActivation::Activate);
+	}
+
+	void NuttyPhysics::SetBodyScale(glm::vec3 _scale, NuttyPhysicsComponent* _physicsComp)
+	{
+		JPH::BodyID id = _physicsComp->id;
+		JPH::Vec3 scale = { _scale.x,_scale.y,_scale.z };
+		
+		//produce a new shape type for the body with new size
+
+		switch (_physicsComp->bodyShape) 
+		{
+			case JPH::EShapeSubType::Box:
+			{
+				JPH::BoxShapeSettings set;
+				set.mHalfExtent = scale/2.f;
+				set.mConvexRadius = 0.5f;
+				JPH::Shape::ShapeResult res = set.Create();
+				JPH::Ref<JPH::Shape> shapeRef = res.Get();
+
+				bodyInterface->SetShape(id, shapeRef, true, JPH::EActivation::Activate);
+				
+			}
+				break;
+		}
+
 	}
 
 }

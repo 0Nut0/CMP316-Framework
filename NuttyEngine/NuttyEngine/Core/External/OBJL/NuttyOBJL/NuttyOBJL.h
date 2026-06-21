@@ -32,7 +32,11 @@ namespace Nutty
 		std::vector<uint32_t>* GetLoadedIndices();
 		std::vector<objl::Material>* GetLoadedMaterials();*/
 
+
 	private:
+		
+		void GenerateBoundingVolume(std::vector<Vertex>& _vertices, NuttyMesh* _mesh);
+		
 		NuttyRendererBGFX* renderer;
 		NuttyTextureLoader* textureLoader;
 		objl::Loader* objloader;

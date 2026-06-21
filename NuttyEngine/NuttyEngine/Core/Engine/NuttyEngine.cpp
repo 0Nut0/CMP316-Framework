@@ -19,20 +19,20 @@
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
-	nutty_Input = std::make_unique<NuttyInput>(wHnd);
-	nutty_ShaderManager = std::make_unique<NuttyShaderManager>();
 	nutty_ECS = std::make_unique<NuttyECS>(); 
-	nutty_Physics = std::make_unique<NuttyPhysics>(nutty_ECS.get(), 64 * 1024 * 1024);
+	nutty_Input = std::make_unique<NuttyInput>(wHnd);
+	nutty_FileLoader = std::make_unique<NuttyFileLoader>();
+	nutty_ShaderManager = std::make_unique<NuttyShaderManager>();
 	nutty_CameraSystem = std::make_unique<NuttyCameraSystem>(nutty_ECS.get(),nutty_Input.get());
 	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd,nutty_ShaderManager.get(),nutty_CameraSystem.get());
+	nutty_TextureLoader = std::make_unique<NuttyTextureLoader>(nutty_FileLoader.get());
+	nutty_ResourceManager = std::make_unique<NuttyResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
+	nutty_Physics = std::make_unique<NuttyPhysics>(nutty_ECS.get(),nutty_ResourceManager.get(), 64 * 1024 * 1024);
+	nutty_transformer = std::make_unique<NuttyTransformer>(nutty_ECS.get(),nutty_Physics.get(),nutty_ResourceManager.get());
 	nutty_Mesher = std::make_unique<NuttyMesher>();
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
-	nutty_transformer = std::make_unique<NuttyTransformer>(nutty_ECS.get());
-	nutty_FileLoader = std::make_unique<NuttyFileLoader>();
-	nutty_TextureLoader = std::make_unique<NuttyTextureLoader>(nutty_FileLoader.get());
-	nutty_ResourceManager = std::make_unique<NuttyResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
-	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),wHnd);
+	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
 
 }
 

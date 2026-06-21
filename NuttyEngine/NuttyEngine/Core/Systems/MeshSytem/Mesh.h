@@ -1,6 +1,7 @@
 
 #include "bgfx/bgfx.h"
 #include <vector>
+#include "Systems/MeshSytem/BoundingBox.h"
 namespace Nutty 
 {
 
@@ -26,5 +27,8 @@ namespace Nutty
 		bgfx::VertexBufferHandle vertexBuffer;
 		bgfx::IndexBufferHandle indexBuffer;
 		bgfx::Topology topology;
+		NuttyBoundingBox boundingBox;
+
+		
 	};
 }

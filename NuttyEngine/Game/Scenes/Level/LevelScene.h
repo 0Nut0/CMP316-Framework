@@ -3,6 +3,7 @@
 
 #include "Systems/SceneManager/Scene.h"
 #include "External/entt/entt.hpp"
+#include "Systems/ECS/NuttyEntity.h"
 
 namespace Nutty 
 {
@@ -25,4 +26,5 @@ private:
 	Nutty::NuttyECS* ecs;
 	Nutty::NuttyTransformComponent* t;
 	bool isDebug;
+	Nutty::NuttyEntity pikachu;
 };

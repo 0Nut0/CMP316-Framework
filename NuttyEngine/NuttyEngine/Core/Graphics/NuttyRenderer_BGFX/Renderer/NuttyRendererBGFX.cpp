@@ -152,14 +152,14 @@ namespace Nutty
 
 				shader->SetState(renderState);
 
-				glm::mat4 world = glm::identity<glm::mat4>();
+				//glm::mat4 world = glm::identity<glm::mat4>();
 
-				world = glm::translate(world, transform->position) * glm::scale(world,transform->scale);
+				//world = glm::translate(world, transform->position) * glm::scale(world,transform->scale);
 
 				glm::mat4 view = camSystem->GetViewMatrix();
 
 
-				shader->SetWorldMatrix(world);
+				shader->SetWorldMatrix(transform->world);
 				shader->SetViewTransform(view, perspectiveProjectionMat,0);
 				shader->SubmitToRenderer(resourceInfo, resourceManager,0);
 			}

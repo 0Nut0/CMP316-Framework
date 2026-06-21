@@ -1,63 +1,65 @@
 #include "TransformSystem.h"
 #include "Systems/ECS/ECS.h"
 #include "Components/TransformComponent.h"
-
-Nutty::NuttyTransformer::NuttyTransformer(NuttyECS* _ecs)
+#include "Systems/MeshSytem/BoundingBox.h"
+#include "glm/gtc/matrix_transform.hpp"
+#include "Systems/PhysicsSystem/PhysicsSystem.h"
+#include "Components/PhysicsComponent.h"
+#include "ResourceManager/ResourceManager.h"
+Nutty::NuttyTransformer::NuttyTransformer(NuttyECS* _ecs, NuttyPhysics* _physics, NuttyResourceManager*_resourceManager)
 {
 	ecs = _ecs;
+	physics = _physics;
+	resourceManager = _resourceManager;
 }
 
 Nutty::NuttyTransformer::~NuttyTransformer()
 {
 }
 
-void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity _entity)
+void Nutty::NuttyTransformer::Init()
 {
+}
 
-	XMVECTOR wX = { 1,0,0,0 };
-	XMVECTOR wY = { 0,1,0,0 };
-	XMVECTOR wZ = { 0,0,1,0 };
+void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
+{
+	//update bounding box and world matrix
+	//Nutty::NuttyMesh* mesh = ecs->Registry()->try_get<NuttyMesh>(_entity.ent);
+	NuttyTransformComponent* transform = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
+	NuttyResourceInfoComponent* resourceInfo = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);
+	NuttyMesh* mesh = nullptr;
+	if (resourceInfo)
+		mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
 
-	XMVECTOR localRight = { 1,0,0,0 };
-	XMVECTOR localUp = {0,1,0,0};
-	XMVECTOR localForward = {0,0,1,0};
+	if (mesh && transform) 
+	{
+		//update size vector with scale, then update bounding box values
+		mesh->boundingBox.size *= transform->scale;
+
+		mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
+		mesh->boundingBox.minX = transform->origin.x;
+
+		mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
+		mesh->boundingBox.minY = transform->origin.y;
+
+		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
+		mesh->boundingBox.minZ = transform->origin.z;
+
+		//translate mesh to origin, calculate matrices
+
+		transform->world = glm::identity<glm::mat4>();
+		//transform->world = glm::translate(transform->world, transform->position) * glm::rotate(transform->world,2.f* acos(transform->rotation.w),glm::axis(transform->rotation)) * glm::scale(transform->world, transform->scale);
+		transform->world = glm::translate(transform->world, transform->position) * glm::scale(transform->world, transform->scale);
+
+		//translate back
+
+	}
+
+
+
+
+
 	
-	XMVECTOR Pitch;
-	XMVECTOR Yaw;
-	XMVECTOR Roll;
-
-	//set the local rotation quaternion of the object based on the imgui or current float3 transform
-	//Nutty::TransformComponent* t = ecs->GetComponent<Nutty::TransformComponent>(_entity);
-
-	/*if (!t)
-		return;*/
-	
-	//calculate the local axes of the shape using its rotation floats against the globals
-
-	//calc local x axis
-	
-	//use initial rotation of the y to properly orient the x and z
-
-		
-
-	//localUp = XMVector3Rotate(wY, t->rotationQuat);
-
-	//Yaw = DirectX::XMQuaternionRotationAxis(localUp, t->rotation.y);
-
-	//localRight = XMVector3Rotate(wX, t->rotationQuat);
-	//Pitch = DirectX::XMQuaternionRotationAxis(localRight, t->rotation.x);
-
-
-	//localForward = XMVector3Rotate(wZ, t->rotationQuat);
-	//Roll = DirectX::XMQuaternionRotationAxis(wZ, t->rotation.z);
-
-	//XMVECTOR YPR = Yaw * Pitch * Roll;
-
-	//t->rotationQuat = XMQuaternionNormalize(XMVectorMultiply(t->rotationQuat, YPR));
-
-
-
-
 
 }
 
@@ -65,13 +67,6 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity _entity)
 
 void Nutty::NuttyTransformer::Update(float _dt)
 {
-	
-	//loop over all transform components, grab their local quat rotation
-	
-	
-	//and update it against the local using a quaternion built of rotation values
-
-
 	entt::registry* reg = ecs->Registry();
 
 	auto view = reg->view<Nutty::NuttyEntity>();
@@ -81,12 +76,26 @@ void Nutty::NuttyTransformer::Update(float _dt)
 		Nutty::NuttyEntity ent = view.get<Nutty::NuttyEntity>(it);
 
 		UpdateLocalTransform(ent);
-
-		
+	
 	}
-	
+}
 
-	
-	
+//use if the object has physics enabled
+void Nutty::NuttyTransformer::SetEntityPosition(glm::vec3 _position, NuttyEntity& _entity)
+{
+	NuttyPhysicsComponent* physicsComp = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
+	physics->SetBodyPosition(_position, physicsComp);
+}
+//use if the object has physics enabled
+void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _rotation, NuttyEntity& _entity)
+{
+	NuttyPhysicsComponent* physicsComp = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
+	physics->SetBodyPosition(_rotation, physicsComp);
 
+}
+//use if the object has physics enabled
+void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _entity)
+{
+	NuttyPhysicsComponent* physicsComp = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
+	physics->SetBodyScale(_scale, physicsComp);
 }

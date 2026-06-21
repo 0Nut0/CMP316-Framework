@@ -1,4 +1,8 @@
 ﻿#pragma once
+
+#define NOMINMAX
+
+
 #include <iostream>
 #include "SDL3/SDL.h"
 

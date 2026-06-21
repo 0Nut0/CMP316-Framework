@@ -22,12 +22,13 @@ LevelScene::~LevelScene()
 void LevelScene::Init()
 {
 
-	auto pikachu = ecs->create("Pikachu");
+	pikachu = ecs->create("Pikachu");
 	nutty_System->nutty_ResourceManager->LoadModel("Pikachu", "Assets/Pikachu_B.obj",false,pikachu);
 	auto pPhysics = ecs->AddComponent<Nutty::NuttyPhysicsComponent>(pikachu.ent);
 	t = ecs->AddComponent<Nutty::NuttyTransformComponent>(pikachu.ent);
 	t->position = { 0,1000,0 };
 	t->scale = { 100.f,100.f,100.f };
+	t->rotation.w = 90.f;
 	auto r = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(pikachu.ent);
 	r->shader = "DefaultShader";
 	r->visible = true;
@@ -39,7 +40,7 @@ void LevelScene::Init()
 	pPhysics->motionType = JPH::EMotionType::Dynamic;
 	pPhysics->mass = 0.5f;
 
-	nutty_System->nutty_IPhysics->CreateBody(pikachu, glm::vec3{ 1.f,1.f,1.f }, 0.5f, ObjectLayers::MOVING);
+	nutty_System->nutty_IPhysics->CreateBody(pikachu , 0.1f, ObjectLayers::MOVING);
 
 	auto ground = ecs->create("Ground");
 	nutty_System->nutty_ResourceManager->LoadPlane("Ground", 50, 50, ground);
@@ -58,12 +59,12 @@ void LevelScene::Init()
 	transform->scale = { 200,200,200 };
 
 	auto physics = ecs->AddComponent<Nutty::NuttyPhysicsComponent>(ground.ent);
-	physics->bodyShape = JPH::EShapeSubType::Plane;
+	physics->bodyShape = JPH::EShapeSubType::Box;
 	physics->bodyType = JPH::EBodyType::RigidBody;
 	physics->mass = 1.f;
 	physics->motionQuality = JPH::EMotionQuality::Discrete;
 	physics->motionType = JPH::EMotionType::Static;
-	nutty_System->nutty_IPhysics->CreateBody(ground, transform->scale / 2.f, 1.f, ObjectLayers::NON_MOVING);
+	nutty_System->nutty_IPhysics->CreateBody(ground,0.1f,ObjectLayers::NON_MOVING);
 
 
 
@@ -80,13 +81,12 @@ void LevelScene::Init()
 void LevelScene::HandleInput(float _dt)
 {
 	nutty_System->nutty_ICameraSystem->HandleInput(_dt);
-//	nutty_System->nutty_Transformer->Update(_dt);
 }
 
 void LevelScene::Update(float _dt)
 {
+	nutty_System->nutty_Transformer->Update(_dt);
 	nutty_System->nutty_ICameraSystem->Update(_dt);
-	//nutty_System->nutty_Transformer->Update(_dt);
 	nutty_System->nutty_ImGui->NuttyGUIShowPerformanceStats(isDebug);
 
 	std::cout << "\r Pikachu Position : " << t->position.x << " | " << t->position.y << " | " << t->position.z << std::flush;
@@ -105,7 +105,10 @@ void LevelScene::HandleGUI()
 
 	nutty_System->nutty_ImGui->NuttyGUICreateCheckbox("Enable Debug", &isDebug);
 
-	nutty_System->nutty_ImGui->NuttyGUICreateSliderFloat3("Position", &t->position.x, -1000, 1000);
+	if (nutty_System->nutty_ImGui->NuttyGUICreateSliderFloat3("Position", &t->position.x, -1000, 1000)) 
+	{
+		nutty_System->nutty_Transformer->SetEntityPosition(t->position, pikachu);
+	};
 
 
 	nutty_System->nutty_ImGui->NuttyGUIEnd();

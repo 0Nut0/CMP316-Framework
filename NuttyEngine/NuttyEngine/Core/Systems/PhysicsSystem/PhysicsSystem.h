@@ -23,7 +23,8 @@ namespace Nutty
 	class ObjectPairFilter;             
 
 	class NuttyECS;
-	
+	class NuttyResourceManager;
+
 	struct NuttyEntity;
 	struct NuttyPhysicsComponent;
 	struct NuttyTransformComponent;
@@ -31,7 +32,7 @@ namespace Nutty
 	class NuttyPhysics : public INuttyPhysics 
 	{
 	public:
-		NuttyPhysics(NuttyECS* _ecs, size_t _mem);
+		NuttyPhysics(NuttyECS* _ecs, NuttyResourceManager* _resourceManager, size_t _mem);
 		~NuttyPhysics();
 
 		void Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints) override;
@@ -42,9 +43,11 @@ namespace Nutty
 		void SetNumCollisionSteps(int _steps);
 		//component creation listeners
 		
-		void CreateBody(NuttyEntity& _entity, glm::vec3 _halfExtent, float _convexRadius, JPH::ObjectLayer _layer) override;
+		void CreateBody(NuttyEntity& _entity,float _convexRadius, JPH::ObjectLayer _layer) override;
 		
-
+		void SetBodyPosition(glm::vec3 _position, NuttyPhysicsComponent* _physicsComp);
+		void SetBodyRotation(glm::quat _rotation, NuttyPhysicsComponent* _physicsComp);
+		void SetBodyScale(glm::vec3 _scale, NuttyPhysicsComponent* _physicsComp);
 
 	private:
 		JPH::TempAllocatorImpl* allocator;
@@ -61,6 +64,8 @@ namespace Nutty
 
 
 		NuttyECS* ecs;
+		NuttyResourceManager* resourceManager;
+
 		std::map<JPH::BodyID, NuttyEntity> bodyMap;
 
 		float _dt;

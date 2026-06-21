@@ -2,13 +2,15 @@
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "imgui_impl_sdl3.h"
 #include "SDL3/SDL.h"
+#include "Systems/TransformSystem/TransformSystem.h"
 namespace Nutty
 {
 
-	NuttyImGui::NuttyImGui(NuttyRendererBGFX* _renderer, SDL_Window* _window)
+	NuttyImGui::NuttyImGui(NuttyRendererBGFX* _renderer,NuttyTransformer* _transformer, SDL_Window* _window)
 	{
 		renderer = _renderer;
 		window = _window;
+		transformer = _transformer;
 	}
 
 	NuttyImGui::~NuttyImGui() 
@@ -48,9 +50,9 @@ namespace Nutty
 		ImGui::Text(_text);
 	}
 
-	void NuttyImGui::NuttyGUICreateCheckbox(const char* _name ,bool* _bool)
+	bool NuttyImGui::NuttyGUICreateCheckbox(const char* _name ,bool* _bool)
 	{
-		ImGui::Checkbox(_name, _bool);
+		return ImGui::Checkbox(_name, _bool);
 	}
 
 	void NuttyImGui::NuttyGUIShowPerformanceStats(bool _state)
@@ -58,19 +60,19 @@ namespace Nutty
 		renderer->SetDebug(_state);
 	}
 
-	void NuttyImGui::NuttyGUICreateSliderFloat(const char* _name, float* _value, float _min, float _max)
+	bool NuttyImGui::NuttyGUICreateSliderFloat(const char* _name, float* _value, float _min, float _max)
 	{
-		ImGui::SliderFloat(_name, _value, _min, _max);
+		return ImGui::SliderFloat(_name, _value, _min, _max);
 	}
 
-	void NuttyImGui::NuttyGUICreateSliderFloat2(const char* _name, float* _value, float _min, float _max)
+	bool NuttyImGui::NuttyGUICreateSliderFloat2(const char* _name, float* _value, float _min, float _max)
 	{
-		ImGui::SliderFloat2(_name, _value, _min, _max);
+		return ImGui::SliderFloat2(_name, _value, _min, _max);
 	}
 
-	void NuttyImGui::NuttyGUICreateSliderFloat3(const char* _name, float* _value, float _min, float _max)
+	bool NuttyImGui::NuttyGUICreateSliderFloat3(const char* _name, float* _value, float _min, float _max)
 	{
-		ImGui::SliderFloat3(_name, _value, _min, _max);
+		return ImGui::SliderFloat3(_name, _value, _min, _max);
 	}
 
 	void NuttyImGui::NuttyGUIEnd()
