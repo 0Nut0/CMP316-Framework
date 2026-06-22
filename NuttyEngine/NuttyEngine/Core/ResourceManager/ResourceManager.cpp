@@ -22,13 +22,7 @@ namespace Nutty
 
 	void Nutty::NuttyResourceManager::LoadSingleTexture(const std::string& _resourceID, const std::string& _fileLocation,bool _canBeDeleted, NuttyMaterialStage _stage)
 	{
-	/*	if (!textureMap.contains(_resourceID))
-		{
-			textureMap.insert(std::pair<std::string, NuttyResource<bgfx::TextureHandle>*>(_resourceID, new NuttyResource<bgfx::TextureHandle>()));
-		}
-		*textureMap[_resourceID]->GetPtr() = nutty_TextureLoader->LoadTexture(_fileLocation, 1024, 1024);*/
-
-		//create material instance and place at the resourceID
+		
 		if (!materialMap.contains(_resourceID))
 		{
 			materialMap.insert(std::pair<std::string, NuttyResource<NuttyMaterial>*>(_resourceID, new NuttyResource<NuttyMaterial>()));

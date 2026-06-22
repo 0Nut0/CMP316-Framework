@@ -26,9 +26,8 @@ void LevelScene::Init()
 	nutty_System->nutty_ResourceManager->LoadModel("Pikachu", "Assets/Pikachu_B.obj",false,pikachu);
 	auto pPhysics = ecs->AddComponent<Nutty::NuttyPhysicsComponent>(pikachu.ent);
 	t = ecs->AddComponent<Nutty::NuttyTransformComponent>(pikachu.ent);
-	t->position = { 0,1000,0 };
+	t->position = { 0,20,0 };
 	t->scale = { 100.f,100.f,100.f };
-	t->rotation.w = 90.f;
 	auto r = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(pikachu.ent);
 	r->shader = "DefaultShader";
 	r->visible = true;
@@ -40,11 +39,11 @@ void LevelScene::Init()
 	pPhysics->motionType = JPH::EMotionType::Dynamic;
 	pPhysics->mass = 0.5f;
 
-	nutty_System->nutty_IPhysics->CreateBody(pikachu , 0.1f, ObjectLayers::MOVING);
+	//nutty_System->nutty_IPhysics->CreateBody(pikachu , 0.1f, ObjectLayers::MOVING);
 
-	auto ground = ecs->create("Ground");
+	ground = ecs->create("Ground");
 	nutty_System->nutty_ResourceManager->LoadPlane("Ground", 50, 50, ground);
-	auto transform = ecs->AddComponent<Nutty::NuttyTransformComponent>(ground.ent);
+	groundTransform = ecs->AddComponent<Nutty::NuttyTransformComponent>(ground.ent);
 
 	auto groundResource = ecs->GetComponent<Nutty::NuttyResourceInfoComponent>(ground);
 
@@ -55,8 +54,8 @@ void LevelScene::Init()
 	groundRenderInfo->shader = "DefaultShader";
 	groundRenderInfo->visible = true;
 	groundRenderInfo->topology = Nutty::NuttyTopology::TRI_STRIP;
-	transform->position = { 0,-10,0 };
-	transform->scale = { 200,200,200 };
+	groundTransform->position = { 0,-10,0 };
+	groundTransform->scale = { 200,1.f,200 };
 
 	auto physics = ecs->AddComponent<Nutty::NuttyPhysicsComponent>(ground.ent);
 	physics->bodyShape = JPH::EShapeSubType::Box;
@@ -108,6 +107,17 @@ void LevelScene::HandleGUI()
 	if (nutty_System->nutty_ImGui->NuttyGUICreateSliderFloat3("Position", &t->position.x, -1000, 1000)) 
 	{
 		nutty_System->nutty_Transformer->SetEntityPosition(t->position, pikachu);
+	};
+
+	if (nutty_System->nutty_ImGui->NuttyGUICreateSliderFloat3("Rotation Angle : ", &t->rotationAngles.x, -180,180))
+	{
+		nutty_System->nutty_Transformer->SetEntityRotation(t->rotationAngles,pikachu);
+	}
+	
+	if (nutty_System->nutty_ImGui->NuttyGUICreateSliderFloat3("GroundPosition : ", &groundTransform->position.x, -100, 100)) 
+	{
+		nutty_System->nutty_Transformer->SetEntityPosition(groundTransform->position,ground);
+
 	};
 
 

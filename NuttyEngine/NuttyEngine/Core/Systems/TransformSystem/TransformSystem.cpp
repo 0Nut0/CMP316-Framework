@@ -45,25 +45,28 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
 		mesh->boundingBox.minZ = transform->origin.z;
 
+
 		//translate mesh to origin, calculate matrices
-
 		transform->world = glm::identity<glm::mat4>();
-		//transform->world = glm::translate(transform->world, transform->position) * glm::rotate(transform->world,2.f* acos(transform->rotation.w),glm::axis(transform->rotation)) * glm::scale(transform->world, transform->scale);
-		transform->world = glm::translate(transform->world, transform->position) * glm::scale(transform->world, transform->scale);
+		
+		transform->world = glm::translate(transform->world, transform->position);
+		transform->world = glm::translate(transform->world, transform->origin);
 
-		//translate back
+		//calculate matrices
+		glm::mat4 rotation = glm::identity<glm::mat4>();
+		glm::mat4 scale = glm::identity<glm::mat4>();
+
+		rotation = glm::rotate(rotation, (2.f * acos(transform->orientation.w)), glm::axis(transform->orientation));
+
+		scale = glm::scale(scale , transform->scale);
+
+		//multiply matrices to produce final matrix then translate inverse of the origin back to world position
+		transform->world *= rotation * scale;
+
+		transform->world = glm::translate(transform->world, -transform->origin);
 
 	}
-
-
-
-
-
-	
-
 }
-
-
 
 void Nutty::NuttyTransformer::Update(float _dt)
 {
@@ -79,23 +82,37 @@ void Nutty::NuttyTransformer::Update(float _dt)
 	
 	}
 }
-
-//use if the object has physics enabled
+//if physics object. also updates the body position in simulation
 void Nutty::NuttyTransformer::SetEntityPosition(glm::vec3 _position, NuttyEntity& _entity)
 {
 	NuttyPhysicsComponent* physicsComp = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
-	physics->SetBodyPosition(_position, physicsComp);
+	NuttyTransformComponent* transform = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
+
+	if(physics)
+		physics->SetBodyPosition(_position, physicsComp);
 }
-//use if the object has physics enabled
-void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _rotation, NuttyEntity& _entity)
+//if physics object. also updates the body rotation in simulation
+void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& _entity)
 {
 	NuttyPhysicsComponent* physicsComp = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
-	physics->SetBodyPosition(_rotation, physicsComp);
+	NuttyTransformComponent* transform = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
+	glm::quat _rotation = glm::quat(glm::radians(_angles));
+	_rotation = glm::normalize(_rotation);
+	transform->orientation = _rotation;
 
+	if (physics) 
+	{
+		physics->SetBodyRotation(_rotation, physicsComp);
+	}
 }
-//use if the object has physics enabled
+//if physics object. also updates the body scale in simulation
 void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _entity)
 {
 	NuttyPhysicsComponent* physicsComp = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
-	physics->SetBodyScale(_scale, physicsComp);
+	NuttyTransformComponent* transform = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
+
+	if(physics)
+		physics->SetBodyScale(_scale, physicsComp);
 }
+
+

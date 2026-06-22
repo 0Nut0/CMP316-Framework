@@ -17,8 +17,10 @@ namespace Nutty
 		~NuttyTransformer();
 		void Init() override;
 		void Update(float _dt) override;
+
+		//these communicate with physics
 		void SetEntityPosition(glm::vec3 position, NuttyEntity& _entity) override;
-		void SetEntityRotation(glm::vec3 position, NuttyEntity& _entity) override;
+		void SetEntityRotation(glm::vec3 _angles, NuttyEntity& _entity) override;
 		void SetEntityScale(glm::vec3 position, NuttyEntity& _entity) override;
 	private:
 		void UpdateLocalTransform(NuttyEntity& _entity);

@@ -87,12 +87,16 @@ namespace Nutty
 		for (auto [entity,physics,transform] : view.each())
 		{
 			//update transforms of all objects then tick the physics system
+			
+			if (bodyInterface->IsAdded(physics.id)) 
+			{
+				JPH::Vec3 position = bodyInterface->GetPosition(physics.id);
+				JPH::Quat rotation = bodyInterface->GetRotation(physics.id);
 
-			JPH::Vec3 position = bodyInterface->GetPosition(physics.id);
-			JPH::Quat rotation = bodyInterface->GetRotation(physics.id);
+				transform.position = glm::vec3(position.GetX(), position.GetY(), position.GetZ());
+				transform.orientation = glm::quat(rotation.GetX(), rotation.GetY(), rotation.GetZ(), rotation.GetW());
+			}
 
-			transform.position = glm::vec3(position.GetX(), position.GetY(), position.GetZ());
-			transform.rotation = glm::quat(rotation.GetX(), rotation.GetY(), rotation.GetZ(), rotation.GetW());
 		}
 
 		system->OptimizeBroadPhase();
@@ -105,7 +109,7 @@ namespace Nutty
 		collisionSteps = _steps;
 	}
 
-	//for Half Extent, if its a sphere just pass radius into the x component of the vector, _conves radius is the internal radius inside of the shape used as a backup for collision just in case, layer is the layer the object belongs to. e.g Moving
+	//for Half Extent, if its a sphere just pass radius into the x component of the vector, _conves radius is the internal radius inside of the shape, used to round off corners for collision just in case, layer is the layer the object belongs to. e.g Moving
 	void NuttyPhysics::CreateBody(NuttyEntity& _entity,float _convexRadius, JPH::ObjectLayer _layer)
 	{
 		NuttyPhysicsComponent* physicsComponent = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
@@ -119,9 +123,9 @@ namespace Nutty
 		}
 
 		glm::vec3 pos = transformComponent->position;
-		glm::quat rot = transformComponent->rotation;
+		glm::quat rot = transformComponent->orientation;
 		
-		JPH::Vec3 position = {pos.x - transformComponent->origin.x,pos.y - transformComponent->origin.y,pos.z-transformComponent->origin.z};
+		JPH::Vec3 position = {pos.x,pos.y,pos.z};
 		JPH::Quat rotation = JPH::Quat::sIdentity();
 		
 		//if theres any no zero value in provided rotation then pass it on
@@ -131,13 +135,22 @@ namespace Nutty
 		}
 
 	//create a body and add it to the simulation
+		JPH::BoxShapeSettings shape;
 		switch (physicsComponent->bodyShape)
 		{
 		case JPH::EShapeSubType::Box:
+		case JPH::EShapeSubType::Plane:
 		{
-			JPH::BoxShapeSettings shape;
-			shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x/2.f) * transformComponent->scale.x, (mesh->boundingBox.size.y / 2.f)* transformComponent->scale.y, (mesh->boundingBox.size.z / 2.f) * transformComponent->scale.z);
 			shape.mConvexRadius = 0.0f;
+
+			if (physicsComponent->bodyShape == JPH::EShapeSubType::Plane) 
+			{
+				shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x / 2.f) * transformComponent->scale.x, 0.1f, (mesh->boundingBox.size.z / 2.f) * transformComponent->scale.z);
+			}
+			else 
+			{
+				shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x/2.f) * transformComponent->scale.x, (mesh->boundingBox.size.y / 2.f)* transformComponent->scale.y, (mesh->boundingBox.size.z / 2.f) * transformComponent->scale.z);
+			}
 
 			JPH::Shape::ShapeResult ref = shape.Create();
 

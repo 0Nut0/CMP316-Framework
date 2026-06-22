@@ -27,4 +27,6 @@ private:
 	Nutty::NuttyTransformComponent* t;
 	bool isDebug;
 	Nutty::NuttyEntity pikachu;
+	Nutty::NuttyEntity ground;
+	Nutty::NuttyTransformComponent* groundTransform;
 };
