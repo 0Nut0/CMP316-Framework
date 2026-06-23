@@ -16,6 +16,7 @@
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
 #include "imgui_impl_sdl3.h"
 #include "Input/Input.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
@@ -74,7 +75,7 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 	//create shader types
 	nutty_ShaderManager->CreateShader<NuttyGUIShader>("ImGuiShader");
 	nutty_ShaderManager->CreateShader<BaseShader>("DefaultShader");
-
+	nutty_ShaderManager->CreateShader<NuttyBoundingBoxShader>("BoundsShader");
 
 	nutty_Renderer->Init();
 
@@ -88,7 +89,9 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 	guiShader->Init();
 	guiShader->CreateFontAtlasHandle();
 
-
+	NuttyBoundingBoxShader* boundShader = nutty_ShaderManager->GetShader<NuttyBoundingBoxShader>("BoundsShader");
+	boundShader->loadShaders("GeneratedShaderFiles/dxbc/Vertex.sc.bin", "GeneratedShaderFiles/dxbc/Bounds_ps.sc.bin", nutty_FileLoader.get());
+	boundShader->Init();
 
 }
 

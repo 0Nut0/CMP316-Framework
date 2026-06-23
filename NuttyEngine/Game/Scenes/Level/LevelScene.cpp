@@ -28,6 +28,7 @@ void LevelScene::Init()
 	t = ecs->AddComponent<Nutty::NuttyTransformComponent>(pikachu.ent);
 	t->position = { 0,20,0 };
 	t->scale = { 100.f,100.f,100.f };
+	t->centreOrigin = true;
 	auto r = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(pikachu.ent);
 	r->shader = "DefaultShader";
 	r->visible = true;
@@ -64,7 +65,6 @@ void LevelScene::Init()
 	physics->motionQuality = JPH::EMotionQuality::Discrete;
 	physics->motionType = JPH::EMotionType::Static;
 	nutty_System->nutty_IPhysics->CreateBody(ground,0.1f,ObjectLayers::NON_MOVING);
-
 
 
 
@@ -107,6 +107,10 @@ void LevelScene::HandleGUI()
 	if (nutty_System->nutty_ImGui->NuttyGUICreateSliderFloat3("Position", &t->position.x, -1000, 1000)) 
 	{
 		nutty_System->nutty_Transformer->SetEntityPosition(t->position, pikachu);
+	};
+	if (nutty_System->nutty_ImGui->NuttyGUICreateSliderFloat3("Scale", &t->scale.x, -1000, 1000)) 
+	{
+		nutty_System->nutty_Transformer->SetEntityScale(t->scale, pikachu);
 	};
 
 	if (nutty_System->nutty_ImGui->NuttyGUICreateSliderFloat3("Rotation Angle : ", &t->rotationAngles.x, -180,180))

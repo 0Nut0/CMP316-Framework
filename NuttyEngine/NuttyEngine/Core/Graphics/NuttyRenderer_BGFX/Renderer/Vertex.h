@@ -4,7 +4,7 @@ namespace Nutty
 {
 	struct Vertex 
 	{
-		Vertex() : position(0.f,0.f,0.f), normal(0.f,0.f,0.f), colour(0.f, 0.f, 0.f, 0.f), UV(0.f, 0.f)
+		Vertex() : position(0.f,0.f,0.f), normal(0.f,0.f,0.f), colour(1.f, 1.f, 1.f, 1.f), UV(0.f, 0.f)
 		{
 			
 		}
@@ -16,7 +16,7 @@ namespace Nutty
 			normal = _inVertex.normal;
 		}
 
-		Vertex(glm::vec3 _position,glm::vec3 _normal, glm::vec4 _colour, glm::vec2 _uv) : position(_position), normal(_normal), colour(_colour), UV(UV)
+		Vertex(glm::vec3 _position,glm::vec3 _normal,glm::vec2 _uv, glm::vec4 _colour) : position(_position), normal(_normal), colour(_colour), UV(UV)
 		{
 
 		}

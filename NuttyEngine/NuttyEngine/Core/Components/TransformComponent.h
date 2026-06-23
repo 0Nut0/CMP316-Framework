@@ -2,7 +2,6 @@
 //#include "DirectXMath.h"
 #include "glm/glm.hpp"
 #include "glm/gtc/quaternion.hpp"
-#include "Systems/MeshSytem/BoundingBox.h"
 namespace Nutty 
 {
 	struct NuttyTransformComponent 
@@ -18,6 +17,6 @@ namespace Nutty
 		glm::quat prevRotation = glm::identity<glm::quat>();
 		glm::vec3 prevScale = glm::vec3{0.f,0.f,0.f};
 
-		Nutty::NuttyBoundingBox boundBox;
+		bool centreOrigin = false;
 	};
 }

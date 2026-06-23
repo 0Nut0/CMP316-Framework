@@ -17,6 +17,7 @@
 #include "imgui_impl_sdl3.h"
 #include "Systems/CameraSystem/CameraSystem.h"
 #include "Components/TransformComponent.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
 
 namespace Nutty 
 {
@@ -25,6 +26,7 @@ namespace Nutty
 	{
 		/*vertexLayout = new bgfx::VertexLayout();
 		programHandle = new bgfx::ProgramHandle();*/
+
 	}
 
 	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd, NuttyShaderManager* _shaderManager ,NuttyCameraSystem* _cameraSystem)
@@ -77,7 +79,7 @@ namespace Nutty
 			.add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
 			.add(bgfx::Attrib::Normal, 3, bgfx::AttribType::Float)
 			.add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float)
-			.add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Float)
+			.add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Float,true)
 			.end();
 
 		const bgfx::InternalData* dat = bgfx::getInternalData();
@@ -87,13 +89,14 @@ namespace Nutty
 
 
 		shaderManager->GetShader<NuttyGUIShader>("ImGuiShader")->SetVertexLayout(*vertexLayout);
-	
+		shaderManager->GetShader<BaseShader>("DefaultShader")->SetVertexLayout(*vertexLayout);
+		shaderManager->GetShader<NuttyBoundingBoxShader>("BoundsShader")->SetVertexLayout(*vertexLayout);
 
 		io = &ImGui::GetIO();
 
 		perspectiveProjectionMat = (glm::perspectiveLH(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
 		orthoProjectionMat = glm::orthoLH(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
-	
+		drawBoundBoxes = true;
 	}
 	void NuttyRendererBGFX::Shutdown() 
 	{
@@ -122,11 +125,13 @@ namespace Nutty
 		
 		for (auto it : renderables) 
 		{
+			NuttyEntity entity = _reg->get<NuttyEntity>(it);
 			NuttyRenderInfoComponent* renderable = &renderables->get(it);
 			NuttyResourceInfoComponent* resourceInfo = _reg->try_get<NuttyResourceInfoComponent>(it);
 			NuttyTransformComponent* transform = _reg->try_get<NuttyTransformComponent>(it);
-			NuttyEntity entity = _reg->get<NuttyEntity>(it);
-		
+			NuttyMesh* mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
+			NuttyMaterial* material = resourceManager->GetModelMaterial(resourceInfo->resourceID)->GetPtr();
+
 			if ((renderable && resourceInfo && transform) && renderable->visible) 
 			{
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
@@ -161,11 +166,37 @@ namespace Nutty
 
 				shader->SetWorldMatrix(transform->world);
 				shader->SetViewTransform(view, perspectiveProjectionMat,0);
-				shader->SubmitToRenderer(resourceInfo, resourceManager,0);
+				shader->SubmitToRenderer(resourceInfo, mesh,material,0);
+				
+				if (drawBoundBoxes) 
+				{
+					//shader->DrawMeshBounds(transform->world, 0, mesh);
+					NuttyBoundingBoxShader* boundsShader = shaderManager->GetShader<NuttyBoundingBoxShader>("BoundsShader");
+					
+					renderState = BGFX_STATE_PT_LINES | BGFX_STATE_WRITE_RGB | BGFX_STATE_DEPTH_TEST_LESS;
+					boundsShader->SetState(renderState);
+					boundsShader->SetViewTransform(view, perspectiveProjectionMat, 0);
+					boundsShader->SetWorldMatrix(transform->world);
+					boundsShader->submitToRenderer(0, mesh);
+				}
+				
+
+		
+
+
+
+
 			}
 			
 		}
 		
+		//render bound boxes if set to
+
+		
+
+
+
+
 		//render Gui
 		NuttyGUIShader* guiShader = shaderManager->GetShader<NuttyGUIShader>("ImGuiShader");
 
@@ -179,7 +210,7 @@ namespace Nutty
 		guiShader->SetWorldMatrix(guiWorld);
 		guiShader->SetViewTransform(guiView, orthoProjectionMat,1);
 		ImGui::Render();
-		guiShader->SubmitToRenderer(nullptr, nullptr,0);
+		guiShader->SubmitToRenderer(nullptr, nullptr,nullptr,1);
 
 		bgfx::frame();
 	}
@@ -206,6 +237,7 @@ namespace Nutty
 		bgfx::reset(n_renderWidth, n_renderHeight);
 	}
 
+
 	void NuttyRendererBGFX::SetRenderWidth(float _width)
 	{
 		n_renderWidth = _width;
@@ -226,6 +258,10 @@ namespace Nutty
 	void NuttyRendererBGFX::SetDebug(bool _debug)
 	{
 		n_debug = _debug;
+	}
+	void NuttyRendererBGFX::SetDrawBoundingBoxes(bool _drawBounds)
+	{
+		drawBoundBoxes = _drawBounds;
 	}
 	void NuttyRendererBGFX::SetResourceManager(NuttyResourceManager* _resourceManager)
 	{

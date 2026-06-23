@@ -3,6 +3,7 @@
 #include <limits.h>
 namespace Nutty 
 {
+	struct Vertex;
 	//https://cppreference.com/cpp/types/numeric_limits
 	struct NuttyBoundingBox 
 	{
@@ -13,6 +14,11 @@ namespace Nutty
 		float minY = (std::numeric_limits<float>::max)();
 		float minZ = (std::numeric_limits<float>::max)();
 
+
+
 		glm::vec3 size;
+		glm::vec3 preScaledSize;
+		std::vector<Vertex> asVertices;
+		std::vector<uint32_t> indices;
 	};
 }

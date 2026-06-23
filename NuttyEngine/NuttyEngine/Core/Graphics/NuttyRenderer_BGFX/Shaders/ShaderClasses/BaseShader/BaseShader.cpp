@@ -7,6 +7,8 @@
 #include "Components/RenderInfoComponent.h"
 #include "Systems/ECS/ECS.h"
 #include "glm/gtc/type_ptr.hpp"
+#include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
+
 namespace Nutty 
 {
 	BaseShader::BaseShader() 
@@ -14,15 +16,6 @@ namespace Nutty
 		vsh.idx = 0;
 		psh.idx = 0;
 	}
-
-	/*void BaseShader::U_SetMVP(glm::mat4 _world, glm::mat4 _view, glm::mat4 _projection)
-	{
-	
-		glm::mat4 mvp = _world * _view * _projection;
-		bgfx::setUniform(u_mvp, &mvp);
-	}*/
-
-
 	BaseShader::~BaseShader() 
 	{
 
@@ -91,38 +84,66 @@ namespace Nutty
 		bgfx::setState(_state);
 	}
 
-	void BaseShader::SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyResourceManager* _resourceManager, int _stream)
+	
+
+	void BaseShader::SetVertexLayout(const bgfx::VertexLayout& _vertexLayout)
+	{
+		layout = _vertexLayout;
+	}
+
+	//void BaseShader::DrawMeshBounds(glm::mat4 _world, int _view, NuttyMesh* _mesh)
+	//{
+	//		NuttyBoundingBox& boundBox = _mesh->boundingBox;
+
+	//		bgfx::TransientVertexBuffer vertexBuffer;
+	//		bgfx::TransientIndexBuffer indexBuffer;
+
+	//		bgfx::allocTransientVertexBuffer(&vertexBuffer, boundBox.asVertices.size(), layout);
+	//		bgfx::allocTransientIndexBuffer(&indexBuffer, boundBox.indices.size(), true);
+
+	//		memcpy(indexBuffer.data, boundBox.indices.data(), sizeof(uint32_t) * boundBox.indices.size());
+	//		memcpy(vertexBuffer.data, boundBox.asVertices.data(), sizeof(Vertex) * boundBox.asVertices.size());
+
+	//		bgfx::setVertexBuffer(0, &vertexBuffer);
+	//		bgfx::setIndexBuffer(&indexBuffer);
+	//		bgfx::setState(BGFX_DEBUG_WIREFRAME | BGFX_STATE_CULL_CCW);
+	//		bgfx::setTransform(glm::value_ptr(_world));
+	//		bgfx::submit(_view, program);
+	//}
+
+	void BaseShader::SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyMesh* _mesh, NuttyMaterial* _meshMaterial, int _view)
 	{
 		//using the resource info, communicate with the resource manager to get all meshes/textures associated with the ID and use for render pass
 		//obtain any mesh, material or single texture related to this entities resource ID and submit to the shader
-		NuttyMesh* mesh = _resourceManager->GetModel(_resourceInfo->resourceID)->GetPtr();
-		NuttyMaterial* meshMaterial = _resourceManager->GetModelMaterial(_resourceInfo->resourceID)->GetPtr();
 
-		if (mesh) 
+		if (_mesh) 
 		{
-			bgfx::setVertexBuffer(_stream, mesh->vertexBuffer);
+			bgfx::setVertexBuffer(0, _mesh->vertexBuffer);
 			
-			bgfx::setIndexBuffer(mesh->indexBuffer);
+			bgfx::setIndexBuffer(_mesh->indexBuffer);
 			
-			if ( meshMaterial) 
+			if (_meshMaterial) 
 			{
-				if(bgfx::isValid(meshMaterial->albedo))
-					bgfx::setTexture(0, u_sampler, meshMaterial->albedo);
+				if(bgfx::isValid(_meshMaterial->albedo))
+					bgfx::setTexture(0, u_sampler, _meshMaterial->albedo);
 
-				if (bgfx::isValid(meshMaterial->normal))
-					bgfx::setTexture(1, u_sampler, meshMaterial->normal);
+				if (bgfx::isValid(_meshMaterial->normal))
+					bgfx::setTexture(1, u_sampler, _meshMaterial->normal);
 
-				if (bgfx::isValid(meshMaterial->reflection))
-					bgfx::setTexture(2, u_sampler, meshMaterial->reflection);
+				if (bgfx::isValid(_meshMaterial->reflection))
+					bgfx::setTexture(2, u_sampler, _meshMaterial->reflection);
 
-				if (bgfx::isValid(meshMaterial->roughness))
-					bgfx::setTexture(3, u_sampler, meshMaterial->roughness);
+				if (bgfx::isValid(_meshMaterial->roughness))
+					bgfx::setTexture(3, u_sampler, _meshMaterial->roughness);
 
-				if (bgfx::isValid(meshMaterial->occlusion))
-					bgfx::setTexture(4, u_sampler, meshMaterial->occlusion);
+				if (bgfx::isValid(_meshMaterial->occlusion))
+					bgfx::setTexture(4, u_sampler, _meshMaterial->occlusion);
 
 			}
-			bgfx::submit(0, program);
+			bgfx::submit(_view, program);
+
+
+
 		}
 	}
 }

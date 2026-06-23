@@ -45,6 +45,9 @@ namespace Nutty
 		
 
 		void SetDebug(bool _debug);
+		void SetDrawBoundingBoxes(bool _drawBounds);
+
+
 		void SetResourceManager(NuttyResourceManager* _resourceManager);
 
 		const glm::mat4 GetPerspectiveProjectionMatrix();
@@ -56,9 +59,11 @@ namespace Nutty
 		void resize();
 
 	private:
+
 		float n_renderWidth;
 		float n_renderHeight;
 		bool n_debug;
+		bool drawBoundBoxes;
 		SDL_Window* window;
 		ImGuiIO* io;
 

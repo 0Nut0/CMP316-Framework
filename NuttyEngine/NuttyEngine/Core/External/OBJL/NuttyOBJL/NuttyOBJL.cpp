@@ -2,9 +2,9 @@
 #include "NuttyOBJL.h"
 #include "Systems/MeshSytem/Mesh.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
-#include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
 #include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
 #include "Systems/MeshSytem/BoundingBox.h"
+#include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
 namespace Nutty 
 {
 	Nutty::NuttyOBJLoader::NuttyOBJLoader(NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader)
@@ -203,6 +203,39 @@ namespace Nutty
 		//size of the bounding box gained from max - min, size vector is the diagonal running from the smallest corner to farthest
 		boundBox.size = glm::vec3(boundBox.maxX - boundBox.minX, boundBox.maxY - boundBox.minY, boundBox.maxZ - boundBox.minZ);
 		
+		//also create vertices and indices for the bounding volume to allow for rendering its wireframe;
+
+		boundBox.asVertices =
+		{
+			Vertex({boundBox.minX,boundBox.minY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//front bottom left //0
+			Vertex({boundBox.maxX,boundBox.minY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//front bottom right //1
+			Vertex({boundBox.maxX,boundBox.maxY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//front top right //2
+			Vertex({boundBox.minX,boundBox.maxY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//front top left //3
+
+			Vertex({boundBox.minX,boundBox.minY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//back bottom left // 4
+			Vertex({boundBox.maxX,boundBox.minY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//back bottom right // 5 
+			Vertex({boundBox.maxX,boundBox.maxY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//back top right // 6 
+			Vertex({boundBox.minX,boundBox.maxY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f })//back top left // 7 
+
+		};
+
+		boundBox.indices =
+		{
+			//front face
+			0,1,2,0,2,3,
+			//back face
+			5,4,7,5,7,6,
+			//top face
+			3,2,6,3,6,7,
+			//bottom face
+			4,5,1,4,1,0,
+			//left face
+			4,0,3,4,3,7,
+			//right face
+			1,5,6,1,6,2
+		};
+		
+		boundBox.preScaledSize = boundBox.size;
 		_mesh->boundingBox = boundBox;
 		
 	}

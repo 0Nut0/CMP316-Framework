@@ -36,14 +36,28 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 		//update size vector with scale, then update bounding box values
 		mesh->boundingBox.size *= transform->scale;
 
-		mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
-		mesh->boundingBox.minX = transform->origin.x;
+		if (transform->centreOrigin)
+			transform->origin = glm::vec3(mesh->boundingBox.preScaledSize/2.f);//centre origin is half the diagonal size vector of the bounding volume
 
-		mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
-		mesh->boundingBox.minY = transform->origin.y;
+		//mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
+		//mesh->boundingBox.minX = transform->origin.x;
 
-		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
-		mesh->boundingBox.minZ = transform->origin.z;
+		//mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
+		//mesh->boundingBox.minY = transform->origin.y;
+
+		//mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
+		//mesh->boundingBox.minZ = transform->origin.z;
+
+		
+		//mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
+		//mesh->boundingBox.minX = transform->origin.x;
+
+		//mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
+		//mesh->boundingBox.minY = transform->origin.y;
+
+		//mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
+		//mesh->boundingBox.minZ = transform->origin.z;
+
 
 
 		//translate mesh to origin, calculate matrices
@@ -61,9 +75,10 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 		scale = glm::scale(scale , transform->scale);
 
 		//multiply matrices to produce final matrix then translate inverse of the origin back to world position
-		transform->world *= rotation * scale;
+		transform->world = transform->world *  rotation * scale;
 
-		transform->world = glm::translate(transform->world, -transform->origin);
+		glm::vec3 invOrigin = -transform->origin;
+		transform->world = glm::translate(transform->world,invOrigin);
 
 	}
 }
@@ -100,7 +115,7 @@ void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& 
 	_rotation = glm::normalize(_rotation);
 	transform->orientation = _rotation;
 
-	if (physics) 
+	if (physicsComp) 
 	{
 		physics->SetBodyRotation(_rotation, physicsComp);
 	}
