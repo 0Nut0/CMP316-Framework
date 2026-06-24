@@ -37,49 +37,46 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 		mesh->boundingBox.size *= transform->scale;
 
 		if (transform->centreOrigin)
-			transform->origin = glm::vec3(mesh->boundingBox.preScaledSize/2.f);//centre origin is half the diagonal size vector of the bounding volume
+			transform->origin = mesh->boundingBox.centre;
 
-		//mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
-		//mesh->boundingBox.minX = transform->origin.x;
+		mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
+		mesh->boundingBox.minX = transform->origin.x;
 
-		//mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
-		//mesh->boundingBox.minY = transform->origin.y;
+		mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
+		mesh->boundingBox.minY = transform->origin.y;
 
-		//mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
-		//mesh->boundingBox.minZ = transform->origin.z;
+		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
+		mesh->boundingBox.minZ = transform->origin.z;
 
 		
-		//mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
-		//mesh->boundingBox.minX = transform->origin.x;
+		mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
+		mesh->boundingBox.minX = transform->origin.x;
 
-		//mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
-		//mesh->boundingBox.minY = transform->origin.y;
+		mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
+		mesh->boundingBox.minY = transform->origin.y;
 
-		//mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
-		//mesh->boundingBox.minZ = transform->origin.z;
+		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
+		mesh->boundingBox.minZ = transform->origin.z;
 
-
-
-		//translate mesh to origin, calculate matrices
-		transform->world = glm::identity<glm::mat4>();
-		
-		transform->world = glm::translate(transform->world, transform->position);
-		transform->world = glm::translate(transform->world, transform->origin);
-
+	
 		//calculate matrices
 		glm::mat4 rotation = glm::identity<glm::mat4>();
 		glm::mat4 scale = glm::identity<glm::mat4>();
+		glm::mat4 translation = glm::identity<glm::mat4>();
 
-		rotation = glm::rotate(rotation, (2.f * acos(transform->orientation.w)), glm::axis(transform->orientation));
+		//calculate rotation and scale
+		rotation = glm::mat4_cast(transform->orientation);
+		scale = glm::scale(glm::identity<glm::mat4>(), transform->scale);
 
-		scale = glm::scale(scale , transform->scale);
+		//translate to position then subtract the origin
+		translation = glm::translate(translation, transform->position);
+		translation = glm::translate(translation, transform->origin);
 
-		//multiply matrices to produce final matrix then translate inverse of the origin back to world position
-		transform->world = transform->world *  rotation * scale;
+		//translate positive the origin to restore world position
+		transform->world = translation * rotation * scale;
+		transform->world = glm::translate(transform->world, -transform->origin);
 
-		glm::vec3 invOrigin = -transform->origin;
-		transform->world = glm::translate(transform->world,invOrigin);
-
+		
 	}
 }
 

@@ -18,6 +18,7 @@ namespace Nutty
 
 		glm::vec3 size;
 		glm::vec3 preScaledSize;
+		glm::vec3 centre;
 		std::vector<Vertex> asVertices;
 		std::vector<uint32_t> indices;
 	};

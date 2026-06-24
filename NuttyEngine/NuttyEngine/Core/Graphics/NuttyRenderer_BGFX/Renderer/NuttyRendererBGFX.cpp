@@ -156,11 +156,6 @@ namespace Nutty
 
 
 				shader->SetState(renderState);
-
-				//glm::mat4 world = glm::identity<glm::mat4>();
-
-				//world = glm::translate(world, transform->position) * glm::scale(world,transform->scale);
-
 				glm::mat4 view = camSystem->GetViewMatrix();
 
 
@@ -189,14 +184,6 @@ namespace Nutty
 			}
 			
 		}
-		
-		//render bound boxes if set to
-
-		
-
-
-
-
 		//render Gui
 		NuttyGUIShader* guiShader = shaderManager->GetShader<NuttyGUIShader>("ImGuiShader");
 

@@ -202,7 +202,7 @@ namespace Nutty
 		}
 		//size of the bounding box gained from max - min, size vector is the diagonal running from the smallest corner to farthest
 		boundBox.size = glm::vec3(boundBox.maxX - boundBox.minX, boundBox.maxY - boundBox.minY, boundBox.maxZ - boundBox.minZ);
-		
+		boundBox.centre = glm::vec3(boundBox.minX + boundBox.maxX, boundBox.minY + boundBox.maxY, boundBox.minZ + boundBox.maxZ) / 2.f;
 		//also create vertices and indices for the bounding volume to allow for rendering its wireframe;
 
 		boundBox.asVertices =

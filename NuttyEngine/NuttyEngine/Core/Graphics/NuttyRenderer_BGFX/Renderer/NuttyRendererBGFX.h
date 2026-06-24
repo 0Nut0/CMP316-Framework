@@ -3,7 +3,6 @@
 #include "PrivateInterfaces/INuttyRenderer.h"
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BaseShader/BaseShader.h"
 struct SDL_Window;
-struct MeshComponent;
 
 namespace bgfx
 {
