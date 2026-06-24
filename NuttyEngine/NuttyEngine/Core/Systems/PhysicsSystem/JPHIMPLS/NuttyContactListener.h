@@ -9,6 +9,7 @@
 namespace Nutty 
 {
 	class NuttyECS;
+	struct NuttyICollisionHandler;
 	class NuttyContactListener : public JPH::ContactListener 
 	{
 	public:
@@ -19,9 +20,11 @@ namespace Nutty
 
 		virtual void OnContactAdded(const JPH::Body& inBody1, const JPH::Body& inBody2, const JPH::ContactManifold& inManifold, JPH::ContactSettings& ioSettings) override;
 
+		void SetCollisionHandler(NuttyICollisionHandler* _handler);
 
 	private:
 		Nutty::NuttyECS* ecs;
+		NuttyICollisionHandler* handler;
 	};
 
 }

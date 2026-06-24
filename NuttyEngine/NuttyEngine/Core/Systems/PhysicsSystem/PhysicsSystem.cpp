@@ -17,6 +17,7 @@
 #include "Components/TransformComponent.h"
 #include "Components/PhysicsComponent.h"
 #include "ResourceManager/ResourceManager.h"
+#include "SharedInterfaces/ICollisionHandler.h"
 
 namespace Nutty 
 {
@@ -94,8 +95,6 @@ namespace Nutty
 				JPH::Quat rotation = bodyInterface->GetRotation(physics.id);
 
 				NuttyEntity* ent = ecs->Registry()->try_get<NuttyEntity>(entity);
-				if(ent && ent->_name == "Pikachu")
-					std::cout << "\rJOLT BODY ROTATION : " << "X : " << rotation.GetX() << "Y : " << rotation.GetY() << "Z : " << rotation.GetZ() << std::flush;
 
 				transform.position = glm::vec3(position.GetX(), position.GetY(), -position.GetZ());
 				transform.orientation = glm::quat(rotation.GetW(), rotation.GetX(), -rotation.GetY(), rotation.GetZ());
@@ -106,6 +105,11 @@ namespace Nutty
 		system->OptimizeBroadPhase();
 		system->Update(_dt, 1, allocator, jobSystem);
 
+	}
+
+	void NuttyPhysics::SetCollisionHandler(NuttyICollisionHandler* _handler)
+	{
+		contactListener->SetCollisionHandler(_handler);
 	}
 
 	void NuttyPhysics::SetNumCollisionSteps(int _steps)
@@ -180,6 +184,7 @@ namespace Nutty
 			massProperties.mMass = physicsComponent->mass;
 			boxBody.mMassPropertiesOverride = massProperties;
 			boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::CalculateInertia;
+			boxBody.mUserData = static_cast<JPH::uint64>(_entity.ent);
 			physicsComponent->id = bodyInterface->CreateAndAddBody(boxBody, JPH::EActivation::Activate);
 		}
 
@@ -226,6 +231,18 @@ namespace Nutty
 				break;
 		}
 
+	}
+
+	void NuttyPhysics::AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse)
+	{
+		JPH::Vec3 impulse = { _impulse.x,_impulse.y,_impulse.z };
+		bodyInterface->AddImpulse(_id,impulse);
+	}
+
+	void NuttyPhysics::AddForce(JPH::BodyID& _id, glm::vec3 _force)
+	{
+		JPH::Vec3 force = { _force.x,_force.y,_force.z };
+		bodyInterface->AddForce(_id, force);
 	}
 
 }

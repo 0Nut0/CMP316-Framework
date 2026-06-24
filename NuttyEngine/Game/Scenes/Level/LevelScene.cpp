@@ -12,6 +12,7 @@ LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
 	std::cout << "I am level" << std::endl;
 	isDebug = false;
 	ecs = _system->nutty_ECS;
+	collisionHandler = new GameCollisionHandler(_system->nutty_ECS, _system->nutty_IPhysics);
 }
 
 LevelScene::~LevelScene()
@@ -73,7 +74,7 @@ void LevelScene::Init()
 	nutty_System->nutty_ICameraSystem->SetCamera(camEntity);
 
 
-
+	nutty_System->nutty_IPhysics->SetCollisionHandler(collisionHandler);
 
 }
 

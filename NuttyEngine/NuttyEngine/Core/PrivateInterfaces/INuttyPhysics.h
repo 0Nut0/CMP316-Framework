@@ -6,13 +6,16 @@
 namespace JPH 
 {
 	class PhysicsSettings;
+	class BodyID;
 	using ObjectLayer = unsigned short;
+
 
 }
 namespace Nutty 
 {
 	struct NuttyPhysicsComponent;
 	struct NuttyEntity;
+	struct NuttyICollisionHandler;
 	class INuttyPhysics 
 	{
 	public:
@@ -20,7 +23,10 @@ namespace Nutty
 		virtual void Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints) = 0;
 		virtual void Shutdown() = 0;
 		virtual void CreateBody(NuttyEntity& _entity, float convexRadius, JPH::ObjectLayer _layer) = 0;
+		virtual void SetCollisionHandler(NuttyICollisionHandler* _handler) = 0;
 
+		virtual void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse) = 0;
+		virtual void AddForce(JPH::BodyID& _id, glm::vec3 _force) = 0;
 
 	};
 }

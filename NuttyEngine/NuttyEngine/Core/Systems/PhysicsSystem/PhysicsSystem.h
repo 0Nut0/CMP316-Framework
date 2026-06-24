@@ -4,7 +4,6 @@
 #include "PrivateInterfaces/INuttyPhysics.h"
 #include "External/entt/entt.hpp"
 #include "glm/glm.hpp"
-
 namespace JPH 
 {
 	class TempAllocatorImpl;
@@ -24,6 +23,7 @@ namespace Nutty
 
 	class NuttyECS;
 	class NuttyResourceManager;
+	struct NuttyICollisionHandler;
 
 	struct NuttyEntity;
 	struct NuttyPhysicsComponent;
@@ -40,14 +40,22 @@ namespace Nutty
 
 		void Update(float _dt);
 
+		void SetCollisionHandler(NuttyICollisionHandler* _handler) override;
+
 		void SetNumCollisionSteps(int _steps);
-		//component creation listeners
 		
+
 		void CreateBody(NuttyEntity& _entity,float _convexRadius, JPH::ObjectLayer _layer) override;
 		
 		void SetBodyPosition(glm::vec3 _position, NuttyPhysicsComponent* _physicsComp);
 		void SetBodyRotation(glm::quat _rotation, NuttyPhysicsComponent* _physicsComp);
 		void SetBodyScale(glm::vec3 _scale, NuttyPhysicsComponent* _physicsComp);
+
+
+		void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse);
+		void AddForce(JPH::BodyID& _id, glm::vec3 _force);
+		
+
 
 	private:
 		JPH::TempAllocatorImpl* allocator;

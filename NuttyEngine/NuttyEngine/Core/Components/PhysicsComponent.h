@@ -17,6 +17,7 @@ namespace Nutty
 		JPH::EMotionType motionType;
 		float mass;
 		JPH::BodyID id;
+		JPH::ObjectLayer layer;
 
 	};
 }

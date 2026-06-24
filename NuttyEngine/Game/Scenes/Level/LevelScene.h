@@ -4,7 +4,7 @@
 #include "Systems/SceneManager/Scene.h"
 #include "External/entt/entt.hpp"
 #include "Systems/ECS/NuttyEntity.h"
-
+#include "CollisionHandler/GameCollisionHandler.h"
 namespace Nutty 
 {
 	struct NuttyTransformComponent;
@@ -29,4 +29,6 @@ private:
 	Nutty::NuttyEntity pikachu;
 	Nutty::NuttyEntity ground;
 	Nutty::NuttyTransformComponent* groundTransform;
+
+	GameCollisionHandler* collisionHandler;
 };

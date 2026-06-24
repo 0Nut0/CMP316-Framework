@@ -1,6 +1,7 @@
 #include "NuttyContactListener.h"
 #include "Systems/ECS/ECS.h"
 #include "Components/CollisionComponent.h"
+#include "SharedInterfaces/ICollisionHandler.h"
 
 Nutty::NuttyContactListener::NuttyContactListener(Nutty::NuttyECS* _ecs)
 {
@@ -14,41 +15,20 @@ JPH::ValidateResult Nutty::NuttyContactListener::OnContactValidate(const JPH::Bo
 
 void Nutty::NuttyContactListener::OnContactAdded(const JPH::Body& inBody1, const JPH::Body& inBody2, const JPH::ContactManifold& inManifold, JPH::ContactSettings& ioSettings)
 {
-	//get the user data from both bodies. this will be the entt entity handle, find out which is the player, and make a collision component
+	entt::entity entity1;
+	entt::entity entity2;
 
-	const JPH::Body* player = nullptr;
-	const JPH::Body* other = nullptr;
+	entity1 = static_cast<entt::entity>(inBody1.GetUserData());
+	entity2 = static_cast<entt::entity>(inBody2.GetUserData());
 
-	//figure out which body is the player
-	if (inBody1.GetObjectLayer() == ObjectLayers::PLAYER)
-	{
-		player = &inBody1;
-		other = &inBody2;
-	}
-	else if (inBody2.GetObjectLayer() == ObjectLayers::PLAYER)
-	{
-		player = &inBody2;
-		other = &inBody1;
-	}
+	NuttyEntity* nuttyEntity1 = ecs->Registry()->try_get<NuttyEntity>(entity1);
+	NuttyEntity* nuttyEntity2 = ecs->Registry()->try_get<NuttyEntity>(entity2);
 
-	//add collision component to the player. The player system will become the centrepoint of collision handling 
-	if (player && other)
-	{
-		//create and populate collisionComponent on this entity
-		entt::entity ent = static_cast<entt::entity>(player->GetUserData());
-
-		ecs->AddComponent<Nutty::CollisionComponent>(ent);
-
-		Nutty::CollisionComponent* coll = ecs->GetComponent<Nutty::CollisionComponent>(ent);
-
-		coll->CollidedEntity = static_cast<entt::entity>(other->GetUserData());
-		coll->playerEntity = static_cast<entt::entity>(player->GetUserData());
-	}
-
-
-
-
-
-
+	handler->OnCollisionEnter(nuttyEntity1, nuttyEntity2);
 }
 
+void Nutty::NuttyContactListener::SetCollisionHandler(NuttyICollisionHandler* _handler) 
+{
+	//set handler and also pass over the ecs
+	handler = _handler;
+}
