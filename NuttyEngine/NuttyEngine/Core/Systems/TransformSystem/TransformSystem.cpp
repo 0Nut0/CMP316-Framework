@@ -24,7 +24,6 @@ void Nutty::NuttyTransformer::Init()
 void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 {
 	//update bounding box and world matrix
-	//Nutty::NuttyMesh* mesh = ecs->Registry()->try_get<NuttyMesh>(_entity.ent);
 	NuttyTransformComponent* transform = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
 	NuttyResourceInfoComponent* resourceInfo = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);
 	NuttyMesh* mesh = nullptr;
