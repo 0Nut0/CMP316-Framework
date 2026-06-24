@@ -207,32 +207,33 @@ namespace Nutty
 
 		boundBox.asVertices =
 		{
-			Vertex({boundBox.minX,boundBox.minY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//front bottom left //0
-			Vertex({boundBox.maxX,boundBox.minY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//front bottom right //1
-			Vertex({boundBox.maxX,boundBox.maxY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//front top right //2
-			Vertex({boundBox.minX,boundBox.maxY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//front top left //3
+			Vertex({boundBox.minX,boundBox.maxY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,0.f,0.f,1.f }),//front top left //3
+			Vertex({boundBox.minX,boundBox.minY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,0.f,0.f,1.f }),//front bottom left //0
+			Vertex({boundBox.maxX,boundBox.minY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,0.f,0.f,1.f }),//front bottom right //1
+			Vertex({boundBox.maxX,boundBox.maxY,boundBox.minZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,0.f,0.f,1.f }),//front top right //2
 
-			Vertex({boundBox.minX,boundBox.minY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//back bottom left // 4
-			Vertex({boundBox.maxX,boundBox.minY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//back bottom right // 5 
-			Vertex({boundBox.maxX,boundBox.maxY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f }),//back top right // 6 
-			Vertex({boundBox.minX,boundBox.maxY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,1.f,1.f,1.f })//back top left // 7 
+			Vertex({boundBox.minX,boundBox.maxY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,0.f,0.f,1.f }),//back top left // 7
+			Vertex({boundBox.minX,boundBox.minY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,0.f,0.f,1.f }),//back bottom left // 4
+			Vertex({boundBox.maxX,boundBox.minY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,0.f,0.f,1.f }),//back bottom right // 5 
+			Vertex({boundBox.maxX,boundBox.maxY,boundBox.maxZ},{0.f,0.f,0.f},{0.f,0.f}, { 1.f,0.f,0.f,1.f })//back top right // 6 
 
 		};
 
 		boundBox.indices =
 		{
-			//front face
-			0,1,2,0,2,3,
-			//back face
-			5,4,7,5,7,6,
-			//top face
-			3,2,6,3,6,7,
-			//bottom face
-			4,5,1,4,1,0,
-			//left face
-			4,0,3,4,3,7,
-			//right face
-			1,5,6,1,6,2
+			//uses line topology so indices connect the edges of the cubeoid instead of defining triangles
+			0, 1, 
+			1, 2, 
+			2, 3, 
+			3, 0,
+			4, 5, 
+			5, 6, 
+			6, 7, 
+			7, 4, 
+			0, 4, 
+			1, 5, 
+			2, 6, 
+			3, 7  
 		};
 		
 		boundBox.preScaledSize = boundBox.size;
