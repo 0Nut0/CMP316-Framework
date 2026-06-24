@@ -66,9 +66,6 @@ namespace Nutty
 		
 		const bgfx::Caps* caps = bgfx::getCaps();
 		
-
-
-		
 		//clear the viewport, depth buffer and depth stencil
 		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 		bgfx::setViewRect(1, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
@@ -175,12 +172,6 @@ namespace Nutty
 					boundsShader->submitToRenderer(0, mesh);
 				}
 				
-
-		
-
-
-
-
 			}
 			
 		}
@@ -191,8 +182,6 @@ namespace Nutty
 
 		glm::mat4 guiWorld = glm::identity<glm::mat4>();
 		glm::mat4 guiView = glm::identity<glm::mat4>();
-
-
 
 		guiShader->SetWorldMatrix(guiWorld);
 		guiShader->SetViewTransform(guiView, orthoProjectionMat,1);

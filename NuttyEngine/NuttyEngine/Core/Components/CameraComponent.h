@@ -9,7 +9,7 @@ struct NuttyCameraComponent
 	glm::vec3 position = glm::vec3(0,0,0);
 	glm::vec2 rotation = glm::vec3(0,0,0);
 	
-	glm::vec3 forward = glm::vec3(0,0,1);
+	glm::vec3 forward = glm::vec3(0,0,-1);
 	glm::vec3 up = glm::vec3(0, 1, 0);
 	glm::vec3 right;
 	

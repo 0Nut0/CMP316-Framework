@@ -59,10 +59,10 @@ namespace Nutty
 		JPH::PhysicsSettings settings;
 
 		settings.mAllowSleeping = false;
-		settings.mBaumgarte = 1;
-		settings.mNumPositionSteps = 1.f;
-		settings.mNumVelocitySteps = 1.f;
-		settings.mPenetrationSlop = 0.1f;
+		settings.mBaumgarte = 0.5f;
+		settings.mNumPositionSteps = 10.f;
+		settings.mNumVelocitySteps = 4.f;
+		settings.mPenetrationSlop = 0.01f;
 
 		system->SetPhysicsSettings(settings);
 		system->SetBodyActivationListener(bodyActivationListener);
@@ -93,14 +93,18 @@ namespace Nutty
 				JPH::Vec3 position = bodyInterface->GetPosition(physics.id);
 				JPH::Quat rotation = bodyInterface->GetRotation(physics.id);
 
-				transform.position = glm::vec3(position.GetX(), position.GetY(), position.GetZ());
-				transform.orientation = glm::quat(rotation.GetX(), rotation.GetY(), rotation.GetZ(), rotation.GetW());
+				NuttyEntity* ent = ecs->Registry()->try_get<NuttyEntity>(entity);
+				if(ent && ent->_name == "Pikachu")
+					std::cout << "\rJOLT BODY ROTATION : " << "X : " << rotation.GetX() << "Y : " << rotation.GetY() << "Z : " << rotation.GetZ() << std::flush;
+
+				transform.position = glm::vec3(position.GetX(), position.GetY(), -position.GetZ());
+				transform.orientation = glm::quat(rotation.GetW(), rotation.GetX(), -rotation.GetY(), rotation.GetZ());
 			}
 
 		}
 
 		system->OptimizeBroadPhase();
-		system->Update(_dt, 2, allocator, jobSystem);
+		system->Update(_dt, 1, allocator, jobSystem);
 
 	}
 
@@ -128,11 +132,19 @@ namespace Nutty
 		JPH::Vec3 position = {pos.x,pos.y,pos.z};
 		JPH::Quat rotation = JPH::Quat::sIdentity();
 		
-		//if theres any no zero value in provided rotation then pass it on
-		if (rot.x != 0 || rot.y != 0 || rot.z != 0) 
+		if (rot != glm::identity<glm::quat>()) 
 		{
-			rotation = { rot.x,rot.y,rot.z,rot.w };
+			rotation.SetX(rot.x);
+			rotation.SetY(rot.y);
+			rotation.SetZ(rot.z);
+			rotation.SetW(rot.w);
 		}
+		
+		////if theres any no zero value in provided rotation then pass it on
+		//if (rot.x != 0 || rot.y != 0 || rot.z != 0) 
+		//{
+		//	//rotation = { rot.x,-rot.y,rot.z,rot.w };
+		//}
 
 	//create a body and add it to the simulation
 		JPH::BoxShapeSettings shape;
@@ -145,11 +157,11 @@ namespace Nutty
 
 			if (physicsComponent->bodyShape == JPH::EShapeSubType::Plane) 
 			{
-				shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x / 2.f) * transformComponent->scale.x, 0.1f, (mesh->boundingBox.size.z / 2.f) * transformComponent->scale.z);
+				shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x)/2.f, 0.1f / 2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) / 2.f);
 			}
 			else 
 			{
-				shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x/2.f) * transformComponent->scale.x, (mesh->boundingBox.size.y / 2.f)* transformComponent->scale.y, (mesh->boundingBox.size.z / 2.f) * transformComponent->scale.z);
+				shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x) /2.f, (mesh->boundingBox.size.y * transformComponent->scale.y)/2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) /2.f);
 			}
 
 			JPH::Shape::ShapeResult ref = shape.Create();

@@ -40,7 +40,7 @@ void LevelScene::Init()
 	pPhysics->motionType = JPH::EMotionType::Dynamic;
 	pPhysics->mass = 0.5f;
 
-	//nutty_System->nutty_IPhysics->CreateBody(pikachu , 0.1f, ObjectLayers::MOVING);
+	nutty_System->nutty_IPhysics->CreateBody(pikachu , 0.1f, ObjectLayers::MOVING);
 
 	ground = ecs->create("Ground");
 	nutty_System->nutty_ResourceManager->LoadPlane("Ground", 50, 50, ground);
@@ -88,7 +88,7 @@ void LevelScene::Update(float _dt)
 	nutty_System->nutty_ICameraSystem->Update(_dt);
 	nutty_System->nutty_ImGui->NuttyGUIShowPerformanceStats(isDebug);
 
-	std::cout << "\r Pikachu Position : " << t->position.x << " | " << t->position.y << " | " << t->position.z << std::flush;
+	//std::cout << "\r Pikachu Position : " << t->position.x << " | " << t->position.y << " | " << t->position.z << std::flush;
 
 }
 
