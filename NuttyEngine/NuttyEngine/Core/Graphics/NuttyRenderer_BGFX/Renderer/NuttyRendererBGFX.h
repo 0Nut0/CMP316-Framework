@@ -34,6 +34,7 @@ namespace Nutty
 
 		void Init();
 		void Shutdown();
+		void Reset();
 
 		void Render(entt::registry* _reg) override;
 		void BeginImGui() override;

@@ -1,6 +1,7 @@
 #pragma once
 #include "PrivateInterfaces/INuttyGui.h"
 #include "imgui.h"
+#include "glm/glm.hpp"
 
 struct SDL_Window;
 namespace Nutty 
@@ -8,6 +9,7 @@ namespace Nutty
 	//abstracted imgui class to tie UI to a single system instance to be passed into the dll
 	class NuttyRendererBGFX;
 	class NuttyTransformer;
+	
 	class NuttyImGui : public INuttyGui 
 	{
 	public:
@@ -35,6 +37,9 @@ namespace Nutty
 		bool NuttyGUICreateSliderFloat2(const char* _name, float* _value, float _min, float _max) override;
 		bool NuttyGUICreateSliderFloat3(const char* _name, float* _value, float _min, float _max) override;
 
+		//buttons
+		bool NuttyGUICreateButton(const char* _name) override;
+
 		//Ends Imgui Window
 		void NuttyGUIEnd() override;
 
@@ -51,5 +56,7 @@ namespace Nutty
 		NuttyRendererBGFX* renderer;
 		NuttyTransformer* transformer;
 		ImGuiContext* context;
+
+		glm::vec2 buttonSize;
 	};
 }

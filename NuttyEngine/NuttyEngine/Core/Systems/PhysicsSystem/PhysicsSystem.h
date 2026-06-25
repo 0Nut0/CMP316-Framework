@@ -37,8 +37,8 @@ namespace Nutty
 
 		void Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints) override;
 		void Shutdown() override;
-
-		void Update(float _dt);
+		void Reset();
+		void Update(float _dt) override;
 
 		void SetCollisionHandler(NuttyICollisionHandler* _handler) override;
 

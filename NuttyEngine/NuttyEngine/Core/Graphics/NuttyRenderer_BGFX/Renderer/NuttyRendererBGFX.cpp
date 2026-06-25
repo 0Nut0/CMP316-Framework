@@ -27,6 +27,7 @@ namespace Nutty
 		/*vertexLayout = new bgfx::VertexLayout();
 		programHandle = new bgfx::ProgramHandle();*/
 
+
 	}
 
 	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd, NuttyShaderManager* _shaderManager ,NuttyCameraSystem* _cameraSystem)
@@ -34,6 +35,15 @@ namespace Nutty
 		window = _whnd;
 		shaderManager = _shaderManager;
 		camSystem = _cameraSystem;
+		vertexLayout = new bgfx::VertexLayout();
+		//setup the vertex layout for the renderer
+		vertexLayout->begin()
+			.add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
+			.add(bgfx::Attrib::Normal, 3, bgfx::AttribType::Float)
+			.add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float)
+			.add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Float, true)
+			.end();
+
 	}
 
 	NuttyRendererBGFX::~NuttyRendererBGFX()
@@ -70,14 +80,6 @@ namespace Nutty
 		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 		bgfx::setViewRect(1, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 
-		vertexLayout = new bgfx::VertexLayout();
-		//setup the vertex layout for the renderer
-		vertexLayout->begin()
-			.add(bgfx::Attrib::Position, 3, bgfx::AttribType::Float)
-			.add(bgfx::Attrib::Normal, 3, bgfx::AttribType::Float)
-			.add(bgfx::Attrib::TexCoord0, 2, bgfx::AttribType::Float)
-			.add(bgfx::Attrib::Color0, 4, bgfx::AttribType::Float,true)
-			.end();
 
 		const bgfx::InternalData* dat = bgfx::getInternalData();
 		ID3D11Device* device = (ID3D11Device*)dat->context;
@@ -101,6 +103,16 @@ namespace Nutty
 		delete vertexLayout;
 		delete frameBuffer;
 	}
+	void NuttyRendererBGFX::Reset() 
+	{
+		bgfx::reset(n_renderWidth, n_renderHeight);
+
+		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
+		bgfx::setViewClear(1, BGFX_CLEAR_NONE, 0xADD8E6FF, 1.0f, 0u);
+		bgfx::touch(0);
+		bgfx::touch(1);
+
+	}
 
 	void NuttyRendererBGFX::Render(entt::registry* _reg)	
 	{
@@ -109,6 +121,10 @@ namespace Nutty
 
 
 		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
+		bgfx::setViewClear(1, BGFX_CLEAR_NONE, 0xADD8E6FF, 1.0f, 0u);
+
+		bgfx::touch(0);
+		bgfx::touch(1);
 
 		if (n_debug)
 		{
@@ -120,7 +136,7 @@ namespace Nutty
 
 		}
 		
-		for (auto it : renderables) 
+		for (auto it : renderables)
 		{
 			NuttyEntity entity = _reg->get<NuttyEntity>(it);
 			NuttyRenderInfoComponent* renderable = &renderables->get(it);
@@ -129,10 +145,10 @@ namespace Nutty
 			NuttyMesh* mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
 			NuttyMaterial* material = resourceManager->GetModelMaterial(resourceInfo->resourceID)->GetPtr();
 
-			if ((renderable && resourceInfo && transform) && renderable->visible) 
+			if ((renderable && resourceInfo && transform) && renderable->visible)
 			{
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
-				
+
 				uint64_t renderState = BGFX_STATE_WRITE_RGB
 					| BGFX_STATE_WRITE_A
 					| BGFX_STATE_WRITE_Z
@@ -157,22 +173,23 @@ namespace Nutty
 
 
 				shader->SetWorldMatrix(transform->world);
-				shader->SetViewTransform(view, perspectiveProjectionMat,0);
-				shader->SubmitToRenderer(resourceInfo, mesh,material,0);
-				
-				if (drawBoundBoxes) 
+				shader->SetViewTransform(view, perspectiveProjectionMat, 0);
+				shader->SubmitToRenderer(resourceInfo, mesh, material, 0);
+
+				if (drawBoundBoxes)
 				{
 					//shader->DrawMeshBounds(transform->world, 0, mesh);
 					NuttyBoundingBoxShader* boundsShader = shaderManager->GetShader<NuttyBoundingBoxShader>("BoundsShader");
-					
+
 					renderState = BGFX_STATE_PT_LINES | BGFX_STATE_WRITE_RGB | BGFX_STATE_DEPTH_TEST_LESS;
 					boundsShader->SetState(renderState);
 					boundsShader->SetViewTransform(view, perspectiveProjectionMat, 0);
 					boundsShader->SetWorldMatrix(transform->world);
 					boundsShader->submitToRenderer(0, mesh);
 				}
-				
+
 			}
+	
 			
 		}
 		//render Gui
@@ -187,6 +204,8 @@ namespace Nutty
 		guiShader->SetViewTransform(guiView, orthoProjectionMat,1);
 		ImGui::Render();
 		guiShader->SubmitToRenderer(nullptr, nullptr,nullptr,1);
+
+
 
 		bgfx::frame();
 	}

@@ -22,6 +22,8 @@ namespace Nutty
 		virtual ~INuttyPhysics() = default;
 		virtual void Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints) = 0;
 		virtual void Shutdown() = 0;
+		virtual void Update(float _dt) = 0;
+
 		virtual void CreateBody(NuttyEntity& _entity, float convexRadius, JPH::ObjectLayer _layer) = 0;
 		virtual void SetCollisionHandler(NuttyICollisionHandler* _handler) = 0;
 

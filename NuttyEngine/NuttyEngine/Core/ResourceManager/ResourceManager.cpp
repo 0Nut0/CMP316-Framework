@@ -20,6 +20,27 @@ namespace Nutty
 		delete nutty_OBJLoader;
 	}
 
+	void NuttyResourceManager::Reset() 
+	{
+		for (auto& it : textureMap) 
+		{
+			delete it.second;
+		}
+		for (auto& it : modelMap) 
+		{
+			delete it.second;
+		}
+		for (auto& it : materialMap) 
+		{
+			delete it.second;
+		}
+
+		textureMap.clear();
+		modelMap.clear();
+		materialMap.clear();
+
+	}
+
 	void Nutty::NuttyResourceManager::LoadSingleTexture(const std::string& _resourceID, const std::string& _fileLocation,bool _canBeDeleted, NuttyMaterialStage _stage)
 	{
 		

@@ -79,7 +79,21 @@ namespace Nutty
 	{
 		
 	}
+	void NuttyPhysics::Reset() 
+	{
+		//reset physics simulation
+		JPH::BodyIDVector allBodies;
 
+		system->GetBodies(allBodies);
+
+		if (!allBodies.empty()) 
+		{
+			bodyInterface->RemoveBodies(allBodies.data(), allBodies.size());
+			bodyInterface->DestroyBodies(allBodies.data(), allBodies.size());
+		}
+
+
+	}
 	void NuttyPhysics::Update(float _dt) 
 	{
 		auto view = ecs->Registry()->view<NuttyPhysicsComponent,NuttyTransformComponent>();

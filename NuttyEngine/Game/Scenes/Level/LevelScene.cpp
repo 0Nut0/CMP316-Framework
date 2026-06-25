@@ -7,9 +7,11 @@
 #include "Components/PhysicsComponent.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/Layers.h"
 #include "Systems/MeshSytem/NuttyMaterialStage.h"
-LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene(_system)
+#include "SharedInterfaces/EngineState.h"
+LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene()
 {
 	std::cout << "I am level" << std::endl;
+	nutty_System = _system;
 	isDebug = false;
 	ecs = _system->nutty_ECS;
 	collisionHandler = new GameCollisionHandler(_system->nutty_ECS, _system->nutty_IPhysics);
@@ -90,7 +92,9 @@ void LevelScene::Update(float _dt)
 	nutty_System->nutty_ImGui->NuttyGUIShowPerformanceStats(isDebug);
 
 	//std::cout << "\r Pikachu Position : " << t->position.x << " | " << t->position.y << " | " << t->position.z << std::flush;
+	
 
+	nutty_System->nutty_IPhysics->Update(_dt);
 }
 
 void LevelScene::Render()
@@ -125,6 +129,10 @@ void LevelScene::HandleGUI()
 
 	};
 
+	if (nutty_System->nutty_ImGui->NuttyGUICreateButton("Swap To Editor"))
+	{
+		nutty_System->nutty_Engine->PrepareSwapContext(Nutty::EngineState::EDITOR_STATE);
+	}
 
 	nutty_System->nutty_ImGui->NuttyGUIEnd();
 

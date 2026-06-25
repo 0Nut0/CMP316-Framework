@@ -11,6 +11,7 @@
 #include "PrivateInterfaces/IResourceManager.h"
 #include "PrivateInterfaces/INuttyPhysics.h"
 #include "PrivateInterfaces/INuttyGui.h"
+#include "SharedInterfaces/IEngine.h"
 
 namespace Nutty 
 {
@@ -28,5 +29,6 @@ namespace Nutty
 		NuttyITransformer* nutty_Transformer;
 		INuttyResourceManager* nutty_ResourceManager;
 		INuttyGui* nutty_ImGui;
+		NuttyIEngine* nutty_Engine;
 	};
 }

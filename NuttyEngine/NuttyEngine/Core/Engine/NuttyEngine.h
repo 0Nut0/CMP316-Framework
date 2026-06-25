@@ -5,10 +5,10 @@
 
 #include <iostream>
 #include "SDL3/SDL.h"
-
-
+#include "SharedInterfaces/IEngine.h"
 namespace Nutty 
 {
+
 	class Game;
 	class NuttyRendererBGFX;
 	class NuttyCameraSystem;
@@ -18,14 +18,17 @@ namespace Nutty
 	class NuttyMesher;
 	class NuttySceneManager;
 	class NuttyResourceManager;
-	class NuttySystem;
+	struct NuttySystem;
+	struct NuttyEditorSystem;
 	class NuttyTextureLoader;
 	class NuttyImGui;
 	class NuttyFileLoader;
 	class NuttyShaderManager;
 	class NuttyPhysics;
 
-	class EngineApp 
+
+
+	class EngineApp : public NuttyIEngine
 	{
 	public:
 
@@ -38,12 +41,16 @@ namespace Nutty
 		void Run();
 		void HandleWindowEvents(bool* _quit);
 
+		void PrepareSwapContext(EngineState _state) override;
+		void Reset();
+
 	private:
+		void PerformContextSwap();
 		SDL_Window* window;
 
 		//used by game, contains interface pointers to the concrete systems. passed over the dll boundary
 		std::unique_ptr<NuttySystem> nutty_system;
-
+		std::unique_ptr<NuttyEditorSystem> nutty_EditorSystem;
 		//used by engine. These are the actual system instances tied to the engines heap.
 		std::unique_ptr<NuttyRendererBGFX> nutty_Renderer;
 		std::unique_ptr<NuttyPhysics> nutty_Physics;
@@ -58,6 +65,10 @@ namespace Nutty
 		std::unique_ptr<NuttyImGui> nutty_ImGui;
 		std::unique_ptr<NuttyFileLoader>nutty_FileLoader;
 		std::unique_ptr<NuttyShaderManager> nutty_ShaderManager;
+
+		EngineState state;
+		bool openEditor;
+		bool contextChanged;
 	};
 }
 

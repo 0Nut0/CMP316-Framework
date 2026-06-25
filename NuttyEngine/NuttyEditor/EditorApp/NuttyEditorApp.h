@@ -1,6 +1,13 @@
 #include "SharedInterfaces/IEditor.h"
+#include "EditorMainScene.h"
 namespace Nutty 
 {
+	enum class Scene : int
+	{
+		Main
+	};
+
+
 	struct NuttyEditorSystem;
 	//start of the editor layer of the engine. here is where initial engine core interfacing should happen to be passed onto the editor
 	class NuttyEditorApp : public Nutty::INuttyEditor
@@ -16,5 +23,7 @@ namespace Nutty
 
 	private:
 		Nutty::NuttyEditorSystem* nutty_EditorSystem;
+		NuttyEditorMainScene* mainScene;
+
 	};
 }

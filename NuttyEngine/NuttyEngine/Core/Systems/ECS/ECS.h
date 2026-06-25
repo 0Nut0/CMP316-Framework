@@ -48,6 +48,7 @@ namespace Nutty
 			currentRegistry->clear();
 		};
 		
+
 		
 		inline NuttyEntity Get(std::string _name)
 		{

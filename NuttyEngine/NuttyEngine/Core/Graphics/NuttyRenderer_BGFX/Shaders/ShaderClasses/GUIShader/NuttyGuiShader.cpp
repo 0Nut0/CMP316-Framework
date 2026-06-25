@@ -29,6 +29,10 @@ void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyResourceInfoComponent* _resour
 
 	bgfx::setTexture(0, u_sampler, fontAtlas);
 	
+
+	bgfx::TransientVertexBuffer tVBuffer;
+	bgfx::TransientIndexBuffer tIBuffer;
+
 	for(size_t i =0; i < dat->CmdListsCount; i++)
 	{
 		//copy imgui data into bgfx compatible types, using transient buffers as this will happen every frame

@@ -31,4 +31,6 @@ private:
 	Nutty::NuttyTransformComponent* groundTransform;
 
 	GameCollisionHandler* collisionHandler;
+	Nutty::NuttySystem* nutty_System;
+
 };

@@ -13,6 +13,7 @@ namespace Nutty
 	public:
 			
 		NuttySceneManager();
+		~NuttySceneManager();
 
 		void Init();
 		void Reset();
@@ -20,6 +21,8 @@ namespace Nutty
 		void setSystem(NuttySystem* system);
 		void RegisterScene(NuttyScene* _scenePtr) override;
 
+		void UnregisterScenes() override;
+		
 		void RunCurrentScene(float _dt);
 	private:
 

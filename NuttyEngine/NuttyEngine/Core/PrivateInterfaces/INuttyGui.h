@@ -1,4 +1,5 @@
 #pragma once
+
 namespace Nutty
 {
 	struct INuttyGui
@@ -10,7 +11,12 @@ namespace Nutty
 		virtual bool NuttyGUICreateSliderFloat(const char* _name, float* _value, float _min, float _max) = 0;
 		virtual bool NuttyGUICreateSliderFloat2(const char* _name, float* _value, float _min, float _max) = 0;
 		virtual bool NuttyGUICreateSliderFloat3(const char* _name, float* _value, float _min, float _max) = 0;
+		
+		virtual bool NuttyGUICreateButton(const char* _name) = 0;
+
+
 		virtual void NuttyGUIShowPerformanceStats(bool _state) = 0;
+
 		virtual void NuttyGUIEnd() = 0;
 	};
 }

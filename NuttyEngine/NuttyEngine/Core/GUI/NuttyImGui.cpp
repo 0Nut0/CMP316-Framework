@@ -11,6 +11,9 @@ namespace Nutty
 		renderer = _renderer;
 		window = _window;
 		transformer = _transformer;
+
+		buttonSize.x = 100.f;
+		buttonSize.y = 100.f;
 	}
 
 	NuttyImGui::~NuttyImGui() 
@@ -73,6 +76,11 @@ namespace Nutty
 	bool NuttyImGui::NuttyGUICreateSliderFloat3(const char* _name, float* _value, float _min, float _max)
 	{
 		return ImGui::SliderFloat3(_name, _value, _min, _max);
+	}
+
+	bool NuttyImGui::NuttyGUICreateButton(const char* _name )
+	{
+		return ImGui::Button(_name, {buttonSize.x,buttonSize.y});
 	}
 
 	void NuttyImGui::NuttyGUIEnd()

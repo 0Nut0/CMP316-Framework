@@ -4,7 +4,12 @@
 
 Nutty::NuttySceneManager::NuttySceneManager()
 {
+	scene = -1;
+}
 
+Nutty::NuttySceneManager::~NuttySceneManager()
+{
+	UnregisterScenes();
 }
 
 
@@ -35,12 +40,29 @@ void Nutty::NuttySceneManager::RegisterScene(NuttyScene* _scenePtr)
 	//scenes.push_back(std::make_unique<NuttyScene*>());
 }
 
+void Nutty::NuttySceneManager::UnregisterScenes()
+{
+	for (auto& it : scenes) 
+	{
+		if (it)
+			delete it;
+	}
+
+	scenes.clear();
+
+}
+
 
 
 
 void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 {
 	//looks at the currently selected scene and calls loop functions of the scene
+
+	if (scenes.empty() || scene == -1) 
+	{
+		return;
+	}
 
 	scenes[scene]->HandleInput(_dt);
 	
@@ -49,11 +71,6 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	scenes[scene]->HandleGUI();
 
 	scenes[scene]->Render();
-
-	
-	
-
-
 }
 
 

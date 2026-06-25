@@ -7,8 +7,8 @@ namespace Nutty
 	class NuttyScene 
 	{
 	public:
-		NuttyScene(Nutty::NuttySystem* _system) : nutty_System(_system){}
-		~NuttyScene() {}
+		NuttyScene() {}
+		virtual ~NuttyScene() = default;
 
 		virtual void Init() {}
 		virtual void HandleInput(float _dt) {}
@@ -17,7 +17,6 @@ namespace Nutty
 		virtual void HandleGUI() {}
 
 	protected:
-		Nutty::NuttySystem* nutty_System;
 
 	};
 }

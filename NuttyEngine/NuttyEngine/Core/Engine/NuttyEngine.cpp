@@ -17,7 +17,8 @@
 #include "imgui_impl_sdl3.h"
 #include "Input/Input.h"
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
-
+#include "SharedInterfaces/IEditor.h"
+#include "SharedInterfaces/NuttyEditorSystem.h"
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
 	nutty_ECS = std::make_unique<NuttyECS>(); 
@@ -34,7 +35,10 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
 	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
-
+	nutty_EditorSystem = std::make_unique<NuttyEditorSystem>(nutty_ECS.get());
+	openEditor = false;
+	contextChanged = true;
+	state = Nutty::EngineState::GAME_STATE;
 }
 
 void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
@@ -51,8 +55,13 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 	nutty_system->nutty_Transformer = nutty_transformer.get();
 	nutty_system->nutty_ResourceManager = nutty_ResourceManager.get();
 	nutty_system->nutty_ImGui = nutty_ImGui.get();
+	nutty_system->nutty_Engine = this;
 
-	
+	nutty_EditorSystem->ecs = nutty_ECS.get();
+	nutty_EditorSystem->engine = this;
+	nutty_EditorSystem->sceneManager = nutty_SceneManager.get();
+	nutty_EditorSystem->renderer = nutty_Renderer.get();
+	nutty_EditorSystem->gui = nutty_ImGui.get();
 	//create shaders and init any of their parameters
 	nutty_Physics->Init(1024, 512, 200, 200);
 
@@ -117,12 +126,15 @@ void Nutty::EngineApp::Run()
 	auto createGameFunc = (Nutty::IGame * (*)(Nutty::NuttySystem* _nutty_System))GetProcAddress(gameDLL, "createGame");
 	auto destroyGameFunc = (void(*)(Nutty::IGame*))GetProcAddress(gameDLL, "destroyGame");
 	
-	Nutty::IGame* game = createGameFunc(nutty_system.get());
+
+	HMODULE editorDLL = LoadLibraryA("NuttyEditor.dll");
+
+	auto createEditorFunc = (Nutty::INuttyEditor * (*)(Nutty::NuttyEditorSystem* _nutty_System))GetProcAddress(editorDLL, "createEditor");
+	auto destroyEditorFunc = (void(*)(Nutty::INuttyEditor*))GetProcAddress(editorDLL, "destroyEditor");
 
 
-
-	game->Init();
-
+	Nutty::IGame* game = nullptr;
+	Nutty::INuttyEditor* editor = nullptr;
 	while (!quit)
 	{
 		prevTime = currentTime;
@@ -131,8 +143,50 @@ void Nutty::EngineApp::Run()
 		deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
 
 		HandleWindowEvents(&quit);
+
 		nutty_SceneManager->RunCurrentScene(deltaTime);
-		nutty_Physics->Update(deltaTime);
+
+		if (contextChanged) 
+		{
+			Reset();
+			switch (state) 
+			{
+			case EngineState::GAME_STATE:
+				{
+					if (editor) 
+					{
+						destroyEditorFunc(editor);
+						editor = nullptr;
+					}
+					if (!game) 
+					{
+						game = createGameFunc(nutty_system.get());
+						game->Init();
+					}
+					//create the game and destroy the editor
+				}
+				break;
+			case EngineState::EDITOR_STATE:
+				{
+					//create the editor and destroy the game
+					if (game)
+					{
+						destroyGameFunc(game);
+						game = nullptr;
+					}
+					if (!editor)
+					{
+						editor = createEditorFunc(nutty_EditorSystem.get());
+						editor->Init();
+					}
+				
+				}
+				break;
+
+			}
+			contextChanged = false;
+		}
+		//nutty_Physics->Update(deltaTime);
 	}
 
 
@@ -141,10 +195,30 @@ void Nutty::EngineApp::Run()
 		SDL_LogError(SDL_LOG_CATEGORY_ERROR, "COULDNT CREATE WINDOW %s\n", SDL_GetError());
 	}
 
-	destroyGameFunc(game);
-	FreeLibrary(gameDLL);
+
+	if (game != nullptr)
+		destroyGameFunc(game);
+	else if (editor !=nullptr)
+		destroyEditorFunc(editor);
+	//destroyGameFunc(game);
+	if(gameDLL)
+		FreeLibrary(gameDLL);
+	
+	if(editorDLL)
+		FreeLibrary(editorDLL);
 
 }
+
+void Nutty::EngineApp::Reset() 
+{
+	//reset all systems
+	nutty_SceneManager->UnregisterScenes();
+	nutty_ECS->clear();
+	nutty_Physics->Reset();
+	nutty_Renderer->Reset();
+	nutty_ResourceManager->Reset();
+}
+
 
 void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 {
@@ -155,9 +229,6 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 	//used initialy then event for resizing will takeover on a window resize
 	SDL_GetWindowSize(window, &w, &h);
 	nutty_Input->SetWindowDimensions(w, h);
-
-
-	
 
 	while (SDL_PollEvent(&event))
 	{
@@ -221,4 +292,10 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 
 		}
 	}
+}
+
+void Nutty::EngineApp::PrepareSwapContext(EngineState _state)
+{
+	state = _state;
+	contextChanged = true;
 }

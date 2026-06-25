@@ -23,6 +23,8 @@ namespace Nutty
 		NuttyResourceManager(NuttyECS* _ecs, NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader);
 		~NuttyResourceManager();
 
+		void Reset();
+
 		//loads data directly into the model/texture map
 		void LoadSingleTexture(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, NuttyMaterialStage _stage) override;
 		void LoadModel(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity) override;
