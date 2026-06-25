@@ -1,7 +1,6 @@
 #pragma once
 
 #include "SharedInterfaces/ICollisionHandler.h"
-
 namespace Nutty 
 {
 	struct INuttyPhysics;
@@ -20,4 +19,3 @@ private:
 	Nutty::NuttyECS* ecs;
 	Nutty::INuttyPhysics* physics;
 };
-uint32_t PackBits(JPH::ObjectLayer _a, JPH::ObjectLayer _b);

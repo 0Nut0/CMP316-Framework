@@ -1,5 +1,6 @@
 #pragma once
 #include "Layers.h"
+#include <map>
 namespace Nutty
 {
 
@@ -8,25 +9,43 @@ namespace Nutty
 	public:
 		BroadPhaseLayerInterface()
 		{
-			Objects[ObjectLayers::MOVING] = Layers::MOVING;
+		/*	Objects[ObjectLayers::MOVING] = Layers::MOVING;
 			Objects[ObjectLayers::NON_MOVING] = Layers::NON_MOVING;
-			Objects[ObjectLayers::PLAYER] = Layers::MOVING;
+			Objects[ObjectLayers::PLAYER] = Layers::MOVING;*/
+
+			objectToBroadPhaseLayer[ObjectLayers::MOVING] = Layers::MOVING;
+			objectToBroadPhaseLayer[ObjectLayers::NON_MOVING] = Layers::NON_MOVING;
+			objectToBroadPhaseLayer[ObjectLayers::PLAYER] = Layers::MOVING;
+			objectToBroadPhaseLayer[ObjectLayers::ENEMY] = Layers::MOVING;
+			objectToBroadPhaseLayer[ObjectLayers::GROUND] = Layers::NON_MOVING;
 		}
 
 		uint32_t GetNumBroadPhaseLayers() const override
 		{
-			return 3;
+			return objectToBroadPhaseLayer.size();
 		}
 
-		JPH::BroadPhaseLayer GetBroadPhaseLayer(JPH::ObjectLayer inLayer) const override
+		void AddMapping(JPH::ObjectLayer _inOLayer, JPH::BroadPhaseLayer _inBLayer)
 		{
-			return Objects[inLayer];
+			objectToBroadPhaseLayer[_inOLayer] = _inBLayer;
+		}
+
+		void ClearMappings() 
+		{
+			objectToBroadPhaseLayer.clear();
+		}
+
+		JPH::BroadPhaseLayer GetBroadPhaseLayer(JPH::ObjectLayer _inLayer) const override
+		{
+			return objectToBroadPhaseLayer.at(_inLayer);
 		}
 
 		const char* GetBroadPhaseLayerName(const JPH::BroadPhaseLayer _inLayer) const override { return " "; }
 
 	private:
-		JPH::BroadPhaseLayer Objects[3];
+		//JPH::BroadPhaseLayer Objects[3];
+		//std::vector<JPH::BroadPhaseLayer> ObjectToBroadPhaseLayer;
+		std::map<JPH::ObjectLayer,JPH::BroadPhaseLayer> objectToBroadPhaseLayer;
 
 	};
 

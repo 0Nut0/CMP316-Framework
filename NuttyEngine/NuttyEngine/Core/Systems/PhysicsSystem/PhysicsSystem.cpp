@@ -130,6 +130,8 @@ namespace Nutty
 			return;
 		}
 
+		physicsComponent->layer = _layer;
+
 		glm::vec3 pos = transformComponent->position;
 		glm::quat rot = transformComponent->orientation;
 		

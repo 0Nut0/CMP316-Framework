@@ -41,7 +41,7 @@ void LevelScene::Init()
 	pPhysics->motionType = JPH::EMotionType::Dynamic;
 	pPhysics->mass = 0.5f;
 
-	nutty_System->nutty_IPhysics->CreateBody(pikachu , 0.1f, ObjectLayers::MOVING);
+	nutty_System->nutty_IPhysics->CreateBody(pikachu , 0.1f, ObjectLayers::PLAYER);
 
 	ground = ecs->create("Ground");
 	nutty_System->nutty_ResourceManager->LoadPlane("Ground", 50, 50, ground);
@@ -65,7 +65,7 @@ void LevelScene::Init()
 	physics->mass = 1.f;
 	physics->motionQuality = JPH::EMotionQuality::Discrete;
 	physics->motionType = JPH::EMotionType::Static;
-	nutty_System->nutty_IPhysics->CreateBody(ground,0.1f,ObjectLayers::NON_MOVING);
+	nutty_System->nutty_IPhysics->CreateBody(ground,0.1f,ObjectLayers::GROUND);
 
 
 
