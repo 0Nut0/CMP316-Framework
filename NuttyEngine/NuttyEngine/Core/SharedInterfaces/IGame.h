@@ -1,8 +1,9 @@
 #pragma once
-
-class IGame 
+namespace Nutty 
 {
-public:
-	virtual void Init() = 0;
-	virtual ~IGame() = default;
-};
+	struct IGame 
+	{
+		virtual void Init() = 0;
+		virtual ~IGame() = default;
+	};
+}

@@ -187,3 +187,4 @@ endif()
 # Include sub-projects.
 add_subdirectory ("NuttyEngine")
 add_subdirectory ("Game")
+add_subdirectory("NuttyEditor")

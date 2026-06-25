@@ -1,6 +1,6 @@
 ﻿#include "NuttyEngine.h"
 #include "Engine/NuttySystem.h"
-#include "Game.h"
+#include "SharedInterfaces/IGame.h"
 #include "Systems/ECS/ECS.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "Systems/MeshSytem/MeshSystem.h"
@@ -114,10 +114,10 @@ void Nutty::EngineApp::Run()
 	HMODULE gameDLL = LoadLibraryA("Game.dll");
 
 	//create a Nutty::Game pointer Function pointer with param of renderer interface and cast to the address of the extern function in the dll
-	auto createGameFunc = (Nutty::Game * (*)(Nutty::NuttySystem* _nutty_System))GetProcAddress(gameDLL, "createGame");
-	auto destroyGameFunc = (void(*)(Nutty::Game*))GetProcAddress(gameDLL, "destroyGame");
+	auto createGameFunc = (Nutty::IGame * (*)(Nutty::NuttySystem* _nutty_System))GetProcAddress(gameDLL, "createGame");
+	auto destroyGameFunc = (void(*)(Nutty::IGame*))GetProcAddress(gameDLL, "destroyGame");
 	
-	Nutty::Game* game = createGameFunc(nutty_system.get());
+	Nutty::IGame* game = createGameFunc(nutty_system.get());
 
 
 

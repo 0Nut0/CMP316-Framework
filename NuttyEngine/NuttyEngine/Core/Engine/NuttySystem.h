@@ -1,3 +1,4 @@
+#pragma once
 
 
 //#include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
