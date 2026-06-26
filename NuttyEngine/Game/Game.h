@@ -19,7 +19,7 @@ namespace Nutty
 	public:
 		
 		Game(Nutty::NuttySystem* _system);
-
+		~Game();
 		void Init() override;
 	
 	private:

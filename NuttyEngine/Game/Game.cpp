@@ -11,7 +11,10 @@ namespace Nutty
 
 	}
 
-
+	Nutty::Game::~Game() 
+	{
+		//scenes are deleted by the scene manager
+	}
 
 
 	void Nutty::Game::Init() 
