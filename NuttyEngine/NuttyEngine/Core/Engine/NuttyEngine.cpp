@@ -82,8 +82,8 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 	nutty_EditorSystem->renderer = nutty_Renderer.get();
 	nutty_EditorSystem->gui = nutty_ImGui.get();
 	//create shaders and init any of their parameters
+	nutty_Physics->SetNumCollisionSteps(4.f);
 	nutty_Physics->Init(1024, 512, 200, 200);
-
 
 	nutty_ImGui->SetDisaplaySize(_displayWidth, _displayHeight);
 	nutty_ImGui->Init();

@@ -61,9 +61,13 @@ namespace Nutty
 			.data<&NuttyPhysicsComponent::motionQuality>("motionQuality"_hs)
 			.data<&NuttyPhysicsComponent::motionType>("motionType"_hs)
 			.data<&NuttyPhysicsComponent::mass>("mass"_hs)
+			.data<&NuttyPhysicsComponent::friction>("friction"_hs)
+			.data<&NuttyPhysicsComponent::restitution>("restitution"_hs)
+			.data<&NuttyPhysicsComponent::gravityFactor>("gravityFactor"_hs)
+			.data<&NuttyPhysicsComponent::allowSleeping>("allowSleeping"_hs)
 			.data<&NuttyPhysicsComponent::id>("bodyID"_hs)
 			.data<&NuttyPhysicsComponent::layer>("objectLayer"_hs)
-			.ctor<JPH::EBodyType, JPH::EShapeSubType, JPH::EMotionQuality, JPH::EMotionType, float, JPH::BodyID, JPH::ObjectLayer>();
+			.ctor<JPH::EBodyType, JPH::EShapeSubType, JPH::EMotionQuality, JPH::EMotionType, float,float,float,float,bool, JPH::BodyID, JPH::ObjectLayer>();
 			
 		//render info
 		entt::meta<NuttyRenderInfoComponent>().type(entt::type_id<NuttyRenderInfoComponent>().hash())

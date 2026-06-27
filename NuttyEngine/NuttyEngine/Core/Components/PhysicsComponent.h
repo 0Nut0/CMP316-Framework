@@ -16,6 +16,10 @@ namespace Nutty
 		JPH::EMotionQuality motionQuality;
 		JPH::EMotionType motionType;
 		float mass;
+		float friction;
+		float restitution;
+		float gravityFactor;
+		bool allowSleeping;
 		JPH::BodyID id;
 		JPH::ObjectLayer layer;
 	};

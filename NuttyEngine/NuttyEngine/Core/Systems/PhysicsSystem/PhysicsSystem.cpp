@@ -53,17 +53,22 @@ namespace Nutty
 		delete bodyActivationListener;
 		delete objectPairFilter;
 		delete contactListener;
+		delete IbroadPhaseLayer;
+		delete ObjectVsBroadphaseFilter;
 		delete jobSystem;
+
+
 	}
 	void NuttyPhysics::Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints)
 	{
+		//initialise physics system, initial config parameters taken from JoltPhysics HelloWorld.cpp and Docs
 		JPH::PhysicsSettings settings;
-
-		settings.mAllowSleeping = false;
-		settings.mBaumgarte = 0.5f;
-		settings.mNumPositionSteps = 10.f;
-		settings.mNumVelocitySteps = 4.f;
-		settings.mPenetrationSlop = 0.01f;
+		
+		settings.mAllowSleeping = false;//object will sleep when inactive for a certain amount of time, when asleep it will not update unless interacted with
+		settings.mBaumgarte = 0.5f;//fixes bodies position error by a certain amount to preserve the real location of the body, as a percentage from 0 - 1
+		settings.mNumPositionSteps = 10.f;//number of solver iterations for the bodies position
+		settings.mNumVelocitySteps = 1.f;//number of solver iterations for the velocity
+		settings.mPenetrationSlop = 0.01f;//unit metre value representing how much a body can sink into another
 
 		system->SetPhysicsSettings(settings);
 		system->SetBodyActivationListener(bodyActivationListener);
@@ -81,7 +86,7 @@ namespace Nutty
 	}
 	void NuttyPhysics::Reset() 
 	{
-		//reset physics simulation
+		//reset physics simulation by removing all bodies from it
 		JPH::BodyIDVector allBodies;
 
 		system->GetBodies(allBodies);
@@ -100,8 +105,8 @@ namespace Nutty
 
 		for (auto [enttEntity,physics,transform] : view.each())
 		{
-			//update transforms of all objects then tick the physics system
 			
+			//syncs the transform of physics bodies back to the rendered ones
 			if (bodyInterface->IsAdded(physics.id)) 
 			{
 				JPH::Vec3 position = bodyInterface->GetPosition(physics.id);
@@ -114,27 +119,27 @@ namespace Nutty
 
 		}
 
+		//optimisation function in case multiple bodies are added in one frame
 		system->OptimizeBroadPhase();
-		system->Update(_dt, 1, allocator, jobSystem);
+		system->Update(_dt, collisionSteps, allocator, jobSystem);
 
 	}
 
+	//Custom collision handler implementation similair to the provided Game CollisionHandler, this should outline all collision responses you need for yuor game
 	void NuttyPhysics::SetCollisionHandler(NuttyICollisionHandler* _handler)
 	{
 		contactListener->SetCollisionHandler(_handler);
 	}
 
+	//number of collision solver iterations in a single update call, Higher number = more accurate collision check at the cost of performance
 	void NuttyPhysics::SetNumCollisionSteps(int _steps)
 	{
 		collisionSteps = _steps;
 	}
 
-	//for Half Extent, if its a sphere just pass radius into the x component of the vector, _conves radius is the internal radius inside of the shape, used to round off corners for collision just in case, layer is the layer the object belongs to. e.g Moving
+	//Creates a body and adds it to the simulation : Convex radius is the internal radius of the object used for maintining collision accuracy, _layer is the intedned layer you want this object to be in, is the object a Player, Enemy etc
 	void NuttyPhysics::CreateBody(NuttyEntity& _entity,float _convexRadius, JPH::ObjectLayer _layer)
 	{
-	/*	NuttyPhysicsComponent* physicsComponent = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
-		NuttyTransformComponent* transformComponent = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
-		NuttyResourceInfoComponent* resourceInfo = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);*/
 		NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
 		NuttyTransformComponent* transformComponent = ecs->GetComponent<NuttyTransformComponent>(_entity);
 		NuttyResourceInfoComponent* resourceInfo = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
@@ -161,54 +166,50 @@ namespace Nutty
 			rotation.SetW(rot.w);
 		}
 		
-		////if theres any no zero value in provided rotation then pass it on
-		//if (rot.x != 0 || rot.y != 0 || rot.z != 0) 
-		//{
-		//	//rotation = { rot.x,-rot.y,rot.z,rot.w };
-		//}
 
-	//create a body and add it to the simulation
-		JPH::BoxShapeSettings shape;
+		//create a body and add it to the simulation
+		//JPH::BodyCreationSettings boxBody(boxShape, position, rotation, physicsComponent->motionType, _layer);
+		JPH::BodyCreationSettings boxBody;
 		switch (physicsComponent->bodyShape)
 		{
-		case JPH::EShapeSubType::Box:
-		case JPH::EShapeSubType::Plane:
-		{
-			shape.mConvexRadius = 0.0f;
-
-			if (physicsComponent->bodyShape == JPH::EShapeSubType::Plane) 
+			case JPH::EShapeSubType::Box:
+			case JPH::EShapeSubType::Plane:
 			{
-				shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x)/2.f, 0.1f / 2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) / 2.f);
+				JPH::BoxShapeSettings shape;
+				shape.mConvexRadius = 0.0f;
+				//allow switch fallthrough and correct the size value based on the object type
+				if (physicsComponent->bodyShape == JPH::EShapeSubType::Plane) 
+				{
+					shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x)/2.f, 0.1f / 2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) / 2.f);
+				}
+				else 
+				{
+					shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x) /2.f, (mesh->boundingBox.size.y * transformComponent->scale.y)/2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) /2.f);
+				}
+
+				JPH::Shape::ShapeResult ref = shape.Create();
+
+				JPH::Ref<JPH::Shape> boxShape = ref.Get();
+
+				boxBody.SetShape(boxShape);
 			}
-			else 
-			{
-				shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x) /2.f, (mesh->boundingBox.size.y * transformComponent->scale.y)/2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) /2.f);
-			}
-
-			JPH::Shape::ShapeResult ref = shape.Create();
-
-			JPH::Ref<JPH::Shape> boxShape = ref.Get();
-
-			
-
-			JPH::BodyCreationSettings boxBody(boxShape, position, rotation, physicsComponent->motionType, _layer);
-			boxBody.mAllowSleeping = false;
-			boxBody.mMotionQuality = physicsComponent->motionQuality;
-			boxBody.mFriction = 0.1;
-			boxBody.mGravityFactor = 0.0025f;
-			boxBody.mRestitution = 0.1f;
-			JPH::MassProperties massProperties;
-			massProperties.mMass = physicsComponent->mass;
-			boxBody.mMassPropertiesOverride = massProperties;
-			boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::CalculateInertia;
-			boxBody.mUserData = static_cast<JPH::uint64>(_entity.ent);
-			physicsComponent->id = bodyInterface->CreateAndAddBody(boxBody, JPH::EActivation::Activate);
+			break;
 		}
-
-		break;
-
-
-		}
+		boxBody.mPosition = position;
+		boxBody.mRotation = rotation;
+		boxBody.mObjectLayer = _layer;
+		boxBody.mMotionType = physicsComponent->motionType;
+		boxBody.mAllowSleeping = physicsComponent->allowSleeping;
+		boxBody.mMotionQuality = physicsComponent->motionQuality;
+		boxBody.mFriction = physicsComponent->friction;
+		boxBody.mGravityFactor = physicsComponent->gravityFactor;
+		boxBody.mRestitution = physicsComponent->restitution;
+		JPH::MassProperties massProperties;
+		massProperties.mMass = physicsComponent->mass;
+		boxBody.mMassPropertiesOverride = massProperties;
+		boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::CalculateInertia;
+		boxBody.mUserData = static_cast<JPH::uint64>(_entity.ent);
+		physicsComponent->id = bodyInterface->CreateAndAddBody(boxBody, JPH::EActivation::Activate);
 	}
 
 	void NuttyPhysics::SetBodyPosition(glm::vec3 _position, NuttyPhysicsComponent* _physicsComp)
