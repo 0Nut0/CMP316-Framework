@@ -68,7 +68,7 @@ target_link_options(NuttyEngine PRIVATE "/VERBOSE")
 get_filename_component(PARENT_DIR "${CMAKE_CURRENT_SOURCE_DIR}" DIRECTORY)
 
 #runs a cmake command after building the engine to copy the asset directory of the game into the engines runtime asset folder
-add_custom_command(TARGET NuttyEngine POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory "${PARENT_DIR}/Game/Assets" "${ASSET_DIR}" COMMENT "Copying directory "${CMAKE_CURRENT_SOURCE_DIR}/Game/Assets" into "${ASSET_DIR}"")
+add_custom_command(TARGET NuttyEngine POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory "${PARENT_DIR}/Game/Assets" "${ASSET_DIR}" COMMENT "Copying directory ${CMAKE_CURRENT_SOURCE_DIR}/Game/Assets into ${ASSET_DIR}")
 
 #adds directories to this cmake target 
 target_include_directories(NuttyEngine PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Core")
