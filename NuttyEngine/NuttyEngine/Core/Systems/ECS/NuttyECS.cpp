@@ -17,7 +17,8 @@ namespace Nutty
 	}
 	void NuttyECS::Init()
 	{
-		//register Types for each engine end component with the entt::meta reflection system
+		//register Types for each engine component with the entt::meta reflection system
+		//this will allow for components created at runtime using the ECS interface to be attached to the entity in the correct storage using the hashed ID of the compile time template type
 		
 		//NuttyEntity
 		entt::meta<NuttyEntity>().type(entt::type_id<NuttyEntity>().hash())
@@ -114,14 +115,13 @@ namespace Nutty
 
 	void NuttyECS::ECSAddComponent(entt::entity _entity, entt::type_info _info)
 	{
-		//check if the type actually axists and the entity we want to attack a component to is valid
+		//check if the type actually exists inside of the meta system
 		entt::meta_type type = entt::resolve(_info.hash());
 
-		//if the hash represents a valid component type inside of the reflection system
+		//if the hash represents a valid component type inside of the reflection system and the entity exists inside the registry
 		if (type && registry.valid(_entity))
 		{
 			//get the storage pool for the component type based on the type info of the component type and place the instance inside of it
-		
 			auto instance = type.construct();
 
 			auto storage = registry.storage(type.info().hash());
@@ -131,14 +131,11 @@ namespace Nutty
 			{
 				storage->push(_entity, instance.data());
 			}
-
-
 		}
 	}
 	
-	NuttyEntity NuttyECS::Create(const char* _name, bool isRenderable) 
+	NuttyEntity NuttyECS::Create(const std::string& _name, bool isRenderable)
 	{
-
 		//create the entity and add to the current registry
 		entt::entity e = registry.create();
 
@@ -147,6 +144,7 @@ namespace Nutty
 		entity->ent = e;
 		entity->_name = _name;
 
+		//if the object is a renderable object then attach resource and render info components with default parameters
 		if (isRenderable) 
 		{
 			AddComponent<NuttyResourceInfoComponent>(e);
@@ -164,9 +162,15 @@ namespace Nutty
 		//add to tracking map 
 		trackingMap[_name] = *entity;
 
-
 		return *entity;
 	}
+
+	NuttyEntity NuttyECS::GetEntityByName(const std::string& _name) 
+	{
+		//simply return the entity from the tracking map
+		return trackingMap[_name];
+	}
+
 
 	void* NuttyECS::ECSGetComponent(entt::entity _entity, entt::type_info _info) 
 	{

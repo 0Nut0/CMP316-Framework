@@ -18,8 +18,11 @@ namespace Nutty
 
 		//called by the game / editor 
 		virtual entt::registry* Registry() = 0;
-		virtual NuttyEntity Create(const char* _name, bool isRenderable) = 0;
+		virtual NuttyEntity Create(const std::string& name, bool isRenderable) = 0;
+		virtual NuttyEntity GetEntityByName(const std::string& _name) = 0;
 		virtual void Clear() = 0;
+
+
 		//inline functions are copied into the dll translation unit during compile time, this will allow templates which virtual functions dont allow in c++
 		template<typename ComponentType>
 		inline ComponentType* AddComponent(NuttyEntity _entity)
