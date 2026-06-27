@@ -3,7 +3,6 @@
 #include "SharedInterfaces/IGame.h"
 #include "Systems/ECS/NuttyECS.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
-#include "Systems/MeshSytem/MeshSystem.h"
 #include "Systems/CameraSystem/CameraSystem.h"
 #include "Systems/PhysicsSystem/PhysicsSystem.h"
 #include "Systems/SceneManager/SceneManager.h"
@@ -20,6 +19,7 @@
 #include "SharedInterfaces/IEditor.h"
 #include "SharedInterfaces/NuttyEditorSystem.h"
 #include "Components/TransformComponent.h"
+#include "Windows.h"
 using namespace entt::literals;
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
@@ -34,7 +34,6 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_ResourceManager = std::make_unique<NuttyResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
 	nutty_Physics = std::make_unique<NuttyPhysics>(nutty_ECS.get(),nutty_ResourceManager.get(), 64 * 1024 * 1024);
 	nutty_transformer = std::make_unique<NuttyTransformer>(nutty_ECS.get(),nutty_Physics.get(),nutty_ResourceManager.get());
-	nutty_Mesher = std::make_unique<NuttyMesher>();
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
 	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
@@ -69,7 +68,6 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 	nutty_system->nutty_ECS = nutty_ECS.get();
 	nutty_system->nutty_ICameraSystem = nutty_CameraSystem.get();
 	nutty_system->nutty_IInput = nutty_Input.get();
-	nutty_system->nutty_IMesher = nutty_Mesher.get();
 	nutty_system->nutty_IRenderer = nutty_Renderer.get();
 	nutty_system->nutty_IPhysics = nutty_Physics.get();
 	nutty_system->nutty_SceneManager = nutty_SceneManager.get();

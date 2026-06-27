@@ -5,7 +5,6 @@
 #include "PrivateInterfaces/INuttyRenderer.h"
 #include "PrivateInterfaces/NuttyICameraSystem.h"
 #include "PrivateInterfaces/IInput.h"
-#include "PrivateInterfaces/NuttyIMesher.h"
 #include "PrivateInterfaces/NuttyISceneManager.h"
 #include "PrivateInterfaces/NuttyITransformer.h"
 #include "PrivateInterfaces/IResourceManager.h"
@@ -23,7 +22,6 @@ namespace Nutty
 		NuttyICameraSystem* nutty_ICameraSystem;
 		INuttyECS* nutty_ECS;
 		NuttyIInput* nutty_IInput;
-		NuttyIMesher* nutty_IMesher;
 		NuttyISceneManager* nutty_SceneManager;
 		NuttyITransformer* nutty_Transformer;
 		INuttyResourceManager* nutty_ResourceManager;

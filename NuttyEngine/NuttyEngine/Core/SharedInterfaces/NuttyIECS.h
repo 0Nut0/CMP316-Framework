@@ -32,6 +32,16 @@ namespace Nutty
 
 			return (ComponentType*)ECSGetComponent(_entity,info);
 		}
+		template<typename ComponentType>
+		inline ComponentType* AddComponent(entt::entity _entity)
+		{
+			//get the meta type based on the template type and pass it onto the concrete ECS instance
+			//entt::type_info info = entt::meta_factory<ComponentType>();
+			//auto type = entt::resolve<ComponentType>();
+			entt::type_info info = entt::type_id<ComponentType>();
+			ECSAddComponent(_entity, info);
+			return (ComponentType*)ECSGetComponent(_entity,info);
+		}
 
 		template<typename ComponentType>
 		inline ComponentType* GetComponent(NuttyEntity _entity)

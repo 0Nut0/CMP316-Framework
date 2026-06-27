@@ -24,8 +24,6 @@ namespace Nutty
 		void SetCamera(NuttyEntity& _ent) override;
 		void SetFreeCamera(bool _state) override;
 
-		NuttyCameraComponent* CreateCamera(const char* _name); 
-
 		NuttyEntity* GetActiveCameraEntity() override;
 
 

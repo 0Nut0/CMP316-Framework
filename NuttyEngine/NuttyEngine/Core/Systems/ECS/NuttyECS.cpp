@@ -94,6 +94,7 @@ namespace Nutty
 	void NuttyECS::Clear()
 	{
 		registry.clear();
+		trackingMap.clear();
 	}
 
 	entt::registry* NuttyECS::Registry()
@@ -137,25 +138,22 @@ namespace Nutty
 	
 	NuttyEntity NuttyECS::Create(const char* _name, bool isRenderable) 
 	{
-		//create the entity and add to the current registry
 
+		//create the entity and add to the current registry
 		entt::entity e = registry.create();
 
+		NuttyEntity* entity = AddComponent<NuttyEntity>(e);
 
-		//slightly long winded approach to adding components, other option would be overloaded templated functions that accept entt::entity instead of NuttyEntity as i cannot use <> type passing here currently
-		ECSAddComponent(e, entt::type_id<NuttyEntity>());
-		NuttyEntity* entity = (NuttyEntity*)ECSGetComponent(e, entt::type_id<NuttyEntity>());
-		
 		entity->ent = e;
 		entity->_name = _name;
 
 		if (isRenderable) 
 		{
-			ECSAddComponent(e,entt::type_id<NuttyResourceInfoComponent>());
-			ECSAddComponent(e, entt::type_id<NuttyRenderInfoComponent>());
+			AddComponent<NuttyResourceInfoComponent>(e);
+			AddComponent<NuttyRenderInfoComponent>(e);
 
-			NuttyResourceInfoComponent* _resourceInfo = (NuttyResourceInfoComponent*)ECSGetComponent(e, entt::type_id<NuttyResourceInfoComponent>());
-			NuttyRenderInfoComponent* _renderInfo = (NuttyRenderInfoComponent*)ECSGetComponent(e, entt::type_id<NuttyRenderInfoComponent>());
+			NuttyResourceInfoComponent* _resourceInfo = GetComponent<NuttyResourceInfoComponent>(e);
+			NuttyRenderInfoComponent* _renderInfo = GetComponent<NuttyRenderInfoComponent>(e);
 			_resourceInfo->resourceID = _name;
 			_renderInfo->visible = true;
 			_renderInfo->shader = "DefaultShader";

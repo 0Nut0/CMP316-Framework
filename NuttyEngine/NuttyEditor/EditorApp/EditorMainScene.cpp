@@ -1,6 +1,6 @@
 #include "EditorMainScene.h"
 #include "SharedInterfaces/NuttyEditorSystem.h"
-#include "Systems/ECS/ECS.h"
+#include "Systems/ECS/NuttyECS.h"
 #include <iostream>
 Nutty::NuttyEditorMainScene::NuttyEditorMainScene(NuttyEditorSystem* _editorSystem) : NuttyScene()
 {

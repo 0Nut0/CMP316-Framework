@@ -15,7 +15,6 @@ namespace Nutty
 	class NuttyInput;
 	class NuttyECS;
 	class NuttyTransformer;
-	class NuttyMesher;
 	class NuttySceneManager;
 	class NuttyResourceManager;
 	struct NuttySystem;
@@ -48,7 +47,6 @@ namespace Nutty
 
 
 	private:
-		void PerformContextSwap();
 		SDL_Window* window;
 
 		//used by game, contains interface pointers to the concrete systems. passed over the dll boundary
@@ -60,7 +58,6 @@ namespace Nutty
 		std::unique_ptr<NuttyCameraSystem> nutty_CameraSystem;
 		std::unique_ptr<NuttyInput> nutty_Input;
 		std::unique_ptr<NuttyECS> nutty_ECS;
-		std::unique_ptr<NuttyMesher> nutty_Mesher;
 		std::unique_ptr<NuttySceneManager> nutty_SceneManager;
 		std::unique_ptr<NuttyTransformer> nutty_transformer;
 		std::unique_ptr<NuttyResourceManager> nutty_ResourceManager;
