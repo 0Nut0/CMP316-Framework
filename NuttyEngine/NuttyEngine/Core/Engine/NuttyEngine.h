@@ -33,16 +33,19 @@ namespace Nutty
 	public:
 
 		EngineApp(SDL_Window* wHnd);
-
+		~EngineApp();
 
 		void Init(float _displayWidth, float _displayHeight);
 		void ShutDown();
 
-		void Run();
+		bool Run();
 		void HandleWindowEvents(bool* _quit);
 
 		void PrepareSwapContext(EngineState _state) override;
 		void Reset();
+
+		void RegisterComponentTypes();
+
 
 	private:
 		void PerformContextSwap();

@@ -3,6 +3,7 @@
 #include "SharedInterfaces/IEngine.h"
 #include "PrivateInterfaces/INuttyRenderer.h"
 #include "PrivateInterfaces/INuttyGui.h"
+#include "SharedInterfaces/NuttyIECS.h"
 namespace Nutty
 {
 	class NuttyECS;
@@ -10,7 +11,7 @@ namespace Nutty
 	//struct INuttyGui;
 	struct NuttyEditorSystem
 	{
-		NuttyECS* ecs;
+		INuttyECS* ecs;
 		NuttyIEngine* engine;
 		NuttySceneManager* sceneManager;
 		INuttyRenderer* renderer;

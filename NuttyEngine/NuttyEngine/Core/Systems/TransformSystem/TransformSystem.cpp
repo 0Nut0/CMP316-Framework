@@ -1,11 +1,13 @@
 #include "TransformSystem.h"
-#include "Systems/ECS/ECS.h"
+#include "Systems/ECS/NuttyECS.h"
 #include "Components/TransformComponent.h"
 #include "Systems/MeshSytem/BoundingBox.h"
 #include "glm/gtc/matrix_transform.hpp"
 #include "Systems/PhysicsSystem/PhysicsSystem.h"
 #include "Components/PhysicsComponent.h"
 #include "ResourceManager/ResourceManager.h"
+#include "Systems/ECS/NuttyEntity.h"
+#include "Components/ResourceInfoComponent.h"
 Nutty::NuttyTransformer::NuttyTransformer(NuttyECS* _ecs, NuttyPhysics* _physics, NuttyResourceManager*_resourceManager)
 {
 	ecs = _ecs;
@@ -24,8 +26,9 @@ void Nutty::NuttyTransformer::Init()
 void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 {
 	//update bounding box and world matrix
-	NuttyTransformComponent* transform = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
-	NuttyResourceInfoComponent* resourceInfo = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);
+
+	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
+	NuttyResourceInfoComponent* resourceInfo = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
 	NuttyMesh* mesh = nullptr;
 	if (resourceInfo)
 		mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
@@ -85,7 +88,7 @@ void Nutty::NuttyTransformer::Update(float _dt)
 
 	auto view = reg->view<Nutty::NuttyEntity>();
 
-	for (auto it : view) 
+	for (auto it : view)
 	{
 		Nutty::NuttyEntity ent = view.get<Nutty::NuttyEntity>(it);
 
@@ -96,8 +99,9 @@ void Nutty::NuttyTransformer::Update(float _dt)
 //if physics object. also updates the body position in simulation
 void Nutty::NuttyTransformer::SetEntityPosition(glm::vec3 _position, NuttyEntity& _entity)
 {
-	NuttyPhysicsComponent* physicsComp = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
-	NuttyTransformComponent* transform = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
+
+	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
 
 	if(physics)
 		physics->SetBodyPosition(_position, physicsComp);
@@ -105,8 +109,8 @@ void Nutty::NuttyTransformer::SetEntityPosition(glm::vec3 _position, NuttyEntity
 //if physics object. also updates the body rotation in simulation
 void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& _entity)
 {
-	NuttyPhysicsComponent* physicsComp = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
-	NuttyTransformComponent* transform = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
+	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
 	glm::quat _rotation = glm::quat(glm::radians(_angles));
 	_rotation = glm::normalize(_rotation);
 	transform->orientation = _rotation;
@@ -119,8 +123,8 @@ void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& 
 //if physics object. also updates the body scale in simulation
 void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _entity)
 {
-	NuttyPhysicsComponent* physicsComp = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
-	NuttyTransformComponent* transform = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
+	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
 
 	if(physics)
 		physics->SetBodyScale(_scale, physicsComp);

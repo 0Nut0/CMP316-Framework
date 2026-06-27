@@ -1,6 +1,6 @@
 #include "CameraSystem.h"
 #include <iostream>
-#include "Systems/ECS/ECS.h"
+#include "Systems/ECS/NuttyECS.h"
 #include "Components/TransformComponent.h"
 #include "Input/Input.h"
 #include "glm/gtc/matrix_transform.hpp"
@@ -25,7 +25,8 @@ namespace Nutty
 	void NuttyCameraSystem::HandleInput(float _dt)
 	{
 		//handle camera mouse input and locomotion
-		NuttyCameraComponent* activeCam = nutty_ECS->Registry()->try_get<NuttyCameraComponent>(activeCamera.ent);
+		//NuttyCameraComponent* activeCam = nutty_ECS->Registry()->try_get<NuttyCameraComponent>(activeCamera.ent);
+		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
 
 		//when e is hit, capture the mouse delta
 	
@@ -105,7 +106,8 @@ namespace Nutty
 	{
 		//using the input axis values from the mouse. update the cameras up forward and right vector. then recalculate its view matrix
 
-			NuttyCameraComponent* activeCam = nutty_ECS->Registry()->try_get<NuttyCameraComponent>(activeCamera.ent);
+		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
+
 		
 		if (freeCamToggled) 
 		{
@@ -166,7 +168,8 @@ namespace Nutty
 	{
 		//get the active camera component and set it to free cam mode
 
-		NuttyCameraComponent* activeCam = nutty_ECS->Registry()->try_get<NuttyCameraComponent>(activeCamera.ent);
+		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
+
 		
 		if (activeCam)
 			activeCam->freeCamMode = _state;
@@ -180,9 +183,10 @@ namespace Nutty
 	glm::mat4 NuttyCameraSystem::GetViewMatrix()
 	{
 		//get active cameras view matrix and return it
-		NuttyCameraComponent* cam = nutty_ECS->Registry()->try_get<NuttyCameraComponent>(activeCamera.ent);
-		if (cam)
-			return cam->view;
+		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
+
+		if (activeCam)
+			return activeCam->view;
 
 
 		return glm::identity<glm::mat4>();

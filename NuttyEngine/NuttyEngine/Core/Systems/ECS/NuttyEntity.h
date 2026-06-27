@@ -1,5 +1,6 @@
 #pragma once
-
+#include "External/entt/entt.hpp"
+#include <string>
 namespace Nutty 
 {
 	struct NuttyEntity

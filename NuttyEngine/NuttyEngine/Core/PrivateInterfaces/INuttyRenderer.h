@@ -9,7 +9,7 @@ namespace Nutty
 	class INuttyRenderer 
 	{
 	public:
-		virtual void Render(entt::registry* _reg) = 0;
+		virtual void Render() = 0;
 		virtual void BeginImGui() = 0;
 		virtual ~INuttyRenderer() = default;
 	};

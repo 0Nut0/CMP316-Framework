@@ -4,7 +4,7 @@
 #include "Jolt/Physics/Body/MotionType.h"
 #include "Jolt/Physics/Body/MotionQuality.h"
 #include "Jolt/Physics/Collision/Shape/Shape.h"
-
+#include "Jolt/Physics/Collision/ObjectLayer.h"
 
 
 namespace Nutty 
@@ -18,6 +18,5 @@ namespace Nutty
 		float mass;
 		JPH::BodyID id;
 		JPH::ObjectLayer layer;
-
 	};
 }

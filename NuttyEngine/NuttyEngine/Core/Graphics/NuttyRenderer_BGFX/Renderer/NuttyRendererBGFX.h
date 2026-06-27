@@ -29,14 +29,14 @@ namespace Nutty
 	public:
 
 		NuttyRendererBGFX();
-		NuttyRendererBGFX(SDL_Window* _whnd, NuttyShaderManager* _shaderManager, NuttyCameraSystem* _cameraSystem);
+		NuttyRendererBGFX(SDL_Window* _whnd,NuttyECS* _ecs, NuttyShaderManager* _shaderManager, NuttyCameraSystem* _cameraSystem);
 		~NuttyRendererBGFX();
 
 		void Init();
 		void Shutdown();
 		void Reset();
 
-		void Render(entt::registry* _reg) override;
+		void Render() override;
 		void BeginImGui() override;
 		void SetRenderWidth(float width);
 		void SetRenderHeight(float height);
@@ -66,7 +66,7 @@ namespace Nutty
 		bool drawBoundBoxes;
 		SDL_Window* window;
 		ImGuiIO* io;
-
+		NuttyECS* ecs;
 		NuttyFrameBuffer* frameBuffer;
 
 		bgfx::VertexLayout* vertexLayout;

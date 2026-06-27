@@ -27,7 +27,7 @@ void Nutty::NuttyEditorMainScene::Update(float _dt)
 
 void Nutty::NuttyEditorMainScene::Render()
 {
-	editorSystem->renderer->Render(editorSystem->ecs->Registry());
+	editorSystem->renderer->Render();
 }
 
 void Nutty::NuttyEditorMainScene::HandleGUI()

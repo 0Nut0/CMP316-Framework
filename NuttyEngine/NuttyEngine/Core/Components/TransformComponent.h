@@ -13,10 +13,6 @@ namespace Nutty
 		glm::mat4 world = glm::mat4{ 0 };
 		glm::vec3 origin = glm::vec3{0.f,0.f,0.f};
 
-		glm::vec3 prevPosition = glm::vec3{0.f,0.f,0.f};
-		glm::quat prevRotation = glm::identity<glm::quat>();
-		glm::vec3 prevScale = glm::vec3{0.f,0.f,0.f};
-
 		bool centreOrigin = false;
 	};
 }

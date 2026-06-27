@@ -7,7 +7,7 @@
 #include "FrameBuffer.h"
 #include "d3d11.h"
 #include "Components/RenderInfoComponent.h"
-#include "Systems/ECS/ECS.h"
+#include "Systems/ECS/NuttyECS.h"
 #include "Graphics/ShaderManager/ShaderManager.h"
 
 #define GLM_FORCE_DEPTH_ZERO_TO_ONE
@@ -18,6 +18,7 @@
 #include "Systems/CameraSystem/CameraSystem.h"
 #include "Components/TransformComponent.h"
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
+#include "Components/ResourceInfoComponent.h"
 
 namespace Nutty 
 {
@@ -30,8 +31,9 @@ namespace Nutty
 
 	}
 
-	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd, NuttyShaderManager* _shaderManager ,NuttyCameraSystem* _cameraSystem)
+	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd, NuttyECS* _ecs, NuttyShaderManager* _shaderManager ,NuttyCameraSystem* _cameraSystem)
 	{
+		ecs = _ecs;
 		window = _whnd;
 		shaderManager = _shaderManager;
 		camSystem = _cameraSystem;
@@ -114,9 +116,9 @@ namespace Nutty
 
 	}
 
-	void NuttyRendererBGFX::Render(entt::registry* _reg)	
+	void NuttyRendererBGFX::Render()	
 	{
-		auto renderables = _reg->view<NuttyRenderInfoComponent>();
+		auto renderables = ecs->Registry()->view<NuttyRenderInfoComponent>();
 
 
 
@@ -138,14 +140,14 @@ namespace Nutty
 		
 		for (auto it : renderables)
 		{
-			NuttyEntity entity = _reg->get<NuttyEntity>(it);
-			NuttyRenderInfoComponent* renderable = &renderables->get(it);
-			NuttyResourceInfoComponent* resourceInfo = _reg->try_get<NuttyResourceInfoComponent>(it);
-			NuttyTransformComponent* transform = _reg->try_get<NuttyTransformComponent>(it);
+			NuttyEntity* entity = ecs->GetComponent<NuttyEntity>(it);
+			NuttyRenderInfoComponent* renderable = ecs->GetComponent<NuttyRenderInfoComponent>(it);
+			NuttyResourceInfoComponent* resourceInfo = ecs->GetComponent<NuttyResourceInfoComponent>(it);
+			NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(it);
 			NuttyMesh* mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
 			NuttyMaterial* material = resourceManager->GetModelMaterial(resourceInfo->resourceID)->GetPtr();
 
-			if ((renderable && resourceInfo && transform) && renderable->visible)
+			if ((renderable && resourceInfo && transform) && renderable->visible && mesh)
 			{
 				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 

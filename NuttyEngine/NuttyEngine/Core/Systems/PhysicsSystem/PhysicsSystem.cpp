@@ -13,12 +13,12 @@
 #include "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.h"
 #include "Jolt/RegisterTypes.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/BphaseLayer.h"
-#include "Systems/ECS/ECS.h"
+#include "Systems/ECS/NuttyECS.h"
 #include "Components/TransformComponent.h"
 #include "Components/PhysicsComponent.h"
 #include "ResourceManager/ResourceManager.h"
 #include "SharedInterfaces/ICollisionHandler.h"
-
+#include "Components/ResourceInfoComponent.h"
 namespace Nutty 
 {
 	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs,NuttyResourceManager* _resourceManager, size_t _mem)
@@ -98,8 +98,7 @@ namespace Nutty
 	{
 		auto view = ecs->Registry()->view<NuttyPhysicsComponent,NuttyTransformComponent>();
 
-		
-		for (auto [entity,physics,transform] : view.each())
+		for (auto [enttEntity,physics,transform] : view.each())
 		{
 			//update transforms of all objects then tick the physics system
 			
@@ -108,8 +107,7 @@ namespace Nutty
 				JPH::Vec3 position = bodyInterface->GetPosition(physics.id);
 				JPH::Quat rotation = bodyInterface->GetRotation(physics.id);
 
-				NuttyEntity* ent = ecs->Registry()->try_get<NuttyEntity>(entity);
-
+				
 				transform.position = glm::vec3(position.GetX(), position.GetY(), -position.GetZ());
 				transform.orientation = glm::quat(rotation.GetW(), rotation.GetX(), -rotation.GetY(), rotation.GetZ());
 			}
@@ -134,9 +132,12 @@ namespace Nutty
 	//for Half Extent, if its a sphere just pass radius into the x component of the vector, _conves radius is the internal radius inside of the shape, used to round off corners for collision just in case, layer is the layer the object belongs to. e.g Moving
 	void NuttyPhysics::CreateBody(NuttyEntity& _entity,float _convexRadius, JPH::ObjectLayer _layer)
 	{
-		NuttyPhysicsComponent* physicsComponent = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
+	/*	NuttyPhysicsComponent* physicsComponent = ecs->Registry()->try_get<NuttyPhysicsComponent>(_entity.ent);
 		NuttyTransformComponent* transformComponent = ecs->Registry()->try_get<NuttyTransformComponent>(_entity.ent);
-		NuttyResourceInfoComponent* resourceInfo = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);
+		NuttyResourceInfoComponent* resourceInfo = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);*/
+		NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		NuttyTransformComponent* transformComponent = ecs->GetComponent<NuttyTransformComponent>(_entity);
+		NuttyResourceInfoComponent* resourceInfo = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
 		NuttyMesh* mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
 
 		if (!mesh || !physicsComponent || !transformComponent) 

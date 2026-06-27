@@ -1,9 +1,11 @@
 #include "GameCollisionHandler.h"
-#include "Systems/ECS/ECS.h"
+#include "SharedInterfaces/NuttyIECS.h"
 #include "PrivateInterfaces/INuttyPhysics.h"
 #include "Components/PhysicsComponent.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/Layers.h"
-GameCollisionHandler::GameCollisionHandler(Nutty::NuttyECS* _ecs, Nutty::INuttyPhysics* _physics)
+#include "Systems/ECS/NuttyEntity.h"
+#include <iostream>
+GameCollisionHandler::GameCollisionHandler(Nutty::INuttyECS* _ecs, Nutty::INuttyPhysics* _physics)
 {
 	ecs = _ecs;
 	physics = _physics;
@@ -12,7 +14,7 @@ GameCollisionHandler::~GameCollisionHandler()
 {
 
 }
-void GameCollisionHandler::SetECS(Nutty::NuttyECS* _ecs) 
+void GameCollisionHandler::SetECS(Nutty::INuttyECS* _ecs) 
 {
 	ecs = _ecs;
 }
@@ -24,8 +26,8 @@ void GameCollisionHandler::OnCollisionEnter(Nutty::NuttyEntity* _entity1, Nutty:
 	//std::cout << "Entity : " << _entity1->_name << " AND : " << "Entity : " << _entity2->_name << " Collided" << std::endl;
 	
 
-	auto* p1 = ecs->Registry()->try_get<Nutty::NuttyPhysicsComponent>(_entity1->ent);
-	auto* p2 = ecs->Registry()->try_get<Nutty::NuttyPhysicsComponent>(_entity2->ent);
+	auto* p1 = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(*_entity1);
+	auto* p2 = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(*_entity2);
 
 	if (p1 && p2) 
 	{

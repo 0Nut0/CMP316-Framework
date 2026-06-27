@@ -21,7 +21,13 @@ int main(int argc, char* argv[])
 
 	Nutty::EngineApp* App = new Nutty::EngineApp(window);
 	App->Init(WINDOW_WIDTH, WINDOW_HEIGHT);
-	App->Run();
+	bool quit = App->Run();
+
+	if (quit) 
+	{
+		delete App;
+	}
+
 
 	return 0;
 }

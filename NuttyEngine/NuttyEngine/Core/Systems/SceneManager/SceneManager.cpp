@@ -9,7 +9,6 @@ Nutty::NuttySceneManager::NuttySceneManager()
 
 Nutty::NuttySceneManager::~NuttySceneManager()
 {
-	UnregisterScenes();
 }
 
 

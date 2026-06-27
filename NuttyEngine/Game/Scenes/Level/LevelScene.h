@@ -23,7 +23,7 @@ public:
 	virtual void HandleGUI() override;
 
 private:
-	Nutty::NuttyECS* ecs;
+	Nutty::INuttyECS* ecs;
 	Nutty::NuttyTransformComponent* t;
 	bool isDebug;
 	Nutty::NuttyEntity pikachu;

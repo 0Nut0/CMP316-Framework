@@ -7,5 +7,6 @@ namespace Nutty
 	{
 		//calling this swaps the context from game to editor, calling it again swaps it back
 		virtual void PrepareSwapContext(EngineState _state) = 0;
+		virtual ~NuttyIEngine() = default;
 	};
 }

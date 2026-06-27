@@ -2,7 +2,7 @@
 #include "Systems/PhysicsSystem/PhysicsUtils.h"
 namespace Nutty 
 {
-	class NuttyECS;
+	class INuttyECS;
 	
 	struct NuttyEntity;
 	struct NuttyICollisionHandler 

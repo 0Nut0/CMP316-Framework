@@ -1,7 +1,7 @@
 ﻿#include "NuttyEngine.h"
 #include "Engine/NuttySystem.h"
 #include "SharedInterfaces/IGame.h"
-#include "Systems/ECS/ECS.h"
+#include "Systems/ECS/NuttyECS.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "Systems/MeshSytem/MeshSystem.h"
 #include "Systems/CameraSystem/CameraSystem.h"
@@ -19,6 +19,9 @@
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
 #include "SharedInterfaces/IEditor.h"
 #include "SharedInterfaces/NuttyEditorSystem.h"
+#include "Components/TransformComponent.h"
+using namespace entt::literals;
+
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
 	nutty_ECS = std::make_unique<NuttyECS>(); 
@@ -26,7 +29,7 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_FileLoader = std::make_unique<NuttyFileLoader>();
 	nutty_ShaderManager = std::make_unique<NuttyShaderManager>();
 	nutty_CameraSystem = std::make_unique<NuttyCameraSystem>(nutty_ECS.get(),nutty_Input.get());
-	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd,nutty_ShaderManager.get(),nutty_CameraSystem.get());
+	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd,nutty_ECS.get(), nutty_ShaderManager.get(), nutty_CameraSystem.get());
 	nutty_TextureLoader = std::make_unique<NuttyTextureLoader>(nutty_FileLoader.get());
 	nutty_ResourceManager = std::make_unique<NuttyResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
 	nutty_Physics = std::make_unique<NuttyPhysics>(nutty_ECS.get(),nutty_ResourceManager.get(), 64 * 1024 * 1024);
@@ -41,9 +44,27 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	state = Nutty::EngineState::GAME_STATE;
 }
 
+Nutty::EngineApp::~EngineApp()
+{
+
+}
+
+void Nutty::EngineApp::RegisterComponentTypes()
+{
+	//register engine component types with entt meta reflection system
+
+
+
+
+}
+
 void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 {
 	//set up the system pointer thats passed over the dll boundary
+	nutty_ECS->Init();
+
+	
+
 
 	nutty_system->nutty_ECS = nutty_ECS.get();
 	nutty_system->nutty_ICameraSystem = nutty_CameraSystem.get();
@@ -64,7 +85,6 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 	nutty_EditorSystem->gui = nutty_ImGui.get();
 	//create shaders and init any of their parameters
 	nutty_Physics->Init(1024, 512, 200, 200);
-
 
 
 	nutty_ImGui->SetDisaplaySize(_displayWidth, _displayHeight);
@@ -109,8 +129,10 @@ void Nutty::EngineApp::ShutDown()
 
 }
 
+
+
 //runs the Engines main loop
-void Nutty::EngineApp::Run()
+bool Nutty::EngineApp::Run()
 {
 	double deltaTime = 0.f;
 	double currentTime = 0.f;
@@ -207,17 +229,20 @@ void Nutty::EngineApp::Run()
 	if(editorDLL)
 		FreeLibrary(editorDLL);
 
+	return true;
 }
 
 void Nutty::EngineApp::Reset() 
 {
 	//reset all systems
 	nutty_SceneManager->UnregisterScenes();
-	nutty_ECS->clear();
+	nutty_ECS->Clear();
 	nutty_Physics->Reset();
 	nutty_Renderer->Reset();
 	nutty_ResourceManager->Reset();
 }
+
+
 
 
 void Nutty::EngineApp::HandleWindowEvents(bool* _quit)

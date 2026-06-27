@@ -12,17 +12,16 @@
 #include "PrivateInterfaces/INuttyPhysics.h"
 #include "PrivateInterfaces/INuttyGui.h"
 #include "SharedInterfaces/IEngine.h"
-
+#include "SharedInterfaces/NuttyIECS.h"
 namespace Nutty 
 {
-	class NuttyECS;
 	//struct INuttyGui;
 	struct NuttySystem
 	{
 		INuttyRenderer* nutty_IRenderer;
 		INuttyPhysics* nutty_IPhysics;
 		NuttyICameraSystem* nutty_ICameraSystem;
-		NuttyECS* nutty_ECS;
+		INuttyECS* nutty_ECS;
 		NuttyIInput* nutty_IInput;
 		NuttyIMesher* nutty_IMesher;
 		NuttyISceneManager* nutty_SceneManager;

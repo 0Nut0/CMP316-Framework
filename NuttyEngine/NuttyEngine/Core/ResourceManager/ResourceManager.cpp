@@ -1,5 +1,6 @@
 #include "ResourceManager.h"
-#include "Systems/ECS/ECS.h"
+#include "Systems/ECS/NuttyECS.h"
+#include "Systems/ECS/NuttyEntity.h"
 #include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "Components/ResourceInfoComponent.h"
@@ -78,8 +79,8 @@ namespace Nutty
 		nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&modelMap);
 		nutty_OBJLoader->LoadModelTexture(_resourceID, &materialMap);
 
-		
-		NuttyResourceInfoComponent* info = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);
+	
+		NuttyResourceInfoComponent* info = ecs->GetComponent<NuttyResourceInfoComponent>(_entity.ent);
 
 		info->resourceID = _resourceID;
 
@@ -89,7 +90,8 @@ namespace Nutty
 	{
 		nutty_OBJLoader->LoadPlane(_resourceID, rows, columns, &modelMap);
 
-		NuttyResourceInfoComponent* info = ecs->Registry()->try_get<NuttyResourceInfoComponent>(_entity.ent);
+		NuttyResourceInfoComponent* info = ecs->GetComponent<NuttyResourceInfoComponent>(_entity.ent);
+
 
 		info->resourceID = _resourceID;
 
