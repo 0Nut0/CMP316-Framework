@@ -18,7 +18,7 @@ Nutty::NuttyGUIShader::~NuttyGUIShader()
 {
 }
 
-void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyMesh* _mesh, NuttyMaterial* _material, int stream)
+void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int stream)
 {
 	//GUI needs to make use of a different submit call for rendering UI, params for _resource manager and resource info are not needed, we simply just want to make use of BaseShader without mesh render calls
 

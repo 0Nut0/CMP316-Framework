@@ -51,26 +51,10 @@ namespace Nutty
 		}
 
 		NuttyMaterial* mat = materialMap[_resourceID]->GetPtr();
-		bgfx::TextureHandle tex = nutty_TextureLoader->LoadTexture(_fileLocation, 1024, 1024);
-		switch (_stage)
-		{
-		case NuttyMaterialStage::ALBEDO://albedo
-			mat->albedo = tex;
-			break;
-		case NuttyMaterialStage::NORMAL://normal
-			mat->normal = tex;
-			break;
-		case NuttyMaterialStage::RELFECTION://reflection
-			mat->reflection = tex;
-			break;
-		case NuttyMaterialStage::ROUGHNESS://roughness
-			mat->roughness = tex;
-			break;
-		case NuttyMaterialStage::OCCLUSION://occlusion
-			mat->occlusion = tex;
-			break;
-		}
+		bgfx::TextureHandle tex = nutty_TextureLoader->LoadTexture(_fileLocation, 4068, 4068);
 
+		SetMaterialStage(mat, _stage, tex);
+		
 
 	}
 	
@@ -78,24 +62,43 @@ namespace Nutty
 	{
 		nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&modelMap);
 		nutty_OBJLoader->LoadModelTexture(_resourceID, &materialMap);
-
-	
-		NuttyResourceInfoComponent* info = ecs->GetComponent<NuttyResourceInfoComponent>(_entity.ent);
-
-		info->resourceID = _resourceID;
-
 	}
 
 	void Nutty::NuttyResourceManager::LoadPlane(const std::string& _resourceID, int rows, int columns, NuttyEntity& _entity)
 	{
 		nutty_OBJLoader->LoadPlane(_resourceID, rows, columns, &modelMap);
+	}
 
-		NuttyResourceInfoComponent* info = ecs->GetComponent<NuttyResourceInfoComponent>(_entity.ent);
+	void NuttyResourceManager::LoadCube(const std::string& _resourceID, NuttyEntity& _entity, bool _flip)
+	{
+		nutty_OBJLoader->LoadCube(_resourceID, &modelMap, _flip);
+	}
 
+	void NuttyResourceManager::LoadSphere(const std::string& _resourceID, NuttyEntity& _entity, bool _flip)
+	{
+		nutty_OBJLoader->LoadSphere(_resourceID, &modelMap, _flip);
+	}
 
-		info->resourceID = _resourceID;
-
-		
+	void NuttyResourceManager::SetMaterialStage(NuttyMaterial* _material, NuttyMaterialStage _stage , bgfx::TextureHandle _texture)
+	{
+		switch (_stage)
+		{
+		case NuttyMaterialStage::ALBEDO:
+			_material->albedo = _texture;
+			break;
+		case NuttyMaterialStage::NORMAL:
+			_material->normal = _texture;
+			break;
+		case NuttyMaterialStage::RELFECTION:
+			_material->reflection = _texture;
+			break;
+		case NuttyMaterialStage::ROUGHNESS:
+			_material->roughness = _texture;
+			break;
+		case NuttyMaterialStage::OCCLUSION:
+			_material->occlusion = _texture;
+			break;
+		}
 	}
 
 

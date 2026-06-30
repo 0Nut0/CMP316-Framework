@@ -93,7 +93,7 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
 
 	//these would need to be from the camera
 	nutty_Renderer->SetPerspectiveNearPlane(0.1f);
-	nutty_Renderer->SetPerspectiveFarPlane(1000.f);
+	nutty_Renderer->SetPerspectiveFarPlane(5000.f);
 	
 	nutty_Renderer->SetDebug(true);
 	nutty_Renderer->SetResourceManager(nutty_ResourceManager.get());

@@ -9,7 +9,7 @@ namespace Nutty
 		NuttyGUIShader();
 		~NuttyGUIShader();
 
-		void SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo, NuttyMesh* _mesh, NuttyMaterial* _material,int stream) override;
+		void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material,int stream) override;
 		void SetVertexLayout(const bgfx::VertexLayout& _layout);
 		void CreateFontAtlasHandle();
 	private:

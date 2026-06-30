@@ -16,7 +16,7 @@ namespace Nutty
 			normal = _inVertex.normal;
 		}
 
-		Vertex(glm::vec3 _position,glm::vec3 _normal,glm::vec2 _uv, glm::vec4 _colour) : position(_position), normal(_normal), colour(_colour), UV(UV)
+		Vertex(glm::vec3 _position,glm::vec3 _normal,glm::vec2 _uv, glm::vec4 _colour) : position(_position), normal(_normal), colour(_colour), UV(_uv)
 		{
 
 		}

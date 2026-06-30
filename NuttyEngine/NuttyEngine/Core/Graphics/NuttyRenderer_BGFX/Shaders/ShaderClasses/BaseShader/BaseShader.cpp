@@ -83,6 +83,10 @@ namespace Nutty
 		bgfx::setState(_state);
 	}
 
+	void BaseShader::SetSamplerState(uint64_t _state) 
+	{
+		samplerStates = _state;
+	}
 	
 
 	void BaseShader::SetVertexLayout(const bgfx::VertexLayout& _vertexLayout)
@@ -110,7 +114,7 @@ namespace Nutty
 	//		bgfx::submit(_view, program);
 	//}
 
-	void BaseShader::SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo,NuttyMesh* _mesh, NuttyMaterial* _meshMaterial, int _view)
+	void BaseShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _meshMaterial, int _view)
 	{
 		//using the resource info, communicate with the resource manager to get all meshes/textures associated with the ID and use for render pass
 		//obtain any mesh, material or single texture related to this entities resource ID and submit to the shader
@@ -124,19 +128,19 @@ namespace Nutty
 			if (_meshMaterial) 
 			{
 				if(bgfx::isValid(_meshMaterial->albedo))
-					bgfx::setTexture(0, u_sampler, _meshMaterial->albedo);
+					bgfx::setTexture(0, u_sampler, _meshMaterial->albedo, samplerStates);
 
 				if (bgfx::isValid(_meshMaterial->normal))
-					bgfx::setTexture(1, u_sampler, _meshMaterial->normal);
+					bgfx::setTexture(1, u_sampler, _meshMaterial->normal, samplerStates);
 
 				if (bgfx::isValid(_meshMaterial->reflection))
-					bgfx::setTexture(2, u_sampler, _meshMaterial->reflection);
+					bgfx::setTexture(2, u_sampler, _meshMaterial->reflection, samplerStates);
 
 				if (bgfx::isValid(_meshMaterial->roughness))
-					bgfx::setTexture(3, u_sampler, _meshMaterial->roughness);
+					bgfx::setTexture(3, u_sampler, _meshMaterial->roughness, samplerStates);
 
 				if (bgfx::isValid(_meshMaterial->occlusion))
-					bgfx::setTexture(4, u_sampler, _meshMaterial->occlusion);
+					bgfx::setTexture(4, u_sampler, _meshMaterial->occlusion, samplerStates);
 
 			}
 			bgfx::submit(_view, program);
@@ -144,5 +148,6 @@ namespace Nutty
 
 
 		}
+		samplerStates = 0;
 	}
 }

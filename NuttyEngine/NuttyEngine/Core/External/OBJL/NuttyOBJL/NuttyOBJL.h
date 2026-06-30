@@ -27,6 +27,9 @@ namespace Nutty
 		void LoadModelTexture(const std::string& _resourceID, std::map<std::string, NuttyResource<NuttyMaterial>*>* _textureContainer);
 	
 		void LoadPlane(const std::string& _resourceID,int _rows, int _columns, std::map<std::string, NuttyResource<NuttyMesh>*>* _modelContainer);
+		void LoadCube(const std::string& _resourceID,std::map<std::string, NuttyResource<NuttyMesh>*>* _modelContainer,bool _flip);
+		void LoadSphere(const std::string& _resourceID,std::map<std::string, NuttyResource<NuttyMesh>*>* _modelContainer,bool _flip);
+		
 		/*std::vector<objl::Mesh>* GetLoadedMeshes();
 		std::vector<objl::Vertex>* GetLoadedVertices();
 		std::vector<uint32_t>* GetLoadedIndices();

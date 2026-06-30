@@ -191,4 +191,14 @@ namespace Nutty
 
 		return glm::identity<glm::mat4>();
 	}
+	glm::vec3 NuttyCameraSystem::GetCamPosition()
+	{
+		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
+
+		if (activeCam)
+			return activeCam->position;
+
+
+		return glm::vec3();
+	}
 }

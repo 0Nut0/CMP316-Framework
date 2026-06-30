@@ -36,7 +36,9 @@ bgfx::TextureHandle Nutty::NuttyTextureLoader::LoadTexture(const std::string& _f
 
 	const bgfx::Memory* imageDataMem = fileLoader->GetLoadedFile();
 
-	loadedTexture = bgfx::createTexture(imageDataMem,BGFX_TEXTURE_SRGB, 0, textureInfo);
+	loadedTexture = bgfx::createTexture(imageDataMem,BGFX_TEXTURE_NONE, 0, textureInfo);
+
+	
 
 
 

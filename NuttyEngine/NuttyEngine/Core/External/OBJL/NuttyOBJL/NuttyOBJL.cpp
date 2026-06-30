@@ -5,6 +5,7 @@
 #include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
 #include "Systems/MeshSytem/BoundingBox.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
+#include "glm/ext.hpp"
 namespace Nutty 
 {
 	Nutty::NuttyOBJLoader::NuttyOBJLoader(NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader)
@@ -181,6 +182,178 @@ namespace Nutty
 		GenerateBoundingVolume(vertices, _modelContainer->at(_resourceID)->GetPtr());
 	}
 
+	void NuttyOBJLoader::LoadCube(const std::string& _resourceID, std::map<std::string, NuttyResource<NuttyMesh>*>* _modelContainer, bool _flip)
+	{
+
+		//load a cube and place into the resource map
+		std::vector<Vertex> vertices;
+		std::vector<uint32_t> indices;
+
+
+		vertices = {
+
+			Vertex({-0.5f,-0.5f,0.5f},{0,0,0},{0,1},{1,1,1,1}), 
+			Vertex({0.5f,-0.5f,0.5f},{0,0,0}, {1,1},{1,1,1,1}), 
+			Vertex({0.5f,0.5f,0.5f},{0,0,0},  {1,0},{1,1,1,1}), 
+			Vertex({-0.5f,0.5f,0.5f},{0,0,0}, {0,0},{1,1,1,1}), 
+
+			Vertex({-0.5f,-0.5f,-0.5f},{0,0,0},{0,1},{1,1,1,1}), 
+			Vertex({-0.5f,-0.5f,0.5f},{0,0,0}, {1,1},{1,1,1,1}), 
+			Vertex({-0.5f,0.5f,0.5f},{0,0,0},  {1,0},{1,1,1,1}), 
+			Vertex({-0.5f,0.5f,-0.5f},{0,0,0}, {0,0},{1,1,1,1}), 
+			
+			Vertex({0.5f,-0.5f,-0.5f},{0,0,0}, {0,1},{1,1,1,1}),
+			Vertex({-0.5f,-0.5f,-0.5f},{0,0,0},{1,1},{1,1,1,1}),
+			Vertex({-0.5f,0.5f,-0.5f},{0,0,0}, {1,0},{1,1,1,1}),
+			Vertex({0.5f,0.5f,-0.5f},{0,0,0},  {0,0},{1,1,1,1}),
+
+			Vertex({0.5f,-0.5f,0.5f},{0,0,0}, {0,1},{1,1,1,1}), 
+			Vertex({0.5f,-0.5f,-0.5f},{0,0,0},{1,1},{1,1,1,1}), 
+			Vertex({0.5f,0.5f,-0.5f},{0,0,0}, {1,0},{1,1,1,1}), 
+			Vertex({0.5f,0.5f,0.5f},{0,0,0},  {0,0},{1,1,1,1}), 
+
+			Vertex({-0.5f,-0.5f,0.5f},{0,0,0}, {0,1},{1,1,1,1}), 
+			Vertex({0.5f,-0.5f,0.5f},{0,0,0},  {1,1},{1,1,1,1}), 
+			Vertex({0.5f,-0.5f,-0.5f},{0,0,0}, {1,0},{1,1,1,1}), 
+			Vertex({-0.5f,-0.5f,-0.5f},{0,0,0},{0,0},{1,1,1,1}), 
+
+			Vertex({-0.5f,0.5f,0.5f},{0,0,0}, {0,1},{1,1,1,1}), 
+			Vertex({0.5f,0.5f,0.5f},{0,0,0},  {1,1},{1,1,1,1}), 
+			Vertex({0.5f,0.5f,-0.5f},{0,0,0}, {1,0},{1,1,1,1}), 
+			Vertex({-0.5f,0.5f,-0.5f},{0,0,0},{0,0},{1,1,1,1})
+
+
+		};
+
+		indices =
+		{
+	  		0, 2, 1, 0, 3, 2,
+			4, 6, 5, 4, 7, 6,
+			8, 10, 9, 8, 11, 10,
+			12, 14, 13, 12, 15, 14,
+			17,19,16,17,18,19,
+			20, 22, 21, 20, 23, 22
+		};
+
+
+
+		if (_flip)
+			std::reverse(indices.begin(), indices.end());
+
+		uint32_t vertexSize = sizeof(Vertex) * vertices.size();
+		const bgfx::Memory* vertexMem = bgfx::alloc(vertexSize);
+		memcpy(vertexMem->data, vertices.data(), vertexSize);
+
+		uint32_t indexSize = sizeof(uint32_t) * indices.size();
+		const bgfx::Memory* indexMem = bgfx::alloc(indexSize);
+		memcpy(indexMem->data, indices.data(), indexSize);
+
+		_modelContainer->insert(std::pair<std::string, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
+		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexMem, *renderer->GetVertexLayout());
+		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexMem,BGFX_CAPS_INDEX32);
+
+	}
+
+	void NuttyOBJLoader::LoadSphere(const std::string& _resourceID, std::map<std::string, NuttyResource<NuttyMesh>*>* _modelContainer, bool _flip)
+	{
+
+		// clear memory of prev arrays
+		float radius = 2.f;
+		float PI = glm::pi<float>();
+		float sectorCount = 30;
+		float stackCount = 30;
+
+		std::vector<Vertex> vertices;
+		std::vector<uint32_t> indices;
+
+		float xy;                              // vertex position
+		float nx, ny, nz, lengthInv = 1.0f / radius;    // vertex normal
+		float s, t;                                     // vertex texCoord
+
+
+		Vertex v;
+
+		float sectorStep = 2 * PI / sectorCount;
+		float stackStep = PI / stackCount;
+		float sectorAngle, stackAngle;
+
+		for (int i = 0; i <= stackCount; ++i)
+		{
+			stackAngle = PI / 2 - i * stackStep;        // starting from pi/2 to -pi/2
+
+			
+			// add (sectorCount+1) vertices per stack
+			// first and last vertices have same position and normal, but different tex coords
+			for (int j = 0; j <= sectorCount; ++j)
+			{
+				sectorAngle = j * sectorStep;           // starting from 0 to 2pi
+
+				v.position.x = (radius * cosf(stackAngle)) * cosf(sectorAngle);
+				v.position.z = (radius * cosf(stackAngle)) * sinf(sectorAngle);
+				v.position.y = (radius * sinf(stackAngle));
+				
+				nx = v.position.x * lengthInv;
+				ny = v.position.y * lengthInv;
+				nz = v.position.z * lengthInv;
+
+				v.normal.x = nx;
+				v.normal.y = ny;
+				v.normal.z = nz;
+
+
+				s = (float)j / sectorCount;
+				t = (float)i / stackCount;
+				v.UV.x = s;
+				v.UV.y = t;
+
+				vertices.push_back(v);
+			}
+		}
+
+		int k1, k2;
+		for (int i = 0; i < stackCount; ++i)
+		{
+			k1 = i * (sectorCount + 1);     // beginning of current stack
+			k2 = k1 + sectorCount + 1;      // beginning of next stack
+
+			for (int j = 0; j < sectorCount; ++j, ++k1, ++k2)
+			{
+				// 2 triangles per sector excluding first and last stacks
+				// k1 => k2 => k1+1
+				if (i != 0)
+				{
+					indices.push_back(k1);
+					indices.push_back(k2);
+					indices.push_back(k1 + 1);
+				}
+
+				// k1+1 => k2 => k2+1
+				if (i != (stackCount - 1))
+				{
+					indices.push_back(k1 + 1);
+					indices.push_back(k2);
+					indices.push_back(k2 + 1);
+				}
+			}
+		}
+
+		if (_flip)
+			std::reverse(indices.begin(), indices.end());
+
+		uint32_t vertexSize = sizeof(Vertex) * vertices.size();
+		const bgfx::Memory* vertexMem = bgfx::alloc(vertexSize);
+		memcpy(vertexMem->data, vertices.data(), vertexSize);
+
+		uint32_t indexSize = sizeof(uint32_t) * indices.size();
+		const bgfx::Memory* indexMem = bgfx::alloc(indexSize);
+		memcpy(indexMem->data, indices.data(), indexSize);
+
+		_modelContainer->insert(std::pair<std::string, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
+		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexMem, *renderer->GetVertexLayout());
+		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexMem, BGFX_CAPS_INDEX32);
+
+	}
+
 	void NuttyOBJLoader::GenerateBoundingVolume(std::vector<Vertex>& _vertices, NuttyMesh* _mesh)
 	{
 		//loop over each vertex, perform shrinkwrapping on the positions until a suitable boundary is formed
@@ -241,3 +414,6 @@ namespace Nutty
 		
 	}
 }
+
+
+

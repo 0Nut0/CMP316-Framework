@@ -86,6 +86,11 @@ void LevelScene::Init()
 	nutty_System->nutty_ICameraSystem->SetCamera(camEntity);
 
 
+	auto sky = ecs->Create("Sky", true);
+	nutty_System->nutty_ResourceManager->LoadSingleTexture("Sky", "Sky.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
+	nutty_System->nutty_ResourceManager->LoadSphere("Sky", sky,true);
+	//nutty_System->nutty_ResourceManager->LoadModel("Sky", "Assets/cube.obj", false, sky);
+
 	nutty_System->nutty_IPhysics->SetCollisionHandler(collisionHandler);
 
 }

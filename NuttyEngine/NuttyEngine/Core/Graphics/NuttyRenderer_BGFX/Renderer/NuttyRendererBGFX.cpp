@@ -147,14 +147,42 @@ namespace Nutty
 			NuttyMesh* mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
 			NuttyMaterial* material = resourceManager->GetModelMaterial(resourceInfo->resourceID)->GetPtr();
 
+			//render sky first
+			BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
+			NuttyBoundingBoxShader* boundsShader = shaderManager->GetShader<NuttyBoundingBoxShader>("BoundsShader");
+			glm::mat4 view = camSystem->GetViewMatrix();
+
+
+
+			if (resourceInfo->resourceID.contains("Sky") && mesh && material && renderable->visible) 
+			{
+				shader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A);
+				shader->SetSamplerState(BGFX_SAMPLER_MIN_ANISOTROPIC | BGFX_SAMPLER_MAG_ANISOTROPIC | BGFX_STATE_MSAA);
+			
+				glm::mat4 world = glm::identity<glm::mat4>();
+				glm::vec3 camPosition = camSystem->GetCamPosition();
+
+				glm::mat4 skyView = glm::translate(view, -camPosition);
+				world = glm::translate(world, camPosition);
+				//world *= camPosition;
+
+				shader->SetViewTransform(skyView, perspectiveProjectionMat, 0);
+				shader->SetWorldMatrix(world);
+
+				shader->SubmitToRenderer(mesh, material, 0);
+
+				continue;
+			}
+
+
 			if ((renderable && resourceInfo && transform) && renderable->visible && mesh)
 			{
-				BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 
 				uint64_t renderState = BGFX_STATE_WRITE_RGB
 					| BGFX_STATE_WRITE_A
 					| BGFX_STATE_WRITE_Z
-					| BGFX_STATE_DEPTH_TEST_LESS;
+					| BGFX_STATE_DEPTH_TEST_LESS
+					| BGFX_STATE_MSAA;
 
 				switch (renderable->topology)
 				{
@@ -171,17 +199,15 @@ namespace Nutty
 
 
 				shader->SetState(renderState);
-				glm::mat4 view = camSystem->GetViewMatrix();
 
 
 				shader->SetWorldMatrix(transform->world);
 				shader->SetViewTransform(view, perspectiveProjectionMat, 0);
-				shader->SubmitToRenderer(resourceInfo, mesh, material, 0);
+				shader->SubmitToRenderer(mesh, material, 0);
 
 				if (drawBoundBoxes)
 				{
 					//shader->DrawMeshBounds(transform->world, 0, mesh);
-					NuttyBoundingBoxShader* boundsShader = shaderManager->GetShader<NuttyBoundingBoxShader>("BoundsShader");
 
 					renderState = BGFX_STATE_PT_LINES | BGFX_STATE_WRITE_RGB | BGFX_STATE_DEPTH_TEST_LESS;
 					boundsShader->SetState(renderState);
@@ -205,7 +231,7 @@ namespace Nutty
 		guiShader->SetWorldMatrix(guiWorld);
 		guiShader->SetViewTransform(guiView, orthoProjectionMat,1);
 		ImGui::Render();
-		guiShader->SubmitToRenderer(nullptr, nullptr,nullptr,1);
+		guiShader->SubmitToRenderer(nullptr, nullptr,1);
 
 
 

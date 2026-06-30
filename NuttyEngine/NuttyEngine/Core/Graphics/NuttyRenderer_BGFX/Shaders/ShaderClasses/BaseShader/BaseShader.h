@@ -28,18 +28,19 @@ namespace Nutty
 		void SetViewTransform(glm::mat4& _view, glm::mat4& _proj, bgfx::ViewId _id);
 
 		void SetState(uint64_t _state);
+		void SetSamplerState(uint64_t _state);
 		//void DrawMeshBounds(glm::mat4 _world,int _view, NuttyMesh* _mesh);
 		void SetVertexLayout(const bgfx::VertexLayout& _vertexLayout);
 
 		
-		virtual void SubmitToRenderer(NuttyResourceInfoComponent* _resourceInfo, NuttyMesh* _mesh, NuttyMaterial* _material, int _view);
+		virtual void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int _view);
 		void Init();
 		void ShutDown();
 		void loadShaders(const char* _vs, const char* _ps, NuttyFileLoader* _fileLoader);
 	protected:
 
 		uint64_t renderStates;
-
+		uint64_t samplerStates;
 		bgfx::UniformHandle u_mvp;
 
 		bgfx::UniformHandle u_sampler;

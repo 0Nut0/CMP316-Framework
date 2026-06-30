@@ -3,10 +3,10 @@
 
 #include "bgfx/bgfx.h"
 #include <map>
-#include "Systems/MeshSytem/Mesh.h"
+#include "PrivateInterfaces/IResourceManager.h"
 #include "External/OBJL/NuttyOBJL/NuttyOBJL.h"
 #include "External/entt/entt.hpp"
-#include "PrivateInterfaces/IResourceManager.h"
+#include "Systems/MeshSytem/Mesh.h"
 namespace Nutty 
 {
 	struct NuttyMeshComponent;
@@ -28,13 +28,15 @@ namespace Nutty
 		//loads data directly into the model/texture map
 		void LoadSingleTexture(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, NuttyMaterialStage _stage) override;
 		void LoadModel(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity) override;
+		void LoadPlane(const std::string& _resourceID, int rows, int columns, Nutty::NuttyEntity& _entity) override;
+		void LoadCube(const std::string& _resourceID, NuttyEntity& _entity, bool _flip) override;
+		void LoadSphere(const std::string& _resourceID, NuttyEntity& _entity, bool _flip) override;
+
+		void SetMaterialStage(NuttyMaterial* _material, NuttyMaterialStage _stage, bgfx::TextureHandle _texture) override;
 
 		NuttyResource<bgfx::TextureHandle>* GetTexture(std::string& _resourceID);
 		NuttyResource<NuttyMesh>* GetModel(std::string& _resourceID);
 		NuttyResource<NuttyMaterial>* GetModelMaterial(std::string& _resourceID);
-
-		void LoadPlane(const std::string& _resourceID, int rows, int columns, Nutty::NuttyEntity& _entity) override;
-
 
 
 	private:
