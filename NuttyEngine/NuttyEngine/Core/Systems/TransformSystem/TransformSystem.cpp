@@ -7,6 +7,8 @@
 #include "Components/PhysicsComponent.h"
 #include "ResourceManager/ResourceManager.h"
 #include "Systems/ECS/NuttyEntity.h"
+#define GLM_ENABLE_EXPERIMENTAL
+#include "glm/gtx/matrix_decompose.hpp"
 #include "Components/ResourceInfoComponent.h"
 Nutty::NuttyTransformer::NuttyTransformer(NuttyECS* _ecs, NuttyPhysics* _physics, NuttyResourceManager*_resourceManager)
 {
@@ -61,26 +63,58 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 		mesh->boundingBox.minZ = transform->origin.z;
 
 	
-		//calculate matrices
+		//calculate matrices, if there is a parent, then get their transform and add it
 		glm::mat4 rotation = glm::identity<glm::mat4>();
 		glm::mat4 scale = glm::identity<glm::mat4>();
 		glm::mat4 translation = glm::identity<glm::mat4>();
 
+		NuttyTransformComponent accumulatedTransform = GetParentTransform(&_entity);
 		//calculate rotation and scale
-		rotation = glm::mat4_cast(transform->orientation);
-		scale = glm::scale(glm::identity<glm::mat4>(), transform->scale);
-
 		//translate to position then subtract the origin
-		translation = glm::translate(translation, transform->position);
+		
+	
+		rotation = glm::mat4_cast(accumulatedTransform.orientation);
+		scale = glm::scale(glm::identity<glm::mat4>(), accumulatedTransform.scale);
+		translation = glm::translate(translation, accumulatedTransform.position);
 		translation = glm::translate(translation, transform->origin);
 
+		
 		//translate positive the origin to restore world position
 		transform->world = translation * rotation * scale;
 		transform->world = glm::translate(transform->world, -transform->origin);
 
+		//while theres a valid parent
+
 		
 	}
 }
+
+Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(NuttyEntity* _entity)
+{
+	//Nutty::NuttyTransformComponent* transform = ecs->GetComponent<Nutty::NuttyTransformComponent>(_entity);
+	Nutty::NuttyTransformComponent current = *ecs->GetComponent<Nutty::NuttyTransformComponent>(*_entity);
+	NuttyEntity* parent = ecs->GetComponent<NuttyEntity>(_entity->parent);
+
+	if (parent) 
+	{
+		Nutty::NuttyTransformComponent transform = GetParentTransform(parent);
+
+		//accumulate transform
+		current.position += transform.position;
+		current.rotationAngles += transform.rotationAngles;
+		current.scale *= transform.scale;
+
+		return current;
+	}
+
+	return current;
+}
+
+//NuttyTransformComponent* Nutty::NuttyTransformer::GetParentTransform(NuttyEntity& _parent)
+//{
+//
+//}
+
 
 void Nutty::NuttyTransformer::Update(float _dt)
 {

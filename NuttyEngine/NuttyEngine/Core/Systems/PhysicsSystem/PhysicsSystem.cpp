@@ -206,6 +206,9 @@ namespace Nutty
 		boxBody.mRestitution = physicsComponent->restitution;
 		JPH::MassProperties massProperties;
 		massProperties.mMass = physicsComponent->mass;
+		boxBody.mInertiaMultiplier = 2.f;
+		boxBody.mLinearDamping = 0.2f;
+		boxBody.mAngularDamping = 0.2f;
 		boxBody.mMassPropertiesOverride = massProperties;
 		boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::CalculateInertia;
 		boxBody.mUserData = static_cast<JPH::uint64>(_entity.ent);

@@ -25,9 +25,11 @@ public:
 private:
 	Nutty::INuttyECS* ecs;
 	Nutty::NuttyTransformComponent* t;
+	Nutty::NuttyTransformComponent* tball;
 	bool isDebug;
-	Nutty::NuttyEntity pikachu;
-	Nutty::NuttyEntity ground;
+	Nutty::NuttyEntity* pikachu;
+	Nutty::NuttyEntity* childEntity;
+	Nutty::NuttyEntity* ground;
 	Nutty::NuttyTransformComponent* groundTransform;
 
 	GameCollisionHandler* collisionHandler;

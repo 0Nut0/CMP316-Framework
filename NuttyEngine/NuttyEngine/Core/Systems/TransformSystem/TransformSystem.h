@@ -1,15 +1,19 @@
 
 #pragma once
-#include "DirectXMath.h"
 #include "PrivateInterfaces/NuttyITransformer.h"
 
-using namespace DirectX;
+
+
 //basic system to update all transformable objects quaternion rotations
 namespace Nutty 
 {
+
+
+
 	class NuttyECS;
 	class NuttyPhysics;
 	class NuttyResourceManager;
+	struct NuttyTransformComponent;
 	class NuttyTransformer : public NuttyITransformer 
 	{
 	public: 
@@ -24,6 +28,7 @@ namespace Nutty
 		void SetEntityScale(glm::vec3 position, NuttyEntity& _entity) override;
 	private:
 		void UpdateLocalTransform(NuttyEntity& _entity);
+		Nutty::NuttyTransformComponent GetParentTransform(NuttyEntity* _entity);
 
 		NuttyECS* ecs;
 		NuttyPhysics* physics;

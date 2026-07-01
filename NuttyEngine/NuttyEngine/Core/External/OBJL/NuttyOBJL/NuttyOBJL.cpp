@@ -175,6 +175,8 @@ namespace Nutty
 		const bgfx::Memory* indexMem = bgfx::alloc(indexSize);
 		memcpy(indexMem->data, indices.data(), indexSize);
 
+
+
 		_modelContainer->insert(std::pair<std::string, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
 		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexMem, *renderer->GetVertexLayout());
 		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexMem);
@@ -251,6 +253,8 @@ namespace Nutty
 		_modelContainer->insert(std::pair<std::string, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
 		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexMem, *renderer->GetVertexLayout());
 		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexMem,BGFX_CAPS_INDEX32);
+		GenerateBoundingVolume(vertices, _modelContainer->at(_resourceID)->GetPtr());
+
 
 	}
 
@@ -351,6 +355,8 @@ namespace Nutty
 		_modelContainer->insert(std::pair<std::string, NuttyResource<NuttyMesh>*>(_resourceID, new NuttyResource<NuttyMesh>()));
 		_modelContainer->at(_resourceID)->GetPtr()->vertexBuffer = bgfx::createVertexBuffer(vertexMem, *renderer->GetVertexLayout());
 		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexMem, BGFX_CAPS_INDEX32);
+
+		GenerateBoundingVolume(vertices, _modelContainer->at(_resourceID)->GetPtr());
 
 	}
 

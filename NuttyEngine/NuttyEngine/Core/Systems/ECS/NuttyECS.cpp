@@ -18,7 +18,8 @@ namespace Nutty
 	void NuttyECS::Init()
 	{
 		//register Types for each engine component with the entt::meta reflection system
-		//this will allow for components created at runtime using the ECS interface to be attached to the entity in the correct storage using the hashed ID of the compile time template type
+		//this will allow for components created at runtime using the ECS interface to be attached to the entity in the correct storage using the hashed ID of the compile time template type.
+		//This allows for a interfaceable ecs while still allowing the dev to use template types for their own components
 		
 		//NuttyEntity
 		entt::meta<NuttyEntity>().type(entt::type_id<NuttyEntity>().hash())
@@ -37,7 +38,7 @@ namespace Nutty
 			.data<&NuttyTransformComponent::origin>("origin"_hs)
 			.data<&NuttyTransformComponent::centreOrigin>("centreOrigin"_hs)
 			.func<&entt::registry::emplace<NuttyTransformComponent, const NuttyTransformComponent&>>("emplace"_hs)
-			.ctor<glm::vec3, glm::vec3, glm::quat, glm::vec3, glm::mat4, glm::vec3, bool>();
+			.ctor<glm::vec3, glm::vec3, glm::quat, glm::vec3, glm::mat4, glm::vec3, bool,bool>();
 
 		//camera component
 		entt::meta<NuttyCameraComponent>().type(entt::type_id<NuttyCameraComponent>().hash())
@@ -67,7 +68,7 @@ namespace Nutty
 			.data<&NuttyPhysicsComponent::allowSleeping>("allowSleeping"_hs)
 			.data<&NuttyPhysicsComponent::id>("bodyID"_hs)
 			.data<&NuttyPhysicsComponent::layer>("objectLayer"_hs)
-			.ctor<JPH::EBodyType, JPH::EShapeSubType, JPH::EMotionQuality, JPH::EMotionType, float,float,float,float,bool, JPH::BodyID, JPH::ObjectLayer>();
+			.ctor<JPH::EBodyType, JPH::EShapeSubType, JPH::EMotionQuality, JPH::EMotionType, float,float,float,float,float,float,float,bool, JPH::BodyID, JPH::ObjectLayer>();
 			
 		//render info
 		entt::meta<NuttyRenderInfoComponent>().type(entt::type_id<NuttyRenderInfoComponent>().hash())
@@ -138,7 +139,7 @@ namespace Nutty
 		}
 	}
 	
-	NuttyEntity NuttyECS::Create(const std::string& _name, bool isRenderable)
+	NuttyEntity* NuttyECS::Create(const std::string& _name, bool isRenderable)
 	{
 		//create the entity and add to the current registry
 		entt::entity e = registry.create();
@@ -162,11 +163,16 @@ namespace Nutty
 			_renderInfo->topology = NuttyTopology::TRI_LIST;
 
 		}
-
+		entity->isValid = true;
 		//add to tracking map 
 		trackingMap[_name] = *entity;
 
-		return *entity;
+		return entity;
+	}
+
+	bool NuttyECS::IsValidEntity(NuttyEntity* _entity) 
+	{
+		return registry.valid(_entity->ent);
 	}
 
 	NuttyEntity NuttyECS::GetEntityByName(const std::string& _name) 

@@ -15,8 +15,9 @@ namespace Nutty
 
 		entt::registry* Registry() override;
 
-		NuttyEntity Create(const std::string& _name, bool isRenderable) override;
+		NuttyEntity* Create(const std::string& _name, bool isRenderable) override;
 		NuttyEntity GetEntityByName(const std::string& name) override;
+		bool IsValidEntity(NuttyEntity* _ent) override;
 		void ECSAddComponent(NuttyEntity _entity, entt::type_info _info) override;
 		void* ECSGetComponent(NuttyEntity _entity, entt::type_info _info) override;
 		void ECSAddComponent(entt::entity _entity, entt::type_info _info) override;

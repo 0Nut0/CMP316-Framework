@@ -18,8 +18,9 @@ namespace Nutty
 
 		//called by the game / editor 
 		virtual entt::registry* Registry() = 0;
-		virtual NuttyEntity Create(const std::string& name, bool isRenderable) = 0;
+		virtual NuttyEntity* Create(const std::string& name, bool isRenderable) = 0;
 		virtual NuttyEntity GetEntityByName(const std::string& _name) = 0;
+		virtual bool IsValidEntity(NuttyEntity* _ent) = 0;
 		virtual void Clear() = 0;
 
 

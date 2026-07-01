@@ -2,6 +2,7 @@
 //#include "DirectXMath.h"
 #include "glm/glm.hpp"
 #include "glm/gtc/quaternion.hpp"
+#include "Systems/ECS/NuttyEntity.h"
 namespace Nutty 
 {
 	struct NuttyTransformComponent 
@@ -12,7 +13,7 @@ namespace Nutty
 		glm::vec3 scale = glm::vec3{0.f,0.f,0.f};
 		glm::mat4 world = glm::mat4{ 0 };
 		glm::vec3 origin = glm::vec3{0.f,0.f,0.f};
-
 		bool centreOrigin = false;
+		bool isValid = true;
 	};
 }

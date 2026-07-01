@@ -8,6 +8,8 @@ namespace Nutty
 		//wraps an entt entity for extra information
 		std::string _name;
 		entt::entity ent;
+		bool isValid = false;//will be true when entity is made in ECS
+		entt::entity parent = entt::null;
 	};
 
 }

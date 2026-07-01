@@ -19,6 +19,9 @@ namespace Nutty
 		float friction;
 		float restitution;
 		float gravityFactor;
+		float inertiaMultiplier;
+		float linearDamping;
+		float angularDamping;
 		bool allowSleeping;
 		JPH::BodyID id;
 		JPH::ObjectLayer layer;

@@ -77,6 +77,7 @@ namespace Nutty
 	void NuttyResourceManager::LoadSphere(const std::string& _resourceID, NuttyEntity& _entity, bool _flip)
 	{
 		nutty_OBJLoader->LoadSphere(_resourceID, &modelMap, _flip);
+
 	}
 
 	void NuttyResourceManager::SetMaterialStage(NuttyMaterial* _material, NuttyMaterialStage _stage , bgfx::TextureHandle _texture)
