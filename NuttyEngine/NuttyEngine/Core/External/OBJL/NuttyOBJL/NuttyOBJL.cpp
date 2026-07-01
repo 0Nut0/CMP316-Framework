@@ -261,83 +261,71 @@ namespace Nutty
 	void NuttyOBJLoader::LoadSphere(const std::string& _resourceID, std::map<std::string, NuttyResource<NuttyMesh>*>* _modelContainer, bool _flip)
 	{
 
-		// clear memory of prev arrays
-		float radius = 2.f;
 		float PI = glm::pi<float>();
 		float sectorCount = 30;
 		float stackCount = 30;
+		float radius = 2.f;
 
 		std::vector<Vertex> vertices;
 		std::vector<uint32_t> indices;
 
-		float xy;                              // vertex position
-		float nx, ny, nz, lengthInv = 1.0f / radius;    // vertex normal
-		float s, t;                                     // vertex texCoord
-
-
 		Vertex v;
 
-		float sectorStep = 2 * PI / sectorCount;
-		float stackStep = PI / stackCount;
-		float sectorAngle, stackAngle;
+		float sectorStep = 2 * PI / sectorCount; // 360 over num sectors, (Horizontal step)
+		float stackStep = PI / stackCount; //180 over num stacks, (vertical step)
+		float sectorAngle = 0.f;
+		float stackAngle = 0.f;
 
 		for (int i = 0; i <= stackCount; ++i)
 		{
-			stackAngle = PI / 2 - i * stackStep;        // starting from pi/2 to -pi/2
+			stackAngle = PI / 2 - i * stackStep; // starting from pi/2 to -pi/2 +180 to -180
 
-			
-			// add (sectorCount+1) vertices per stack
 			// first and last vertices have same position and normal, but different tex coords
 			for (int j = 0; j <= sectorCount; ++j)
 			{
-				sectorAngle = j * sectorStep;           // starting from 0 to 2pi
+				sectorAngle = j * sectorStep; // starting from 0 to 2pi
 
 				v.position.x = (radius * cosf(stackAngle)) * cosf(sectorAngle);
 				v.position.z = (radius * cosf(stackAngle)) * sinf(sectorAngle);
 				v.position.y = (radius * sinf(stackAngle));
 				
-				nx = v.position.x * lengthInv;
-				ny = v.position.y * lengthInv;
-				nz = v.position.z * lengthInv;
+				v.normal = glm::normalize(v.position);
 
-				v.normal.x = nx;
-				v.normal.y = ny;
-				v.normal.z = nz;
-
-
-				s = (float)j / sectorCount;
-				t = (float)i / stackCount;
-				v.UV.x = s;
-				v.UV.y = t;
+				//sphere unwrapped is just a quad, so divide the current step by max size to divide the uv range up
+				v.UV.x = (float)j / sectorCount;
+				v.UV.y = (float)i / stackCount;
 
 				vertices.push_back(v);
 			}
 		}
 
-		int k1, k2;
+		uint32_t a, b;
 		for (int i = 0; i < stackCount; ++i)
 		{
-			k1 = i * (sectorCount + 1);     // beginning of current stack
-			k2 = k1 + sectorCount + 1;      // beginning of next stack
+			a = i * (sectorCount + 1);// beginning of current stack
+			b = a + sectorCount + 1; // beginning of next stack
 
-			for (int j = 0; j < sectorCount; ++j, ++k1, ++k2)
+			for (uint32_t j = 0; j < sectorCount; ++j)
 			{
 				// 2 triangles per sector excluding first and last stacks
-				// k1 => k2 => k1+1
+				// a => b => b+1
 				if (i != 0)
 				{
-					indices.push_back(k1);
-					indices.push_back(k2);
-					indices.push_back(k1 + 1);
+					indices.push_back(a);
+					indices.push_back(b);
+					indices.push_back(a + 1);
 				}
 
-				// k1+1 => k2 => k2+1
+				// a+1 => a => b+1
 				if (i != (stackCount - 1))
 				{
-					indices.push_back(k1 + 1);
-					indices.push_back(k2);
-					indices.push_back(k2 + 1);
+					indices.push_back(a + 1);
+					indices.push_back(b);
+					indices.push_back(b + 1);
 				}
+
+				a++;
+				b++;
 			}
 		}
 
