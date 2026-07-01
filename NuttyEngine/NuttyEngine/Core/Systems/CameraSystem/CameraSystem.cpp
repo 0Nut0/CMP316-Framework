@@ -83,18 +83,32 @@ namespace Nutty
 			}
 
 
-			//calculate the weighted sum of the move direction with the forward, right and up vector to get movement relative to the view
-			moveDir = (right * moveDir.x) +(up * moveDir.y) + (forward * moveDir.z);
 
-			//normalize final move direction
-			moveDir = glm::normalize(moveDir);
+			if (moveDir.x < 0 && isMoving) 
+			{
+				float j = 1;
+			}
 
-			activeCam->moveDir = moveDir;
+				//calculate the weighted sum of the move direction with the forward, right and up vector to get movement relative to the view
+				moveDir = (right * moveDir.x) + (up * moveDir.y) + (forward * moveDir.z);
 
-			if(isMoving)
-				activeCam->position += (activeCam->moveDir * activeCam->moveSpeed) * _dt;
+				//normalize final move direction
+				if (glm::length(moveDir) > 0.0001f) 
+				{
+					moveDir = glm::normalize(moveDir);
+				}
+				else 
+				{
+					moveDir = {0, 0, 0};
+				}
+				activeCam->moveDir = moveDir;
 
-		//	std::cout << "\rPosition : " << activeCam->position.x << " | " << activeCam->position.y << " | " << activeCam->position.z << std::flush;
+				if(isMoving)
+					activeCam->position += (activeCam->moveDir * activeCam->moveSpeed) * _dt;
+				
+
+
+				std::cout << "\rPosition : " << activeCam->position.x << " | " << activeCam->position.y << " | " << activeCam->position.z << std::flush;
 
 
 		}

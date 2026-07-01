@@ -49,7 +49,7 @@ void LevelScene::Init()
 	pPhysics->gravityFactor = 0.025f;
 	pPhysics->friction = 0.1f;
 
-	//nutty_System->nutty_IPhysics->CreateBody(pikachu , 0.1f, ObjectLayers::PLAYER);
+	//nutty_System->nutty_IPhysics->CreateBody(*pikachu , 0.1f, ObjectLayers::PLAYER);
 
 
 	childEntity = ecs->Create("Child", true);
@@ -59,6 +59,8 @@ void LevelScene::Init()
 	tball->position = { 0,0,0 };
 	tball->scale = { 1,1,1 };
 	nutty_System->nutty_ResourceManager->LoadSphere("Sphere", *childEntity, false);
+	nutty_System->nutty_ResourceManager->LoadSingleTexture("Sphere", "PokeBall.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
+
 	auto resourceInfo = ecs->GetComponent<Nutty::NuttyResourceInfoComponent>(*childEntity);
 	resourceInfo->resourceID = "Sphere";
 
