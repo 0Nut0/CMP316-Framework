@@ -84,10 +84,7 @@ namespace Nutty
 
 
 
-			if (moveDir.x < 0 && isMoving) 
-			{
-				float j = 1;
-			}
+	
 
 				//calculate the weighted sum of the move direction with the forward, right and up vector to get movement relative to the view
 				moveDir = (right * moveDir.x) + (up * moveDir.y) + (forward * moveDir.z);
