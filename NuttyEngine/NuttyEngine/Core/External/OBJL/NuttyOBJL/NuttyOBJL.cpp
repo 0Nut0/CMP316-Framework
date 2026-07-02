@@ -355,6 +355,7 @@ namespace Nutty
 
 	}
 
+
 	void NuttyOBJLoader::GenerateBoundingVolume(std::vector<Vertex>& _vertices, NuttyMesh* _mesh)
 	{
 		//loop over each vertex, perform shrinkwrapping on the positions until a suitable boundary is formed

@@ -123,7 +123,9 @@ namespace Nutty
 
 		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera);
 		NuttyTransformComponent* cameraTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
-		
+		if (!activeCam)
+			return;
+
 		if (CamRotationToggled)
 		{
 			//use mouse deltas and update camera view matrix
@@ -131,46 +133,40 @@ namespace Nutty
 			float mouseDeltaX = nutty_Input->GetRelativeMousePositionX();
 			float mouseDeltaY = nutty_Input->GetRelativeMousePositionY();
 
-			if (activeCam)
-			{
-				//accumulate delta rotation with sensitivity
-				cameraTransform->rotationAngles.x += -mouseDeltaY * activeCam->sensitivity;
-				cameraTransform->rotationAngles.y -= mouseDeltaX * activeCam->sensitivity;
+			//accumulate delta rotation with sensitivity
+			cameraTransform->rotationAngles.x += -mouseDeltaY * activeCam->sensitivity;
+			cameraTransform->rotationAngles.y -= mouseDeltaX * activeCam->sensitivity;
 			
-				//clamp pitch to prevent gimbal lock
-				cameraTransform->rotationAngles.x = glm::clamp(cameraTransform->rotationAngles.x, glm::radians( -88.f), glm::radians(88.f));
+			//clamp pitch to prevent gimbal lock
+			cameraTransform->rotationAngles.x = glm::clamp(cameraTransform->rotationAngles.x, glm::radians( -88.f), glm::radians(88.f));
 		
-				glm::vec3 forward;
+			glm::vec3 forward;
 
-				//calculate forward vector componenets and calculate right vector using vector cross product
-				forward.x = -sin(cameraTransform->rotationAngles.y) * cos(cameraTransform->rotationAngles.x);
-				forward.y = sin(cameraTransform->rotationAngles.x);
-				forward.z = cos(cameraTransform->rotationAngles.y) * cos(cameraTransform->rotationAngles.x);
+			//calculate forward vector componenets and calculate right vector using vector cross product
+			forward.x = -sin(cameraTransform->rotationAngles.y) * cos(cameraTransform->rotationAngles.x);
+			forward.y = sin(cameraTransform->rotationAngles.x);
+			forward.z = cos(cameraTransform->rotationAngles.y) * cos(cameraTransform->rotationAngles.x);
 
-				forward = glm::normalize(forward);
+			forward = glm::normalize(forward);
 
-				glm::vec3 right = glm::cross(forward, cameraTransform->up);
+			glm::vec3 right = glm::cross(forward, cameraTransform->up);
 
-				right = glm::normalize(right);
+			right = glm::normalize(right);
 
-				forward = glm::normalize(forward);
-
-
-				//save vectors back to the camera
-				cameraTransform->forward = forward;
-				cameraTransform->right = right;
-
-				//construct view matrix
-				activeCam->view = glm::lookAtLH(cameraTransform->position, cameraTransform->position + cameraTransform->forward, cameraTransform->up);
-			}
+			forward = glm::normalize(forward);
 
 
+			//save vectors back to the camera
+			cameraTransform->forward = forward;
+			cameraTransform->right = right;
 
+				
 			//reset delta positions to prevent spinning
 			nutty_Input->SetRelativeMousePositions(0, 0);
 
-
 		}
+		//construct view matrix
+		activeCam->view = glm::lookAtLH(cameraTransform->position, cameraTransform->position + cameraTransform->forward, cameraTransform->up);
 	}
 
 	void NuttyCameraSystem::SetCamera(NuttyEntity&  _entity)

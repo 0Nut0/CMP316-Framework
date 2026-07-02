@@ -33,8 +33,8 @@ namespace Nutty
 			//auto type = entt::resolve<ComponentType>();
 			entt::type_info info = entt::type_id<ComponentType>();
 			ECSAddComponent(_entity, info);
-
 			return (ComponentType*)ECSGetComponent(_entity,info);
+			
 		}
 		template<typename ComponentType>
 		inline ComponentType* AddComponent(entt::entity _entity)

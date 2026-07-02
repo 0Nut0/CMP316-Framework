@@ -27,6 +27,7 @@ namespace Nutty
 	class NuttyFileLoader;
 	class NuttyShaderManager;
 	class NuttyPhysics;
+	class NuttyPlayerSystem;
 
 	struct IGame;
 	struct INuttyEditor;
@@ -39,7 +40,6 @@ namespace Nutty
 
 	using EditorCreate = Nutty::INuttyApp*(__stdcall*) (Nutty::NuttyEditorSystem* _system);
 	using EditorDestroy = void (__stdcall*)(Nutty::INuttyApp* _editor);
-
 
 	class EngineApp : public NuttyIEngine
 	{
@@ -73,6 +73,8 @@ namespace Nutty
 		std::unique_ptr<NuttyRendererBGFX> nutty_Renderer;
 		std::unique_ptr<NuttyPhysics> nutty_Physics;
 		std::unique_ptr<NuttyCameraSystem> nutty_CameraSystem;
+		std::unique_ptr<NuttyPlayerSystem> nutty_PlayerSystem;
+		
 		std::unique_ptr<NuttyInput> nutty_Input;
 		std::unique_ptr<NuttyECS> nutty_ECS;
 		std::unique_ptr<NuttySceneManager> nutty_SceneManager;

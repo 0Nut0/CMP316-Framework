@@ -7,6 +7,7 @@
 #include "Components/TransformComponent.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/Layers.h"
 #include "Input/Input.h"
+#include "ResourceManager/ResourceManager.h"
 namespace Nutty 
 {
 	NuttyPlayerSystem::NuttyPlayerSystem()
@@ -17,12 +18,13 @@ namespace Nutty
 	{
 
 	}
-	void NuttyPlayerSystem::Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem, NuttyPhysics* _physics , NuttyInput* _input)
+	void NuttyPlayerSystem::Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem, NuttyPhysics* _physics , NuttyInput* _input, NuttyResourceManager* _resourceSystem)
 	{
 		ecs = _ecs;
 		transformSystem = _transformSystem;
 		physics = _physics;
 		input = _input;
+		resourceSystem = _resourceSystem;
 	}
 	void NuttyPlayerSystem::Shutdown()
 	{
@@ -80,14 +82,40 @@ namespace Nutty
 
 
 
+		//calculate the weighted sum of the move direction with the forward, right and up vector to get movement relative to the view
+		moveDir = (right * moveDir.x) + (up * moveDir.y) + (forward * moveDir.z);
+
+		//normalize final move direction
+		if (glm::length(moveDir) > 0.0001f)
+		{
+			moveDir = glm::normalize(moveDir);
+		}
+		else
+		{
+			moveDir = { 0, 0, 0 };
+		}
+		player->moveDir = moveDir;
+
+		if (isMoving)
+		{
+			glm::vec3 newVel = moveDir * player->moveSpeed;
+			//call to physics to set velocity
+		}
+
+
+
+		std::cout << "\rPosition : " << playerTransform->position.x << " | " << playerTransform->position.y << " | " << playerTransform->position.z << std::flush;
+
+
+
 
 
 	}
 	void NuttyPlayerSystem::Update(float _dt)
 	{
+		//apply gravity and comunicate to physics
 
 		
-
 
 
 	}
@@ -103,28 +131,28 @@ namespace Nutty
 	{
 		transformSystem->SetEntityScale(_scale, playerEntity);
 	}
-	void NuttyPlayerSystem::CreatePlayerEntity(const std::string& _name, float _health, float _moveSpeed)
+	NuttyEntity* NuttyPlayerSystem::CreatePlayerEntity(const std::string& _name, float _health, float _moveSpeed, glm::vec3 _position, glm::vec3 _rotation , glm::vec3 _scale)
 	{
 		//create and configure a default player entity
 		playerEntity = *ecs->Create(_name, true);
 
-		NuttyPhysicsComponent* physics = ecs->AddComponent<NuttyPhysicsComponent>(playerEntity);
+		NuttyPhysicsComponent* physicsComponent = ecs->AddComponent<NuttyPhysicsComponent>(playerEntity);
 		NuttyPlayerComponent* player = ecs->AddComponent<NuttyPlayerComponent>(playerEntity);
 		NuttyTransformComponent* transform = ecs->AddComponent<NuttyTransformComponent>(playerEntity);
 
-		physics->bodyShape = JPH::EShapeSubType::Box;
-		physics->bodyType = JPH::EBodyType::RigidBody;
-		physics->motionQuality = JPH::EMotionQuality::Discrete;
-		physics->motionType = JPH::EMotionType::Dynamic;
-		physics->allowSleeping = false;
-		physics->angularDamping = 0.5f;
-		physics->linearDamping = 0.5f;
-		physics->friction = 0.5f;
-		physics->gravityFactor = 0.25f;
-		physics->inertiaMultiplier = 2.f;
-		physics->mass = 10.f;
-		physics->restitution = 0.0f;
-		physics->layer = ObjectLayers::PLAYER;
+		physicsComponent->bodyShape = JPH::EShapeSubType::Box;
+		physicsComponent->bodyType = JPH::EBodyType::RigidBody;
+		physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
+		physicsComponent->motionType = JPH::EMotionType::Kinematic;
+		physicsComponent->allowSleeping = false;
+		physicsComponent->angularDamping = 0.5f;
+		physicsComponent->linearDamping = 0.5f;
+		physicsComponent->friction = 0.5f;
+		physicsComponent->gravityFactor = 0.25f;
+		physicsComponent->inertiaMultiplier = 2.f;
+		physicsComponent->mass = 10.f;
+		physicsComponent->restitution = 0.0f;
+		physicsComponent->layer = ObjectLayers::PLAYER;
 
 		player->Health = _health;
 		player->moveSpeed = _moveSpeed;
@@ -133,9 +161,15 @@ namespace Nutty
 		player->jumpForce = 2000.f;
 		player->state = PlayerState::ALIVE;
 
+		transform->position = _position;
+		transform->rotationAngles = _rotation;
+		transform->scale = _scale;
+		resourceSystem->LoadCube("Cube", playerEntity, false);
 
+		physics->CreateBody(playerEntity, 0.1f, ObjectLayers::PLAYER);
+		
 
-
+		return &playerEntity;
 	}
 	void NuttyPlayerSystem::SetPlayerState(PlayerState _state)
 	{

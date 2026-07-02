@@ -1,7 +1,7 @@
 #pragma once
 #include "glm/glm.hpp"
 
-#include "PlayerState.h"
+#include "Systems/PlayerSystem/PlayerState.h"
 
 
 
@@ -9,12 +9,11 @@ namespace Nutty
 {
 	struct NuttyPlayerComponent 
 	{
+		float Health;
+		bool jump;
+		float jumpForce;
 		glm::vec3 moveDir;
 		float moveSpeed;
-		float Health;
-		float jumpForce;
-		bool jump;
-
 		PlayerState state;
 	};
 }

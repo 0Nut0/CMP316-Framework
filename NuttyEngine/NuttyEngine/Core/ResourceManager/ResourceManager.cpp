@@ -60,25 +60,64 @@ namespace Nutty
 	
 	void Nutty::NuttyResourceManager::LoadModel(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity)
 	{
-		nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&modelMap);
-		nutty_OBJLoader->LoadModelTexture(_resourceID, &materialMap);
+		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		if (resourceComponent)
+		{
+			resourceComponent->resourceID = _resourceID;
+		}
+
+		if (!modelMap.contains(_resourceID))
+		{
+			nutty_OBJLoader->LoadModel(_resourceID,_fileLocation,&modelMap);
+		}
+		if (!materialMap.contains(_resourceID)) 
+		{
+			nutty_OBJLoader->LoadModelTexture(_resourceID, &materialMap);
+		}
 	}
 
 	void Nutty::NuttyResourceManager::LoadPlane(const std::string& _resourceID, int rows, int columns, NuttyEntity& _entity)
 	{
-		nutty_OBJLoader->LoadPlane(_resourceID, rows, columns, &modelMap);
+		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		if (resourceComponent) 
+		{
+			resourceComponent->resourceID = _resourceID;
+		}
+		
+		if (!modelMap.contains(_resourceID)) 
+		{
+			nutty_OBJLoader->LoadPlane(_resourceID, rows, columns, &modelMap);
+		}
 	}
 
 	void NuttyResourceManager::LoadCube(const std::string& _resourceID, NuttyEntity& _entity, bool _flip)
 	{
-		nutty_OBJLoader->LoadCube(_resourceID, &modelMap, _flip);
+		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		if (resourceComponent)
+		{
+			resourceComponent->resourceID = _resourceID;
+		}
+
+		if (!modelMap.contains(_resourceID))
+		{
+			nutty_OBJLoader->LoadCube(_resourceID, &modelMap, _flip);
+		}
 	}
 
 	void NuttyResourceManager::LoadSphere(const std::string& _resourceID, NuttyEntity& _entity, bool _flip)
 	{
-		nutty_OBJLoader->LoadSphere(_resourceID, &modelMap, _flip);
+		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		if (resourceComponent)
+		{
+			resourceComponent->resourceID = _resourceID;
+		}
 
+		if (!modelMap.contains(_resourceID))
+		{
+			nutty_OBJLoader->LoadSphere(_resourceID, &modelMap, _flip);
+		}
 	}
+
 
 	void NuttyResourceManager::SetMaterialStage(NuttyMaterial* _material, NuttyMaterialStage _stage , bgfx::TextureHandle _texture)
 	{

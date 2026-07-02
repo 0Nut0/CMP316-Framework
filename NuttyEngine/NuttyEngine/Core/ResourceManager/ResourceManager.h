@@ -31,6 +31,7 @@ namespace Nutty
 		void LoadPlane(const std::string& _resourceID, int rows, int columns, Nutty::NuttyEntity& _entity) override;
 		void LoadCube(const std::string& _resourceID, NuttyEntity& _entity, bool _flip) override;
 		void LoadSphere(const std::string& _resourceID, NuttyEntity& _entity, bool _flip) override;
+		
 
 		void SetMaterialStage(NuttyMaterial* _material, NuttyMaterialStage _stage, bgfx::TextureHandle _texture) override;
 

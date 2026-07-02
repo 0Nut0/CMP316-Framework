@@ -12,6 +12,7 @@
 #include "PrivateInterfaces/INuttyGui.h"
 #include "SharedInterfaces/IEngine.h"
 #include "SharedInterfaces/NuttyIECS.h"
+#include "SharedInterfaces/INuttyPlayerSystem.h"
 namespace Nutty 
 {
 	//struct INuttyGui;
@@ -27,5 +28,6 @@ namespace Nutty
 		INuttyResourceManager* nutty_ResourceManager;
 		INuttyGui* nutty_ImGui;
 		NuttyIEngine* nutty_Engine;
+		INuttyPlayerSystem* nutty_playerSystem;
 	};
 }

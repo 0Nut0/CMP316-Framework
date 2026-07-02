@@ -11,7 +11,7 @@ namespace Nutty
 		NuttyPlayerSystem();
 		~NuttyPlayerSystem();
 
-		void Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem,NuttyPhysics* _physics, NuttyInput* _input) override;
+		void Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem,NuttyPhysics* _physics, NuttyInput* _input, NuttyResourceManager* _resourceSystem) override;
 		void Shutdown() override;
 
 		 void HandleInput(float _dt) override;
@@ -21,7 +21,7 @@ namespace Nutty
 		void SetRotation(glm::vec3 _rotation) override;
 		void SetScale(glm::vec3 _scale) override;
 
-		void CreatePlayerEntity(const std::string& _name, float _health, float _moveSpeed) override;
+		NuttyEntity* CreatePlayerEntity(const std::string& _name, float _health, float _moveSpeed, glm::vec3 _position, glm::vec3 _rotation, glm::vec3 _scale) override;
 		void SetPlayerState(PlayerState _state);
 		NuttyEntity& GetPlayerEntity() override;
 
@@ -31,6 +31,7 @@ namespace Nutty
 		NuttyTransformer* transformSystem;
 		NuttyPhysics* physics;
 		NuttyInput* input;
+		NuttyResourceManager* resourceSystem;
 	};
 
 }

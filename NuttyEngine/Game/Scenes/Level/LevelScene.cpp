@@ -29,16 +29,20 @@ void LevelScene::Init()
 	//create game entities, leave camera and sky outside of world
 	Nutty::NuttyEntity* ground = ecs->Create("Ground", true);
 	Nutty::NuttyTransformComponent* groundT = ecs->AddComponent<Nutty::NuttyTransformComponent>(*ground);
-
+	nutty_System->nutty_ResourceManager->LoadSingleTexture("Plane", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
 	groundT->scale = { 500,500,500 };
 	groundT->position = { 0,0,0 };
 	groundT->centreOrigin = true;
 
 	Nutty::NuttyRenderInfoComponent* groundR = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(*ground);
 	groundR->topology = Nutty::NuttyTopology::TRI_STRIP;
-	nutty_System->nutty_ResourceManager->LoadPlane("Ground", 50, 50, *ground);
+	nutty_System->nutty_ResourceManager->LoadPlane("Plane", 50, 50, *ground);
 
-	//world.push_back(ground);
+
+	//player 
+
+	Nutty::NuttyEntity* player = nutty_System->nutty_playerSystem->CreatePlayerEntity("Player", 100, 1.f, { 0,100,0 }, {0,0,0},{10,20,10});
+
 
 
 
@@ -49,18 +53,23 @@ void LevelScene::Init()
 	nutty_System->nutty_ResourceManager->LoadSphere("Sky", *sky,true);
 	nutty_System->nutty_IPhysics->SetCollisionHandler(collisionHandler);
 
+	nutty_System->nutty_Transformer->MakeEntityParentOf(player,camEntity);
+
+
+
 }
 
 void LevelScene::HandleInput(float _dt)
 {
 	nutty_System->nutty_ICameraSystem->HandleInput(_dt);
+	nutty_System->nutty_playerSystem->HandleInput(_dt);
 }
 
 void LevelScene::Update(float _dt)
 {
 	nutty_System->nutty_Transformer->Update(_dt);
 	nutty_System->nutty_ICameraSystem->Update(_dt);
-
+	nutty_System->nutty_playerSystem->Update(_dt);
 	//std::cout << "\r Pikachu Position : " << t->position.x << " | " << t->position.y << " | " << t->position.z << std::flush;
 	
 

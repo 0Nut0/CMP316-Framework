@@ -19,7 +19,7 @@
 #include "SharedInterfaces/IEditor.h"
 #include "SharedInterfaces/NuttyEditorSystem.h"
 #include "Components/TransformComponent.h"
-using namespace entt::literals;
+#include "Systems/PlayerSystem/PlayerSystem.h" 
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
@@ -37,6 +37,7 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_system = std::make_unique<NuttySystem>();
 	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
 	nutty_EditorSystem = std::make_unique<NuttyEditorSystem>(nutty_ECS.get());
+	nutty_PlayerSystem = std::make_unique<NuttyPlayerSystem>();
 	openEditor = false;
 	contextChanged = false;
 	currentState = Nutty::EngineState::GAME_STATE;
@@ -47,20 +48,13 @@ Nutty::EngineApp::~EngineApp()
 
 }
 
-void Nutty::EngineApp::RegisterComponentTypes()
-{
-	//register engine component types with entt meta reflection system
 
-
-
-
-}
 
 void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight, float _renderNearPlane, float _renderFarPlane)
 {
 	//set up the system pointer thats passed over the dll boundary
 	nutty_ECS->Init();
-
+	nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(),nutty_ResourceManager.get());
 	
 
 
@@ -73,7 +67,9 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_system->nutty_Transformer = nutty_transformer.get();
 	nutty_system->nutty_ResourceManager = nutty_ResourceManager.get();
 	nutty_system->nutty_ImGui = nutty_ImGui.get();
+	nutty_system->nutty_playerSystem = nutty_PlayerSystem.get();
 	nutty_system->nutty_Engine = this;
+
 
 	nutty_EditorSystem->ecs = nutty_ECS.get();
 	nutty_EditorSystem->engine = this;

@@ -5,6 +5,7 @@
 #include "Components/RenderInfoComponent.h"
 #include "Components/ResourceInfoComponent.h"
 #include "Components/PhysicsComponent.h"
+#include "Components/NuttyPlayerComponent.h"
 using namespace entt::literals;
 
 namespace Nutty
@@ -25,7 +26,6 @@ namespace Nutty
 		entt::meta<NuttyEntity>().type(entt::type_id<NuttyEntity>().hash())
 			.data<&NuttyEntity::_name>("Name"_hs)
 			.data<&NuttyEntity::ent>("entity ID"_hs)
-			.func<&entt::registry::emplace<NuttyEntity,const NuttyEntity&>>("emplace"_hs)
 			.ctor<std::string, entt::entity>();
 
 		//transform component
@@ -42,7 +42,6 @@ namespace Nutty
 			.data<&NuttyTransformComponent::isCamera>("isCamera"_hs)
 			.data<&NuttyTransformComponent::centreOrigin>("centreOrigin"_hs)
 			.data<&NuttyTransformComponent::isValid>("isValid"_hs)
-			.func<&entt::registry::emplace<NuttyTransformComponent, const NuttyTransformComponent&>>("emplace"_hs)
 			.ctor<glm::vec3, glm::vec3, glm::quat, glm::vec3, glm::mat4, glm::vec3, glm::vec3, glm::vec3, glm::vec3, bool,bool,bool>();
 
 		//camera component
@@ -54,6 +53,18 @@ namespace Nutty
 			.data<&NuttyCameraComponent::isActive>("isActive"_hs)
 			.data<&NuttyCameraComponent::freeCamMode>("freeCamMode"_hs)
 			.ctor<glm::vec3, glm::mat4, float, float, bool, bool>();
+
+
+		//playerComponent
+		entt::meta<NuttyPlayerComponent>().type(entt::type_id<NuttyPlayerComponent>().hash())
+			.data<&NuttyPlayerComponent::Health>("Health"_hs)
+			.data<&NuttyPlayerComponent::jump>("jump"_hs)
+			.data<&NuttyPlayerComponent::jumpForce>("jumpForce"_hs)
+			.data<&NuttyPlayerComponent::moveDir>("moveDir"_hs)
+			.data<&NuttyPlayerComponent::moveSpeed>("moveSpeed"_hs)
+			.data<&NuttyPlayerComponent::state>("state"_hs)
+			.ctor<float, bool, float, glm::vec3, float,PlayerState>();
+
 
 		//physics Component
 		entt::meta<NuttyPhysicsComponent>().type(entt::type_id<NuttyPhysicsComponent>().hash())
@@ -86,6 +97,7 @@ namespace Nutty
 		registry.storage<NuttyEntity>();
 		registry.storage<NuttyTransformComponent>();
 		registry.storage<NuttyCameraComponent>();
+		registry.storage<NuttyPlayerComponent>();
 		registry.storage<NuttyPhysicsComponent>();
 		registry.storage<NuttyRenderInfoComponent>();
 		registry.storage<NuttyResourceInfoComponent>();
