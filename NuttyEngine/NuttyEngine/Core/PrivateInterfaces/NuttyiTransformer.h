@@ -15,6 +15,8 @@ namespace Nutty
 		virtual void SetEntityRotation(glm::vec3 _angles ,NuttyEntity& _entity) =0;
 		virtual void SetEntityScale(glm::vec3 position, NuttyEntity& _entity) = 0;
 
-		
+		virtual void MakeEntityParentOf(NuttyEntity* _parent, NuttyEntity* _child) = 0;
+		virtual void RemoveEntityParent(NuttyEntity* _child) = 0;
+
 	};
 }

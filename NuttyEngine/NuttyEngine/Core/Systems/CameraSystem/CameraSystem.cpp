@@ -10,7 +10,7 @@ namespace Nutty
 	{
 		nutty_ECS = _nutty_ECS;
 		nutty_Input = _nutty_Input;
-		freeCamToggled = false;
+		CamRotationToggled = false;
 	}
 
 	NuttyCameraSystem::~NuttyCameraSystem()
@@ -27,23 +27,27 @@ namespace Nutty
 		//handle camera mouse input and locomotion
 		//NuttyCameraComponent* activeCam = nutty_ECS->Registry()->try_get<NuttyCameraComponent>(activeCamera.ent);
 		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
+		NuttyTransformComponent* cameraTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
 
 		//when e is hit, capture the mouse delta
 	
+		if (!cameraTransform)
+			return;
+
 		if (nutty_Input->IsKeyPressed(SDL_SCANCODE_E))
 		{
-			freeCamToggled = !freeCamToggled;
-			nutty_Input->EnableRelativeMouseMode(freeCamToggled);
+			CamRotationToggled = !CamRotationToggled;
+			nutty_Input->EnableRelativeMouseMode(CamRotationToggled);
 			
 
 		}
 
 
-		if (freeCamToggled)
+		if (activeCam->freeCamMode)
 		{
-			glm::vec3 forward = activeCam->forward;
-			glm::vec3 right = activeCam->right;
-			glm::vec3 up = activeCam->up;
+			glm::vec3 forward = cameraTransform->forward;
+			glm::vec3 right = cameraTransform->right;
+			glm::vec3 up = cameraTransform->up;
 			forward.y = 0;
 			right.y = 0;
 
@@ -86,26 +90,26 @@ namespace Nutty
 
 	
 
-				//calculate the weighted sum of the move direction with the forward, right and up vector to get movement relative to the view
-				moveDir = (right * moveDir.x) + (up * moveDir.y) + (forward * moveDir.z);
+			//calculate the weighted sum of the move direction with the forward, right and up vector to get movement relative to the view
+			moveDir = (right * moveDir.x) + (up * moveDir.y) + (forward * moveDir.z);
 
-				//normalize final move direction
-				if (glm::length(moveDir) > 0.0001f) 
-				{
-					moveDir = glm::normalize(moveDir);
-				}
-				else 
-				{
-					moveDir = {0, 0, 0};
-				}
-				activeCam->moveDir = moveDir;
+			//normalize final move direction
+			if (glm::length(moveDir) > 0.0001f) 
+			{
+				moveDir = glm::normalize(moveDir);
+			}
+			else 
+			{
+				moveDir = {0, 0, 0};
+			}
+			activeCam->moveDir = moveDir;
 
-				if(isMoving)
-					activeCam->position += (activeCam->moveDir * activeCam->moveSpeed) * _dt;
+			if(isMoving)
+				cameraTransform->position += (activeCam->moveDir * activeCam->moveSpeed) * _dt;
 				
 
 
-				std::cout << "\rPosition : " << activeCam->position.x << " | " << activeCam->position.y << " | " << activeCam->position.z << std::flush;
+			std::cout << "\rPosition : " << cameraTransform->position.x << " | " << cameraTransform->position.y << " | " << cameraTransform->position.z << std::flush;
 
 
 		}
@@ -117,13 +121,11 @@ namespace Nutty
 	{
 		//using the input axis values from the mouse. update the cameras up forward and right vector. then recalculate its view matrix
 
-		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
-
+		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera);
+		NuttyTransformComponent* cameraTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
 		
-		if (freeCamToggled) 
+		if (CamRotationToggled)
 		{
-			
-
 			//use mouse deltas and update camera view matrix
 
 			float mouseDeltaX = nutty_Input->GetRelativeMousePositionX();
@@ -132,32 +134,34 @@ namespace Nutty
 			if (activeCam)
 			{
 				//accumulate delta rotation with sensitivity
-				activeCam->rotation.x += -mouseDeltaY * activeCam->sensitivity;
-				activeCam->rotation.y -= mouseDeltaX * activeCam->sensitivity;
+				cameraTransform->rotationAngles.x += -mouseDeltaY * activeCam->sensitivity;
+				cameraTransform->rotationAngles.y -= mouseDeltaX * activeCam->sensitivity;
 			
 				//clamp pitch to prevent gimbal lock
-				activeCam->rotation.x = glm::clamp(activeCam->rotation.x, glm::radians( -88.f), glm::radians(88.f));
+				cameraTransform->rotationAngles.x = glm::clamp(cameraTransform->rotationAngles.x, glm::radians( -88.f), glm::radians(88.f));
 		
 				glm::vec3 forward;
 
 				//calculate forward vector componenets and calculate right vector using vector cross product
-				forward.x = -sin(activeCam->rotation.y) * cos(activeCam->rotation.x);
-				forward.y = sin(activeCam->rotation.x);
-				forward.z = cos(activeCam->rotation.y) * cos(activeCam->rotation.x);
+				forward.x = -sin(cameraTransform->rotationAngles.y) * cos(cameraTransform->rotationAngles.x);
+				forward.y = sin(cameraTransform->rotationAngles.x);
+				forward.z = cos(cameraTransform->rotationAngles.y) * cos(cameraTransform->rotationAngles.x);
 
 				forward = glm::normalize(forward);
 
-				glm::vec3 right = glm::cross(forward, activeCam->up);
+				glm::vec3 right = glm::cross(forward, cameraTransform->up);
+
+				right = glm::normalize(right);
 
 				forward = glm::normalize(forward);
 
 
 				//save vectors back to the camera
-				activeCam->forward = forward;
-				activeCam->right = right;
+				cameraTransform->forward = forward;
+				cameraTransform->right = right;
 
 				//construct view matrix
-				activeCam->view = glm::lookAtLH(activeCam->position,activeCam->position + activeCam->forward, activeCam->up);
+				activeCam->view = glm::lookAtLH(cameraTransform->position, cameraTransform->position + cameraTransform->forward, cameraTransform->up);
 			}
 
 
@@ -186,6 +190,27 @@ namespace Nutty
 			activeCam->freeCamMode = _state;
 	}
 
+	//helper for quickly making a camera
+	NuttyEntity* NuttyCameraSystem::CreateCameraEntity(std::string _name, float moveSpeed, float sensitivity,bool _makeActive)
+	{
+		//make a default camera entity
+		NuttyEntity* camera = nutty_ECS->Create(_name,true);
+		NuttyCameraComponent* cameraData = nutty_ECS->AddComponent<NuttyCameraComponent>(*camera);
+		NuttyTransformComponent* cameraTransform = nutty_ECS->AddComponent<NuttyTransformComponent>(*camera);
+		
+		cameraData->freeCamMode = true;
+		cameraData->isActive = _makeActive;
+		cameraData->moveSpeed = moveSpeed;
+		cameraData->sensitivity = sensitivity;
+
+		cameraTransform->isCamera = true;
+
+		if (_makeActive)
+			activeCamera = *camera;
+
+		return camera;
+	}
+
 	NuttyEntity* NuttyCameraSystem::GetActiveCameraEntity()
 	{
 		return &activeCamera;
@@ -204,10 +229,10 @@ namespace Nutty
 	}
 	glm::vec3 NuttyCameraSystem::GetCamPosition()
 	{
-		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
+		NuttyTransformComponent* activeCamTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera.ent);
 
-		if (activeCam)
-			return activeCam->position;
+		if (activeCamTransform)
+			return activeCamTransform->position;
 
 
 		return glm::vec3();

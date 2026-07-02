@@ -19,6 +19,7 @@ void Nutty::NuttyEditorApp::Init()
 
 void Nutty::NuttyEditorApp::Shutdown()
 {
+	
 }
 
 extern "C" __declspec(dllexport) Nutty::NuttyEditorApp* createEditor(Nutty::NuttyEditorSystem* _nutty_System)

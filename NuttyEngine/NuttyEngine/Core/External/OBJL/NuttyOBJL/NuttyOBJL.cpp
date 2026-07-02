@@ -92,20 +92,25 @@ namespace Nutty
 			//call to log to make aware of attempt at creating a duped asset
 			return; 
 		}
-
-		objl::Material objlMaterial = objloader->LoadedMaterials.at(0);
-
-		bgfx::TextureHandle albedoTexture = textureLoader->LoadTexture(objlMaterial.map_Kd.c_str(), 1024, 1024);
-
-		bgfx::TextureHandle bumpTexture = textureLoader->LoadTexture(objlMaterial.map_bump.c_str(), 1024, 1024);
-		
-		bgfx::TextureHandle specularTexture = textureLoader->LoadTexture(objlMaterial.map_Ns.c_str(), 1024, 1024);
-		
-		bgfx::TextureHandle occlusionTexture = textureLoader->LoadTexture(objlMaterial.map_Ka.c_str(), 1024, 1024);
-		
-		bgfx::TextureHandle roughnessTexture = textureLoader->LoadTexture(objlMaterial.map_Ks.c_str(), 1024, 1024);
-
 		_textureContainer->insert(std::pair<std::string, NuttyResource<NuttyMaterial>*>(_resourceID, new NuttyResource<NuttyMaterial>()));
+
+		if (objloader->LoadedMaterials.empty()) 
+		{
+			return;
+		}
+
+		objl::Material* objlMaterial = &objloader->LoadedMaterials.at(0);
+
+		bgfx::TextureHandle albedoTexture = textureLoader->LoadTexture(objlMaterial->map_Kd.c_str(), 1024, 1024);
+
+		bgfx::TextureHandle bumpTexture = textureLoader->LoadTexture(objlMaterial->map_bump.c_str(), 1024, 1024);
+		
+		bgfx::TextureHandle specularTexture = textureLoader->LoadTexture(objlMaterial->map_Ns.c_str(), 1024, 1024);
+		
+		bgfx::TextureHandle occlusionTexture = textureLoader->LoadTexture(objlMaterial->map_Ka.c_str(), 1024, 1024);
+		
+		bgfx::TextureHandle roughnessTexture = textureLoader->LoadTexture(objlMaterial->map_Ks.c_str(), 1024, 1024);
+
 
 		_textureContainer->at(_resourceID)->GetPtr()->albedo = albedoTexture;
 		_textureContainer->at(_resourceID)->GetPtr()->normal = bumpTexture;
@@ -255,6 +260,8 @@ namespace Nutty
 		_modelContainer->at(_resourceID)->GetPtr()->indexBuffer = bgfx::createIndexBuffer(indexMem,BGFX_CAPS_INDEX32);
 		GenerateBoundingVolume(vertices, _modelContainer->at(_resourceID)->GetPtr());
 
+
+		
 
 	}
 

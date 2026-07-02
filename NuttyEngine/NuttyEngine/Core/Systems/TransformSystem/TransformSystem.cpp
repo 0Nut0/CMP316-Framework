@@ -10,6 +10,7 @@
 #define GLM_ENABLE_EXPERIMENTAL
 #include "glm/gtx/matrix_decompose.hpp"
 #include "Components/ResourceInfoComponent.h"
+#include "Components/CameraComponent.h"
 Nutty::NuttyTransformer::NuttyTransformer(NuttyECS* _ecs, NuttyPhysics* _physics, NuttyResourceManager*_resourceManager)
 {
 	ecs = _ecs;
@@ -32,6 +33,26 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
 	NuttyResourceInfoComponent* resourceInfo = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
 	NuttyMesh* mesh = nullptr;
+
+	if (!transform)
+		return;
+
+	//needed if player or camera
+	transform->forward.x = -sin(transform->rotationAngles.y) * cos(transform->rotationAngles.x);
+	transform->forward.y = sin(transform->rotationAngles.x);
+	transform->forward.z = cos(transform->rotationAngles.y) * cos(transform->rotationAngles.x);
+
+	transform->forward = glm::normalize(transform->forward);
+
+	transform->right = glm::cross(transform->forward, transform->up);
+
+	transform->right = glm::normalize(transform->right);
+
+	transform->forward = glm::normalize(transform->forward);
+
+	if (transform->isCamera)//early exit if a camera
+		return;
+	
 	if (resourceInfo)
 		mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
 
@@ -72,7 +93,6 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 		//calculate rotation and scale
 		//translate to position then subtract the origin
 		
-	
 		rotation = glm::mat4_cast(accumulatedTransform.orientation);
 		scale = glm::scale(glm::identity<glm::mat4>(), accumulatedTransform.scale);
 		translation = glm::translate(translation, accumulatedTransform.position);
@@ -162,6 +182,22 @@ void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _ent
 
 	if(physics)
 		physics->SetBodyScale(_scale, physicsComp);
+}
+
+void Nutty::NuttyTransformer::MakeEntityParentOf(NuttyEntity* _parent, NuttyEntity* _child)
+{
+	//if child is a camera then stop movement, only the parent should be allowed to move on input
+	NuttyCameraComponent* camera = ecs->GetComponent<NuttyCameraComponent>(*_child);
+	if (camera)
+	{
+		camera->freeCamMode = false;
+	}
+	_child->parent = _parent->ent;
+}
+
+void Nutty::NuttyTransformer::RemoveEntityParent(NuttyEntity* _child)
+{
+	_child->parent = entt::null;
 }
 
 

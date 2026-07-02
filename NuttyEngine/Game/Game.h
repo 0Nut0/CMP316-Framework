@@ -1,6 +1,6 @@
 #pragma once
 
-#include "SharedInterfaces/IGame.h"
+#include "SharedInterfaces/INuttyApp.h"
 #include "Scenes/Level/LevelScene.h"
 
 enum class Scene : int
@@ -14,13 +14,14 @@ namespace Nutty
 {
 	//class LevelScene;
 	struct NuttySystem;
-	class Game : public IGame  
+	class Game : public INuttyApp  
 	{ 
 	public:
 		
 		Game(Nutty::NuttySystem* _system);
 		~Game();
 		void Init() override;
+		void Shutdown() override;
 	
 	private:
 		//passed in by the engine

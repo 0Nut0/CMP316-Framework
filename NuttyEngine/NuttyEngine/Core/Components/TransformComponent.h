@@ -13,6 +13,12 @@ namespace Nutty
 		glm::vec3 scale = glm::vec3{0.f,0.f,0.f};
 		glm::mat4 world = glm::mat4{ 0 };
 		glm::vec3 origin = glm::vec3{0.f,0.f,0.f};
+
+		glm::vec3 forward = {0,0,1};
+		glm::vec3 up = {0,1,0};
+		glm::vec3 right;
+
+		bool isCamera = false;
 		bool centreOrigin = false;
 		bool isValid = true;
 	};

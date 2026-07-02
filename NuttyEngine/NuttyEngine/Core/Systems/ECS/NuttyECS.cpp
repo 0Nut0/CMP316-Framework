@@ -36,24 +36,24 @@ namespace Nutty
 			.data<&NuttyTransformComponent::scale>("scaleMatrix"_hs)
 			.data<&NuttyTransformComponent::world>("worldMatrix"_hs)
 			.data<&NuttyTransformComponent::origin>("origin"_hs)
+			.data<&NuttyTransformComponent::forward>("forwardVector"_hs)
+			.data<&NuttyTransformComponent::up>("upVector"_hs)
+			.data<&NuttyTransformComponent::right>("rightVector"_hs)
+			.data<&NuttyTransformComponent::isCamera>("isCamera"_hs)
 			.data<&NuttyTransformComponent::centreOrigin>("centreOrigin"_hs)
+			.data<&NuttyTransformComponent::isValid>("isValid"_hs)
 			.func<&entt::registry::emplace<NuttyTransformComponent, const NuttyTransformComponent&>>("emplace"_hs)
-			.ctor<glm::vec3, glm::vec3, glm::quat, glm::vec3, glm::mat4, glm::vec3, bool,bool>();
+			.ctor<glm::vec3, glm::vec3, glm::quat, glm::vec3, glm::mat4, glm::vec3, glm::vec3, glm::vec3, glm::vec3, bool,bool,bool>();
 
 		//camera component
 		entt::meta<NuttyCameraComponent>().type(entt::type_id<NuttyCameraComponent>().hash())
-			.data<&NuttyCameraComponent::position>("position"_hs)
-			.data<&NuttyCameraComponent::rotation>("rotation"_hs)
-			.data<&NuttyCameraComponent::forward>("forwardVector"_hs)
-			.data<&NuttyCameraComponent::up>("upVector"_hs)
-			.data<&NuttyCameraComponent::right>("rightVector"_hs)
 			.data<&NuttyCameraComponent::moveDir>("moveDirection"_hs)
 			.data<&NuttyCameraComponent::view>("view"_hs)
 			.data<&NuttyCameraComponent::sensitivity>("sensitivity"_hs)
 			.data<&NuttyCameraComponent::moveSpeed>("moveSpeed"_hs)
 			.data<&NuttyCameraComponent::isActive>("isActive"_hs)
 			.data<&NuttyCameraComponent::freeCamMode>("freeCamMode"_hs)
-			.ctor<glm::vec3, glm::vec2, glm::vec3, glm::vec3, glm::vec3, glm::vec3, glm::mat4, float, float, bool, bool>();
+			.ctor<glm::vec3, glm::mat4, float, float, bool, bool>();
 
 		//physics Component
 		entt::meta<NuttyPhysicsComponent>().type(entt::type_id<NuttyPhysicsComponent>().hash())

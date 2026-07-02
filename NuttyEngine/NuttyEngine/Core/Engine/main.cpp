@@ -3,7 +3,7 @@
 
 #define WINDOW_WIDTH 800.f
 #define WINDOW_HEIGHT 600.f
-
+#define ENABLE_EDITOR true;
 
 
 int main(int argc, char* argv[])

@@ -15,6 +15,8 @@ Nutty::NuttyFileLoader::NuttyFileLoader()
 
 Nutty::NuttyFileLoader::~NuttyFileLoader()
 {
+	delete alloc;
+	delete fileReader;
 }
 
 void Nutty::NuttyFileLoader::LoadFile(bx::FilePath* _filePath)
@@ -25,6 +27,7 @@ void Nutty::NuttyFileLoader::LoadFile(bx::FilePath* _filePath)
 	if (fileData != nullptr) 
 	{
 		delete fileData;
+		fileData = nullptr;
 	}
 
 	fileSize = 0;

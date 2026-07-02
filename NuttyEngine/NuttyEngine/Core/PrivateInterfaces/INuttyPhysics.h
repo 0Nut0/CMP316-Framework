@@ -25,6 +25,7 @@ namespace Nutty
 		virtual void Update(float _dt) = 0;
 
 		virtual void CreateBody(NuttyEntity& _entity, float convexRadius, JPH::ObjectLayer _layer) = 0;
+
 		virtual void SetCollisionHandler(NuttyICollisionHandler* _handler) = 0;
 
 		virtual void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse) = 0;

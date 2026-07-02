@@ -24,6 +24,10 @@ namespace Nutty
 		system->nutty_SceneManager->SetScene(static_cast<int>(Scene::Level));
 	}
 
+	void Nutty::Game::Shutdown() 
+	{
+		//dont delete scenes here as the scene manager already does this 
+	}
 
 	//create game on the DLL's heap
 

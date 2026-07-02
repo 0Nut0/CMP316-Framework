@@ -25,9 +25,7 @@ namespace Nutty
 
 	NuttyRendererBGFX::NuttyRendererBGFX() 
 	{
-		/*vertexLayout = new bgfx::VertexLayout();
-		programHandle = new bgfx::ProgramHandle();*/
-
+		
 
 	}
 
@@ -101,6 +99,7 @@ namespace Nutty
 	}
 	void NuttyRendererBGFX::Shutdown() 
 	{
+		bgfx::discard();
 		bgfx::shutdown();
 		delete vertexLayout;
 		delete frameBuffer;
@@ -157,7 +156,7 @@ namespace Nutty
 			if (resourceInfo->resourceID.contains("Sky") && mesh && material && renderable->visible) 
 			{
 				shader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A);
-				shader->SetSamplerState(BGFX_SAMPLER_MIN_ANISOTROPIC | BGFX_SAMPLER_MAG_ANISOTROPIC | BGFX_STATE_MSAA);
+				shader->SetSamplerState(BGFX_SAMPLER_MIN_ANISOTROPIC |BGFX_SAMPLER_MAG_ANISOTROPIC);
 			
 				glm::mat4 world = glm::identity<glm::mat4>();
 				glm::vec3 camPosition = camSystem->GetCamPosition();
@@ -181,8 +180,9 @@ namespace Nutty
 				uint64_t renderState = BGFX_STATE_WRITE_RGB
 					| BGFX_STATE_WRITE_A
 					| BGFX_STATE_WRITE_Z
-					| BGFX_STATE_DEPTH_TEST_LESS
-					| BGFX_STATE_MSAA;
+					| BGFX_STATE_DEPTH_TEST_LESS;
+
+				
 
 				switch (renderable->topology)
 				{
@@ -199,7 +199,7 @@ namespace Nutty
 
 
 				shader->SetState(renderState);
-
+				shader->SetSamplerState(BGFX_SAMPLER_MIN_ANISOTROPIC | BGFX_SAMPLER_MAG_ANISOTROPIC);
 
 				shader->SetWorldMatrix(transform->world);
 				shader->SetViewTransform(view, perspectiveProjectionMat, 0);

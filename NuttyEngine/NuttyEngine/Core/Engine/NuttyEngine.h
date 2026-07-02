@@ -5,7 +5,10 @@
 
 #include <iostream>
 #include "SDL3/SDL.h"
+#include "SharedInterfaces/INuttyApp.h"
 #include "SharedInterfaces/IEngine.h"
+#include "Windows.h"
+#include <functional>
 namespace Nutty 
 {
 
@@ -25,6 +28,17 @@ namespace Nutty
 	class NuttyShaderManager;
 	class NuttyPhysics;
 
+	struct IGame;
+	struct INuttyEditor;
+
+
+	//alternative to doing c style cast for a function pointer, means i can store a ref to the create or destroy
+	//functions in the header instead of cpp file. b having a type defined that is the casted ptr
+	using GameCreate = Nutty::INuttyApp* (__stdcall*)(Nutty::NuttySystem* _system);
+	using GameDestroy = void (__stdcall*)(Nutty::INuttyApp* _game);
+
+	using EditorCreate = Nutty::INuttyApp*(__stdcall*) (Nutty::NuttyEditorSystem* _system);
+	using EditorDestroy = void (__stdcall*)(Nutty::INuttyApp* _editor);
 
 
 	class EngineApp : public NuttyIEngine
@@ -39,12 +53,15 @@ namespace Nutty
 
 		bool Run();
 		void HandleWindowEvents(bool* _quit);
+		void HandleEngineGUI();
 
 		void PrepareSwapContext(EngineState _state) override;
+		void SwapContext();
 		void Reset();
+		void DestroyCurrentApp();
+		void CreateApp();
 
 		void RegisterComponentTypes();
-
 
 	private:
 		SDL_Window* window;
@@ -66,7 +83,22 @@ namespace Nutty
 		std::unique_ptr<NuttyFileLoader>nutty_FileLoader;
 		std::unique_ptr<NuttyShaderManager> nutty_ShaderManager;
 
-		EngineState state;
+		EngineState currentState;
+		EngineState newState;
+
+		Nutty::INuttyApp* currentApp = nullptr;
+		GameCreate createGameFunc;
+		GameDestroy destroyGameFunc;
+
+
+		EditorCreate createEditorFunc;
+		EditorDestroy destroyEditorFunc;
+
+		HMODULE gameDLL;
+		HMODULE editorDLL;
+
+
+
 		bool openEditor;
 		bool contextChanged;
 	};

@@ -19,6 +19,8 @@
 #include "ResourceManager/ResourceManager.h"
 #include "SharedInterfaces/ICollisionHandler.h"
 #include "Components/ResourceInfoComponent.h"
+#include "Jolt/Physics/Vehicle/TrackedVehicleController.h"
+
 namespace Nutty 
 {
 	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs,NuttyResourceManager* _resourceManager, size_t _mem)
@@ -214,6 +216,8 @@ namespace Nutty
 		boxBody.mUserData = static_cast<JPH::uint64>(_entity.ent);
 		physicsComponent->id = bodyInterface->CreateAndAddBody(boxBody, JPH::EActivation::Activate);
 	}
+
+
 
 	void NuttyPhysics::SetBodyPosition(glm::vec3 _position, NuttyPhysicsComponent* _physicsComp)
 	{

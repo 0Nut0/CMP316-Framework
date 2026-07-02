@@ -19,7 +19,6 @@
 #include "SharedInterfaces/IEditor.h"
 #include "SharedInterfaces/NuttyEditorSystem.h"
 #include "Components/TransformComponent.h"
-#include "Windows.h"
 using namespace entt::literals;
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
@@ -39,8 +38,8 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
 	nutty_EditorSystem = std::make_unique<NuttyEditorSystem>(nutty_ECS.get());
 	openEditor = false;
-	contextChanged = true;
-	state = Nutty::EngineState::GAME_STATE;
+	contextChanged = false;
+	currentState = Nutty::EngineState::GAME_STATE;
 }
 
 Nutty::EngineApp::~EngineApp()
@@ -140,21 +139,20 @@ bool Nutty::EngineApp::Run()
 	//Init();
 
 	//load dll file
-	HMODULE gameDLL = LoadLibraryA("Game.dll");
+	gameDLL = LoadLibraryA("Game.dll");
 
 	//create a Nutty::Game pointer Function pointer with param of renderer interface and cast to the address of the extern function in the dll
-	auto createGameFunc = (Nutty::IGame * (*)(Nutty::NuttySystem* _nutty_System))GetProcAddress(gameDLL, "createGame");
-	auto destroyGameFunc = (void(*)(Nutty::IGame*))GetProcAddress(gameDLL, "destroyGame");
+	createGameFunc = reinterpret_cast<GameCreate>(GetProcAddress(gameDLL, "createGame"));
+	destroyGameFunc = reinterpret_cast<GameDestroy>(GetProcAddress(gameDLL, "destroyGame"));
 	
 
-	HMODULE editorDLL = LoadLibraryA("NuttyEditor.dll");
+	editorDLL = LoadLibraryA("NuttyEditor.dll");
 
-	auto createEditorFunc = (Nutty::INuttyEditor * (*)(Nutty::NuttyEditorSystem* _nutty_System))GetProcAddress(editorDLL, "createEditor");
-	auto destroyEditorFunc = (void(*)(Nutty::INuttyEditor*))GetProcAddress(editorDLL, "destroyEditor");
+	createEditorFunc = reinterpret_cast<EditorCreate>(GetProcAddress(editorDLL, "createEditor"));
+	destroyEditorFunc = reinterpret_cast<EditorDestroy>(GetProcAddress(editorDLL, "destroyEditor"));
 
-
-	Nutty::IGame* game = nullptr;
-	Nutty::INuttyEditor* editor = nullptr;
+	CreateApp();
+	
 	while (!quit)
 	{
 		prevTime = currentTime;
@@ -168,59 +166,18 @@ bool Nutty::EngineApp::Run()
 
 		if (contextChanged) 
 		{
-			Reset();
-			switch (state) 
-			{
-			case EngineState::GAME_STATE:
-				{
-					if (editor) 
-					{
-						destroyEditorFunc(editor);
-						editor = nullptr;
-					}
-					if (!game) 
-					{
-						game = createGameFunc(nutty_system.get());
-						game->Init();
-					}
-					//create the game and destroy the editor
-				}
-				break;
-			case EngineState::EDITOR_STATE:
-				{
-					//create the editor and destroy the game
-					if (game)
-					{
-						destroyGameFunc(game);
-						game = nullptr;
-					}
-					if (!editor)
-					{
-						editor = createEditorFunc(nutty_EditorSystem.get());
-						editor->Init();
-					}
-				
-				}
-				break;
-
-			}
+			SwapContext();
 			contextChanged = false;
 		}
-		//nutty_Physics->Update(deltaTime);
 	}
-
 
 	if (!window)
 	{
 		SDL_LogError(SDL_LOG_CATEGORY_ERROR, "COULDNT CREATE WINDOW %s\n", SDL_GetError());
 	}
 
+	DestroyCurrentApp();
 
-	if (game != nullptr)
-		destroyGameFunc(game);
-	else if (editor !=nullptr)
-		destroyEditorFunc(editor);
-	//destroyGameFunc(game);
 	if(gameDLL)
 		FreeLibrary(gameDLL);
 	
@@ -238,6 +195,45 @@ void Nutty::EngineApp::Reset()
 	nutty_Physics->Reset();
 	nutty_Renderer->Reset();
 	nutty_ResourceManager->Reset();
+}
+
+void Nutty::EngineApp::DestroyCurrentApp()
+{
+	//before destroying app, shut the app down
+
+	if (currentApp)
+	{
+		currentApp->Shutdown();
+
+		switch (currentState)
+		{
+		case Nutty::EngineState::GAME_STATE:
+			destroyGameFunc(currentApp);
+			break;
+		case Nutty::EngineState::EDITOR_STATE:
+			destroyEditorFunc(currentApp);
+			break;
+		}
+
+		currentApp = nullptr;
+	}
+}
+
+void Nutty::EngineApp::CreateApp()
+{
+	if (!currentApp)
+	{
+		switch (currentState)
+		{
+		case Nutty::EngineState::GAME_STATE:
+			currentApp = createGameFunc(nutty_system.get());
+			break;
+		case Nutty::EngineState::EDITOR_STATE:
+			currentApp = createEditorFunc(nutty_EditorSystem.get());
+			break;
+		}
+		currentApp->Init();
+	}
 }
 
 
@@ -317,8 +313,23 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 	}
 }
 
+//send any GUI elements using NuttyGui
+void Nutty::EngineApp::HandleEngineGUI()
+{
+
+}
+
 void Nutty::EngineApp::PrepareSwapContext(EngineState _state)
 {
-	state = _state;
+	newState = _state;
 	contextChanged = true;
+}
+
+void Nutty::EngineApp::SwapContext()
+{
+	Reset();
+	DestroyCurrentApp();
+
+	currentState = newState;
+	CreateApp();
 }

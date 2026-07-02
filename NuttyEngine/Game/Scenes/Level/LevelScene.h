@@ -30,6 +30,7 @@ private:
 	Nutty::NuttyEntity* pikachu;
 	Nutty::NuttyEntity* childEntity;
 	Nutty::NuttyEntity* ground;
+	Nutty::NuttyEntity* tank;
 	Nutty::NuttyTransformComponent* groundTransform;
 
 	GameCollisionHandler* collisionHandler;
