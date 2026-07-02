@@ -22,7 +22,7 @@ namespace Nutty
 		void SetScale(glm::vec3 _scale) override;
 
 		void CreatePlayerEntity(const std::string& _name, float _health, float _moveSpeed) override;
-
+		void SetPlayerState(PlayerState _state);
 		NuttyEntity& GetPlayerEntity() override;
 
 	private:

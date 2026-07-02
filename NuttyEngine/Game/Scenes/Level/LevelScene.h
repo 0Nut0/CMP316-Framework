@@ -23,17 +23,10 @@ public:
 	virtual void HandleGUI() override;
 
 private:
+	std::vector<Nutty::NuttyEntity*> world;
+
+	Nutty::NuttySystem* nutty_System;
 	Nutty::INuttyECS* ecs;
-	Nutty::NuttyTransformComponent* t;
-	Nutty::NuttyTransformComponent* tball;
-	bool isDebug;
-	Nutty::NuttyEntity* pikachu;
-	Nutty::NuttyEntity* childEntity;
-	Nutty::NuttyEntity* ground;
-	Nutty::NuttyEntity* tank;
-	Nutty::NuttyTransformComponent* groundTransform;
 
 	GameCollisionHandler* collisionHandler;
-	Nutty::NuttySystem* nutty_System;
-
 };

@@ -34,6 +34,11 @@ namespace Nutty
 		//track inputs, create a move direction vector and save to player component
 		NuttyPlayerComponent* player = ecs->GetComponent<NuttyPlayerComponent>(playerEntity);
 		NuttyTransformComponent* playerTransform = ecs->GetComponent<NuttyTransformComponent>(playerEntity);
+		NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<NuttyPhysicsComponent>(playerEntity);
+
+
+		if (!player || !physicsComponent || !playerTransform)
+			return;
 
 		glm::vec3 forward = playerTransform->forward;
 		glm::vec3 right = playerTransform->right;
@@ -65,16 +70,13 @@ namespace Nutty
 			isMoving = true;
 			moveDir += glm::vec3{ 0, 0, -1 };
 		}
-		if (input->IsKeyDown(SDL_SCANCODE_SPACE))
+		if (input->IsKeyPressed(SDL_SCANCODE_SPACE))
 		{
 			isMoving = true;
-			moveDir += glm::vec3{ 0, 1, 0 };
+			/*moveDir += glm::vec3{ 0, 1, 0 };*/
+			physics->AddImpulse(physicsComponent->id, player->jumpForce * playerTransform->up);
 		}
-		if (input->IsKeyDown(SDL_SCANCODE_LSHIFT))
-		{
-			isMoving = true;
-			moveDir += glm::vec3{ 0, -1, 0 };
-		}
+		
 
 
 
@@ -84,7 +86,7 @@ namespace Nutty
 	void NuttyPlayerSystem::Update(float _dt)
 	{
 
-
+		
 
 
 
@@ -128,10 +130,19 @@ namespace Nutty
 		player->moveSpeed = _moveSpeed;
 		player->jump = true;
 		player->moveDir = { 0,0,0 };
+		player->jumpForce = 2000.f;
+		player->state = PlayerState::ALIVE;
 
 
 
 
+	}
+	void NuttyPlayerSystem::SetPlayerState(PlayerState _state)
+	{
+		NuttyPlayerComponent* player = ecs->GetComponent<NuttyPlayerComponent>(playerEntity);
+
+		if (player)
+			player->state = _state;
 	}
 	NuttyEntity& NuttyPlayerSystem::GetPlayerEntity()
 	{

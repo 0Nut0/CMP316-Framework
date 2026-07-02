@@ -56,7 +56,7 @@ void Nutty::EngineApp::RegisterComponentTypes()
 
 }
 
-void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight)
+void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight, float _renderNearPlane, float _renderFarPlane)
 {
 	//set up the system pointer thats passed over the dll boundary
 	nutty_ECS->Init();

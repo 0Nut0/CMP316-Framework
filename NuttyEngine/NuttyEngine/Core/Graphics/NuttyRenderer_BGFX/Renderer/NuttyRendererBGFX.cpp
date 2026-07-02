@@ -158,15 +158,15 @@ namespace Nutty
 				shader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A);
 				shader->SetSamplerState(BGFX_SAMPLER_MIN_ANISOTROPIC |BGFX_SAMPLER_MAG_ANISOTROPIC);
 			
-				glm::mat4 world = glm::identity<glm::mat4>();
 				glm::vec3 camPosition = camSystem->GetCamPosition();
-
+				glm::mat4 skyWorld = glm::identity<glm::mat4>();
 				glm::mat4 skyView = glm::translate(view, -camPosition);
-				world = glm::translate(world, camPosition);
-				//world *= camPosition;
 
+				//remove camera translation from view matrix
+				skyView[3] = {0,0,0,1};
+				
 				shader->SetViewTransform(skyView, perspectiveProjectionMat, 0);
-				shader->SetWorldMatrix(world);
+				shader->SetWorldMatrix(skyWorld);
 
 				shader->SubmitToRenderer(mesh, material, 0);
 

@@ -8,6 +8,7 @@ namespace Nutty
 	class NuttyPhysics;
 	class NuttyInput;
 	struct NuttyEntity;
+	enum class PlayerState;
 	struct INuttyPlayerSystem 
 	{
 		virtual void Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem, NuttyPhysics* _physics, NuttyInput* _input) = 0;
@@ -22,6 +23,7 @@ namespace Nutty
 
 		//helper for quickly making a player entity and its physics body
 		virtual void CreatePlayerEntity(const std::string& _name, float _health, float _moveSpeed) = 0;
+		virtual void SetPlayerState(PlayerState _state) = 0;
 
 		virtual NuttyEntity& GetPlayerEntity() = 0;
 

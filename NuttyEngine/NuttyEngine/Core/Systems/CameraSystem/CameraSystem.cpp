@@ -203,6 +203,8 @@ namespace Nutty
 		cameraData->moveSpeed = moveSpeed;
 		cameraData->sensitivity = sensitivity;
 
+		cameraTransform->position = { 0,0,0 };
+		cameraTransform->scale = { 1,1,1 };
 		cameraTransform->isCamera = true;
 
 		if (_makeActive)
@@ -229,7 +231,7 @@ namespace Nutty
 	}
 	glm::vec3 NuttyCameraSystem::GetCamPosition()
 	{
-		NuttyTransformComponent* activeCamTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera.ent);
+		NuttyTransformComponent* activeCamTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
 
 		if (activeCamTransform)
 			return activeCamTransform->position;
