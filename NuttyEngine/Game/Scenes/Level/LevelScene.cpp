@@ -26,10 +26,24 @@ LevelScene::~LevelScene()
 void LevelScene::Init()
 {
 
+	//create game entities, leave camera and sky outside of world
+	Nutty::NuttyEntity* ground = ecs->Create("Ground", true);
+	Nutty::NuttyTransformComponent* groundT = ecs->AddComponent<Nutty::NuttyTransformComponent>(*ground);
 
+	groundT->scale = { 500,500,500 };
+	groundT->position = { 0,0,0 };
+	groundT->centreOrigin = true;
+
+	Nutty::NuttyRenderInfoComponent* groundR = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(*ground);
+	groundR->topology = Nutty::NuttyTopology::TRI_STRIP;
+	nutty_System->nutty_ResourceManager->LoadPlane("Ground", 50, 50, *ground);
+
+	//world.push_back(ground);
+
+
+
+	//create camera and skybox
 	auto camEntity = nutty_System->nutty_ICameraSystem->CreateCameraEntity("Camera", 1.f, 0.005f, true);
-
-
 	auto sky = ecs->Create("Sky", true);
 	nutty_System->nutty_ResourceManager->LoadSingleTexture("Sky", "Sky.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
 	nutty_System->nutty_ResourceManager->LoadSphere("Sky", *sky,true);

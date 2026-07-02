@@ -194,7 +194,7 @@ namespace Nutty
 	NuttyEntity* NuttyCameraSystem::CreateCameraEntity(std::string _name, float moveSpeed, float sensitivity,bool _makeActive)
 	{
 		//make a default camera entity
-		NuttyEntity* camera = nutty_ECS->Create(_name,true);
+		NuttyEntity* camera = nutty_ECS->Create(_name,false);
 		NuttyCameraComponent* cameraData = nutty_ECS->AddComponent<NuttyCameraComponent>(*camera);
 		NuttyTransformComponent* cameraTransform = nutty_ECS->AddComponent<NuttyTransformComponent>(*camera);
 		
