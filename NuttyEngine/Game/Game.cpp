@@ -17,11 +17,16 @@ namespace Nutty
 	}
 
 
-	void Nutty::Game::Init() 
+	void Nutty::Game::Init(entt::meta_ctx* _meta) 
 	{
 		//register scenes with the scene manager 
 		system->nutty_SceneManager->RegisterScene(level);
 		system->nutty_SceneManager->SetScene(static_cast<int>(Scene::Level));
+
+		//replace this dlls meta context with the custom one as entt generates a default one over dll boundary
+		entt::locator<entt::meta_ctx>::reset(_meta);
+		//register entt::meta types here
+
 	}
 
 	void Nutty::Game::Shutdown() 

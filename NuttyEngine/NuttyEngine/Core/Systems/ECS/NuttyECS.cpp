@@ -21,7 +21,12 @@ namespace Nutty
 		//register Types for each engine component with the entt::meta reflection system
 		//this will allow for components created at runtime using the ECS interface to be attached to the entity in the correct storage using the hashed ID of the compile time template type.
 		//This allows for a interfaceable ecs while still allowing the dev to use template types for their own components
-		
+		//replace entt context with custom one as i can pass it around using the ecs
+		meta = new entt::meta_ctx();
+		entt::meta_ctx& current = entt::locator<entt::meta_ctx>::value_or();
+		std::swap<entt::meta_ctx>(current,*meta);
+
+
 		//NuttyEntity
 		entt::meta<NuttyEntity>().type(entt::type_id<NuttyEntity>().hash())
 			.data<&NuttyEntity::_name>("Name"_hs)
@@ -118,6 +123,10 @@ namespace Nutty
 	entt::registry* NuttyECS::Registry()
 	{
 		return &registry;
+	}
+	entt::meta_ctx* NuttyECS::GetMetaContext() 
+	{
+		return meta;
 	}
 
 	void NuttyECS::ECSAddComponent(NuttyEntity _entity, entt::type_info _info)

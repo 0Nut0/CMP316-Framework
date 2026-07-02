@@ -22,7 +22,7 @@ namespace Nutty
 		virtual NuttyEntity GetEntityByName(const std::string& _name) = 0;
 		virtual bool IsValidEntity(NuttyEntity* _ent) = 0;
 		virtual void Clear() = 0;
-
+		virtual entt::meta_ctx* GetMetaContext() = 0;
 
 		//inline functions are copied into the dll translation unit during compile time, this will allow templates which virtual functions dont allow in c++
 		template<typename ComponentType>

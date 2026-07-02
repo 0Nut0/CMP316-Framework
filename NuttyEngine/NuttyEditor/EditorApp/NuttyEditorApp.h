@@ -16,7 +16,7 @@ namespace Nutty
 		NuttyEditorApp(Nutty::NuttyEditorSystem* _editorSystem);
 		~NuttyEditorApp();
 
-		void Init() override;
+		void Init(entt::meta_ctx* _meta) override;
 		void Shutdown() override;
 
 
