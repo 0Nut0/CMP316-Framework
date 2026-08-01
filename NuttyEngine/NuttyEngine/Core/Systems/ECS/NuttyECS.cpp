@@ -39,10 +39,11 @@ namespace Nutty
 			.data<&NuttyTransformComponent::forward>("forwardVector"_hs)
 			.data<&NuttyTransformComponent::up>("upVector"_hs)
 			.data<&NuttyTransformComponent::right>("rightVector"_hs)
+			.data<&NuttyTransformComponent::view>("view"_hs)
 			.data<&NuttyTransformComponent::isCamera>("isCamera"_hs)
 			.data<&NuttyTransformComponent::centreOrigin>("centreOrigin"_hs)
 			.data<&NuttyTransformComponent::isValid>("isValid"_hs)
-			.ctor<glm::vec3, glm::vec3, glm::quat, glm::vec3, glm::mat4, glm::vec3, glm::vec3, glm::vec3, glm::vec3, bool,bool,bool>();
+			.ctor<glm::vec3, glm::vec3, glm::quat, glm::vec3, glm::mat4, glm::vec3, glm::vec3, glm::vec3, glm::vec3,glm::mat4, bool,bool,bool>();
 
 		//camera component
 		entt::meta<NuttyCameraComponent>().type(entt::type_id<NuttyCameraComponent>().hash())

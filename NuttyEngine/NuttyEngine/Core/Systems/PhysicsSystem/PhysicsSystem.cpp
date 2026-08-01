@@ -270,4 +270,10 @@ namespace Nutty
 		bodyInterface->AddForce(_id, force);
 	}
 
+	void NuttyPhysics::SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel)
+	{
+		JPH::Vec3 vel = { _vel.x,_vel.y,_vel.z };
+		bodyInterface->SetLinearVelocity(_id,vel);
+	}
+
 }

@@ -11,7 +11,7 @@ namespace Nutty
 		NuttyPlayerSystem();
 		~NuttyPlayerSystem();
 
-		void Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem,NuttyPhysics* _physics, NuttyInput* _input, NuttyResourceManager* _resourceSystem) override;
+		void Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem,NuttyPhysics* _physics, NuttyInput* _input, NuttyResourceManager* _resourceSystem, NuttyCameraSystem* _cameraSystem) override;
 		void Shutdown() override;
 
 		 void HandleInput(float _dt) override;
@@ -32,6 +32,7 @@ namespace Nutty
 		NuttyPhysics* physics;
 		NuttyInput* input;
 		NuttyResourceManager* resourceSystem;
+		NuttyCameraSystem* camSystem;
 	};
 
 }

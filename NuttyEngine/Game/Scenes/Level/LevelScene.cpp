@@ -53,7 +53,7 @@ void LevelScene::Init()
 	nutty_System->nutty_ResourceManager->LoadSphere("Sky", *sky,true);
 	nutty_System->nutty_IPhysics->SetCollisionHandler(collisionHandler);
 
-	nutty_System->nutty_Transformer->MakeEntityParentOf(player,camEntity);
+	//nutty_System->nutty_Transformer->MakeEntityParentOf(player,camEntity);
 
 
 

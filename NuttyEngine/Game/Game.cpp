@@ -29,11 +29,11 @@ namespace Nutty
 		//dont delete scenes here as the scene manager already does this 
 	}
 
-	//create game on the DLL's heap
 
 
 }
 
+//create game on the DLL's heap
 extern "C" __declspec(dllexport) Nutty::Game* createGame(Nutty::NuttySystem* _nutty_System)
 {
 	return new Nutty::Game(_nutty_System);

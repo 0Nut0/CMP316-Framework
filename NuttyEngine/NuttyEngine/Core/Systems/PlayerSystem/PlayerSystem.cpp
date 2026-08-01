@@ -8,6 +8,7 @@
 #include "Systems/PhysicsSystem/JPHIMPLS/Layers.h"
 #include "Input/Input.h"
 #include "ResourceManager/ResourceManager.h"
+#include "Systems/CameraSystem/CameraSystem.h"
 namespace Nutty 
 {
 	NuttyPlayerSystem::NuttyPlayerSystem()
@@ -18,13 +19,14 @@ namespace Nutty
 	{
 
 	}
-	void NuttyPlayerSystem::Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem, NuttyPhysics* _physics , NuttyInput* _input, NuttyResourceManager* _resourceSystem)
+	void NuttyPlayerSystem::Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem, NuttyPhysics* _physics , NuttyInput* _input, NuttyResourceManager* _resourceSystem, NuttyCameraSystem* _cameraSystem)
 	{
 		ecs = _ecs;
 		transformSystem = _transformSystem;
 		physics = _physics;
 		input = _input;
 		resourceSystem = _resourceSystem;
+		camSystem = _cameraSystem;
 	}
 	void NuttyPlayerSystem::Shutdown()
 	{
@@ -40,6 +42,10 @@ namespace Nutty
 
 
 		if (!player || !physicsComponent || !playerTransform)
+			return;
+
+
+		if (!player->canMove)
 			return;
 
 		glm::vec3 forward = playerTransform->forward;
@@ -60,7 +66,7 @@ namespace Nutty
 		if (input->IsKeyDown(SDL_SCANCODE_D))
 		{
 			isMoving = true;
-			moveDir += glm::vec3{ -1, 0, 0 };
+			moveDir -= glm::vec3{ 1, 0, 0 };
 		}
 		if (input->IsKeyDown(SDL_SCANCODE_W))
 		{
@@ -70,7 +76,7 @@ namespace Nutty
 		if (input->IsKeyDown(SDL_SCANCODE_S))
 		{
 			isMoving = true;
-			moveDir += glm::vec3{ 0, 0, -1 };
+			moveDir -= glm::vec3{ 0, 0, 1 };
 		}
 		if (input->IsKeyPressed(SDL_SCANCODE_SPACE))
 		{
@@ -96,13 +102,14 @@ namespace Nutty
 		}
 		player->moveDir = moveDir;
 
+		glm::vec3 newVel = { 0,0,0 };
+		
 		if (isMoving)
 		{
-			glm::vec3 newVel = moveDir * player->moveSpeed;
+			newVel = moveDir * player->moveSpeed * _dt;
 			//call to physics to set velocity
 		}
-
-
+		physics->SetLinearVelocity(physicsComponent->id, newVel);
 
 		std::cout << "\rPosition : " << playerTransform->position.x << " | " << playerTransform->position.y << " | " << playerTransform->position.z << std::flush;
 
@@ -114,7 +121,9 @@ namespace Nutty
 	void NuttyPlayerSystem::Update(float _dt)
 	{
 		//apply gravity and comunicate to physics
-
+		
+		glm::vec3 newRot = camSystem->GetCamRotation();
+		SetRotation({ 0,newRot.y,0 });
 		
 
 
@@ -165,6 +174,12 @@ namespace Nutty
 		transform->rotationAngles = _rotation;
 		transform->scale = _scale;
 		resourceSystem->LoadCube("Cube", playerEntity, false);
+
+		auto camEntity = camSystem->CreateCameraEntity("Camera", 1.f, 0.005f, true);
+		auto camT = ecs->GetComponent<Nutty::NuttyTransformComponent>(*camEntity);
+		camT->position = { 0,20,0 };
+		transformSystem->MakeEntityParentOf(&playerEntity, camEntity);
+
 
 		physics->CreateBody(playerEntity, 0.1f, ObjectLayers::PLAYER);
 		

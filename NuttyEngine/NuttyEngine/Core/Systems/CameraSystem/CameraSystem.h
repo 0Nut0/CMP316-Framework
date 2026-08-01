@@ -30,6 +30,7 @@ namespace Nutty
 
 		glm::mat4 GetViewMatrix();
 		glm::vec3 GetCamPosition();
+		glm::vec3 GetCamRotation();
 	private:
 
 		NuttyECS* nutty_ECS;

@@ -38,25 +38,13 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 		return;
 
 	//needed if player or camera
-	transform->forward.x = -sin(transform->rotationAngles.y) * cos(transform->rotationAngles.x);
-	transform->forward.y = sin(transform->rotationAngles.x);
-	transform->forward.z = cos(transform->rotationAngles.y) * cos(transform->rotationAngles.x);
 
-	transform->forward = glm::normalize(transform->forward);
 
-	transform->right = glm::cross(transform->forward, transform->up);
-
-	transform->right = glm::normalize(transform->right);
-
-	transform->forward = glm::normalize(transform->forward);
-
-	if (transform->isCamera)//early exit if a camera
-		return;
 	
 	if (resourceInfo)
 		mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
 
-	if (mesh && transform) 
+	if (mesh ) 
 	{
 		//update size vector with scale, then update bounding box values
 		mesh->boundingBox.size *= transform->scale;
@@ -82,17 +70,33 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 
 		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
 		mesh->boundingBox.minZ = transform->origin.z;
+	}
+	//calculate matrices, if there is a parent, then get their transform and add it
+	glm::mat4 rotation = glm::identity<glm::mat4>();
+	glm::mat4 scale = glm::identity<glm::mat4>();
+	glm::mat4 translation = glm::identity<glm::mat4>();
 
-	
-		//calculate matrices, if there is a parent, then get their transform and add it
-		glm::mat4 rotation = glm::identity<glm::mat4>();
-		glm::mat4 scale = glm::identity<glm::mat4>();
-		glm::mat4 translation = glm::identity<glm::mat4>();
-
-		NuttyTransformComponent accumulatedTransform = GetParentTransform(&_entity);
-		//calculate rotation and scale
-		//translate to position then subtract the origin
+	NuttyTransformComponent accumulatedTransform = GetParentTransform(&_entity);
+	//calculate rotation and scale
+	//translate to position then subtract the origin
 		
+
+	transform->forward.x = -sin(transform->rotationAngles.y) * cos(transform->rotationAngles.x);
+	transform->forward.y = sin(transform->rotationAngles.x);
+	transform->forward.z = cos(transform->rotationAngles.y) * cos(transform->rotationAngles.x);
+
+	transform->forward = glm::normalize(transform->forward);
+
+	transform->right = glm::cross(transform->forward, transform->up);
+
+	transform->right = glm::normalize(transform->right);
+
+	transform->forward = glm::normalize(transform->forward);
+
+
+
+	if (!transform->isCamera) 
+	{
 		rotation = glm::mat4_cast(accumulatedTransform.orientation);
 		scale = glm::scale(glm::identity<glm::mat4>(), accumulatedTransform.scale);
 		translation = glm::translate(translation, accumulatedTransform.position);
@@ -103,15 +107,17 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 		transform->world = translation * rotation * scale;
 		transform->world = glm::translate(transform->world, -transform->origin);
 
-		//while theres a valid parent
+	}
+	else 
+	{
 
-		
+		transform->view = glm::lookAtLH(accumulatedTransform.position, accumulatedTransform.position + transform->forward, transform->up);
+
 	}
 }
 
 Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(NuttyEntity* _entity)
 {
-	//Nutty::NuttyTransformComponent* transform = ecs->GetComponent<Nutty::NuttyTransformComponent>(_entity);
 	Nutty::NuttyTransformComponent current = *ecs->GetComponent<Nutty::NuttyTransformComponent>(*_entity);
 	NuttyEntity* parent = ecs->GetComponent<NuttyEntity>(_entity->parent);
 

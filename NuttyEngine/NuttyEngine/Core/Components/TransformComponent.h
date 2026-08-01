@@ -18,6 +18,8 @@ namespace Nutty
 		glm::vec3 up = {0,1,0};
 		glm::vec3 right;
 
+		glm::mat4 view;
+
 		bool isCamera = false;
 		bool centreOrigin = false;
 		bool isValid = true;

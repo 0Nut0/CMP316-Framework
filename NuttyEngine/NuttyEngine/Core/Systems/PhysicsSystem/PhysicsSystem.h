@@ -54,7 +54,7 @@ namespace Nutty
 		void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse);
 		void AddForce(JPH::BodyID& _id, glm::vec3 _force);
 		
-
+		void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel);
 
 	private:
 		JPH::TempAllocatorImpl* allocator;

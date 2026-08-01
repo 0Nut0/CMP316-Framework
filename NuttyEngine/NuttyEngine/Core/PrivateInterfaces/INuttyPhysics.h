@@ -30,6 +30,8 @@ namespace Nutty
 
 		virtual void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse) = 0;
 		virtual void AddForce(JPH::BodyID& _id, glm::vec3 _force) = 0;
+		virtual void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel) = 0 ;
+
 
 	};
 }

@@ -15,5 +15,6 @@ namespace Nutty
 		glm::vec3 moveDir;
 		float moveSpeed;
 		PlayerState state;
+		bool canMove;
 	};
 }

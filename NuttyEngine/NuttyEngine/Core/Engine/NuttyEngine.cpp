@@ -54,7 +54,7 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight, float _re
 {
 	//set up the system pointer thats passed over the dll boundary
 	nutty_ECS->Init();
-	nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(),nutty_ResourceManager.get());
+	nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(),nutty_ResourceManager.get(),nutty_CameraSystem.get());
 	
 
 

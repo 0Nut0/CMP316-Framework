@@ -8,11 +8,12 @@ namespace Nutty
 	class NuttyPhysics;
 	class NuttyInput;
 	class NuttyResourceManager;
+	class NuttyCameraSystem;
 	struct NuttyEntity;
 	enum class PlayerState;
 	struct INuttyPlayerSystem 
 	{
-		virtual void Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem, NuttyPhysics* _physics, NuttyInput* _input, NuttyResourceManager* _resourceSystem) = 0;
+		virtual void Init(NuttyECS* _ecs, NuttyTransformer* _transformSystem, NuttyPhysics* _physics, NuttyInput* _input, NuttyResourceManager* _resourceSystem, NuttyCameraSystem* _cameraSystem) = 0;
 		virtual void Shutdown() = 0;
 
 		virtual void HandleInput(float _dt) = 0;
