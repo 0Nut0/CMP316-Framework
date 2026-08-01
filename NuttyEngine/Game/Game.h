@@ -20,7 +20,7 @@ namespace Nutty
 		
 		Game(Nutty::NuttySystem* _system);
 		~Game();
-		void Init() override;
+		void Init(entt::meta_ctx* _meta) override;
 		void Shutdown() override;
 	
 	private:

@@ -228,7 +228,7 @@ void Nutty::EngineApp::CreateApp()
 			currentApp = createEditorFunc(nutty_EditorSystem.get());
 			break;
 		}
-		currentApp->Init();
+		currentApp->Init(nutty_ECS->GetMetaContext());
 	}
 }
 
