@@ -7,7 +7,6 @@ namespace Nutty
 	{
 	public:
 		NuttyECS();
-		~NuttyECS();
 
 		void Init();
 		void Shutdown();
@@ -21,10 +20,10 @@ namespace Nutty
 		
 		NuttyEntity GetEntityByName(const std::string& name) override;
 		bool IsValidEntity(NuttyEntity* _ent) override;
-		void ECSAddComponent(NuttyEntity _entity, entt::type_info _info) override;
+	/*	void ECSAddComponent(NuttyEntity _entity, entt::type_info _info) override;
 		void* ECSGetComponent(NuttyEntity _entity, entt::type_info _info) override;
 		void ECSAddComponent(entt::entity _entity, entt::type_info _info) override;
-		void* ECSGetComponent(entt::entity _entity, entt::type_info _info) override;
+		void* ECSGetComponent(entt::entity _entity, entt::type_info _info) override;*/
 
 	private:
 		entt::registry registry;

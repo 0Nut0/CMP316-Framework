@@ -61,7 +61,7 @@ namespace Nutty
 		void DestroyCurrentApp();
 		void CreateApp();
 
-		void RegisterComponentTypes();
+		void AllowContextSwapping(bool _state);
 
 	private:
 		SDL_Window* window;
@@ -100,8 +100,7 @@ namespace Nutty
 		HMODULE editorDLL;
 
 
-
-		bool openEditor;
+		bool contextSwapAllowed;
 		bool contextChanged;
 	};
 }

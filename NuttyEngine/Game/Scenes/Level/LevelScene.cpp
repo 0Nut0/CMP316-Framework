@@ -9,7 +9,7 @@
 #include "Systems/MeshSytem/NuttyMaterialStage.h"
 #include "SharedInterfaces/EngineState.h"
 #include "Components/ResourceInfoComponent.h"
-
+#include "GameComponents/TestComponent.h"
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene()
 {
 	std::cout << "I am level" << std::endl;
@@ -44,6 +44,8 @@ void LevelScene::Init()
 	Nutty::NuttyEntity* player = nutty_System->nutty_playerSystem->CreatePlayerEntity("Player", 100, 1.f, { 0,100,0 }, {0,0,0},{10,20,10});
 
 
+	//add custom test component to player entity
+	auto testComp = ecs->AddComponent<TestComponent>(player->ent);
 
 
 	//create camera and skybox
@@ -82,7 +84,6 @@ void LevelScene::Render()
 }
 void LevelScene::HandleGUI() 
 {
-	nutty_System->nutty_IRenderer->BeginImGui();
 
 
 

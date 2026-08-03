@@ -5,8 +5,9 @@
 #define WINDOW_HEIGHT 600.f
 #define RENDER_NEAR 0.1f
 #define RENDER_FAR 5000.f
-#define ENABLE_EDITOR true;
 
+//this enables a engine side im gui button that allows runtime swapping of the active application from the game to a custom editor for your game
+#define ALLOW_SWAP_CONTEXT true
 
 int main(int argc, char* argv[])
 {
@@ -18,9 +19,10 @@ int main(int argc, char* argv[])
 
 	Nutty::EngineApp* App = new Nutty::EngineApp(window);
 	App->Init(WINDOW_WIDTH, WINDOW_HEIGHT, RENDER_NEAR,RENDER_FAR);
+	App->AllowContextSwapping(ALLOW_SWAP_CONTEXT);
 	bool quit = App->Run();
 
-
+	App->ShutDown();
 	delete App;
 
 	return 0;
