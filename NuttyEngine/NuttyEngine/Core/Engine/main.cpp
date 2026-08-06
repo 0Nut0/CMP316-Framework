@@ -24,6 +24,7 @@ int main(int argc, char* argv[])
 
 	App->ShutDown();
 	delete App;
-
+	SDL_DestroyWindow(window);
+	
 	return 0;
 }
