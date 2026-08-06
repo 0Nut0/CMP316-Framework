@@ -141,10 +141,13 @@ bool Nutty::EngineApp::Run()
 	destroyGameFunc = reinterpret_cast<GameDestroy>(GetProcAddress(gameDLL, "destroyGame"));
 	
 
-	editorDLL = LoadLibraryA("NuttyEditor.dll");
+	if (contextSwapAllowed) 
+	{
+		editorDLL = LoadLibraryA("NuttyEditor.dll");
+		createEditorFunc = reinterpret_cast<EditorCreate>(GetProcAddress(editorDLL, "createEditor"));
+		destroyEditorFunc = reinterpret_cast<EditorDestroy>(GetProcAddress(editorDLL, "destroyEditor"));
 
-	createEditorFunc = reinterpret_cast<EditorCreate>(GetProcAddress(editorDLL, "createEditor"));
-	destroyEditorFunc = reinterpret_cast<EditorDestroy>(GetProcAddress(editorDLL, "destroyEditor"));
+	}
 
 	CreateApp();
 	
@@ -180,7 +183,7 @@ bool Nutty::EngineApp::Run()
 	if(gameDLL)
 		FreeLibrary(gameDLL);
 	
-	if(editorDLL)
+	if(contextSwapAllowed && editorDLL)
 		FreeLibrary(editorDLL);
 
 	return true;
