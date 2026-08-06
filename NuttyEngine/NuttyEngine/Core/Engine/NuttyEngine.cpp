@@ -119,6 +119,7 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight, float _re
 
 void Nutty::EngineApp::ShutDown()
 {
+
 }
 
 
@@ -136,7 +137,7 @@ bool Nutty::EngineApp::Run()
 	//load dll file
 	gameDLL = LoadLibraryA("Game.dll");
 
-	//create a Nutty::Game pointer Function pointer with param of renderer interface and cast to the address of the extern function in the dll
+	//create function pointers to a function for creating a game instance and if swap context is enabled, also make one to create an editor instance
 	createGameFunc = reinterpret_cast<GameCreate>(GetProcAddress(gameDLL, "createGame"));
 	destroyGameFunc = reinterpret_cast<GameDestroy>(GetProcAddress(gameDLL, "destroyGame"));
 	
