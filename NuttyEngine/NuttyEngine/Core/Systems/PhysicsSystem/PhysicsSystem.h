@@ -20,6 +20,10 @@ namespace Nutty
 	class BroadPhaseLayerInterface;
 	class ObjectVsBroadPhaseLayerFilter;
 	class ObjectPairFilter;             
+	class NuttyBroadphaseLayerFilter;
+	
+	class NuttyBodyFilter;
+	class NuttyObjectLayerFilter;
 
 	class NuttyECS;
 	class NuttyResourceManager;
@@ -54,6 +58,9 @@ namespace Nutty
 		void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse);
 		void AddForce(JPH::BodyID& _id, glm::vec3 _force);
 		
+		bool Raycast(glm::vec3 _direction, glm::vec3 _start, glm::vec3 _end, float _distance, JPH::ObjectLayer _target,  NuttyBodyFilter _bodyFilter,  NuttyObjectLayerFilter _objectLayerFilter);
+		
+
 		void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel);
 
 	private:
@@ -64,11 +71,11 @@ namespace Nutty
 
 		NuttyBodyActivationListener* bodyActivationListener;
 		NuttyContactListener* contactListener;
-
+		NuttyBroadphaseLayerFilter* broadPhaseLayerFilter;
 		BroadPhaseLayerInterface* IbroadPhaseLayer;
 		ObjectVsBroadPhaseLayerFilter* ObjectVsBroadphaseFilter;
 		ObjectPairFilter* objectPairFilter;
-
+		
 
 		NuttyECS* ecs;
 		NuttyResourceManager* resourceManager;
