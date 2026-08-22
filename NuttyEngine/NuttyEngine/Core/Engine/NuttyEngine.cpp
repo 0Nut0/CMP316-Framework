@@ -38,7 +38,7 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
 	nutty_EditorSystem = std::make_unique<NuttyEditorSystem>(nutty_ECS.get());
 	nutty_PlayerSystem = std::make_unique<NuttyPlayerSystem>();
-	openEditor = false;
+	contextSwapAllowed = false;
 	contextChanged = false;
 	currentState = Nutty::EngineState::GAME_STATE;
 }
@@ -90,7 +90,7 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_Renderer->SetPerspectiveNearPlane(0.1f);
 	nutty_Renderer->SetPerspectiveFarPlane(5000.f);
 	
-	nutty_Renderer->SetDebug(true);
+	nutty_Renderer->SetDebug(false);
 	nutty_Renderer->SetResourceManager(nutty_ResourceManager.get());
 
 
@@ -137,15 +137,18 @@ bool Nutty::EngineApp::Run()
 	//load dll file
 	gameDLL = LoadLibraryA("Game.dll");
 
-	//create a Nutty::Game pointer Function pointer with param of renderer interface and cast to the address of the extern function in the dll
+	//create function pointers to a function for creating a game instance and if swap context is enabled, also make one to create an editor instance
 	createGameFunc = reinterpret_cast<GameCreate>(GetProcAddress(gameDLL, "createGame"));
 	destroyGameFunc = reinterpret_cast<GameDestroy>(GetProcAddress(gameDLL, "destroyGame"));
 	
 
-	editorDLL = LoadLibraryA("NuttyEditor.dll");
+	if (contextSwapAllowed) 
+	{
+		editorDLL = LoadLibraryA("NuttyEditor.dll");
+		createEditorFunc = reinterpret_cast<EditorCreate>(GetProcAddress(editorDLL, "createEditor"));
+		destroyEditorFunc = reinterpret_cast<EditorDestroy>(GetProcAddress(editorDLL, "destroyEditor"));
 
-	createEditorFunc = reinterpret_cast<EditorCreate>(GetProcAddress(editorDLL, "createEditor"));
-	destroyEditorFunc = reinterpret_cast<EditorDestroy>(GetProcAddress(editorDLL, "destroyEditor"));
+	}
 
 	CreateApp();
 	
@@ -158,9 +161,11 @@ bool Nutty::EngineApp::Run()
 
 		HandleWindowEvents(&quit);
 
+		nutty_Renderer->BeginImGui();
+		HandleEngineGUI();
 		nutty_SceneManager->RunCurrentScene(deltaTime);
 
-		if (contextChanged) 
+		if (contextSwapAllowed && contextChanged) 
 		{
 			SwapContext();
 			contextChanged = false;
@@ -173,11 +178,13 @@ bool Nutty::EngineApp::Run()
 	}
 
 	DestroyCurrentApp();
+	nutty_ECS->Clear();
+	nutty_ECS.release();
 
 	if(gameDLL)
 		FreeLibrary(gameDLL);
 	
-	if(editorDLL)
+	if(contextSwapAllowed && editorDLL)
 		FreeLibrary(editorDLL);
 
 	return true;
@@ -187,7 +194,6 @@ void Nutty::EngineApp::Reset()
 {
 	//reset all systems
 	nutty_SceneManager->UnregisterScenes();
-	nutty_ECS->Clear();
 	nutty_Physics->Reset();
 	nutty_Renderer->Reset();
 	nutty_ResourceManager->Reset();
@@ -232,8 +238,10 @@ void Nutty::EngineApp::CreateApp()
 	}
 }
 
-
-
+void Nutty::EngineApp::AllowContextSwapping(bool _state)
+{
+	contextSwapAllowed = _state;
+}
 
 void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 {
@@ -312,7 +320,27 @@ void Nutty::EngineApp::HandleWindowEvents(bool* _quit)
 //send any GUI elements using NuttyGui
 void Nutty::EngineApp::HandleEngineGUI()
 {
+	//if context swapping is enabled
+	if (contextSwapAllowed) 
+	{
+		//display the imgui UI with the button for changing engine state
+		nutty_ImGui->NuttyGUIBegin("EngineContextPanel");
+		if (nutty_ImGui->NuttyGUICreateButton("SwapContext")) 
+		{
+			switch (currentState)
+			{
+				case EngineState::GAME_STATE:
+					PrepareSwapContext(EngineState::EDITOR_STATE);
+					break;
+				case EngineState::EDITOR_STATE:
+					PrepareSwapContext(EngineState::GAME_STATE);
+					break;
+			}
 
+		}
+		
+		nutty_ImGui->NuttyGUIEnd();
+	}
 }
 
 void Nutty::EngineApp::PrepareSwapContext(EngineState _state)
@@ -325,7 +353,7 @@ void Nutty::EngineApp::SwapContext()
 {
 	Reset();
 	DestroyCurrentApp();
-
+	nutty_ECS->Clear();
 	currentState = newState;
 	CreateApp();
 }

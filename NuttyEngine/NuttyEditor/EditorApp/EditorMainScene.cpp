@@ -32,15 +32,5 @@ void Nutty::NuttyEditorMainScene::Render()
 
 void Nutty::NuttyEditorMainScene::HandleGUI()
 {
-	editorSystem->renderer->BeginImGui();
-	editorSystem->gui->NuttyGUIBegin("IM AN EDITOR");
 
-
-	if(editorSystem->gui->NuttyGUICreateButton("SWAP TO GAME"))
-	{
-		editorSystem->engine->PrepareSwapContext(EngineState::GAME_STATE);
-	}
-
-
-	editorSystem->gui->NuttyGUIEnd();
 }

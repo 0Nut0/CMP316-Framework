@@ -20,6 +20,11 @@
 #include "SharedInterfaces/ICollisionHandler.h"
 #include "Components/ResourceInfoComponent.h"
 #include "Jolt/Physics/Vehicle/TrackedVehicleController.h"
+#include "Jolt/Physics/Collision/RayCast.h"
+#include "Jolt/Physics/Collision/CastResult.h"
+#include "Systems/PhysicsSystem/JPHIMPLS/BroadPhaseLayerFilter.h"
+#include "JPHIMPLS/NutyBodyFilter.h"
+#include "JPHIMPLS/BroadPhaseLayerFilter.h"
 
 namespace Nutty 
 {
@@ -39,7 +44,7 @@ namespace Nutty
 		IbroadPhaseLayer = new BroadPhaseLayerInterface();
 		ObjectVsBroadphaseFilter = new ObjectVsBroadPhaseLayerFilter();
 		contactListener = new NuttyContactListener(_ecs);
-		
+		broadPhaseLayerFilter = new NuttyBroadphaseLayerFilter();
 
 		_dt = 1 / 60.f;
 
@@ -253,7 +258,7 @@ namespace Nutty
 				bodyInterface->SetShape(id, shapeRef, true, JPH::EActivation::Activate);
 				
 			}
-				break;
+			break;
 		}
 
 	}
@@ -268,6 +273,37 @@ namespace Nutty
 	{
 		JPH::Vec3 force = { _force.x,_force.y,_force.z };
 		bodyInterface->AddForce(_id, force);
+	}
+
+	bool NuttyPhysics::Raycast(glm::vec3 _direction, glm::vec3 _start, glm::vec3 _end, float _distance, JPH::ObjectLayer _target, NuttyBodyFilter _bodyFilter, NuttyObjectLayerFilter _objectLayerFilter)
+	{
+		//query the physics system and cast a ray
+		/*JPH::RayCastSettings raySettings;
+
+		raySettings.mBackFaceModeConvex = JPH::EBackFaceMode::IgnoreBackFaces;
+		raySettings.mBackFaceModeTriangles = JPH::EBackFaceMode::IgnoreBackFaces;
+		raySettings.mTreatConvexAsSolid = false;*/
+
+		JPH::RRayCast cast;
+		JPH::RayCastResult result;
+
+		JPH::Vec3 direction = {_direction.x,_direction.y,_direction.z};
+		JPH::Vec3 origin = {_start.x,_start.y,_start.z};
+		
+		cast.mDirection = direction;
+		cast.mOrigin = origin;
+		
+		bool rayHit = system->GetNarrowPhaseQuery().CastRay(cast, result, *broadPhaseLayerFilter, _objectLayerFilter, _bodyFilter);
+
+		if (rayHit && bodyInterface->GetObjectLayer(result.mBodyID) == _target) 
+		{
+			return true;
+		}
+
+
+
+
+		return false;
 	}
 
 	void NuttyPhysics::SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel)

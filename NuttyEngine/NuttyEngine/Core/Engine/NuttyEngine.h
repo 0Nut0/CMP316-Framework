@@ -34,7 +34,7 @@ namespace Nutty
 
 
 	//alternative to doing c style cast for a function pointer, means i can store a ref to the create or destroy
-	//functions in the header instead of cpp file. b having a type defined that is the casted ptr
+	//functions in the header instead of cpp file.
 	using GameCreate = Nutty::INuttyApp* (__stdcall*)(Nutty::NuttySystem* _system);
 	using GameDestroy = void (__stdcall*)(Nutty::INuttyApp* _game);
 
@@ -61,7 +61,7 @@ namespace Nutty
 		void DestroyCurrentApp();
 		void CreateApp();
 
-		void RegisterComponentTypes();
+		void AllowContextSwapping(bool _state);
 
 	private:
 		SDL_Window* window;
@@ -100,8 +100,7 @@ namespace Nutty
 		HMODULE editorDLL;
 
 
-
-		bool openEditor;
+		bool contextSwapAllowed;
 		bool contextChanged;
 	};
 }
