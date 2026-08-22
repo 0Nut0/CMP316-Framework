@@ -216,7 +216,7 @@ namespace Nutty
 					boundsShader->SetState(renderState);
 					boundsShader->SetViewTransform(view, perspectiveProjectionMat, 0);
 					boundsShader->SetWorldMatrix(transform->world);
-					boundsShader->submitToRenderer(0, mesh);
+					boundsShader->SubmitToRenderer(mesh,nullptr,0);
 				}
 
 			}

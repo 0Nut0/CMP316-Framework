@@ -10,7 +10,7 @@ namespace Nutty
 	
 		NuttyBoundingBoxShader();
 		~NuttyBoundingBoxShader();
-		void submitToRenderer(int _view, NuttyMesh* _mesh);
+		void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int _view);
 
 	private:
 	};

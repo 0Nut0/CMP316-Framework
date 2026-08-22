@@ -14,7 +14,7 @@ namespace Nutty
 	{
 	}
 
-	void NuttyBoundingBoxShader::submitToRenderer(int _view, NuttyMesh* _mesh)
+	void NuttyBoundingBoxShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int _view)
 	{
 		NuttyBoundingBox& boundBox = _mesh->boundingBox;
 

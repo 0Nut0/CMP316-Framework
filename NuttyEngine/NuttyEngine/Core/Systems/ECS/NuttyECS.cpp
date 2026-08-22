@@ -21,90 +21,8 @@ namespace Nutty
 		meta = new entt::meta_ctx();
 		entt::meta_ctx& current = entt::locator<entt::meta_ctx>::value_or();
 		std::swap<entt::meta_ctx>(current,*meta);
-
-
-		////NuttyEntity
-		//entt::meta<NuttyEntity>().type(entt::type_id<NuttyEntity>().hash())
-		//	.data<&NuttyEntity::_name>("Name"_hs)
-		//	.data<&NuttyEntity::ent>("entity ID"_hs)
-		//	.ctor<std::string, entt::entity>();
-
-		////transform component
-		//entt::meta<NuttyTransformComponent>().type(entt::type_id<NuttyTransformComponent>().hash())
-		//	.data<&NuttyTransformComponent::position>("position"_hs)
-		//	.data<&NuttyTransformComponent::rotationAngles>("rotationAngles"_hs)
-		//	.data<&NuttyTransformComponent::orientation>("oreintation"_hs)
-		//	.data<&NuttyTransformComponent::scale>("scaleMatrix"_hs)
-		//	.data<&NuttyTransformComponent::world>("worldMatrix"_hs)
-		//	.data<&NuttyTransformComponent::origin>("origin"_hs)
-		//	.data<&NuttyTransformComponent::forward>("forwardVector"_hs)
-		//	.data<&NuttyTransformComponent::up>("upVector"_hs)
-		//	.data<&NuttyTransformComponent::right>("rightVector"_hs)
-		//	.data<&NuttyTransformComponent::view>("view"_hs)
-		//	.data<&NuttyTransformComponent::isCamera>("isCamera"_hs)
-		//	.data<&NuttyTransformComponent::centreOrigin>("centreOrigin"_hs)
-		//	.data<&NuttyTransformComponent::isValid>("isValid"_hs)
-		//	.ctor<glm::vec3, glm::vec3, glm::quat, glm::vec3, glm::mat4, glm::vec3, glm::vec3, glm::vec3, glm::vec3,glm::mat4, bool,bool,bool>();
-
-		////camera component
-		//entt::meta<NuttyCameraComponent>().type(entt::type_id<NuttyCameraComponent>().hash())
-		//	.data<&NuttyCameraComponent::moveDir>("moveDirection"_hs)
-		//	.data<&NuttyCameraComponent::view>("view"_hs)
-		//	.data<&NuttyCameraComponent::sensitivity>("sensitivity"_hs)
-		//	.data<&NuttyCameraComponent::moveSpeed>("moveSpeed"_hs)
-		//	.data<&NuttyCameraComponent::isActive>("isActive"_hs)
-		//	.data<&NuttyCameraComponent::freeCamMode>("freeCamMode"_hs)
-		//	.ctor<glm::vec3, glm::mat4, float, float, bool, bool>();
-
-
-		////playerComponent
-		//entt::meta<NuttyPlayerComponent>().type(entt::type_id<NuttyPlayerComponent>().hash())
-		//	.data<&NuttyPlayerComponent::Health>("Health"_hs)
-		//	.data<&NuttyPlayerComponent::jump>("jump"_hs)
-		//	.data<&NuttyPlayerComponent::jumpForce>("jumpForce"_hs)
-		//	.data<&NuttyPlayerComponent::moveDir>("moveDir"_hs)
-		//	.data<&NuttyPlayerComponent::moveSpeed>("moveSpeed"_hs)
-		//	.data<&NuttyPlayerComponent::state>("state"_hs)
-		//	.ctor<float, bool, float, glm::vec3, float,PlayerState>();
-
-
-		////physics Component
-		//entt::meta<NuttyPhysicsComponent>().type(entt::type_id<NuttyPhysicsComponent>().hash())
-		//	.data<&NuttyPhysicsComponent::bodyType>("bodyType"_hs)
-		//	.data<&NuttyPhysicsComponent::bodyShape>("bodyShape"_hs)
-		//	.data<&NuttyPhysicsComponent::motionQuality>("motionQuality"_hs)
-		//	.data<&NuttyPhysicsComponent::motionType>("motionType"_hs)
-		//	.data<&NuttyPhysicsComponent::mass>("mass"_hs)
-		//	.data<&NuttyPhysicsComponent::friction>("friction"_hs)
-		//	.data<&NuttyPhysicsComponent::restitution>("restitution"_hs)
-		//	.data<&NuttyPhysicsComponent::gravityFactor>("gravityFactor"_hs)
-		//	.data<&NuttyPhysicsComponent::allowSleeping>("allowSleeping"_hs)
-		//	.data<&NuttyPhysicsComponent::id>("bodyID"_hs)
-		//	.data<&NuttyPhysicsComponent::layer>("objectLayer"_hs)
-		//	.ctor<JPH::EBodyType, JPH::EShapeSubType, JPH::EMotionQuality, JPH::EMotionType, float,float,float,float,float,float,float,bool, JPH::BodyID, JPH::ObjectLayer>();
-		//	
-		////render info
-		//entt::meta<NuttyRenderInfoComponent>().type(entt::type_id<NuttyRenderInfoComponent>().hash())
-		//	.data<&NuttyRenderInfoComponent::shader>("shader"_hs)
-		//	.data<&NuttyRenderInfoComponent::visible>("visible"_hs)
-		//	.data<&NuttyRenderInfoComponent::topology>("topology"_hs)
-		//	.ctor<std::string, bool, NuttyTopology>();
-
-		////resource info
-		//entt::meta<NuttyResourceInfoComponent>().type(entt::type_id<NuttyResourceInfoComponent>().hash())
-		//	.data<&NuttyResourceInfoComponent::resourceID>("resourceID"_hs)
-		//	.ctor<const char*>();
-
-		////force generation of storage for each component type
-		//registry.storage<NuttyEntity>();
-		//registry.storage<NuttyTransformComponent>();
-		//registry.storage<NuttyCameraComponent>();
-		//registry.storage<NuttyPlayerComponent>();
-		//registry.storage<NuttyPhysicsComponent>();
-		//registry.storage<NuttyRenderInfoComponent>();
-		//registry.storage<NuttyResourceInfoComponent>();
-
-
+		selectedRegistry = REGISTRY::MAIN;
+		currentRegistry = &registry;
 	}
 	void NuttyECS::Shutdown() 
 	{
@@ -122,48 +40,47 @@ namespace Nutty
 
 	entt::registry* NuttyECS::Registry()
 	{
-		return &registry;
+		switch (selectedRegistry) 
+		{
+		case REGISTRY::DEBUG:
+				return &debugRegistry;
+		case REGISTRY::MAIN:
+			return &registry;
+		
+		default:
+			return &registry;
+		}
 	}
 	entt::meta_ctx* NuttyECS::GetMetaContext() 
 	{
 		return meta;
 	}
 
-	//void NuttyECS::ECSAddComponent(NuttyEntity _entity, entt::type_info _info)
-	//{
-	//	ECSAddComponent(_entity.ent, _info);
-	//}
+	//CALL THIS BEFORE CREATING ANY ENTITIES 
+	void NuttyECS::SetCurrentRegistry(REGISTRY _selectedRegistry) 
+	{
+		switch (_selectedRegistry) 
+		{
+		case REGISTRY::DEBUG:
+			currentRegistry = &debugRegistry;
+			break;
+		case REGISTRY::MAIN:
+			currentRegistry = &registry;
+			break;
+		default:
+			currentRegistry = &registry;
+		}
+	}
 
-	//void* NuttyECS::ECSGetComponent(NuttyEntity _entity, entt::type_info _info)
-	//{
-	//	return ECSGetComponent(_entity.ent,_info);
-	//}
 
-	//void NuttyECS::ECSAddComponent(entt::entity _entity, entt::type_info _info)
-	//{
-	//	//check if the type actually exists inside of the meta system
-	//	entt::meta_type type = entt::resolve(_info.hash());
-
-	//	//if the hash represents a valid component type inside of the reflection system and the entity exists inside the registry
-	//	if (type && registry.valid(_entity))
-	//	{
-	//		//get the storage pool for the component type based on the type info of the component type and place the instance inside of it
-	//		auto instance = type.construct();
-
-	//		auto storage = registry.storage(type.info().hash());
-
-	//		//only push the component if we havent already allocated one
-	//		if (!storage->contains(_entity)) 
-	//		{
-	//			storage->push(_entity, instance.data());
-	//		}
-	//	}
-	//}
-	
 	NuttyEntity* NuttyECS::Create(const std::string& _name, bool isRenderable)
 	{
 		//create the entity and add to the current registry
-		entt::entity e = registry.create();
+		
+		if (!currentRegistry)
+			return new NuttyEntity();
+
+		entt::entity e = currentRegistry->create();
 
 		NuttyEntity* entity = AddComponent<NuttyEntity>(e);
 
@@ -191,6 +108,21 @@ namespace Nutty
 		return entity;
 	}
 
+	NuttyEntity* NuttyECS::CreateDebugEntity(const std::string& _name) 
+	{
+		//slightly long haned version as i want to keep this function private to the engine, therfore i cannot use the templated functions
+		entt::entity e = debugRegistry.create();
+
+		debugRegistry.emplace<NuttyEntity>(e);
+
+		NuttyEntity* entity = &debugRegistry.get<NuttyEntity>(e);
+
+		entity->ent = e;
+		entity->_name = _name;
+
+		return entity;
+	}
+
 	bool NuttyECS::IsValidEntity(NuttyEntity* _entity) 
 	{
 		return registry.valid(_entity->ent);
@@ -201,25 +133,4 @@ namespace Nutty
 		//simply return the entity from the tracking map
 		return trackingMap[_name];
 	}
-
-
-	//void* NuttyECS::ECSGetComponent(entt::entity _entity, entt::type_info _info) 
-	//{
-	//	auto type = entt::resolve(_info.hash());
-
-	//	if (type && registry.valid(_entity)) 
-	//	{
-	//		//get the storage associated with the component type and return the raw memory associated with the entity
-
-	//		auto storage = registry.storage(type.info().hash());
-
-	//		if (storage->contains(_entity))
-	//		{
-	//			return storage->value(_entity);
-	//		}
-	//		
-	//	}
-
-	//	return nullptr;
-	//}
 }
