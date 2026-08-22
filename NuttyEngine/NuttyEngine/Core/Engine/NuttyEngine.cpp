@@ -20,6 +20,7 @@
 #include "SharedInterfaces/NuttyEditorSystem.h"
 #include "Components/TransformComponent.h"
 #include "Systems/PlayerSystem/PlayerSystem.h" 
+#include "Systems/TimeManager/TimeManager.h"
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
@@ -38,6 +39,8 @@ Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
 	nutty_EditorSystem = std::make_unique<NuttyEditorSystem>(nutty_ECS.get());
 	nutty_PlayerSystem = std::make_unique<NuttyPlayerSystem>();
+	nutty_TimeManager = std::make_unique<NuttyTimeManager>();
+
 	contextSwapAllowed = false;
 	contextChanged = false;
 	currentState = Nutty::EngineState::GAME_STATE;
@@ -54,6 +57,9 @@ void Nutty::EngineApp::Init(float _displayWidth, float _displayHeight, float _re
 {
 	//set up the system pointer thats passed over the dll boundary
 	nutty_ECS->Init();
+	
+	nutty_TimeManager->Init(nutty_ECS.get());
+	
 	nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(),nutty_ResourceManager.get(),nutty_CameraSystem.get());
 	
 

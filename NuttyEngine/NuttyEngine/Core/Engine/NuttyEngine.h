@@ -28,7 +28,7 @@ namespace Nutty
 	class NuttyShaderManager;
 	class NuttyPhysics;
 	class NuttyPlayerSystem;
-
+	class NuttyTimeManager;
 	struct IGame;
 	struct INuttyEditor;
 
@@ -84,6 +84,9 @@ namespace Nutty
 		std::unique_ptr<NuttyImGui> nutty_ImGui;
 		std::unique_ptr<NuttyFileLoader>nutty_FileLoader;
 		std::unique_ptr<NuttyShaderManager> nutty_ShaderManager;
+		std::unique_ptr<NuttyTimeManager> nutty_TimeManager;
+
+
 
 		EngineState currentState;
 		EngineState newState;
