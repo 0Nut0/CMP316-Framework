@@ -21,6 +21,7 @@ namespace Nutty
 
 		float DeltaTime();
 
+		//listener function for the creation of time component
 		void OnTimeComponentCreate(entt::registry& _reg, entt::entity _ent);
 
 		void SetStepTime(bool _state);

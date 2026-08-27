@@ -9,7 +9,7 @@ namespace Nutty
 		MAIN
 	};
 	//struct NuttyEntity;
-	//ECS interface class used to get around dll boundary problems with the entt::registry
+
 	class INuttyECS 
 	{
 
@@ -46,8 +46,6 @@ namespace Nutty
 			return Registry()->try_get<ComponentType>(_entity);
 
 		}
-
-
 
 
 		virtual ~INuttyECS() = default;

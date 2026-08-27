@@ -12,6 +12,7 @@ namespace Nutty
 {
 	NuttyECS::NuttyECS()
 	{
+
 	}
 	
 	void NuttyECS::Init()
@@ -24,6 +25,7 @@ namespace Nutty
 		selectedRegistry = REGISTRY::MAIN;
 		currentRegistry = &registry;
 	}
+
 	void NuttyECS::Shutdown() 
 	{
 		
@@ -51,6 +53,7 @@ namespace Nutty
 			return &registry;
 		}
 	}
+
 	entt::meta_ctx* NuttyECS::GetMetaContext() 
 	{
 		return meta;

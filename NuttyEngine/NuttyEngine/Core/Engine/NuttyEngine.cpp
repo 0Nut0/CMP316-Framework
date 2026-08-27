@@ -21,6 +21,7 @@
 #include "Components/TransformComponent.h"
 #include "Systems/PlayerSystem/PlayerSystem.h" 
 #include "Systems/TimeManager/TimeManager.h"
+#include "Systems/GameObjectManager/GameObjectManager.h"
 
 Nutty::EngineApp::EngineApp(SDL_Window* wHnd) : window(wHnd)
 {
@@ -160,16 +161,16 @@ bool Nutty::EngineApp::Run()
 	
 	while (!quit)
 	{
-		prevTime = currentTime;
-		currentTime = SDL_GetPerformanceCounter();
-		//calculate delta time in seconds
-		deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
-
+		//prevTime = currentTime;
+		//currentTime = SDL_GetPerformanceCounter();
+		////calculate delta time in seconds
+		//deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
 		HandleWindowEvents(&quit);
 
 		nutty_Renderer->BeginImGui();
 		HandleEngineGUI();
-		nutty_SceneManager->RunCurrentScene(deltaTime);
+		nutty_TimeManager->Update();
+		nutty_SceneManager->RunCurrentScene(nutty_TimeManager->DeltaTime());
 
 		if (contextSwapAllowed && contextChanged) 
 		{

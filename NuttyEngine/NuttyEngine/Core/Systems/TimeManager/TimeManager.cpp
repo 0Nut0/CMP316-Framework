@@ -23,7 +23,7 @@ namespace Nutty
 		del.connect<NuttyTimeManager::OnTimeComponentCreate>();*/
 		ecs = _ecs;
 
-		ecs->SetCurrentRegistry(REGISTRY::MAIN);
+		ecs->SetCurrentRegistry(REGISTRY::MAIN); 
 		ecs->Registry()->on_construct<Nutty::TimeComponent>().connect<&NuttyTimeManager::OnTimeComponentCreate>(this);
 		//ecs->SetCurrentRegistry(REGISTRY::DEBUG);
 		//ecs->Registry()->on_construct<TimeComponent>().connect<&NuttyTimeManager::OnTimeComponentCreate>(this);

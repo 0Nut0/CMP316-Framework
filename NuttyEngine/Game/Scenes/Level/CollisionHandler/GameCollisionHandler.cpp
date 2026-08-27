@@ -47,5 +47,5 @@ void GameCollisionHandler::OnCollisionEnter(Nutty::NuttyEntity* _entity1, Nutty:
 		}
 	}
 	
-}
 
+}

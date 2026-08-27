@@ -13,6 +13,8 @@
 #include "SharedInterfaces/IEngine.h"
 #include "SharedInterfaces/NuttyIECS.h"
 #include "SharedInterfaces/INuttyPlayerSystem.h"
+#include "SharedInterfaces/IGameObjectManager.h"
+
 namespace Nutty 
 {
 	//struct INuttyGui;
@@ -29,5 +31,6 @@ namespace Nutty
 		INuttyGui* nutty_ImGui;
 		NuttyIEngine* nutty_Engine;
 		INuttyPlayerSystem* nutty_playerSystem;
+		INuttyGameObjectManager* nutty_gameObjectManager;
 	};
 }
