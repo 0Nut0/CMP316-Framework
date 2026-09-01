@@ -67,9 +67,16 @@ namespace Nutty
 			NuttyGameObject* obj = RegisterGameObject(new ObjectType(this,_name));
 			if (obj) 
 			{
-				return dynamic_cast<ObjectType*>(obj);
+				return (ObjectType*)(obj);
 			}
 			return nullptr;
+		}
+
+		template <typename ObjectType>
+		requires std::derived_from<ObjectType, NuttyGameObject>
+		ObjectType* GetGameObject(entt::entity _entity) 
+		{
+			return (ObjectType*)(GetGameObjects()->at(_entity).get());
 		}
 	};
 }

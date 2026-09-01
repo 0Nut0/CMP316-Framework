@@ -8,7 +8,7 @@ namespace Nutty
 	{
 		ecs = _ecs;
 
-		std::cout << "I Am GameObject : Creating Entity" << std::endl;
+		std::cout << "I Am GameObject : " << _name << ", Creating Entity" << std::endl;
 		entity = *ecs->Create(_name,true);
 
 	}

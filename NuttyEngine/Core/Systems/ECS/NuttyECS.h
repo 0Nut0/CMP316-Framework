@@ -26,6 +26,8 @@ namespace Nutty
 		//NuttyGameObject* GetGameObject(entt::entity _entity);
 		std::map<entt::entity, std::unique_ptr<NuttyGameObject>>* GetGameObjects() override;
 
+
+
 		NuttyEntity GetEntityByName(const std::string& name) override;
 		bool IsValidEntity(NuttyEntity* _ent) override;
 		
