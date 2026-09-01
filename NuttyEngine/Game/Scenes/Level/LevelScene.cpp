@@ -7,9 +7,9 @@
 #include "Components/PhysicsComponent.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/Layers.h"
 #include "Systems/MeshSytem/NuttyMaterialStage.h"
-#include "SharedInterfaces/EngineState.h"
 #include "Components/ResourceInfoComponent.h"
 #include "GameComponents/TestComponent.h"
+#include "GameObjects/TestGA.h"
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene()
 {
 	std::cout << "I am level" << std::endl;
@@ -58,6 +58,9 @@ void LevelScene::Init()
 	//nutty_System->nutty_Transformer->MakeEntityParentOf(player,camEntity);
 
 
+	//Nutty::NuttyGameObject* obj = nutty_System->nutty_gameObjectManager->CreateObject<Nutty::NuttyGameObject>("Cube", true);
+	//nutty_System->nutty_ResourceManager->LoadCube("Cube",obj->GetEntity(), false);
+	TestGA* obj = ecs->CreateGameObject<TestGA>("Test");
 
 }
 
