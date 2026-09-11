@@ -27,6 +27,7 @@
 Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 {
 	nutty_ECS = std::make_unique<NuttyECS>(); 
+	nutty_gameObjectManager = std::make_unique<NuttyGameObjectManager>();
 	nutty_Input = std::make_unique<NuttyInput>(wHnd);
 	nutty_FileLoader = std::make_unique<NuttyFileLoader>();
 	nutty_ShaderManager = std::make_unique<NuttyShaderManager>();
@@ -34,7 +35,7 @@ Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd,nutty_ECS.get(), nutty_ShaderManager.get(), nutty_CameraSystem.get());
 	nutty_TextureLoader = std::make_unique<NuttyTextureLoader>(nutty_FileLoader.get());
 	nutty_ResourceManager = std::make_unique<NuttyResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
-	nutty_Physics = std::make_unique<NuttyPhysics>(nutty_ECS.get(),nutty_ResourceManager.get(), 64 * 1024 * 1024);
+	nutty_Physics = std::make_unique<NuttyPhysics>(nutty_ECS.get(),nutty_ResourceManager.get(),nutty_gameObjectManager.get(), 64 * 1024 * 1024);
 	nutty_transformer = std::make_unique<NuttyTransformer>(nutty_ECS.get(),nutty_Physics.get(),nutty_ResourceManager.get());
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
@@ -64,8 +65,6 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	
 	nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(),nutty_ResourceManager.get(),nutty_CameraSystem.get());
 	
-
-
 	nutty_system->nutty_ECS = nutty_ECS.get();
 	nutty_system->nutty_ICameraSystem = nutty_CameraSystem.get();
 	nutty_system->nutty_IInput = nutty_Input.get();
@@ -76,7 +75,7 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_system->nutty_ResourceManager = nutty_ResourceManager.get();
 	nutty_system->nutty_ImGui = nutty_ImGui.get();
 	nutty_system->nutty_playerSystem = nutty_PlayerSystem.get();
-
+	nutty_system->nutty_gameObjectManager = nutty_gameObjectManager.get();
 
 	nutty_EditorSystem->ecs = nutty_ECS.get();
 	nutty_EditorSystem->sceneManager = nutty_SceneManager.get();
@@ -99,6 +98,8 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_Renderer->SetDebug(false);
 	nutty_Renderer->SetResourceManager(nutty_ResourceManager.get());
 
+
+	nutty_gameObjectManager->Init(nutty_system.get());
 
 	//create shader types
 	nutty_ShaderManager->CreateShader<NuttyGUIShader>("ImGuiShader");

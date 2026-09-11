@@ -22,6 +22,8 @@ namespace Nutty
 	class ObjectPairFilter;             
 	class NuttyBroadphaseLayerFilter;
 	
+	class NuttyGameObjectManager;
+
 	class NuttyBodyFilter;
 	class NuttyObjectLayerFilter;
 
@@ -36,7 +38,7 @@ namespace Nutty
 	class NuttyPhysics : public INuttyPhysics 
 	{
 	public:
-		NuttyPhysics(NuttyECS* _ecs, NuttyResourceManager* _resourceManager, size_t _mem);
+		NuttyPhysics(NuttyECS* _ecs, NuttyResourceManager* _resourceManager, NuttyGameObjectManager* _gameObjectMan ,size_t _mem);
 		~NuttyPhysics();
 
 		void Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints) override;

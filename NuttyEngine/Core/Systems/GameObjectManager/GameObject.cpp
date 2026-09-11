@@ -4,12 +4,12 @@
 
 namespace Nutty 
 {
-	NuttyGameObject::NuttyGameObject(INuttyECS* _ecs, const std::string& _name)
+	NuttyGameObject::NuttyGameObject(Nutty::NuttySystem* _system, const std::string& _name)
 	{
-		ecs = _ecs;
+		system = _system;
 
 		std::cout << "I Am GameObject : " << _name << ", Creating Entity" << std::endl;
-		entity = *ecs->Create(_name,true);
+		entity = *system->nutty_ECS->Create(_name,true);
 
 	}
 

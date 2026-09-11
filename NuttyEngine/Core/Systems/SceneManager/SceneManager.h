@@ -22,8 +22,9 @@ namespace Nutty
 		void RegisterScene(NuttyScene* _scenePtr) override;
 
 		void UnregisterScenes() override;
-		
 		void RunCurrentScene(float _dt);
+		
+
 	private:
 
 		int scene;

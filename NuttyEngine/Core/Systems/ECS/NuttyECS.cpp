@@ -123,33 +123,6 @@ namespace Nutty
 		}
 	}
 
-	//NuttyEntity* NuttyECS::CreateDebugEntity(const std::string& _name) 
-	//{
-	//	//slightly long haned version as i want to keep this function private to the engine, therfore i cannot use the templated functions
-	//	entt::entity e = debugRegistry.create();
-
-	//	debugRegistry.emplace<NuttyEntity>(e);
-
-	//	NuttyEntity* entity = &debugRegistry.get<NuttyEntity>(e);
-
-	//	entity->ent = e;
-	//	entity->_name = _name;
-
-	//	return entity;
-	//}
-	
-	NuttyGameObject* NuttyECS::RegisterGameObject(NuttyGameObject* _GameObject) 
-	{
-		entt::entity objEntity = _GameObject->GetEntity().ent;
-
-		if (currentRegistry->valid(objEntity)) 
-		{
-			return (gameObjects[objEntity] = std::unique_ptr<NuttyGameObject>(_GameObject)).get();
-		}
-		return nullptr;
-	}
-
-
 	bool NuttyECS::IsValidEntity(NuttyEntity* _entity) 
 	{
 		return registry.valid(_entity->ent);

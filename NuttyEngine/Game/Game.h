@@ -1,19 +1,19 @@
 #pragma once
 
 #include "SharedInterfaces/INuttyApp.h"
-#include "Scenes/Level/LevelScene.h"
 
 enum class Scene : int
 {
 	Level,
 };
 
-
+class LevelScene;
 
 namespace Nutty
 {
 	//class LevelScene;
 	struct NuttySystem;
+
 	class Game : public INuttyApp  
 	{ 
 	public:

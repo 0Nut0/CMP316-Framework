@@ -28,7 +28,7 @@
 
 namespace Nutty 
 {
-	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs,NuttyResourceManager* _resourceManager, size_t _mem)
+	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs,NuttyResourceManager* _resourceManager,NuttyGameObjectManager* _gameObjectMan, size_t _mem)
 	{
 		JPH::RegisterDefaultAllocator();
 		JPH::Factory::sInstance = new JPH::Factory();
@@ -43,7 +43,7 @@ namespace Nutty
 		objectPairFilter = new ObjectPairFilter();
 		IbroadPhaseLayer = new BroadPhaseLayerInterface();
 		ObjectVsBroadphaseFilter = new ObjectVsBroadPhaseLayerFilter();
-		contactListener = new NuttyContactListener(_ecs);
+		contactListener = new NuttyContactListener(_ecs,_gameObjectMan);
 		broadPhaseLayerFilter = new NuttyBroadphaseLayerFilter();
 
 		_dt = 1 / 60.f;

@@ -1,6 +1,6 @@
 #include "SceneManager.h"
 #include "Scene.h"
-#include "Game.h"
+//#include "ResourceManager/ResourceManager.h"
 
 Nutty::NuttySceneManager::NuttySceneManager()
 {
@@ -11,6 +11,11 @@ Nutty::NuttySceneManager::~NuttySceneManager()
 {
 }
 
+
+void Nutty::NuttySceneManager::Init(/*Nutty::NuttyResourceManager* _resourceManager*/) 
+{
+	
+}
 
 void Nutty::NuttySceneManager::Reset()
 {
@@ -71,5 +76,7 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 
 	scenes[scene]->Render();
 }
+
+
 
 

@@ -1,7 +1,10 @@
 #pragma once 
 #include "External/entt/entt.hpp"
 #include "Systems/ECS/NuttyEntity.h"
-
+#include "Components/TransformComponent.h"
+#include "Components/RenderInfoComponent.h"
+#include "Components/ResourceInfoComponent.h"
+#include "Engine/NuttySystem.h" 
 #ifdef COMPILING
 	#define GAMEOBJECT_API __declspec(dllexport)
 #else
@@ -9,14 +12,14 @@
 #endif
 
 
+
 namespace Nutty 
 {
-	class INuttyECS;
 	class GAMEOBJECT_API NuttyGameObject
 	{
 	public:
 		NuttyGameObject() = default;
-		NuttyGameObject(Nutty::INuttyECS* _ecs, const std::string& _name);
+		NuttyGameObject(Nutty::NuttySystem* _system ,const std::string& _name);
 		virtual ~NuttyGameObject() = default;
 		virtual void Init();
 		virtual void OnUpdate(float _dt);
@@ -26,6 +29,6 @@ namespace Nutty
 
 	protected:
 		NuttyEntity entity;
-		INuttyECS* ecs;
+		NuttySystem* system;
 	};
 }

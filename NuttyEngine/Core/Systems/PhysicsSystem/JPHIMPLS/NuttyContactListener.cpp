@@ -3,8 +3,10 @@
 #include "SharedInterfaces/ICollisionHandler.h"
 #include "Systems/ECS/NuttyECS.h"
 #include "Systems/GameObjectManager/GameObject.h"
-Nutty::NuttyContactListener::NuttyContactListener(Nutty::NuttyECS* _ecs)
+#include "Systems/GameObjectManager/GameObjectManager.h"
+Nutty::NuttyContactListener::NuttyContactListener(NuttyECS* _ecs,NuttyGameObjectManager* _gameObjectManager)
 {
+	gameObjectManager = _gameObjectManager;
 	ecs = _ecs;
 }
 
@@ -21,8 +23,8 @@ void Nutty::NuttyContactListener::OnContactAdded(const JPH::Body& inBody1, const
 	entity1 = static_cast<entt::entity>(inBody1.GetUserData());
 	entity2 = static_cast<entt::entity>(inBody2.GetUserData());
 
-	NuttyGameObject* obj1 = ecs->GetGameObject<NuttyGameObject>(entity1);
-	NuttyGameObject* obj2 = ecs->GetGameObject<NuttyGameObject>(entity2);
+	NuttyGameObject* obj1 = gameObjectManager->GetGameObject<NuttyGameObject>(entity1);
+	NuttyGameObject* obj2 = gameObjectManager->GetGameObject<NuttyGameObject>(entity2);
 
 	obj1->OnCollisionEnter(entity2);
 	obj2->OnCollisionEnter(entity1);

@@ -21,7 +21,7 @@ namespace Nutty
 		NuttyEntity* Create(const std::string& _name, bool isRenderable) override;
 		//NuttyEntity* CreateDebugEntity(const std::string& _name);
 
-		virtual NuttyGameObject* RegisterGameObject(NuttyGameObject* _object) override;
+	
 
 		//NuttyGameObject* GetGameObject(entt::entity _entity);
 		std::map<entt::entity, std::unique_ptr<NuttyGameObject>>* GetGameObjects() override;

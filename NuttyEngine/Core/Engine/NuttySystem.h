@@ -1,7 +1,5 @@
 #pragma once
 
-
-//#include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "PrivateInterfaces/INuttyRenderer.h"
 #include "PrivateInterfaces/NuttyICameraSystem.h"
 #include "PrivateInterfaces/IInput.h"
@@ -12,10 +10,13 @@
 #include "PrivateInterfaces/INuttyGui.h"
 #include "SharedInterfaces/NuttyIECS.h"
 #include "SharedInterfaces/INuttyPlayerSystem.h"
-#include "SharedInterfaces/IGameObjectManager.h"
+
+
+//#include "Systems/GameObjectManager/GameObjectManager.h"
 
 namespace Nutty 
 {
+	class NuttyGameObjectManager;
 	//struct INuttyGui;
 	struct NuttySystem
 	{
@@ -29,6 +30,7 @@ namespace Nutty
 		INuttyResourceManager* nutty_ResourceManager;
 		INuttyGui* nutty_ImGui;
 		INuttyPlayerSystem* nutty_playerSystem;
-		//INuttyGameObjectManager* nutty_gameObjectManager;
+		NuttyGameObjectManager* nutty_gameObjectManager;
+		//NuttyGameObjectManager* objMan;
 	};
 }

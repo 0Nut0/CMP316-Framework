@@ -1,10 +1,11 @@
 
 #pragma once 
 #include "External/entt/entt.hpp"
+#include "SharedInterfaces/INuttyTimeManager.h"
 namespace Nutty 
 {
 	class NuttyECS;
-	class NuttyTimeManager 
+	class NuttyTimeManager : public INuttyTimeManager
 	{
 	public:
 
@@ -15,16 +16,16 @@ namespace Nutty
 		void Shutdown();
 		void Update();
 		//time since application began
-		float ElapsedTime();
+		float ElapsedTime() override;
 		//Frames per second
-		float FPS();
+		float FPS() override;
 
-		float DeltaTime();
+		float DeltaTime() override;
 
 		//listener function for the creation of time component
 		void OnTimeComponentCreate(entt::registry& _reg, entt::entity _ent);
 
-		void SetStepTime(bool _state);
+		void SetStepTime(bool _state) override;
 
 	private:
 		float elapsedTime;

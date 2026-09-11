@@ -9,12 +9,14 @@
 namespace Nutty 
 {
 	class NuttyECS;
+	class NuttyGameObjectManager;
 	struct NuttyICollisionHandler;
+
 	class NuttyContactListener : public JPH::ContactListener 
 	{
 	public:
 
-		NuttyContactListener(Nutty::NuttyECS* _ecs);
+		NuttyContactListener(Nutty::NuttyECS* _ecs, NuttyGameObjectManager* gameObjectManager);
 
 		virtual JPH::ValidateResult OnContactValidate(const JPH::Body& inBody1, const JPH::Body& inBody2, JPH::RVec3Arg inBaseOffset, const JPH::CollideShapeResult& inCollisionResult) override;
 
@@ -24,6 +26,7 @@ namespace Nutty
 
 	private:
 		Nutty::NuttyECS* ecs;
+		NuttyGameObjectManager* gameObjectManager;
 		NuttyICollisionHandler* handler;
 	};
 

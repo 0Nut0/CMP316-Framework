@@ -16,8 +16,6 @@ namespace Nutty
 	class INuttyECS 
 	{
 
-	protected:
-		virtual NuttyGameObject* RegisterGameObject(NuttyGameObject* _gameObject) = 0;
 	public:
 
 		//called by the game / editor 
@@ -60,24 +58,7 @@ namespace Nutty
 			return Registry()->try_get<ComponentType>(_entity);
 
 		}
-		template <typename ObjectType>
-		requires std::derived_from<ObjectType, NuttyGameObject>//makes sure the type we are instantiating is a derived class of NuttyGameObject
-		ObjectType* CreateGameObject(const std::string& _name)
-		{
-			NuttyGameObject* obj = RegisterGameObject(new ObjectType(this,_name));
-			if (obj) 
-			{
-				return (ObjectType*)(obj);
-			}
-			return nullptr;
-		}
 
-		template <typename ObjectType>
-		requires std::derived_from<ObjectType, NuttyGameObject>
-		ObjectType* GetGameObject(entt::entity _entity) 
-		{
-			return (ObjectType*)(GetGameObjects()->at(_entity).get());
-		}
 	};
 }
 

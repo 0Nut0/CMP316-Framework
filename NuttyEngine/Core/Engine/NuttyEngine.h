@@ -95,6 +95,7 @@ namespace Nutty
 		std::unique_ptr<NuttyTimeManager> nutty_TimeManager;
 		//std::unique_ptr<NuttyGameObjectManager> nutty_GameObjectManager;
 
+		std::unique_ptr<NuttyGameObjectManager> nutty_gameObjectManager;
 
 		EngineState currentState;
 		EngineState newState;
