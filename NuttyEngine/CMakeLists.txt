@@ -7,7 +7,6 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 
-
 #JOLT CMAKE RETRIEVAL AND CONFIGURATION sourced from https://github.com/jrouwe/JoltPhysicsHelloWorld/blob/main/Build/CMakeLists.txt
 set(ENABLE_ALL_WARNINGS OFF)
 
@@ -58,10 +57,21 @@ set(USE_TZCNT ON)
 set(USE_F16C ON)
 set(USE_FMADD ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+# Turned off allows for a shared c-runtime library, meaning a single heap manager instance is allocated.
 set(USE_STATIC_MSVC_RUNTIME_LIBRARY OFF)
+
+#link the engine core 
+
+add_executable(NuttyEngine  "EntryPoint/main.cpp")
+
+target_link_libraries(NuttyEngine PRIVATE NuttyCore)
+target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
+target_include_directories(NuttyEngine INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/Core/Engine")
+
 
 
 # Include sub-projects.
-add_subdirectory ("NuttyEngine")
+#add_subdirectory ("NuttyEngine")
+add_subdirectory("Core")
 add_subdirectory ("Game")
 add_subdirectory("NuttyEditor")

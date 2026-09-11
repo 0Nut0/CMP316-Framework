@@ -1,0 +1,51 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:152.0) Gecko/20100101 Firefox/152.0">
+  <diagram name="Page-1" id="WrlxI8fjjnhRmfOMjF5g">
+    <mxGraphModel dx="2004" dy="1139" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;div align=&quot;left&quot;&gt;ENGINE LIBRARY COMMUNICATION LOOP&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="160" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-3" edge="1" parent="1" source="rlJDiASLX3VMlh2KtDWx-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;EntryPoint&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="340" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-8" edge="1" parent="1" source="rlJDiASLX3VMlh2KtDWx-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="rlJDiASLX3VMlh2KtDWx-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-11" edge="1" parent="1" source="rlJDiASLX3VMlh2KtDWx-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="rlJDiASLX3VMlh2KtDWx-10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;NuttyEngine Core&lt;/div&gt;&lt;div&gt;.dll&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="340" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Nutty Game.dll" vertex="1">
+          <mxGeometry height="60" width="120" x="60" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;Nutty Editor .dll&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="640" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-13" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;div align=&quot;left&quot;&gt;Entry Point&amp;nbsp; creates window and also creates the engine core instance.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="150" x="480" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-14" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="The engine core contains all core systems and components required for basic use of the engine." vertex="1">
+          <mxGeometry height="100" width="190" x="130" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;div align=&quot;left&quot;&gt;The Game.dll is the space where the developer creates their game leveraging the provided core functionality&amp;nbsp;of the engine. Adding their own gameplay systems and components&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="210" x="130" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="NuttyEditor is a provided editor dll file that can be custom built for an editor application for the game you have made.&amp;nbsp;" vertex="1">
+          <mxGeometry height="30" width="200" x="470" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="rlJDiASLX3VMlh2KtDWx-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;" value="&lt;div align=&quot;left&quot;&gt;NOTE:&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;Nutty Editor is still in the works. Intended to be a Unreal Engine / Unity style editor application in the future. Plan for now is to build a basic app for it that allows for a custom editor tuned specifically for the Game being made by the developer.&lt;/li&gt;&lt;li&gt;Once the Editor is completed, the Game.dll will be removed and a build/packaging system will be introduced to produce a game in a new directory. Making the editor app the primary application of the engine.&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="790" x="40" y="520" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

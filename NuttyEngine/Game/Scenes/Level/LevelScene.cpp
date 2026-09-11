@@ -7,9 +7,11 @@
 #include "Components/PhysicsComponent.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/Layers.h"
 #include "Systems/MeshSytem/NuttyMaterialStage.h"
-#include "SharedInterfaces/EngineState.h"
 #include "Components/ResourceInfoComponent.h"
 #include "GameComponents/TestComponent.h"
+#include "Systems/GameObjectManager/GameObjectManager.h"
+#include "GameObjects/Ground.h"
+
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene()
 {
 	std::cout << "I am level" << std::endl;
@@ -26,39 +28,12 @@ LevelScene::~LevelScene()
 void LevelScene::Init()
 {
 
-	//create game entities, leave camera and sky outside of world
-	Nutty::NuttyEntity* ground = ecs->Create("Ground", true);
-	Nutty::NuttyTransformComponent* groundT = ecs->AddComponent<Nutty::NuttyTransformComponent>(*ground);
-	nutty_System->nutty_ResourceManager->LoadSingleTexture("Plane", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
-	groundT->scale = { 500,500,500 };
-	groundT->position = { 0,0,0 };
-	groundT->centreOrigin = true;
+	Ground* ground = nutty_System->nutty_gameObjectManager->CreateGameObject<Ground>("Ground");
 
-	Nutty::NuttyRenderInfoComponent* groundR = ecs->GetComponent<Nutty::NuttyRenderInfoComponent>(*ground);
-	groundR->topology = Nutty::NuttyTopology::TRI_STRIP;
-	nutty_System->nutty_ResourceManager->LoadPlane("Plane", 50, 50, *ground);
+	
 
 
-	//player 
-
-	Nutty::NuttyEntity* player = nutty_System->nutty_playerSystem->CreatePlayerEntity("Player", 100, 1.f, { 0,100,0 }, {0,0,0},{10,20,10});
-
-
-	//add custom test component to player entity
-	auto testComp = ecs->AddComponent<TestComponent>(player->ent);
-
-
-	//create camera and skybox
-	auto camEntity = nutty_System->nutty_ICameraSystem->CreateCameraEntity("Camera", 1.f, 0.005f, true);
-	auto sky = ecs->Create("Sky", true);
-	nutty_System->nutty_ResourceManager->LoadSingleTexture("Sky", "Sky.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
-	nutty_System->nutty_ResourceManager->LoadSphere("Sky", *sky,true);
-	nutty_System->nutty_IPhysics->SetCollisionHandler(collisionHandler);
-
-	//nutty_System->nutty_Transformer->MakeEntityParentOf(player,camEntity);
-
-
-
+	nutty_System->nutty_ICameraSystem->CreateCameraEntity("Camera", 1.f, 0.002f, true);
 }
 
 void LevelScene::HandleInput(float _dt)

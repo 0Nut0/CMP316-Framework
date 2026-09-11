@@ -1,0 +1,109 @@
+#include "TimeManager.h"
+#include "Components/TimeComponent.h"
+#include "Systems/ECS/NuttyECS.h"
+#include "SDL3/SDL.h"
+
+namespace Nutty 
+{
+	NuttyTimeManager::NuttyTimeManager()
+	{
+		stepTime = true;
+	}
+
+	NuttyTimeManager::~NuttyTimeManager()
+	{
+
+	}
+
+
+	void NuttyTimeManager::Init(NuttyECS* _ecs) 
+	{
+		//add entt listener for the creation of a timeComponent
+		/*entt::delegate<TimeComponent()> del;
+		del.connect<NuttyTimeManager::OnTimeComponentCreate>();*/
+		ecs = _ecs;
+
+		ecs->SetCurrentRegistry(REGISTRY::MAIN); 
+		ecs->Registry()->on_construct<Nutty::TimeComponent>().connect<&NuttyTimeManager::OnTimeComponentCreate>(this);
+		//ecs->SetCurrentRegistry(REGISTRY::DEBUG);
+		//ecs->Registry()->on_construct<TimeComponent>().connect<&NuttyTimeManager::OnTimeComponentCreate>(this);
+
+
+	}
+
+	void NuttyTimeManager::Shutdown() 
+	{
+		ecs->SetCurrentRegistry(REGISTRY::MAIN);
+		ecs->Registry()->on_construct<TimeComponent>().disconnect<&NuttyTimeManager::OnTimeComponentCreate>(this);
+		//ecs->SetCurrentRegistry(REGISTRY::DEBUG);
+		//ecs->Registry()->on_construct<TimeComponent>().disconnect<&NuttyTimeManager::OnTimeComponentCreate>(this);
+	}
+
+	void NuttyTimeManager::OnTimeComponentCreate(entt::registry& _reg, entt::entity _ent)
+	{
+		//save the start time of the time component
+		TimeComponent* timeComponent = _reg.try_get<TimeComponent>(_ent);
+		if (timeComponent) 
+		{
+			timeComponent->startTime = elapsedTime;
+		}
+	}
+
+	void NuttyTimeManager::SetStepTime(bool _state)
+	{
+		stepTime = _state;
+	}
+	
+	void NuttyTimeManager::Update() 
+	{
+		fps = 1.f / deltaTime;
+	
+		
+		if (stepTime) {
+		
+			prevTime = currentTime;
+			currentTime = SDL_GetPerformanceCounter();
+			
+			//calculate delta time in seconds
+			deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
+			elapsedTime += deltaTime;
+
+			
+			//check each time component to see if its target time has been met
+			auto mainView = ecs->Registry()->view<TimeComponent>();
+
+			for (auto[entity , timeComponent] : mainView.each())
+			{
+				//check target time first
+				if ( !timeComponent.timeMet && timeComponent.currentTime >= timeComponent.targetTime) 
+				{
+					timeComponent.timeMet = true;
+				}
+				else //otherwise step the time on the time component
+				{
+					timeComponent.currentTime += (elapsedTime - timeComponent.currentTime);
+				}
+			}
+
+
+
+		}
+
+	}
+
+	float NuttyTimeManager::ElapsedTime()
+	{
+		return elapsedTime;
+	}
+
+	float NuttyTimeManager::FPS()
+	{
+		return fps;
+	}
+
+	float NuttyTimeManager::DeltaTime()
+	{
+		return deltaTime;
+	}
+}
+

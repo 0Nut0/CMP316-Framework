@@ -1,5 +1,7 @@
 #include "Game.h"
 #include "Engine/NuttySystem.h"
+#include "Scenes/Level/LevelScene.h"
+
 namespace Nutty 
 {
 	Nutty::Game::Game(Nutty::NuttySystem* _nutty_System)
