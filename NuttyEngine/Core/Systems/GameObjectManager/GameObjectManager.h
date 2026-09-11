@@ -18,7 +18,7 @@ namespace Nutty
 
 		void Init(NuttySystem* _system);
 		void Shutdown();
-
+		void Update(float _dt);
 
 		template<typename ObjectType> 
 		requires std::derived_from<ObjectType,NuttyGameObject>
@@ -26,11 +26,11 @@ namespace Nutty
 		{
 			NuttyGameObject* obj = new ObjectType(system, _name);
 
-			gameObjects[obj->GetEntity()];
+			gameObjects[obj->GetEntity().ent] = std::unique_ptr<NuttyGameObject>(obj);
 
 			obj->Init();
 
-			return obj;
+			return (ObjectType*)obj;
 		}
 
 		template <typename ObjectType>

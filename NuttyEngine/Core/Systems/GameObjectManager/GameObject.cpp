@@ -17,6 +17,8 @@ namespace Nutty
 	void NuttyGameObject::Init() 
 	{
 		//called after creation
+		
+
 	}
 
 	void NuttyGameObject::OnCollisionEnter(entt::entity _other)

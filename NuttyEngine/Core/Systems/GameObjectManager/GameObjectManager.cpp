@@ -24,4 +24,14 @@ namespace Nutty
 		return &gameObjects;
 	}
 
+	void NuttyGameObjectManager::Update(float _dt) 
+	{
+		//update all game objects
+		for (auto& it : gameObjects) 
+		{
+			it.second->OnUpdate(_dt);
+		}
+	}
+
+
 }

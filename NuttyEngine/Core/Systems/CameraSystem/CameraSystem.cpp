@@ -106,7 +106,7 @@ namespace Nutty
 			activeCam->moveDir = moveDir;
 
 			if(isMoving)
-				cameraTransform->position += (activeCam->moveDir * activeCam->moveSpeed) * _dt;
+				cameraTransform->position += activeCam->moveDir * (activeCam->moveSpeed * _dt);
 				
 
 

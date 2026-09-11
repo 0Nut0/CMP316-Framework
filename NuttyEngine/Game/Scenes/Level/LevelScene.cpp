@@ -9,6 +9,8 @@
 #include "Systems/MeshSytem/NuttyMaterialStage.h"
 #include "Components/ResourceInfoComponent.h"
 #include "GameComponents/TestComponent.h"
+#include "Systems/GameObjectManager/GameObjectManager.h"
+#include "GameObjects/Ground.h"
 
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene()
 {
@@ -26,12 +28,12 @@ LevelScene::~LevelScene()
 void LevelScene::Init()
 {
 
+	Ground* ground = nutty_System->nutty_gameObjectManager->CreateGameObject<Ground>("Ground");
+
+	
 
 
-
-
-
-
+	nutty_System->nutty_ICameraSystem->CreateCameraEntity("Camera", 1.f, 0.002f, true);
 }
 
 void LevelScene::HandleInput(float _dt)

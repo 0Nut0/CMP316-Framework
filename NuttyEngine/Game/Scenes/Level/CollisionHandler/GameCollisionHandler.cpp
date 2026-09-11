@@ -24,7 +24,6 @@ void GameCollisionHandler::OnCollisionEnter(Nutty::NuttyEntity* _entity1, Nutty:
 {
 	//write game logic specific code here, i.e if player and enemy collided then player takes damage
 	//std::cout << "Entity : " << _entity1->_name << " AND : " << "Entity : " << _entity2->_name << " Collided" << std::endl;
-	
 
 	auto* p1 = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(*_entity1);
 	auto* p2 = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(*_entity2);
@@ -42,10 +41,8 @@ void GameCollisionHandler::OnCollisionEnter(Nutty::NuttyEntity* _entity1, Nutty:
 			break;
 		case Nutty::CompactToSingleInt(ObjectLayers::PLAYER,ObjectLayers::ENEMY):
 			std::cout << "Player collided with ENEMY object" << std::endl << std::flush;
-
 			break;
 		}
 	}
 	
-
 }

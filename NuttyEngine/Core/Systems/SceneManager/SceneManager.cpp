@@ -1,7 +1,8 @@
 #include "SceneManager.h"
 #include "Scene.h"
 //#include "ResourceManager/ResourceManager.h"
-
+#include "Engine/NuttySystem.h"
+#include "Systems/GameObjectManager/GameObjectManager.h"
 Nutty::NuttySceneManager::NuttySceneManager()
 {
 	scene = -1;
@@ -72,6 +73,8 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	
 	scenes[scene]->Update(_dt);
 	
+	system->nutty_gameObjectManager->Update(_dt);
+
 	scenes[scene]->HandleGUI();
 
 	scenes[scene]->Render();

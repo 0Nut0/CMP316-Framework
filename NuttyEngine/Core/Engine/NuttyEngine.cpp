@@ -101,6 +101,8 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 
 	nutty_gameObjectManager->Init(nutty_system.get());
 
+	nutty_SceneManager->setSystem(nutty_system.get());
+
 	//create shader types
 	nutty_ShaderManager->CreateShader<NuttyGUIShader>("ImGuiShader");
 	nutty_ShaderManager->CreateShader<BaseShader>("DefaultShader");
