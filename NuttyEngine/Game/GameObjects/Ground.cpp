@@ -15,7 +15,7 @@ void Ground::Init()
 {
 	NuttyGameObject::Init();
 
-	system->nutty_ResourceManager->LoadPlane("Ground", 20, 20, entity);
+	system->nutty_ResourceManager->LoadPlane("Ground", 10, 10, entity);
 	system->nutty_ResourceManager->LoadSingleTexture("Ground", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
 
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
@@ -36,7 +36,6 @@ void Ground::OnUpdate(float _dt)
 {
 	NuttyGameObject::OnUpdate(_dt);
 
-	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
 
 	
 
@@ -45,4 +44,6 @@ void Ground::OnUpdate(float _dt)
 void Ground::OnCollisionEnter(entt::entity _other)
 {
 	NuttyGameObject::OnCollisionEnter(_other);
+
+	
 }

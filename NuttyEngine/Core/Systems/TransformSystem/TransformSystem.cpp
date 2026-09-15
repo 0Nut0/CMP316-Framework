@@ -162,9 +162,11 @@ void Nutty::NuttyTransformer::SetEntityPosition(glm::vec3 _position, NuttyEntity
 
 	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
 	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
-
-	if(physics)
+	if (transform && physicsComp)
+	{
+		transform->position = _position;
 		physics->SetBodyPosition(_position, physicsComp);
+	}
 }
 //if physics object. also updates the body rotation in simulation
 void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& _entity)
@@ -172,12 +174,13 @@ void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& 
 	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
 	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
 
+	glm::quat _rotation = glm::quat(glm::radians(_angles));
+	_rotation = glm::normalize(_rotation);
+	
 	if (transform && physicsComp) 
 	{
-		glm::quat _rotation = glm::quat(glm::radians(_angles));
-		_rotation = glm::normalize(_rotation);
+		transform->rotationAngles = _angles;
 		transform->orientation = _rotation;
-
 		physics->SetBodyRotation(_rotation, physicsComp);
 	
 	}
@@ -186,10 +189,14 @@ void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& 
 void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _entity)
 {
 	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
-	//NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
+	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
 
-	if(physics)
+	if (physicsComp)
+	{
+		transform->scale = _scale;
 		physics->SetBodyScale(_scale, physicsComp);
+		
+	}
 }
 
 void Nutty::NuttyTransformer::MakeEntityParentOf(NuttyEntity* _parent, NuttyEntity* _child)

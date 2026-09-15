@@ -7,14 +7,9 @@
 
 namespace Nutty 
 {
-	struct NuttyPlayerComponent 
+	struct HealthComponent 
 	{
-		float Health;
-		bool jump;
-		float jumpForce;
-		glm::vec3 moveDir;
-		float moveSpeed;
-		PlayerState state;
-		bool canMove;
+		float currentHealth;
+		float maxHealth;
 	};
 }

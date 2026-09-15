@@ -6,6 +6,7 @@
 #include "Components/ResourceInfoComponent.h"
 #include "Engine/NuttySystem.h" 
 #include "Systems/MeshSytem/NuttyMaterialStage.h"
+
 #ifdef COMPILING
 	#define GAMEOBJECT_API __declspec(dllexport)
 #else

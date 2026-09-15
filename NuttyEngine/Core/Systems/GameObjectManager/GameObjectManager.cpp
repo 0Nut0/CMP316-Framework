@@ -1,5 +1,5 @@
 #include "GameObjectManager.h"
-#include "GameObject.h"
+//#include "GameObject.h"
 #include "Systems/ECS/NuttyECS.h"
 #include "Components/TransformComponent.h"
 namespace Nutty 

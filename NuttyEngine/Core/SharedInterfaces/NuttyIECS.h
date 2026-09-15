@@ -11,7 +11,6 @@ namespace Nutty
 		MAIN
 	};
 
-	class NuttyGameObject;
 
 	class INuttyECS 
 	{
@@ -20,7 +19,7 @@ namespace Nutty
 
 		//called by the game / editor 
 		virtual entt::registry* Registry() = 0;
-		virtual std::map<entt::entity, std::unique_ptr<NuttyGameObject>>* GetGameObjects() = 0;
+		//virtual std::map<entt::entity, std::unique_ptr<NuttyGameObject>>* GetGameObjects() = 0;
 		virtual void Clear() = 0;
 
 		virtual NuttyEntity* Create(const std::string& name, bool isRenderable) = 0;

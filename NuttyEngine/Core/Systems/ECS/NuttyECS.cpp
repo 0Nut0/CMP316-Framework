@@ -6,7 +6,6 @@
 #include "Components/ResourceInfoComponent.h"
 #include "Components/PhysicsComponent.h"
 #include "Components/NuttyPlayerComponent.h"
-#include "Systems/GameObjectManager/GameObject.h"
 using namespace entt::literals;
 
 namespace Nutty
@@ -37,7 +36,6 @@ namespace Nutty
 		registry.clear();
 		//registry.compact();
 		trackingMap.clear();
-		gameObjects.clear();
 
 		entt::meta_reset(*meta);
 	
@@ -123,11 +121,7 @@ namespace Nutty
 
 	void NuttyECS::Update(float _dt) 
 	{
-		for (auto& it : gameObjects) 
-		{
-			if(it.second)
-				it.second->OnUpdate(_dt);
-		}
+
 	}
 
 	bool NuttyECS::IsValidEntity(NuttyEntity* _entity) 
@@ -140,8 +134,5 @@ namespace Nutty
 		//simply return the entity from the tracking map
 		return trackingMap[_name];
 	}
-	std::map<entt::entity, std::unique_ptr<NuttyGameObject>>* NuttyECS::GetGameObjects() 
-	{
-		return &gameObjects;
-	}
+
 }

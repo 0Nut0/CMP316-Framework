@@ -39,7 +39,7 @@ void LevelScene::Init()
 void LevelScene::HandleInput(float _dt)
 {
 	nutty_System->nutty_ICameraSystem->HandleInput(_dt);
-	nutty_System->nutty_playerSystem->HandleInput(_dt);
+	nutty_System->nutty_playerSystem->HandleInput();
 }
 
 void LevelScene::Update(float _dt)

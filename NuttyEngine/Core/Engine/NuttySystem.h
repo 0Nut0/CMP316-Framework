@@ -17,7 +17,6 @@
 namespace Nutty 
 {
 	class NuttyGameObjectManager;
-	//struct INuttyGui;
 	struct NuttySystem
 	{
 		INuttyRenderer* nutty_IRenderer;
