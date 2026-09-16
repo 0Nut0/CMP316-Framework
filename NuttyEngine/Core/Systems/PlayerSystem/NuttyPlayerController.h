@@ -1,5 +1,12 @@
 #pragma once
 #include "Systems/ECS/NuttyEntity.h"
+#include "glm/glm.hpp"
+#include "PrivateInterfaces/IInput.h"
+#include "PrivateInterfaces/INuttyPhysics.h"
+#include "SharedInterfaces/NuttyIECS.h"
+#include <iostream>
+
+
 
 
 #ifdef COMPILING
@@ -14,30 +21,31 @@ namespace Nutty
 	class NuttyIInput;
 	class INuttyPhysics;
 	class INuttyECS;
-	
+	class NuttyTransformComponent;
+
 	class PLAYER_CONTROLER_API NuttyPlayerController 
 	{
 	public:
-		NuttyPlayerController() = default;
+		NuttyPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::INuttyECS* _ecs, NuttyEntity* _entity);
 		virtual ~NuttyPlayerController() = default;
 
-		virtual void Init(NuttyIInput* _input , INuttyPhysics* _physics, INuttyECS* _ecs);
+		virtual void Init();
 		virtual void HandleInput();
 		virtual void Update(float _dt);
 
 		virtual void SetPlayerEntity(NuttyEntity& _entity);
-
+		virtual NuttyEntity* GetPlayerEntity();
 		//virtual void SetPlayerState(PlayerState _state);
 
 		
 
 
-	private:
+	protected:
 		
 		NuttyIInput* input;
 		INuttyPhysics* physics;
 		INuttyECS* ecs;
-		NuttyEntity playerEntity;
+		NuttyEntity* playerEntity;
 
 
 	};

@@ -4,7 +4,7 @@
 #include "External/entt/entt.hpp"
 #include "GameObject.h"
 
-#define GAMEOBJECTMANAGER_H
+
 
 namespace Nutty 
 {

@@ -1,27 +1,34 @@
 
 #include <vector>
-namespace NuttyHelper 
+#include "External/entt/entt.hpp"
+#include "Systems/PlayerSystem/NuttyPlayerController.h"
+
+//contains type coded search functions. will look to maybe make these generic later on. for now this is fine
+namespace NuttySearchHelper 
 {
+
 	//https://www.geeksforgeeks.org/dsa/binary-search/
 	//performs binary search on provided container, tries to find provided value, returns ptr to that object
-	template<typename itemType>
-	inline const itemType& NuttyBinarySearch(std::vector<itemType>* container , int _val)
+	inline  Nutty::NuttyPlayerController* ControllerBinarySearch(std::vector<Nutty::NuttyPlayerController*>& container , entt::entity _entity)
 	{
 		int lower = 0.f;
-		int upper = container->size();
+		int upper = container.size();
 		
 		//lower bound will shift up the container or upper bound will shift down the container to converge on the midpoint, each time the boundary shifts the midpoints value will change.
 		//the requested value will eventually be located at the midpoint.
 		while (lower <= upper) 
 		{
-			int	mid = lower + (higher + lower) / 2;
+			int	mid = lower + (upper + lower) / 2;
 			
-			if (container[mid] == _val) 
+			entt::entity e = container[mid]->GetPlayerEntity()->ent;
+
+			//this is the player controller we want
+			if (e == _entity) 
 			{
 				return container[mid];
 			}
 
-			if (container[mid] < _val) 
+			if (e < _entity) 
 			{
 				lower = mid + 1;
 			}

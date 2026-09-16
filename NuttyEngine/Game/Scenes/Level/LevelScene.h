@@ -4,11 +4,8 @@
 #include "Systems/SceneManager/Scene.h"
 #include "External/entt/entt.hpp"
 #include "Systems/ECS/NuttyEntity.h"
-#include "CollisionHandler/GameCollisionHandler.h"
-namespace Nutty 
-{
-	struct NuttyTransformComponent;
-}
+#include "Engine/NuttySystem.h"
+
 
 class LevelScene : public Nutty::NuttyScene
 {
@@ -28,5 +25,4 @@ private:
 	Nutty::NuttySystem* nutty_System;
 	Nutty::INuttyECS* ecs;
 
-	GameCollisionHandler* collisionHandler;
 };

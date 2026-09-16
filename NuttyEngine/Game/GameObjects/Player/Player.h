@@ -1,5 +1,6 @@
 #pragma once
 #include "Systems/GameObjectManager/GameObject.h"
+#include "Systems/PlayerSystem/PlayerSystem.h"
 class Player : public Nutty::NuttyGameObject 
 {
 public:

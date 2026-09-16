@@ -17,6 +17,7 @@
 namespace Nutty 
 {
 	class NuttyGameObjectManager;
+	class NuttyPlayerSystem;
 	struct NuttySystem
 	{
 		INuttyRenderer* nutty_IRenderer;
@@ -28,7 +29,7 @@ namespace Nutty
 		NuttyITransformer* nutty_Transformer;
 		INuttyResourceManager* nutty_ResourceManager;
 		INuttyGui* nutty_ImGui;
-		INuttyPlayerSystem* nutty_playerSystem;
+		NuttyPlayerSystem* nutty_playerSystem;
 		NuttyGameObjectManager* nutty_gameObjectManager;
 		//NuttyGameObjectManager* objMan;
 	};

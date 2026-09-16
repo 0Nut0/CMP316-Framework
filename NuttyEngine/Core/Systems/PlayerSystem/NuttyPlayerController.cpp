@@ -1,81 +1,23 @@
 
 #include "NuttyPlayerController.h"
 
-#include "PrivateInterfaces/IInput.h"
-#include "PrivateInterfaces/INuttyPhysics.h"
-#include"Components/TransformComponent.h"
-#include "Components/PhysicsComponent.h"
-#include "SDL3/SDL_scancode.h"
-#include <iostream>
-
-#include "PlayerState.h"
-#include "SharedInterfaces/NuttyIECS.h"
-
 namespace Nutty
 {
-	
-
-
-	void Nutty::NuttyPlayerController::Init(NuttyIInput* _input, INuttyPhysics* _physics, INuttyECS* _ecs)
+	NuttyPlayerController::NuttyPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::INuttyECS* _ecs, NuttyEntity* _entity)
 	{
 		input = _input;
 		physics = _physics;
 		ecs = _ecs;
+		playerEntity = _entity;
+	}
 
-	/*	playerTransform = ecs->GetComponent<NuttyTransformComponent>(playerEntity);
-		physicsComponent = ecs->GetComponent<NuttyPhysicsComponent>(playerEntity);*/
 
-
+	void Nutty::NuttyPlayerController::Init()
+	{
 	}
 
 	void NuttyPlayerController::HandleInput()
 	{
-
-
-		//if (!physicsComponent || !playerTransform)
-		//	return;
-
-
-		//if (!canMove)
-		//	return;
-
-		//glm::vec3 forward = playerTransform->forward;
-		//glm::vec3 right = playerTransform->right;
-		//glm::vec3 up = playerTransform->up;
-		//forward.y = 0;
-		//right.y = 0;
-
-		//glm::vec3 moveDir = { 0,0,0 };
-
-		//bool isMoving = false;
-		////calculate combined direction vector based on input
-		//if (input->IsKeyDown(SDL_SCANCODE_A))
-		//{
-		//	isMoving = true;
-		//	moveDir += glm::vec3{ 1, 0, 0 };
-		//}
-		//if (input->IsKeyDown(SDL_SCANCODE_D))
-		//{
-		//	isMoving = true;
-		//	moveDir -= glm::vec3{ 1, 0, 0 };
-		//}
-		//if (input->IsKeyDown(SDL_SCANCODE_W))
-		//{
-		//	isMoving = true;
-		//	moveDir += glm::vec3{ 0, 0, 1 };
-		//}
-		//if (input->IsKeyDown(SDL_SCANCODE_S))
-		//{
-		//	isMoving = true;
-		//	moveDir -= glm::vec3{ 0, 0, 1 };
-		//}
-		//if (input->IsKeyPressed(SDL_SCANCODE_SPACE))
-		//{
-		//	isMoving = true;
-		//	/*moveDir += glm::vec3{ 0, 1, 0 };*/
-		//	physics->AddImpulse(physicsComponent->id, jumpForce * playerTransform->up);
-		//}
-
 	}
 
 	void NuttyPlayerController::Update(float _dt) 
@@ -119,8 +61,14 @@ namespace Nutty
 
 	void NuttyPlayerController::SetPlayerEntity(NuttyEntity& _entity)
 	{
-		playerEntity = _entity;
+		playerEntity = &_entity;
 	}
+
+	NuttyEntity* NuttyPlayerController::GetPlayerEntity() 
+	{
+		return playerEntity;
+	};
+
 
 	//void NuttyPlayerController::SetPlayerState(PlayerState _state) 
 	//{

@@ -13,6 +13,9 @@ namespace Nutty
 
 	struct INuttyPlayerSystem 
 	{
+	protected:
+		
+	public:
 		virtual void Init(INuttyECS* _ecs, NuttyITransformer* _transformSystem, INuttyPhysics* _physics, NuttyIInput* _input, INuttyResourceManager* _resourceSystem, NuttyICameraSystem* _cameraSystem) = 0;
 		virtual void Shutdown() = 0;
 
@@ -25,10 +28,11 @@ namespace Nutty
 
 		//helper for quickly making a player entity and its physics body
 
-		virtual void CreatePlayerControllerInstance(NuttyEntity& _entity) = 0;
+		//virtual void CreatePlayerControllerInstance(NuttyEntity& _entity) = 0;
+	
+		
+		
 		virtual NuttyPlayerController* GetPlayerControllerInstance(NuttyEntity& _playerEntity) =0;
-
-
 
 		virtual NuttyEntity& GetPlayerEntity() = 0;
 

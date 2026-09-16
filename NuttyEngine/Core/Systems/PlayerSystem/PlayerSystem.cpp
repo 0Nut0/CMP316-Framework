@@ -4,7 +4,6 @@
 #include "PrivateInterfaces/INuttyResourceManager.h"
 #include "PrivateInterfaces/NuttyICameraSystem.h"
 #include "PrivateInterfaces/NuttyITransformer.h"
-
 #include "NuttyPlayerController.h"
 namespace Nutty 
 {
@@ -106,26 +105,22 @@ namespace Nutty
 
 	//	return &playerEntity;
 	//}
+	template<typename ControllerType>
+	requires std::derived_from<ControllerType, NuttyPlayerController>
 	void NuttyPlayerSystem::CreatePlayerControllerInstance(NuttyEntity& _playerEntity)
 	{
 		//push back a player controller instance and assign its id to the player so the player can access that controllers data, controllers will be handled based on the player GameObject making a call to the system to handleInput passing id of the controller to handle
 		//called inside of the player gameobject passing its entity
+		
+		playerControllers.emplace_back(new ControllerType(input,physics,ecs,&_playerEntity));
 
-		//if (!playerControllers.contains(_playerEntity.ent))
-		//{
-		////	playerControllers[_playerEntity.ent] = std::unique_ptr<NuttyPlayerController>();
-
-		////	playerControllers[_playerEntity.ent]->Init(input, physics, ecs);
-
-		//}
 	}
-	NuttyPlayerController* NuttyPlayerSystem::GetPlayerControllerInstance(NuttyEntity& _playerEntity)
+
+	template<typename ControllerType>
+	requires std::derived_from<ControllerType, NuttyPlayerController>
+	ControllerType* NuttyPlayerSystem::GetPlayerControllerInstance(NuttyEntity& _playerEntity)
 	{
-		//if (playerControllers.contains(_playerEntity.ent)) 
-		//{
-		//	return playerControllers[_playerEntity.ent].get();
-		//}
-		return nullptr;
+		return (ControllerType*)NuttySearchHelper::ControllerBinarySearch(playerControllers,_playerEntity.ent);
 	}
 
 	NuttyEntity& NuttyPlayerSystem::GetPlayerEntity()
