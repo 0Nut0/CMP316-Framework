@@ -3,8 +3,6 @@
 #include "Systems/ECS/NuttyEntity.h"
 namespace Nutty 
 {
-
-
 	enum class REGISTRY
 	{
 		DEBUG,

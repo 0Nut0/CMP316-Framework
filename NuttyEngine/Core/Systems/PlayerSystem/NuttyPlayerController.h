@@ -9,15 +9,12 @@
 #endif
 //ties with input system to not just handle player input but also manage the physical movement of the player alongside physics
 
-
-
 namespace Nutty 
 {
 	class NuttyIInput;
 	class INuttyPhysics;
 	class INuttyECS;
 	
-
 	class PLAYER_CONTROLER_API NuttyPlayerController 
 	{
 	public:
