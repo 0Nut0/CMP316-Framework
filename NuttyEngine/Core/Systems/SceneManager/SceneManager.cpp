@@ -3,6 +3,8 @@
 //#include "ResourceManager/ResourceManager.h"
 #include "Engine/NuttySystem.h"
 #include "Systems/GameObjectManager/GameObjectManager.h"
+#include "Systems/PlayerSystem/PlayerSystem.h"
+
 Nutty::NuttySceneManager::NuttySceneManager()
 {
 	scene = -1;
@@ -70,10 +72,19 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	}
 
 	scenes[scene]->HandleInput(_dt);
-	
+	system->nutty_ICameraSystem->HandleInput(_dt);
+	system->nutty_playerSystem->HandleInput();
+
 	scenes[scene]->Update(_dt);
 	
+	//run update cycle on engine systems
+	system->nutty_Transformer->Update(_dt);
 	system->nutty_gameObjectManager->Update(_dt);
+	system->nutty_playerSystem->Update(_dt);
+	system->nutty_ICameraSystem->Update(_dt);
+	system->nutty_ECS->Update(_dt);
+
+	system->nutty_IPhysics->Update(_dt);
 
 	scenes[scene]->HandleGUI();
 

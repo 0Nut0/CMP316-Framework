@@ -73,7 +73,7 @@ namespace Nutty
 			deltaTime = (double)((currentTime - prevTime)/ (double)SDL_GetPerformanceFrequency());
 			elapsedTime += deltaTime;
 
-			std::cout << "deltaTime :" << deltaTime << std::endl;
+			//std::cout << "deltaTime :" << deltaTime << std::endl;
 			
 			//check each time component to see if its target time has been met
 			auto mainView = ecs->Registry()->view<TimeComponent>();

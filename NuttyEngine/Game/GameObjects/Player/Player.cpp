@@ -64,13 +64,13 @@ void Player::Init()
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
 		playerController->SetJumpForce(20.f);//in newtons
-		playerController->SetSpeed(1.f);//in units per second
+		playerController->SetSpeed(100.f);//in units per second
 	}
 
 
 	//create camera and attach to player
 
-	Nutty::NuttyEntity* playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 2.f, 5.f, true);
+	Nutty::NuttyEntity* playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 1.f, 0.01f, true);
 	system->nutty_Transformer->MakeEntityParentOf(&entity, playerCamera);
 
 

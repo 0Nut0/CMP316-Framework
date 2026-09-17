@@ -100,10 +100,13 @@ void FPSPlayerController::Update(float _dt)
 
 	//}
 
+	glm::vec3 finalVelocity = glm::vec3(0.f, 0.f, ((moveDir.z * speed) * _dt));
+
+
+	std::cout << "Velocity : " << finalVelocity.x << " : X " << finalVelocity.y << " : Y " << finalVelocity.z << " : Z " << std::endl;
+
+	physics->SetLinearVelocity(physicsComponent->id,finalVelocity );
 	
-	physics->SetLinearVelocity(physicsComponent->id, glm::vec3(0.f, 0.f, (moveDir.z * speed * _dt)));
-
-
 
 
 }
