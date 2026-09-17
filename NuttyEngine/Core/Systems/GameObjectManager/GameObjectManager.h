@@ -5,6 +5,7 @@
 #include "GameObject.h"
 #include "Helpers/NuttySearchHelpers.h"
 
+#include <algorithm>
 
 
 namespace Nutty 
@@ -33,18 +34,11 @@ namespace Nutty
 
 			//sort the vector based on entity each time a new object is added
 
-			std::sort(gameObjects.begin(), gameObjects.end(), [](NuttyGameObject* A, NuttyGameObject* B)
+			std::sort(gameObjects.begin(), gameObjects.end(), [](const Nutty::NuttyGameObject* _A, const Nutty::NuttyGameObject* _b)
 				{
-					if (A->GetEntity().ent > B->GetEntity().ent)
-					{
-						return A;
-					}
-					else
-					{
-						return B;
-					}
+					return _A->GetEntity().ent > _b->GetEntity().ent;
 				});
-
+			
 
 			return (ObjectType*)obj;
 		}

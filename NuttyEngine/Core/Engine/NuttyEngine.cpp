@@ -174,10 +174,18 @@ bool Nutty::NuttyCore::Run()
 		////calculate delta time in seconds
 		//deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
 		HandleWindowEvents(&quit);
+		nutty_TimeManager->Update();
+		//make scene manager sort this all out later
+		nutty_PlayerSystem->HandleInput();
+		nutty_CameraSystem->HandleInput(nutty_TimeManager->DeltaTime());
 
+
+		nutty_transformer->Update(nutty_TimeManager->DeltaTime());
+		nutty_PlayerSystem->Update(nutty_TimeManager->DeltaTime());
+		nutty_Physics->Update(nutty_TimeManager->DeltaTime());
+		
 		nutty_Renderer->BeginImGui();
 		HandleEngineGUI();
-		nutty_TimeManager->Update();
 		nutty_SceneManager->RunCurrentScene(nutty_TimeManager->DeltaTime());
 
 		//if (contextSwapAllowed && contextChanged) 

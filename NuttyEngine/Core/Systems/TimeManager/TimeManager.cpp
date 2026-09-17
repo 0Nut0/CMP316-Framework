@@ -2,17 +2,22 @@
 #include "Components/TimeComponent.h"
 #include "Systems/ECS/NuttyECS.h"
 #include "SDL3/SDL.h"
+#include <iostream>
 
 namespace Nutty 
 {
 	NuttyTimeManager::NuttyTimeManager()
 	{
 		stepTime = true;
+		prevTime = 0.f;
+		currentTime = 0.f;
+		deltaTime = 0.f;
+		elapsedTime = 0.f;
 	}
 
 	NuttyTimeManager::~NuttyTimeManager()
 	{
-
+		
 	}
 
 
@@ -65,9 +70,10 @@ namespace Nutty
 			currentTime = SDL_GetPerformanceCounter();
 			
 			//calculate delta time in seconds
-			deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
+			deltaTime = (double)((currentTime - prevTime)/ (double)SDL_GetPerformanceFrequency());
 			elapsedTime += deltaTime;
 
+			std::cout << "deltaTime :" << deltaTime << std::endl;
 			
 			//check each time component to see if its target time has been met
 			auto mainView = ecs->Registry()->view<TimeComponent>();

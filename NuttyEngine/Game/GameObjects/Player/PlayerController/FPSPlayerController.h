@@ -33,8 +33,7 @@ private:
 	glm::vec3 moveDir;
 	
 
-	Nutty::NuttyPhysicsComponent* physicsComponent;
-	Nutty::NuttyTransformComponent* transformComponent;
+
 
 
 

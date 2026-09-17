@@ -1,5 +1,5 @@
 #include "Ground.h"
-
+#include "Components/PhysicsComponent.h"
 Ground::Ground(const std::string& _name, Nutty::NuttySystem* _system) : NuttyGameObject(_system,_name)
 {
 	//entity gets created 
@@ -28,6 +28,15 @@ void Ground::Init()
 	renderInfo->shader = "DefaultShader";
 	renderInfo->topology = Nutty::NuttyTopology::TRI_STRIP;
 	renderInfo->visible = true;	
+
+
+	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
+	physicsComponent->allowSleeping = false;
+	physicsComponent->bodyShape = JPH::EShapeSubType::Plane;
+	physicsComponent->bodyType = JPH::EBodyType::RigidBody;
+	physicsComponent->layer = ObjectLayers::GROUND;
+	physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
+	physicsComponent->motionType = JPH::EMotionType::Static;
 
 
 }

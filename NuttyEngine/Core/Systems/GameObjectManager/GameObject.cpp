@@ -26,13 +26,18 @@ namespace Nutty
 		//called via physics on a collision
 	}
 
+	NuttyEntity NuttyGameObject::GetEntity() const
+	{
+		return entity;
+	}
+
 	void NuttyGameObject::OnUpdate(float _dt) 
 	{
 		//called each frame
 	}
 
-	NuttyEntity NuttyGameObject::GetEntity()
-	{
-		return entity;
-	}
+	//NuttyEntity NuttyGameObject::GetEntity() const
+	//{
+	//	return entity;
+	//}
 }

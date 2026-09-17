@@ -5,6 +5,7 @@
 
 FPSPlayerController::FPSPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::INuttyECS* _ecs,Nutty::NuttyEntity* _entity) : Nutty::NuttyPlayerController(_input,_physics,_ecs, _entity)
 {
+	
 
 }
 FPSPlayerController::~FPSPlayerController() 
@@ -15,10 +16,8 @@ FPSPlayerController::~FPSPlayerController()
 void FPSPlayerController::Init()
 {
 	//use ecs to get physics and transform components
-	physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity->ent);
-	transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity->ent);
 	
-
+	moveDir = { 0,0,0 };
 
 
 
@@ -28,6 +27,9 @@ void FPSPlayerController::Init()
 
 void FPSPlayerController::HandleInput()
 {
+	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity->ent);
+	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity->ent);
+
 	if (!physicsComponent || !transformComponent)
 			return;
 
@@ -41,7 +43,6 @@ void FPSPlayerController::HandleInput()
 		forward.y = 0;
 		right.y = 0;
 
-		moveDir = { 0,0,0 };
 
 		bool isMoving = false;
 		//calculate combined direction vector based on input
@@ -76,29 +77,32 @@ void FPSPlayerController::HandleInput()
 void FPSPlayerController::Update(float _dt)
 {
 	//update provided transform based on move direction, speed and if jumping add in jumpforce
+	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity->ent);
+	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity->ent);
 
 	
 
 
-	//apply horizontal changed
-	glm::vec3 horizontalVel =glm::vec3((moveDir.x, 0, moveDir.z) * speed) * _dt;
+	////apply horizontal changed
+	//glm::vec3 horizontalVel = glm::vec3((moveDir.x, 0, moveDir.z) * speed) * _dt;
 
-	transformComponent->position.x *= horizontalVel.x;
-	transformComponent->position.y *= horizontalVel.z;
-	//apply vertical changes
 
-	//means a jump input was made
-	if (!inJump && moveDir.y >= 1) 
-	{
-		grounded = false;//stops jump from being spammed
+	////apply vertical changes
+	//physics->SetLinearVelocity(physicsComponent->id, horizontalVel);
+	////means a jump input was made
+	//if (!inJump && moveDir.y >= 1) 
+	//{
+	//	grounded = false;//stops jump from being spammed
 
-		glm::vec3 vertical = glm::vec3(0, (moveDir.y * jumpForce) * _dt, 0);
+	//	glm::vec3 vertical = glm::vec3(0, ((moveDir.y ) * jumpForce) * _dt, 0);
 
-		physics->AddImpulse(physicsComponent->id, vertical);
+	//	physics->AddImpulse(physicsComponent->id, vertical);
 
-	}
+	//}
 
 	
+	physics->SetLinearVelocity(physicsComponent->id, glm::vec3(0.f, 0.f, (moveDir.z * speed * _dt)));
+
 
 
 

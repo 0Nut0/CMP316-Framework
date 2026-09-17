@@ -3,6 +3,10 @@
 #include "GameComponents/HealthComponent.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/Layers.h"
 #include "PlayerController/FPSPlayerController.h"
+#include "Components/CameraComponent.h"
+#include "Systems/PlayerSystem/PlayerSystem.h"
+
+
 Player::Player(const std::string& _name, Nutty::NuttySystem* _system) : NuttyGameObject(_system, _name)
 {
 	
@@ -19,7 +23,7 @@ void Player::Init()
 	system->nutty_playerSystem->CreatePlayerControllerInstance<FPSPlayerController>(entity);
 	
 	//player setup and component initialisations
-	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->GetComponent<Nutty::NuttyPhysicsComponent>(entity);
+	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
 
 	if (physicsComponent) 
 	{
@@ -64,7 +68,15 @@ void Player::Init()
 	}
 
 
-	//add player mesh
+	//create camera and attach to player
+
+	Nutty::NuttyEntity* playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 2.f, 5.f, true);
+	system->nutty_Transformer->MakeEntityParentOf(&entity, playerCamera);
+
+
+	//system->nutty_ResourceManager->LoadCube("PlayerMesh", entity, false);
+
+	system->nutty_IPhysics->CreateBody(entity, 0.01f, ObjectLayers::PLAYER);
 
 
 	//transform->position = _position;
@@ -88,7 +100,10 @@ void Player::Init()
 
 void Player::OnUpdate(float _dt)
 {
+	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
+
 	//specific player code for game
+	//std::cout << "Player Position : " << transformComponent->position.x << " : X | " << transformComponent->position.y << " y : | " << transformComponent->position.z << " : z |" << std::endl;
 
 }
 

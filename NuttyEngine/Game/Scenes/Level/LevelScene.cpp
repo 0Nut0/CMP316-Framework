@@ -6,6 +6,9 @@
 #include "Components/ResourceInfoComponent.h"
 #include "Systems/GameObjectManager/GameObjectManager.h"
 #include "GameObjects/Ground.h"
+#include "GameObjects/Player/Player.h"
+
+
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene()
 {
 	std::cout << "I am level" << std::endl;
@@ -22,27 +25,21 @@ void LevelScene::Init()
 
 	Ground* ground = nutty_System->nutty_gameObjectManager->CreateGameObject<Ground>("Ground");
 
+	Player* player = nutty_System->nutty_gameObjectManager->CreateGameObject<Player>("Player");
 	
 
 
-	nutty_System->nutty_ICameraSystem->CreateCameraEntity("Camera", 1.f, 0.002f, true);
+	//nutty_System->nutty_ICameraSystem->CreateCameraEntity("Camera", 1.f, 0.002f, true);
 }
 
 void LevelScene::HandleInput(float _dt)
 {
-	nutty_System->nutty_ICameraSystem->HandleInput(_dt);
-	//nutty_System->nutty_playerSystem->HandleInput();
+
 }
 
 void LevelScene::Update(float _dt)
 {
-	nutty_System->nutty_Transformer->Update(_dt);
-	nutty_System->nutty_ICameraSystem->Update(_dt);
-	//nutty_System->nutty_playerSystem->Update(_dt);
-	//std::cout << "\r Pikachu Position : " << t->position.x << " | " << t->position.y << " | " << t->position.z << std::flush;
-	
 
-	nutty_System->nutty_IPhysics->Update(_dt);
 }
 
 void LevelScene::Render()
