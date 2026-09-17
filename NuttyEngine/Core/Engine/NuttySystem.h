@@ -9,7 +9,7 @@
 #include "PrivateInterfaces/INuttyPhysics.h"
 #include "PrivateInterfaces/INuttyGui.h"
 #include "SharedInterfaces/NuttyIECS.h"
-#include "SharedInterfaces/INuttyPlayerSystem.h"
+//#include "SharedInterfaces/INuttyPlayerSystem.h"
 
 
 //#include "Systems/GameObjectManager/GameObjectManager.h"

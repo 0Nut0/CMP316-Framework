@@ -1,7 +1,6 @@
 #pragma once
 //#include "SharedInterfaces/INuttyPlayerSystem.h"
 #include "Systems/ECS/NuttyEntity.h"
-//#include "NuttyPlayerController.h"
 #include "Helpers/NuttySearchHelpers.h"
 namespace Nutty 
 {
@@ -9,9 +8,10 @@ namespace Nutty
 	class NuttyITransformer;
 	class INuttyPhysics;
 	class NuttyIInput;
-	class INuttyResourceManager;
 	class NuttyICameraSystem;
+
 	struct NuttyEntity;
+	struct INuttyResourceManager;
 
 	class NuttyPlayerSystem
 	{
@@ -20,10 +20,10 @@ namespace Nutty
 		~NuttyPlayerSystem();
 
 		void Init(INuttyECS* _ecs, NuttyITransformer* _transformSystem, INuttyPhysics* _physics, NuttyIInput* _input, INuttyResourceManager* _resourceSystem, NuttyICameraSystem* _cameraSystem);
-		void Shutdown() ;
+		void Shutdown();
 
-		 void HandleInput() ;
-		 void Update(float _dt) ;
+		 void HandleInput();
+		 void Update(float _dt);
 
 		void SetPosition(glm::vec3 _position);
 		void SetRotation(glm::vec3 _rotation);
@@ -31,12 +31,20 @@ namespace Nutty
 
 		template<typename ControllerType>
 		requires std::derived_from<ControllerType, NuttyPlayerController>
-		void CreatePlayerControllerInstance(NuttyEntity& _playerEntity);
-
+		inline void CreatePlayerControllerInstance(NuttyEntity& _playerEntity) 
+		{
+			//push back a player controller instance and assign its id to the player so the player can access that controllers data, controllers will be handled based on the player GameObject making a call to the system to handleInput passing id of the controller to handle
+			//called inside of the player gameobject passing its entity
+			playerControllers.emplace_back(new ControllerType(input, physics, ecs, &_playerEntity));
+		};
 
 		template<typename ControllerType>
 		requires std::derived_from<ControllerType, NuttyPlayerController>
-		ControllerType* GetPlayerControllerInstance(NuttyEntity& _playerEntity);
+		ControllerType* GetPlayerControllerInstance(NuttyEntity& _playerEntity) 
+		{
+			return (ControllerType*)NuttySearchHelper::ControllerBinarySearch(playerControllers, _playerEntity.ent);
+
+		};
 
 
 		NuttyEntity& GetPlayerEntity() ;

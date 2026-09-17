@@ -1,28 +1,33 @@
-﻿#include "NuttyEngine.h"
-#include "SharedInterfaces/INuttyApp.h"
-#include "Engine/NuttySystem.h"
-#include "SharedInterfaces/IGame.h"
+﻿#include "Input/Input.h"
+#include "NuttyEngine.h"
 #include "Systems/ECS/NuttyECS.h"
-#include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
-#include "Systems/CameraSystem/CameraSystem.h"
-#include "Systems/PhysicsSystem/PhysicsSystem.h"
-#include "Systems/SceneManager/SceneManager.h"
-#include "Systems/TransformSystem/TransformSystem.h"
-#include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
-#include "ResourceManager/ResourceManager.h"
-#include "GUI/NuttyImGui.h"
-#include "ResourceManager/NuttyFileLoader.h"
-#include "Graphics/ShaderManager/ShaderManager.h"
-#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
-#include "imgui_impl_sdl3.h"
-#include "Input/Input.h"
-#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
+
+#include "Engine/NuttySystem.h"
 #include "SharedInterfaces/IEditor.h"
+#include "SharedInterfaces/IGame.h"
+#include "SharedInterfaces/INuttyApp.h"
 #include "SharedInterfaces/NuttyEditorSystem.h"
-#include "Components/TransformComponent.h"
-#include "Systems/PlayerSystem/PlayerSystem.h" 
-#include "Systems/TimeManager/TimeManager.h"
+
+#include "Systems/CameraSystem/CameraSystem.h"
 #include "Systems/GameObjectManager/GameObjectManager.h"
+#include "Systems/PhysicsSystem/PhysicsSystem.h"
+#include "Systems/PlayerSystem/PlayerSystem.h" 
+#include "Systems/SceneManager/SceneManager.h"
+#include "Systems/TimeManager/TimeManager.h"
+#include "Systems/TransformSystem/TransformSystem.h"
+
+#include "GUI/NuttyImGui.h"
+#include "imgui_impl_sdl3.h"
+
+#include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
+#include "ResourceManager/NuttyFileLoader.h"
+#include "ResourceManager/ResourceManager.h"
+
+#include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
+#include "Graphics/ShaderManager/ShaderManager.h"
+
 
 Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 {
@@ -63,7 +68,8 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	
 	nutty_TimeManager->Init(nutty_ECS.get());
 	
-	nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(),nutty_ResourceManager.get(),nutty_CameraSystem.get());
+	//nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(),nutty_ResourceManager.get(),nutty_CameraSystem.get());
+	nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(), nutty_ResourceManager.get(), nutty_CameraSystem.get());
 	
 	nutty_system->nutty_ECS = nutty_ECS.get();
 	nutty_system->nutty_ICameraSystem = nutty_CameraSystem.get();

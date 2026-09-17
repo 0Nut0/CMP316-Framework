@@ -4,7 +4,7 @@
 class Ground : public Nutty::NuttyGameObject 
 {
 public:
-	Ground(Nutty::NuttySystem* _system, const std::string& _name);
+	Ground(const std::string& _name, Nutty::NuttySystem* _system);
 	~Ground();
 	
 	void Init() override;

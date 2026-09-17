@@ -1,6 +1,6 @@
 #include "Ground.h"
 
-Ground::Ground(Nutty::NuttySystem* _system, const std::string& _name) : NuttyGameObject(_system,_name)
+Ground::Ground(const std::string& _name, Nutty::NuttySystem* _system) : NuttyGameObject(_system,_name)
 {
 	//entity gets created 
 

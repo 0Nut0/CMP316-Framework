@@ -5,7 +5,6 @@
 #include "Components/RenderInfoComponent.h"
 #include "Components/ResourceInfoComponent.h"
 #include "Components/PhysicsComponent.h"
-#include "Components/NuttyPlayerComponent.h"
 using namespace entt::literals;
 
 namespace Nutty

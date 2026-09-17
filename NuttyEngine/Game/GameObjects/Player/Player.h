@@ -1,6 +1,8 @@
 #pragma once
 #include "Systems/GameObjectManager/GameObject.h"
 #include "Systems/PlayerSystem/PlayerSystem.h"
+
+#include "Systems/PlayerSystem/PlayerState.h"
 class Player : public Nutty::NuttyGameObject 
 {
 public:
@@ -10,9 +12,6 @@ public:
 	void Init()override;
 	void OnUpdate(float _dt)override;
 	void OnCollisionEnter(entt::entity _other) override;
-
-
-
 private:
-	
+	Nutty::PlayerState playerState;
 };

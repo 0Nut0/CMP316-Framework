@@ -30,6 +30,7 @@ namespace Nutty
 		NuttyEntity GetEntity();
 
 	protected:
+		bool active;
 		NuttyEntity entity;
 		NuttySystem* system;
 	};

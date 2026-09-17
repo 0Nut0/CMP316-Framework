@@ -2,6 +2,7 @@
 #include "Components/PhysicsComponent.h"
 #include "Components/TransformComponent.h"
 #include "Input/KeyCodes.h"
+
 FPSPlayerController::FPSPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::INuttyECS* _ecs,Nutty::NuttyEntity* _entity) : Nutty::NuttyPlayerController(_input,_physics,_ecs, _entity)
 {
 
@@ -16,6 +17,12 @@ void FPSPlayerController::Init()
 	//use ecs to get physics and transform components
 	physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity->ent);
 	transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity->ent);
+	
+
+
+
+
+
 
 }
 
