@@ -64,6 +64,11 @@ namespace Nutty
 		playerEntity = &_entity;
 	}
 
+	void NuttyPlayerController::SetCameraEntity(NuttyEntity& _entity)
+	{
+		cameraEntity = &_entity;
+	}
+
 	NuttyEntity* NuttyPlayerController::GetPlayerEntity() 
 	{
 		return playerEntity;

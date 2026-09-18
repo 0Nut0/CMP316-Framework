@@ -112,11 +112,19 @@ namespace Nutty
 
 		for (auto [enttEntity,physics,transform] : view.each())
 		{
-			
+			NuttyEntity* entity = ecs->GetComponent<NuttyEntity>(enttEntity);
 			//syncs the transform of physics bodies back to the rendered ones
 			if (bodyInterface->IsAdded(physics.id)) 
 			{
 				JPH::Vec3 position = bodyInterface->GetPosition(physics.id);
+
+
+			/*	if (entity && entity->_name == "Player") 
+				{
+					std::cout << " Physics Position of Player : " << position.GetX() << " : x " << position.GetY() << " : y " << position.GetZ() << " : z " << std::endl;
+				}*/
+
+
 				JPH::Quat rotation = bodyInterface->GetRotation(physics.id);
 
 				

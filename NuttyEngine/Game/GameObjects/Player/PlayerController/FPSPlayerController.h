@@ -30,8 +30,9 @@ private:
 	bool grounded;
 	bool inJump;
 	bool canMove;
+	bool isMoving;
 	glm::vec3 moveDir;
-	
+	glm::vec3 velocity;
 
 
 

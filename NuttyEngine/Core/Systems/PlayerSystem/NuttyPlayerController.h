@@ -34,6 +34,7 @@ namespace Nutty
 		virtual void Update(float _dt);
 
 		virtual void SetPlayerEntity(NuttyEntity& _entity);
+		virtual void SetCameraEntity(NuttyEntity& _enitity);
 		virtual NuttyEntity* GetPlayerEntity();
 		//virtual void SetPlayerState(PlayerState _state);
 
@@ -46,6 +47,7 @@ namespace Nutty
 		INuttyPhysics* physics;
 		INuttyECS* ecs;
 		NuttyEntity* playerEntity;
+		NuttyEntity* cameraEntity;
 
 
 	};
