@@ -12,7 +12,7 @@
 #include "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.h"
 #include "Jolt/RegisterTypes.h"
-#include "Systems/PhysicsSystem/JPHIMPLS/BphaseLayer.h"
+//#include "Systems/PhysicsSystem/JPHIMPLS/BphaseLayer.h"
 #include "Systems/ECS/NuttyECS.h"
 #include "Components/TransformComponent.h"
 #include "Components/PhysicsComponent.h"
@@ -22,9 +22,14 @@
 #include "Jolt/Physics/Vehicle/TrackedVehicleController.h"
 #include "Jolt/Physics/Collision/RayCast.h"
 #include "Jolt/Physics/Collision/CastResult.h"
-#include "Systems/PhysicsSystem/JPHIMPLS/BroadPhaseLayerFilter.h"
-#include "JPHIMPLS/NutyBodyFilter.h"
-#include "JPHIMPLS/BroadPhaseLayerFilter.h"
+//#include "Systems/PhysicsSystem/JPHIMPLS/BroadPhaseLayerFilter.h"
+//#include "JPHIMPLS/NutyBodyFilter.h"
+//#include "JPHIMPLS/BroadPhaseLayerFilter.h"
+
+#include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/BroadphaseInterface.h"
+
+
+
 
 namespace Nutty 
 {
@@ -37,14 +42,14 @@ namespace Nutty
 		resourceManager = _resourceManager;
 		allocator = new JPH::TempAllocatorImpl(_mem);
 		system = new JPH::PhysicsSystem();
-		jobSystem = new JPH::JobSystemThreadPool(1024, 128, std::thread::hardware_concurrency());
+		jobSystem = new JPH::JobSystemThreadPool(1024, 128, std::thread::hardware_concurrency() - 1);
 
 		bodyActivationListener = new NuttyBodyActivationListener(_ecs);
-		objectPairFilter = new ObjectPairFilter();
-		IbroadPhaseLayer = new BroadPhaseLayerInterface();
+		//objectPairFilter = new ObjectPairFilter();
+		broadPhaseInterface = new BroadPhaseInterface();
 		ObjectVsBroadphaseFilter = new ObjectVsBroadPhaseLayerFilter();
 		contactListener = new NuttyContactListener(_ecs,_gameObjectMan);
-		broadPhaseLayerFilter = new NuttyBroadphaseLayerFilter();
+		//broadPhaseLayerFilter = new NuttyBroadphaseLayerFilter();
 
 		_dt = 1 / 60.f;
 
@@ -60,7 +65,7 @@ namespace Nutty
 		delete bodyActivationListener;
 		delete objectPairFilter;
 		delete contactListener;
-		delete IbroadPhaseLayer;
+		delete broadPhaseInterface;
 		delete ObjectVsBroadphaseFilter;
 		delete jobSystem;
 
@@ -73,16 +78,18 @@ namespace Nutty
 		
 		settings.mAllowSleeping = false;//object will sleep when inactive for a certain amount of time, when asleep it will not update unless interacted with
 		settings.mBaumgarte = 0.5f;//fixes bodies position error by a certain amount to preserve the real location of the body, as a percentage from 0 - 1
-		settings.mNumPositionSteps = 10.f;//number of solver iterations for the bodies position
+		settings.mNumPositionSteps = 1.f;//number of solver iterations for the bodies position
 		settings.mNumVelocitySteps = 1.f;//number of solver iterations for the velocity
 		settings.mPenetrationSlop = 0.01f;//unit metre value representing how much a body can sink into another
 
 		system->SetPhysicsSettings(settings);
 		system->SetBodyActivationListener(bodyActivationListener);
 		system->SetContactListener(contactListener);
-	
 		
-		system->Init(_maxBodies, _maxBodyMutexes, _maxBodyPairs, _maxContactConstraints, *IbroadPhaseLayer, *ObjectVsBroadphaseFilter, *objectPairFilter);
+		ObjectVsBroadphaseFilter->SetBroadphaseInterface(broadPhaseInterface);
+		objectPairFilter->SetBroadphaseInterface(broadPhaseInterface);
+		
+		system->Init(_maxBodies, _maxBodyMutexes, _maxBodyPairs, _maxContactConstraints, *broadPhaseInterface, *ObjectVsBroadphaseFilter, *objectPairFilter);
 
 		bodyInterface = &system->GetBodyInterface();
 	}
@@ -128,14 +135,14 @@ namespace Nutty
 				JPH::Quat rotation = bodyInterface->GetRotation(physics.id);
 
 				
-				transform.position = glm::vec3(position.GetX(), position.GetY(), -position.GetZ());
+				transform.position = glm::vec3(position.GetX(), position.GetY(), position.GetZ());
 				transform.orientation = glm::quat(rotation.GetW(), rotation.GetX(), -rotation.GetY(), rotation.GetZ());
 			}
 
 		}
 
 		//optimisation function in case multiple bodies are added in one frame
-		system->OptimizeBroadPhase();
+		//system->OptimizeBroadPhase();
 		system->Update(_dt, collisionSteps, allocator, jobSystem);
 
 	}
@@ -144,6 +151,12 @@ namespace Nutty
 	void NuttyPhysics::SetCollisionHandler(NuttyICollisionHandler* _handler)
 	{
 		contactListener->SetCollisionHandler(_handler);
+	}
+
+	//call to the broadphaselayer interface and register this new collision layer
+	void NuttyPhysics::AddLayer(CollisionLayers _layer, Nutty::CollisionLayerData* _layerData, bool isMovingObject)
+	{
+		
 	}
 
 	//number of collision solver iterations in a single update call, Higher number = more accurate collision check at the cost of performance
@@ -165,7 +178,7 @@ namespace Nutty
 			return;
 		}
 
-		physicsComponent->layer = _layer;
+		physicsComponent->collisionLayer = _layer;
 
 		glm::vec3 pos = transformComponent->position;
 		glm::quat rot = transformComponent->orientation;
@@ -221,11 +234,13 @@ namespace Nutty
 		boxBody.mRestitution = physicsComponent->restitution;
 		JPH::MassProperties massProperties;
 		massProperties.mMass = physicsComponent->mass;
-		boxBody.mInertiaMultiplier = 2.f;
-		boxBody.mLinearDamping = 0.2f;
-		boxBody.mAngularDamping = 0.2f;
+		boxBody.mInertiaMultiplier = physicsComponent->inertiaMultiplier;
+		boxBody.mLinearDamping = physicsComponent->linearDamping;
+		boxBody.mAngularDamping = physicsComponent->angularDamping;
 		boxBody.mMassPropertiesOverride = massProperties;
-		boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::CalculateInertia;
+
+		boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::MassAndInertiaProvided;
+		
 		boxBody.mUserData = static_cast<JPH::uint64>(_entity.ent);
 		physicsComponent->id = bodyInterface->CreateAndAddBody(boxBody, JPH::EActivation::Activate);
 	}
@@ -283,41 +298,47 @@ namespace Nutty
 		bodyInterface->AddForce(_id, force);
 	}
 
-	bool NuttyPhysics::Raycast(glm::vec3 _direction, glm::vec3 _start, glm::vec3 _end, float _distance, JPH::ObjectLayer _target, NuttyBodyFilter _bodyFilter, NuttyObjectLayerFilter _objectLayerFilter)
-	{
-		//query the physics system and cast a ray
-		/*JPH::RayCastSettings raySettings;
+	//bool NuttyPhysics::Raycast(glm::vec3 _direction, glm::vec3 _start, glm::vec3 _end, float _distance, JPH::ObjectLayer _target, NuttyBodyFilter _bodyFilter, NuttyObjectLayerFilter _objectLayerFilter)
+	//{
+	//	//query the physics system and cast a ray
+	//	/*JPH::RayCastSettings raySettings;
 
-		raySettings.mBackFaceModeConvex = JPH::EBackFaceMode::IgnoreBackFaces;
-		raySettings.mBackFaceModeTriangles = JPH::EBackFaceMode::IgnoreBackFaces;
-		raySettings.mTreatConvexAsSolid = false;*/
+	//	raySettings.mBackFaceModeConvex = JPH::EBackFaceMode::IgnoreBackFaces;
+	//	raySettings.mBackFaceModeTriangles = JPH::EBackFaceMode::IgnoreBackFaces;
+	//	raySettings.mTreatConvexAsSolid = false;*/
 
-		JPH::RRayCast cast;
-		JPH::RayCastResult result;
+	//	JPH::RRayCast cast;
+	//	JPH::RayCastResult result;
 
-		JPH::Vec3 direction = {_direction.x,_direction.y,_direction.z};
-		JPH::Vec3 origin = {_start.x,_start.y,_start.z};
-		
-		cast.mDirection = direction;
-		cast.mOrigin = origin;
-		
-		bool rayHit = system->GetNarrowPhaseQuery().CastRay(cast, result, *broadPhaseLayerFilter, _objectLayerFilter, _bodyFilter);
+	//	JPH::Vec3 direction = {_direction.x,_direction.y,_direction.z};
+	//	JPH::Vec3 origin = {_start.x,_start.y,_start.z};
+	//	
+	//	cast.mDirection = direction;
+	//	cast.mOrigin = origin;
+	//	
+	//	bool rayHit = system->GetNarrowPhaseQuery().CastRay(cast, result, *broadPhaseLayerFilter, _objectLayerFilter, _bodyFilter);
 
-		if (rayHit && bodyInterface->GetObjectLayer(result.mBodyID) == _target) 
-		{
-			return true;
-		}
-
-
+	//	if (rayHit && bodyInterface->GetObjectLayer(result.mBodyID) == _target) 
+	//	{
+	//		return true;
+	//	}
 
 
-		return false;
-	}
+
+
+	//	return false;
+	//}
 
 	void NuttyPhysics::SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel)
 	{
 		JPH::Vec3 vel = { _vel.x,_vel.y,_vel.z };
 		bodyInterface->SetLinearVelocity(_id,vel);
+	}
+
+	float NuttyPhysics::GetGravity()
+	{
+		//just return y for now as no need for pulling objects in all directions
+		return system->GetGravity().GetY();
 	}
 
 }

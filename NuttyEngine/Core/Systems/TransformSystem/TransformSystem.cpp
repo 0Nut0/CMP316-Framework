@@ -80,14 +80,18 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 	//calculate rotation and scale
 	//translate to position then subtract the origin
 		
+	float pitch = glm::radians(transform->rotationAngles.x);
+	float yaw = glm::radians(transform->rotationAngles.y);
 
-	transform->forward.x = -sin(transform->rotationAngles.y) * cos(transform->rotationAngles.x);
-	transform->forward.y = sin(transform->rotationAngles.x);
-	transform->forward.z = cos(transform->rotationAngles.y) * cos(transform->rotationAngles.x);
+
+	transform->forward.x = sin(yaw) * cos(pitch);
+	transform->forward.y = sin(pitch);
+	transform->forward.z = -cos(yaw) * cos(pitch);
+
 
 	transform->forward = glm::normalize(transform->forward);
 
-	transform->right = glm::cross(transform->forward, transform->up);
+	transform->right = glm::cross(transform->up, transform->forward);
 
 	transform->right = glm::normalize(transform->right);
 
@@ -111,7 +115,7 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 	else 
 	{
 
-		transform->view = glm::lookAtLH(accumulatedTransform.position, accumulatedTransform.position + transform->forward, transform->up);
+		transform->view = glm::lookAt(accumulatedTransform.position, accumulatedTransform.position + transform->forward, transform->up);
 
 	}
 }

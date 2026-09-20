@@ -110,7 +110,7 @@ namespace Nutty
 				
 
 
-			std::cout << "\rPosition : " << cameraTransform->position.x << " | " << cameraTransform->position.y << " | " << cameraTransform->position.z << std::flush;
+			//std::cout << "\rPosition : " << cameraTransform->position.x << " | " << cameraTransform->position.y << " | " << cameraTransform->position.z << std::flush;
 
 
 		}
@@ -135,11 +135,16 @@ namespace Nutty
 			float mouseDeltaY = nutty_Input->GetRelativeMousePositionY();
 
 			//accumulate delta rotation with sensitivity
-			cameraTransform->rotationAngles.x += -mouseDeltaY * activeCam->sensitivity;
-			cameraTransform->rotationAngles.y -= mouseDeltaX * activeCam->sensitivity;
+			cameraTransform->rotationAngles.x -= mouseDeltaY * activeCam->sensitivity;
+			cameraTransform->rotationAngles.y += mouseDeltaX * activeCam->sensitivity;
+
+			//cameraTransform->rotationAngles.x = 0.f;
+			//cameraTransform->rotationAngles.y = 45.f;
+
+
 			
 			//clamp pitch to prevent gimbal lock
-			cameraTransform->rotationAngles.x = glm::clamp(cameraTransform->rotationAngles.x, glm::radians( -88.f), glm::radians(88.f));
+			cameraTransform->rotationAngles.x = glm::clamp(cameraTransform->rotationAngles.x,  -88.f, 88.f);
 		
 	
 			//reset delta positions to prevent spinning
@@ -168,14 +173,14 @@ namespace Nutty
 	}
 
 	//helper for quickly making a camera
-	NuttyEntity* NuttyCameraSystem::CreateCameraEntity(std::string _name, float moveSpeed, float sensitivity,bool _makeActive)
+	NuttyEntity* NuttyCameraSystem::CreateCameraEntity(std::string _name, float moveSpeed, float sensitivity,bool _makeActive, bool _freeCamMode)
 	{
 		//make a default camera entity
 		NuttyEntity* camera = nutty_ECS->Create(_name,false);
 		NuttyCameraComponent* cameraData = nutty_ECS->AddComponent<NuttyCameraComponent>(*camera);
 		NuttyTransformComponent* cameraTransform = nutty_ECS->AddComponent<NuttyTransformComponent>(*camera);
 		
-		cameraData->freeCamMode = true;
+		cameraData->freeCamMode = _freeCamMode;
 		cameraData->isActive = _makeActive;
 		cameraData->moveSpeed = moveSpeed;
 		cameraData->sensitivity = sensitivity;

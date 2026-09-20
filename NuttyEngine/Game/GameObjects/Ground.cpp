@@ -1,5 +1,8 @@
 #include "Ground.h"
 #include "Components/PhysicsComponent.h"
+
+#include "Collision/CollisionLayers.h"
+#include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h"
 Ground::Ground(const std::string& _name, Nutty::NuttySystem* _system) : NuttyGameObject(_system,_name)
 {
 	//entity gets created 
@@ -22,7 +25,7 @@ void Ground::Init()
 
 	transformComponent->centreOrigin = true;
 	transformComponent->position = { 0.f,-10.f,0.f };
-	transformComponent->scale = { 1000.f,1000.f,1000.f };
+	transformComponent->scale = { 20.f,20.f,20.f };
 	
 	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
 	renderInfo->shader = "DefaultShader";
@@ -34,9 +37,24 @@ void Ground::Init()
 	physicsComponent->allowSleeping = false;
 	physicsComponent->bodyShape = JPH::EShapeSubType::Plane;
 	physicsComponent->bodyType = JPH::EBodyType::RigidBody;
-	physicsComponent->layer = ObjectLayers::GROUND;
 	physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
 	physicsComponent->motionType = JPH::EMotionType::Static;
+
+
+	Nutty::CollisionLayerData data;
+
+
+	//specifying collision behaviour in order of ObjectLayer : Behaviour agains other objects of that layer : Ignore or overlap or block
+	data.IgnoreOverlapBlock[static_cast<size_t>(Nutty::CollisionLayers::PLAYER)] = { false,false,true };
+
+
+	//passing the data along and specifying the layer of this object
+	system->nutty_IPhysics->AddLayer(Nutty::CollisionLayers::GROUND, &data, true);
+
+	//also pass it along to physics system so it knows what object layer the body has. will look for a way to integrate this into the above function
+	physicsComponent->collisionLayer = Nutty::CollisionLayers::GROUND;
+	
+		
 
 
 }

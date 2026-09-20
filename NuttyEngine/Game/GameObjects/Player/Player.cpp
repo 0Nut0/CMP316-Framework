@@ -6,6 +6,8 @@
 #include "Components/CameraComponent.h"
 #include "Systems/PlayerSystem/PlayerSystem.h"
 
+#include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h"
+#include "Collision/CollisionLayers.h"
 
 Player::Player(const std::string& _name, Nutty::NuttySystem* _system) : NuttyGameObject(_system, _name)
 {
@@ -19,6 +21,7 @@ Player::~Player()
 
 void Player::Init()
 {
+
 	//create the desired player controller
 	system->nutty_playerSystem->CreatePlayerControllerInstance<FPSPlayerController>(entity);
 	
@@ -32,17 +35,37 @@ void Player::Init()
 		physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
 		physicsComponent->motionType = JPH::EMotionType::Kinematic;
 		physicsComponent->allowSleeping = false;
-		physicsComponent->angularDamping = 0.5f;
-		physicsComponent->linearDamping = 0.5f;
+		physicsComponent->angularDamping = 50.f;
+		physicsComponent->linearDamping = 50.f;
 		physicsComponent->friction = 0.5f;
 		physicsComponent->gravityFactor = 0.25f;
-		physicsComponent->inertiaMultiplier = 2.f;
+		physicsComponent->inertiaMultiplier = 0.1f;
 		physicsComponent->mass = 10.f;
 		physicsComponent->restitution = 0.0f;
-		physicsComponent->layer = ObjectLayers::PLAYER;
+
+
+
+		//define the collision layer data of this object
+
+		Nutty::CollisionLayerData data;
+
+		
+		//specifying collision behaviour in order of ObjectLayer : Behaviour agains other objects of that layer : Ignore or overlap or block
+		data.IgnoreOverlapBlock[static_cast<size_t>(Nutty::CollisionLayers::PLAYER)] = { false,false,true };
+		data.IgnoreOverlapBlock[static_cast<size_t>(Nutty::CollisionLayers::GROUND)] = { false,false,true };
+
+
+		//passing the data along and specifying the layer of this object
+		system->nutty_IPhysics->AddLayer(Nutty::CollisionLayers::PLAYER,&data,true);
+
+		//also pass it along to physics system so it knows what object layer the body has
+		physicsComponent->collisionLayer = Nutty::CollisionLayers::PLAYER;
+
+
 	}
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
 
+	system->nutty_playerSystem->SetPosition({0.f,500.f,0.f}, entity);
 
 	if (transformComponent) 
 	{
@@ -64,7 +87,7 @@ void Player::Init()
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
 		playerController->SetJumpForce(20.f);//in newtons
-		playerController->SetSpeed(1000.f);//in units per second
+		playerController->SetSpeed(2000.f);//in units per second
 
 		Nutty::NuttyEntity* cameraEntity = system->nutty_ICameraSystem->GetActiveCameraEntity();
 		playerController->SetCameraEntity(*cameraEntity);
@@ -73,8 +96,9 @@ void Player::Init()
 
 	//create camera and attach to player
 
-	Nutty::NuttyEntity* playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 1.f, 0.01f, true);
-	system->nutty_Transformer->MakeEntityParentOf(&entity, playerCamera);
+	Nutty::NuttyEntity* playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 1.f, 0.5f, true,false);
+	//system->nutty_Transformer->MakeEntityParentOf(playerCamera , &entity);
+	system->nutty_Transformer->MakeEntityParentOf(&entity,playerCamera);
 
 
 	system->nutty_ResourceManager->LoadCube("PlayerMesh", entity, false);

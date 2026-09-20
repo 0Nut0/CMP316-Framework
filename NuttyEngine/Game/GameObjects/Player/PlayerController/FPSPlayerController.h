@@ -26,6 +26,7 @@ private:
 
 	float speed;
 	float jumpForce;
+	
 
 	bool grounded;
 	bool inJump;

@@ -4,7 +4,7 @@
 #define WINDOW_WIDTH 800.f
 #define WINDOW_HEIGHT 600.f
 #define RENDER_NEAR 0.1f
-#define RENDER_FAR 5000.f
+#define RENDER_FAR 2000.f
 
 //this enables a engine side im gui button that allows runtime swapping of the active application from the game to a custom editor for your game
 #define ALLOW_SWAP_CONTEXT false

@@ -93,8 +93,8 @@ namespace Nutty
 
 		io = &ImGui::GetIO();
 
-		perspectiveProjectionMat = (glm::perspectiveLH(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
-		orthoProjectionMat = glm::orthoLH(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
+		perspectiveProjectionMat = (glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
+		orthoProjectionMat = glm::ortho(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
 		drawBoundBoxes = true;
 	}
 	void NuttyRendererBGFX::Shutdown() 
@@ -257,7 +257,7 @@ namespace Nutty
 
 
 		//also recalculate projection matrices
-		perspectiveProjectionMat = (glm::perspectiveLH(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
+		perspectiveProjectionMat = (glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
 		orthoProjectionMat = glm::ortho(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
 
 		bgfx::reset(n_renderWidth, n_renderHeight);

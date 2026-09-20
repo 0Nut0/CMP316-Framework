@@ -9,6 +9,7 @@
 #include "GameObjects/Player/Player.h"
 
 
+
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene()
 {
 	std::cout << "I am level" << std::endl;
@@ -29,7 +30,7 @@ void LevelScene::Init()
 	
 
 
-	//nutty_System->nutty_ICameraSystem->CreateCameraEntity("Camera", 1.f, 0.002f, true);
+	//nutty_System->nutty_ICameraSystem->CreateCameraEntity("Camera", 100.f, 0.5f, true);
 }
 
 void LevelScene::HandleInput(float _dt)

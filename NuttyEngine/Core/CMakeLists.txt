@@ -26,11 +26,11 @@ FetchContent_Declare(GLM GIT_REPOSITORY "https://github.com/g-truc/glm" GIT_TAG 
 FetchContent_MakeAvailable(GLM)
 
 
-file(GLOB_RECURSE SRC_FILES ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
-file(GLOB_RECURSE HDR_FILES ${CMAKE_CURRENT_SOURCE_DIR}/*.h)
+file(GLOB_RECURSE SRC_FILES CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp)
+file(GLOB_RECURSE HDR_FILES CMAKE_CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.h)
 
-file(GLOB_RECURSE VERTEX_SHADERS "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/NuttyRenderer_BGFX/Shaders/ResourceFiles/VertexShaders/*.sc")
-file(GLOB_RECURSE FRAGMENT_SHADERS "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/NuttyRenderer_BGFX/Shaders/ResourceFiles/PixelShaders/*.sc")
+file(GLOB_RECURSE VERTEX_SHADERS CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/NuttyRenderer_BGFX/Shaders/ResourceFiles/VertexShaders/*.sc")
+file(GLOB_RECURSE FRAGMENT_SHADERS CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/NuttyRenderer_BGFX/Shaders/ResourceFiles/PixelShaders/*.sc")
 set(vDefFile "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/NuttyRenderer_BGFX/Shaders/ResourceFiles/Global/varying.def.sc")
 #compiling shaders
 make_directory("${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/Assets")

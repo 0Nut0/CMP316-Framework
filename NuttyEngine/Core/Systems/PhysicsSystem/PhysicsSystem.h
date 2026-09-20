@@ -1,6 +1,5 @@
 
 #pragma once
-
 #include "PrivateInterfaces/INuttyPhysics.h"
 #include "External/entt/entt.hpp"
 #include "glm/glm.hpp"
@@ -17,7 +16,7 @@ namespace Nutty
 {
 	class NuttyBodyActivationListener;
 	class NuttyContactListener;
-	class BroadPhaseLayerInterface;
+	class BroadPhaseInterface;
 	class ObjectVsBroadPhaseLayerFilter;
 	class ObjectPairFilter;             
 	class NuttyBroadphaseLayerFilter;
@@ -34,6 +33,8 @@ namespace Nutty
 	struct NuttyEntity;
 	struct NuttyPhysicsComponent;
 	struct NuttyTransformComponent;
+	struct CollisionLayerData;
+	enum class CollisionLayers;
 
 	class NuttyPhysics : public INuttyPhysics 
 	{
@@ -46,7 +47,13 @@ namespace Nutty
 		void Reset();
 		void Update(float _dt) override;
 
+		//remove this
 		void SetCollisionHandler(NuttyICollisionHandler* _handler) override;
+
+
+		void AddLayer(CollisionLayers _layer, Nutty::CollisionLayerData* _layerData, bool isMovingObject);
+
+
 
 		void SetNumCollisionSteps(int _steps);
 		
@@ -59,11 +66,12 @@ namespace Nutty
 
 		void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse);
 		void AddForce(JPH::BodyID& _id, glm::vec3 _force);
-		
 		bool Raycast(glm::vec3 _direction, glm::vec3 _start, glm::vec3 _end, float _distance, JPH::ObjectLayer _target,  NuttyBodyFilter _bodyFilter,  NuttyObjectLayerFilter _objectLayerFilter);
+		void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel);
+		
+		float GetGravity() override;
 		
 
-		void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel);
 
 	private:
 		JPH::TempAllocatorImpl* allocator;
@@ -74,7 +82,7 @@ namespace Nutty
 		NuttyBodyActivationListener* bodyActivationListener;
 		NuttyContactListener* contactListener;
 		NuttyBroadphaseLayerFilter* broadPhaseLayerFilter;
-		BroadPhaseLayerInterface* IbroadPhaseLayer;
+		BroadPhaseInterface* broadPhaseInterface;
 		ObjectVsBroadPhaseLayerFilter* ObjectVsBroadphaseFilter;
 		ObjectPairFilter* objectPairFilter;
 		

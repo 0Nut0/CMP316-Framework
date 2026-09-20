@@ -1,5 +1,14 @@
 #pragma once
 //#include "SharedInterfaces/INuttyPlayerSystem.h"
+
+#ifdef COMPILING
+	#define PLAYERSYSTEM_API __declspec(dllexport)
+#else
+	#define PLAYERSYSTEM_API __declspec(dllimport)
+
+#endif // COMPILING
+
+
 #include "Systems/ECS/NuttyEntity.h"
 #include "Helpers/NuttySearchHelpers.h"
 namespace Nutty 
@@ -25,10 +34,13 @@ namespace Nutty
 		 void HandleInput();
 		 void Update(float _dt);
 
-		void SetPosition(glm::vec3 _position);
-		void SetRotation(glm::vec3 _rotation);
-		void SetScale(glm::vec3 _scale);
+		//since not player system interface anymore, we export these methods to this dll files export library so the linker can find the function 
+		//bodies inside of the game 
+		void PLAYERSYSTEM_API SetPosition(glm::vec3 _position,NuttyEntity& _playerEntity);
+		void PLAYERSYSTEM_API SetRotation(glm::vec3 _rotation, NuttyEntity& _playerEntity);
+		void PLAYERSYSTEM_API SetScale(glm::vec3 _scale, NuttyEntity& _playerEntity);
 
+		//inline functions do not require exporting as the compiler copies them directly into the games translation unit
 		template<typename ControllerType>
 		requires std::derived_from<ControllerType, NuttyPlayerController>
 		inline void CreatePlayerControllerInstance(NuttyEntity& _playerEntity) 
@@ -47,10 +59,11 @@ namespace Nutty
 
 		};
 
-
-		NuttyEntity& GetPlayerEntity() ;
+		//delete later
+		NuttyEntity& GetPlayerEntity();
 
 	private:
+		//delete later
 		NuttyEntity playerEntity;
 		INuttyECS* ecs;
 		NuttyITransformer* transformSystem;

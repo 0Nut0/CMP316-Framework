@@ -51,17 +51,17 @@ namespace Nutty
 			it->Update(_dt);
 		}
 	}
-	void NuttyPlayerSystem::SetPosition(glm::vec3 _position)
+	void NuttyPlayerSystem::SetPosition(glm::vec3 _position, NuttyEntity& _playerEntity)
 	{
-		transformSystem->SetEntityPosition(_position, playerEntity);
+		transformSystem->SetEntityPosition(_position, _playerEntity);
 	}
-	void NuttyPlayerSystem::SetRotation(glm::vec3 _rotation)
+	void NuttyPlayerSystem::SetRotation(glm::vec3 _rotation, NuttyEntity& _playerEntity)
 	{
-		transformSystem->SetEntityRotation(_rotation, playerEntity);
+		transformSystem->SetEntityRotation(_rotation, _playerEntity);
 	}
-	void NuttyPlayerSystem::SetScale(glm::vec3 _scale)
+	void NuttyPlayerSystem::SetScale(glm::vec3 _scale, NuttyEntity& _playerEntity)
 	{
-		transformSystem->SetEntityScale(_scale, playerEntity);
+		transformSystem->SetEntityScale(_scale, _playerEntity);
 	}
 
 

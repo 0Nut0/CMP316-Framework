@@ -23,7 +23,7 @@ namespace Nutty
 		void Init() override;
 		void SetCamera(NuttyEntity& _ent) override;
 		void SetFreeCamera(bool _state) override;
-		NuttyEntity* CreateCameraEntity(std::string _name, float moveSpeed, float sensitivity, bool _makeActive) override;
+		NuttyEntity* CreateCameraEntity(std::string _name, float moveSpeed, float sensitivity, bool _makeActive, bool _freeCamMode) override;
 
 		NuttyEntity* GetActiveCameraEntity() override;
 

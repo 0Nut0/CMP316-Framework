@@ -30,6 +30,7 @@ void FPSPlayerController::HandleInput()
 {
 	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity->ent);
 	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity->ent);
+	Nutty::NuttyTransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(cameraEntity->ent);
 
 	if (!physicsComponent || !transformComponent)
 			return;
@@ -44,34 +45,38 @@ void FPSPlayerController::HandleInput()
 		forward.y = 0;
 		right.y = 0;
 
-
+		moveDir = { 0,0,0 };
 		isMoving = false;
 		//calculate combined direction vector based on input
 		if (input->IsKeyDown(NUTTY_KEYCODE_A))
 		{
 			isMoving = true;
-			moveDir = glm::vec3{ 1, 0, 0 };
+			moveDir += cameraTransformComponent->right;
+
 		}
 		if (input->IsKeyDown(NUTTY_KEYCODE_D))
 		{
 			isMoving = true;
-			moveDir = glm::vec3{ -1, 0, 0 };
+			moveDir += -cameraTransformComponent->right;
+
 		}
 		if (input->IsKeyDown(NUTTY_KEYCODE_W))
 		{
 			isMoving = true;
-			moveDir = glm::vec3{ 0, 0, -1 };
+			moveDir += cameraTransformComponent->forward;
+
 		}
 		if (input->IsKeyDown(NUTTY_KEYCODE_S))
 		{
 			isMoving = true;
-			moveDir = glm::vec3{ 0, 0, 1 };
+			moveDir += -cameraTransformComponent->forward;
+
 		}
 		if (grounded && input->IsKeyPressed(NUTTY_KEYCODE_SPACE))
 		{
 			isMoving = true;
 			inJump = true;
-			moveDir = glm::vec3{ 0, -1, 0 };
+			moveDir += glm::vec3{ 0, -1, 0 };
 		}
 }
 
@@ -82,61 +87,45 @@ void FPSPlayerController::Update(float _dt)
 	Nutty::NuttyTransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(cameraEntity->ent);
 	
 	
-
-	////apply horizontal changed
-	//glm::vec3 horizontalVel = glm::vec3((moveDir.x, 0, moveDir.z) * speed) * _dt;
-
-
-	////apply vertical changes
-	//physics->SetLinearVelocity(physicsComponent->id, horizontalVel);
-	////means a jump input was made
-	//if (!inJump && moveDir.y >= 1) 
-	//{
-	//	grounded = false;//stops jump from being spammed
-
-	//	glm::vec3 vertical = glm::vec3(0, ((moveDir.y ) * jumpForce) * _dt, 0);
-
-	//	physics->AddImpulse(physicsComponent->id, vertical);
-
-	//}
-	
-	//glm::vec3 velocity = glm::vec3((((moveDir.x * cameraTransformComponent->right.x) * speed ) * _dt), 0.f, (((moveDir.z * cameraTransformComponent->forward.z) *  speed) * _dt));
-	glm::vec3 moveDirection = {0.f,0.f,0.f};
-
-	//calculate velocity direction with move dir and view direction
-
-	//velocity = (cameraTransformComponent->forward * moveDir.y) + (cameraTransformComponent->right * (moveDir.x * moveDir.z));
-	
-	glm::vec3 camForward = cameraTransformComponent->forward;
-	glm::vec3 camRight = cameraTransformComponent->right;
-
-	//get rid of y axes for horizontal moving
-
-	camForward.y = 0.f;
-	camRight.y = 0.f;
-
-
-	moveDirection = camForward * moveDir.z + camRight * moveDir.x;
+	//moveDirection = camForward * moveDir.z + camRight * moveDir.x;
 
 	//velocity.y = moveDir.y * -0.5f;//gravity value for now
-	std::cout << "Velocity : " << moveDirection.x << " : X " << moveDirection.y << " : Y " << moveDirection.z << " : Z " << std::endl;
 
-	if (glm::length(moveDirection) >0.0001f)
+	//moveDir = (cameraTransformComponent->right * moveDir.x) + (cameraTransformComponent->forward * moveDir.z);
+
+	moveDir.y = 0.f;
+		
+	if (glm::length(moveDir) >0.0001f)
 	{
-		moveDirection = glm::normalize(moveDirection);
-	
+		moveDir = glm::normalize(moveDir);
 	}
 	else
 	{
-		moveDirection = { 0,0,0 };
+		moveDir = { 0,0,0 };
 	}
 
 	if (isMoving) 
 	{
-		velocity += moveDirection * (speed * _dt);
+		velocity = (moveDir * speed * 10.f)  * _dt;
+		//std::cout << "Velocity : " << velocity.x << " : X " << velocity.y << " : Y " << velocity.z << " : Z " << std::endl;
+	}
+	else 
+	{
+		//swap this for deceleration
+		velocity.x = 0.f;
+		velocity.z = 0.f;
 	}
 
-	physics->SetLinearVelocity(physicsComponent->id,velocity );
+	//apply gravity if not grounded
+	if (!grounded)
+	{
+		//float gravity = physics->GetGravity();
+		//velocity.y -= gravity;
+		velocity.y -= 0.01f;
+	}
+
+
+	physics->SetLinearVelocity(physicsComponent->id,velocity);
 
 	//apply velocity relative to transform vectors
 

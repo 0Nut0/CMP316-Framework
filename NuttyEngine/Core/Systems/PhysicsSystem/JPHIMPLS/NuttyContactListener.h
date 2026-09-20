@@ -11,6 +11,7 @@ namespace Nutty
 	class NuttyECS;
 	class NuttyGameObjectManager;
 	struct NuttyICollisionHandler;
+	class BroadPhaseInterface;
 
 	class NuttyContactListener : public JPH::ContactListener 
 	{
@@ -24,10 +25,13 @@ namespace Nutty
 
 		void SetCollisionHandler(NuttyICollisionHandler* _handler);
 
+		void SetBroadPhaseInterface(BroadPhaseInterface* _interface);
 	private:
 		Nutty::NuttyECS* ecs;
 		NuttyGameObjectManager* gameObjectManager;
 		NuttyICollisionHandler* handler;
+
+		BroadPhaseInterface* broadPhaseInterface;
 	};
 
 }
