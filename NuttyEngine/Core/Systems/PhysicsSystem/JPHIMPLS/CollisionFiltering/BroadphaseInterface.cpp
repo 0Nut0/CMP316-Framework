@@ -12,7 +12,7 @@ Nutty::BroadPhaseInterface::~BroadPhaseInterface()
 
 uint32_t Nutty::BroadPhaseInterface::GetNumBroadPhaseLayers() const
 {
-	return 0;
+	return Layers::COUNT.GetValue();
 }
 
 //layer data overlapIgnoreCollide array should already be initialised before calling this

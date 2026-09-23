@@ -23,6 +23,7 @@ namespace Nutty
 		float linearDamping;
 		float angularDamping;
 		
+
 		bool allowSleeping;
 
 		JPH::BodyID id;

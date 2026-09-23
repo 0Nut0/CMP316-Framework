@@ -107,7 +107,7 @@ void Player::Init()
 
 	renderInfo->visible = false;
 
-	system->nutty_IPhysics->CreateBody(entity, 0.01f, ObjectLayers::PLAYER);
+	system->nutty_IPhysics->CreateBody(entity, 0.01f, Nutty::CollisionLayers::PLAYER);
 
 
 	//transform->position = _position;
@@ -144,7 +144,7 @@ void Player::OnCollisionEnter(entt::entity _other)
 	Nutty::NuttyPhysicsComponent* physics = system->nutty_ECS->GetComponent<Nutty::NuttyPhysicsComponent>(_other);
 
 	//check its object layer
-	if (physics->layer == ObjectLayers::GROUND) 
+	if (physics->collisionLayer == Nutty::CollisionLayers::GROUND) 
 	{
 		//make sure the player is grounded 
 		FPSPlayerController* controller = system->nutty_playerSystem->GetPlayerControllerInstance<FPSPlayerController>(entity);

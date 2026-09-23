@@ -45,7 +45,7 @@ namespace Nutty
 		jobSystem = new JPH::JobSystemThreadPool(1024, 128, std::thread::hardware_concurrency() - 1);
 
 		bodyActivationListener = new NuttyBodyActivationListener(_ecs);
-		//objectPairFilter = new ObjectPairFilter();
+		objectPairFilter = new ObjectPairFilter();
 		broadPhaseInterface = new BroadPhaseInterface();
 		ObjectVsBroadphaseFilter = new ObjectVsBroadPhaseLayerFilter();
 		contactListener = new NuttyContactListener(_ecs,_gameObjectMan);
@@ -156,7 +156,7 @@ namespace Nutty
 	//call to the broadphaselayer interface and register this new collision layer
 	void NuttyPhysics::AddLayer(CollisionLayers _layer, Nutty::CollisionLayerData* _layerData, bool isMovingObject)
 	{
-		
+		broadPhaseInterface->AddLayer(_layer, *_layerData, isMovingObject);
 	}
 
 	//number of collision solver iterations in a single update call, Higher number = more accurate collision check at the cost of performance
@@ -166,7 +166,7 @@ namespace Nutty
 	}
 
 	//Creates a body and adds it to the simulation : Convex radius is the internal radius of the object used for maintining collision accuracy, _layer is the intedned layer you want this object to be in, is the object a Player, Enemy etc
-	void NuttyPhysics::CreateBody(NuttyEntity& _entity,float _convexRadius, JPH::ObjectLayer _layer)
+	void NuttyPhysics::CreateBody(NuttyEntity& _entity,float _convexRadius, Nutty::CollisionLayers _layer)
 	{
 		NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
 		NuttyTransformComponent* transformComponent = ecs->GetComponent<NuttyTransformComponent>(_entity);
@@ -225,7 +225,7 @@ namespace Nutty
 		}
 		boxBody.mPosition = position;
 		boxBody.mRotation = rotation;
-		boxBody.mObjectLayer = _layer;
+		boxBody.mObjectLayer = JPH::ObjectLayer(_layer);
 		boxBody.mMotionType = physicsComponent->motionType;
 		boxBody.mAllowSleeping = physicsComponent->allowSleeping;
 		boxBody.mMotionQuality = physicsComponent->motionQuality;

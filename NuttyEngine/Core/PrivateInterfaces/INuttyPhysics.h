@@ -27,7 +27,7 @@ namespace Nutty
 		virtual void Shutdown() = 0;
 		virtual void Update(float _dt) = 0;
 
-		virtual void CreateBody(NuttyEntity& _entity, float convexRadius, JPH::ObjectLayer _layer) = 0;
+		virtual void CreateBody(NuttyEntity& _entity, float convexRadius, Nutty::CollisionLayers _layer) = 0;
 
 		virtual void SetCollisionHandler(NuttyICollisionHandler* _handler) = 0;
 		virtual void AddLayer(CollisionLayers _layer, Nutty::CollisionLayerData* _layerData, bool isMovingObject) = 0;

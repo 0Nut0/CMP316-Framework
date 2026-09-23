@@ -57,7 +57,7 @@ namespace Nutty
 
 		void SetNumCollisionSteps(int _steps);
 		
-		void CreateBody(NuttyEntity& _entity,float _convexRadius, JPH::ObjectLayer _layer) override;
+		void CreateBody(NuttyEntity& _entity,float _convexRadius, Nutty::CollisionLayers _layer) override;
 
 		void SetBodyPosition(glm::vec3 _position, NuttyPhysicsComponent* _physicsComp);
 		void SetBodyRotation(glm::quat _rotation, NuttyPhysicsComponent* _physicsComp);
