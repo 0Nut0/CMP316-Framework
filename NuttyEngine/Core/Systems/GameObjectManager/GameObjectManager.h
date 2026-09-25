@@ -36,7 +36,7 @@ namespace Nutty
 
 			std::sort(gameObjects.begin(), gameObjects.end(), [](const Nutty::NuttyGameObject* _A, const Nutty::NuttyGameObject* _b)
 				{
-					return _A->GetEntity().ent > _b->GetEntity().ent;
+					return _A->GetEntity().ent < _b->GetEntity().ent;
 				});
 			
 

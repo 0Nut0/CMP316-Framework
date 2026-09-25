@@ -49,7 +49,7 @@ namespace Nutty
 		broadPhaseInterface = new BroadPhaseInterface();
 		ObjectVsBroadphaseFilter = new ObjectVsBroadPhaseLayerFilter();
 		contactListener = new NuttyContactListener(_ecs,_gameObjectMan);
-		//broadPhaseLayerFilter = new NuttyBroadphaseLayerFilter();
+		broadPhaseLayerFilter = new BroadphaseLayerFilter();
 
 		_dt = 1 / 60.f;
 
@@ -81,6 +81,7 @@ namespace Nutty
 		settings.mNumPositionSteps = 1.f;//number of solver iterations for the bodies position
 		settings.mNumVelocitySteps = 1.f;//number of solver iterations for the velocity
 		settings.mPenetrationSlop = 0.01f;//unit metre value representing how much a body can sink into another
+		
 
 		system->SetPhysicsSettings(settings);
 		system->SetBodyActivationListener(bodyActivationListener);
@@ -88,8 +89,10 @@ namespace Nutty
 		
 		ObjectVsBroadphaseFilter->SetBroadphaseInterface(broadPhaseInterface);
 		objectPairFilter->SetBroadphaseInterface(broadPhaseInterface);
-		
+		broadPhaseLayerFilter->SetBroadphaseInterface(broadPhaseInterface);
+
 		system->Init(_maxBodies, _maxBodyMutexes, _maxBodyPairs, _maxContactConstraints, *broadPhaseInterface, *ObjectVsBroadphaseFilter, *objectPairFilter);
+
 
 		bodyInterface = &system->GetBodyInterface();
 	}
@@ -238,6 +241,9 @@ namespace Nutty
 		boxBody.mLinearDamping = physicsComponent->linearDamping;
 		boxBody.mAngularDamping = physicsComponent->angularDamping;
 		boxBody.mMassPropertiesOverride = massProperties;
+
+		if(physicsComponent->motionType == JPH::EMotionType::Kinematic || physicsComponent->motionType == JPH::EMotionType::Static)
+			boxBody.mCollideKinematicVsNonDynamic = true;
 
 		boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::MassAndInertiaProvided;
 		

@@ -19,9 +19,10 @@ void FPSPlayerController::Init()
 	//use ecs to get physics and transform components
 	
 	moveDir = { 0,0,0 };
+	inJump = false;
+	jumpHeightReached = false;
 
-
-
+	jumpHeight = 1.5f;
 
 
 }
@@ -39,44 +40,45 @@ void FPSPlayerController::HandleInput()
 		if (!canMove)
 			return;
 
-		glm::vec3 forward = transformComponent->forward;
-		glm::vec3 right = transformComponent->right;
-		glm::vec3 up = transformComponent->up;
+		glm::vec3 forward = cameraTransformComponent->forward;
+		glm::vec3 right = cameraTransformComponent->right;
+		glm::vec3 up = cameraTransformComponent->up;
 		forward.y = 0;
 		right.y = 0;
 
-		moveDir = { 0,0,0 };
+		moveDir.x = 0;
+		moveDir.z = 0;
 		isMoving = false;
 		//calculate combined direction vector based on input
 		if (input->IsKeyDown(NUTTY_KEYCODE_A))
 		{
 			isMoving = true;
-			moveDir += cameraTransformComponent->right;
+			moveDir += right;
 
 		}
 		if (input->IsKeyDown(NUTTY_KEYCODE_D))
 		{
 			isMoving = true;
-			moveDir += -cameraTransformComponent->right;
+			moveDir += -right;
 
 		}
 		if (input->IsKeyDown(NUTTY_KEYCODE_W))
 		{
 			isMoving = true;
-			moveDir += cameraTransformComponent->forward;
+			moveDir += forward;
 
 		}
 		if (input->IsKeyDown(NUTTY_KEYCODE_S))
 		{
 			isMoving = true;
-			moveDir += -cameraTransformComponent->forward;
+			moveDir += -forward;
 
 		}
-		if (grounded && input->IsKeyPressed(NUTTY_KEYCODE_SPACE))
+		if ((grounded && input->IsKeyPressed(NUTTY_KEYCODE_SPACE)) && !inJump)
 		{
 			isMoving = true;
 			inJump = true;
-			moveDir += glm::vec3{ 0, -1, 0 };
+			moveDir += glm::vec3{ 0, 1, 0 };
 		}
 }
 
@@ -85,45 +87,83 @@ void FPSPlayerController::Update(float _dt)
 	//update provided transform based on move direction, speed and if jumping add in jumpforce
 	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity->ent);
 	Nutty::NuttyTransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(cameraEntity->ent);
-	
-	
+	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity->ent);
+
+
 	//moveDirection = camForward * moveDir.z + camRight * moveDir.x;
 
 	//velocity.y = moveDir.y * -0.5f;//gravity value for now
 
 	//moveDir = (cameraTransformComponent->right * moveDir.x) + (cameraTransformComponent->forward * moveDir.z);
+	
 
-	moveDir.y = 0.f;
-		
-	if (glm::length(moveDir) >0.0001f)
-	{
-		moveDir = glm::normalize(moveDir);
-	}
-	else
-	{
-		moveDir = { 0,0,0 };
-	}
+	//if (glm::length(moveDir) > 0.0001f)
+	//{
+	//	moveDir = glm::normalize(moveDir);
+	//}
+	//else
+	//{
+	//	moveDir = { 0,moveDir.y,0 };
+	//}
 
-	if (isMoving) 
+	if (isMoving)
 	{
-		velocity = (moveDir * speed * 10.f)  * _dt;
+		//velocity = (moveDir * speed * 10.f) * _dt;
+		velocity.x = (moveDir.x * speed * 10.f) * _dt;
+		velocity.z = (moveDir.z * speed * 10.f) * _dt;
 		//std::cout << "Velocity : " << velocity.x << " : X " << velocity.y << " : Y " << velocity.z << " : Z " << std::endl;
 	}
-	else 
+	else
 	{
 		//swap this for deceleration
 		velocity.x = 0.f;
 		velocity.z = 0.f;
 	}
 
+	if (inJump)
+	{
+		grounded = false;
+		gravity = false;
+
+		//apply vertical velocity change in +ve y
+		velocity.y += (moveDir.y * jumpForce) * _dt;
+
+		//check my height from ground position
+		if (transformComponent->position.y >= jumpHeight) 
+		{
+			//i have reached my jump height
+			jumpHeightReached = true;
+			inJump = false;
+
+		}
+
+
+
+	}
+	
+	
+	if(jumpHeightReached)
+	{
+		//apply gravity
+		gravity = true;
+	}
+	
+	if (grounded) 
+	{
+		velocity.y = 0.f;
+		gravity = false;
+	}
+	else if(!inJump)
+	{
+		gravity = true;
+	}
 	//apply gravity if not grounded
-	if (!grounded)
+	if (gravity)
 	{
 		//float gravity = physics->GetGravity();
 		//velocity.y -= gravity;
 		velocity.y -= 0.01f;
 	}
-
 
 	physics->SetLinearVelocity(physicsComponent->id,velocity);
 
@@ -145,6 +185,7 @@ void FPSPlayerController::SetSpeed(float _speed)
 void FPSPlayerController::SetJumpForce(float _jumpForce)
 {
 	jumpForce = _jumpForce;
+
 }
 
 void FPSPlayerController::SetCanMove(bool _move)
@@ -155,4 +196,14 @@ void FPSPlayerController::SetCanMove(bool _move)
 void FPSPlayerController::SetGrounded(bool _grounded)
 {
 	grounded = _grounded;
+}
+
+void FPSPlayerController::EnableGravity(bool _gravity)
+{
+	gravity = _gravity;
+}
+
+void FPSPlayerController::SetGroundYPos(float _groundYpos)
+{
+	groundYpos = _groundYpos;
 }

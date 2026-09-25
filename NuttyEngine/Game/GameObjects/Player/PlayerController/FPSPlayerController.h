@@ -21,6 +21,10 @@ public:
 	 void SetJumpForce(float _jumpForce);
 	 void SetCanMove(bool _move);
 	 void SetGrounded(bool _grounded);
+	 void EnableGravity(bool _gravity);
+
+	 void SetGroundYPos(float _groundDist);
+
 
 private:
 
@@ -32,9 +36,15 @@ private:
 	bool inJump;
 	bool canMove;
 	bool isMoving;
+	bool gravity;
+	bool jumpHeightReached;
+
+
 	glm::vec3 moveDir;
 	glm::vec3 velocity;
 
+	float groundYpos;
+	float jumpHeight;
 
 
 

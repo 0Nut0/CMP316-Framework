@@ -67,4 +67,15 @@ namespace Nutty
 		BroadPhaseInterface* broadPhaseInterface;
 	};
 
+	class BroadphaseLayerFilter : JPH::BroadPhaseLayerFilter 
+	{
+	public:
+		BroadphaseLayerFilter() = default;
+		void SetBroadphaseInterface(BroadPhaseInterface* _interface);
+	protected:
+		bool ShouldCollide(JPH::BroadPhaseLayer _inlayer) const override;
+	private:
+		BroadPhaseInterface* broadPhaseInterface;
+	};
+
 }

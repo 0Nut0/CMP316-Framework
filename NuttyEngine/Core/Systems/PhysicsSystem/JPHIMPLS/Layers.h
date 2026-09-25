@@ -16,10 +16,7 @@ namespace Layers
 
 namespace ObjectLayers
 {
-	constexpr JPH::ObjectLayer MOVING(0u);
-	constexpr JPH::ObjectLayer PLAYER(1u);
-	constexpr JPH::ObjectLayer ENEMY(2u);
-	constexpr JPH::ObjectLayer GROUND(3u);
-	constexpr JPH::ObjectLayer NON_MOVING(4u);
-	constexpr JPH::ObjectLayer COUNT(5u);
+	constexpr JPH::ObjectLayer PLAYER(0u);
+	constexpr JPH::ObjectLayer GROUND(1u);
+	constexpr JPH::ObjectLayer COUNT(2u);
 }

@@ -54,7 +54,7 @@ void Ground::Init()
 	//also pass it along to physics system so it knows what object layer the body has. will look for a way to integrate this into the above function
 	physicsComponent->collisionLayer = Nutty::CollisionLayers::GROUND;
 	
-		
+	system->nutty_IPhysics->CreateBody(entity, 0.0001f, Nutty::CollisionLayers::GROUND);
 
 
 }

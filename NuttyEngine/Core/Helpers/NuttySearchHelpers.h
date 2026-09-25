@@ -12,13 +12,13 @@ namespace NuttySearchHelper
 	inline  Nutty::NuttyPlayerController* ControllerBinarySearch(std::vector<Nutty::NuttyPlayerController*>& container , entt::entity _entity)
 	{
 		int lower = 0;
-		int upper = container.size();
+		int upper = container.size() -1;
 		
 		//lower bound will shift up the container or upper bound will shift down the container to converge on the midpoint, each time the boundary shifts the midpoints value will change.
 		//the requested value will eventually be located at the midpoint.
 		while (lower <= upper) 
 		{
-			int	mid = lower + (upper + lower) / 2;
+			int	mid = lower + (upper - lower) / 2;
 			
 			entt::entity e = container[mid]->GetPlayerEntity()->ent;
 
@@ -28,7 +28,11 @@ namespace NuttySearchHelper
 				return container[mid];
 			}
 
-			if (e < _entity) 
+			if (mid == upper - 1)
+			{
+				return container[upper];
+			}
+			else if (e < _entity) 
 			{
 				lower = mid + 1;
 			}
@@ -45,11 +49,11 @@ namespace NuttySearchHelper
 	inline Nutty::NuttyGameObject* GameObjectBinarySearch(std::vector<Nutty::NuttyGameObject*>& _container, entt::entity _entity) 
 	{
 		int lower = 0;
-		int upper = _container.size();
+		int upper = _container.size() -1;
 
 		while (lower <= upper)
 		{
-			int	mid = lower + (upper + lower) / 2;
+			int	mid = lower + (upper - lower) / 2;
 
 			entt::entity e = _container[mid]->GetEntity().ent;
 
@@ -59,7 +63,10 @@ namespace NuttySearchHelper
 				return _container[mid];
 			}
 
-			if (e < _entity)
+			
+
+			
+			else if (e < _entity)
 			{
 				lower = mid + 1;
 			}
@@ -68,7 +75,7 @@ namespace NuttySearchHelper
 				upper = mid - 1;
 			}
 		}
-		return nullptr;
+		return _container[lower];
 	}
 
 

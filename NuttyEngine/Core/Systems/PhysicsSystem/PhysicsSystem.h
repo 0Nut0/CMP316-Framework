@@ -19,7 +19,7 @@ namespace Nutty
 	class BroadPhaseInterface;
 	class ObjectVsBroadPhaseLayerFilter;
 	class ObjectPairFilter;             
-	class NuttyBroadphaseLayerFilter;
+	class BroadphaseLayerFilter;
 	
 	class NuttyGameObjectManager;
 
@@ -81,7 +81,7 @@ namespace Nutty
 
 		NuttyBodyActivationListener* bodyActivationListener;
 		NuttyContactListener* contactListener;
-		NuttyBroadphaseLayerFilter* broadPhaseLayerFilter;
+		BroadphaseLayerFilter* broadPhaseLayerFilter;
 		BroadPhaseInterface* broadPhaseInterface;
 		ObjectVsBroadPhaseLayerFilter* ObjectVsBroadphaseFilter;
 		ObjectPairFilter* objectPairFilter;

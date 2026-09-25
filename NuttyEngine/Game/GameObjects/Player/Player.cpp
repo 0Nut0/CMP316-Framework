@@ -86,8 +86,8 @@ void Player::Init()
 	{
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
-		playerController->SetJumpForce(20.f);//in newtons
-		playerController->SetSpeed(2000.f);//in units per second
+		playerController->SetJumpForce(5.f);//in newtons
+		playerController->SetSpeed(100.f);//in units per second
 
 		Nutty::NuttyEntity* cameraEntity = system->nutty_ICameraSystem->GetActiveCameraEntity();
 		playerController->SetCameraEntity(*cameraEntity);
@@ -142,6 +142,7 @@ void Player::OnCollisionEnter(entt::entity _other)
 {
 	//get physics component of other entity
 	Nutty::NuttyPhysicsComponent* physics = system->nutty_ECS->GetComponent<Nutty::NuttyPhysicsComponent>(_other);
+	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
 
 	//check its object layer
 	if (physics->collisionLayer == Nutty::CollisionLayers::GROUND) 
@@ -150,5 +151,8 @@ void Player::OnCollisionEnter(entt::entity _other)
 		FPSPlayerController* controller = system->nutty_playerSystem->GetPlayerControllerInstance<FPSPlayerController>(entity);
 
 		controller->SetGrounded(true);
+
+		controller->SetGroundYPos(transformComponent->position.y);
+
 	}
 }

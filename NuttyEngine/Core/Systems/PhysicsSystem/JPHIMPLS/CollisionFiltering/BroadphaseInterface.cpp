@@ -82,6 +82,8 @@ void Nutty::ObjectVsBroadPhaseLayerFilter::SetBroadphaseInterface(BroadPhaseInte
 	broadPhaseInterface = _interface;
 }
 
+
+
 //
 
 
@@ -97,11 +99,10 @@ bool Nutty::ObjectPairFilter::ShouldCollide(JPH::ObjectLayer _inLayer1, JPH::Obj
 	int index = static_cast<int>(_inLayer2);
 
 	//grab the sub array that has the bools for ignore , overlap , block. in that order
-	bool* arr = data.IgnoreOverlapBlock[index].data();
+	bool block = data.IgnoreOverlapBlock[index][2];
 
-	//here we only need to see if a collision is possible. so by checking if ignore is false then the others will be true if initialised correctly
-
-	if (arr[1] || arr[2])
+	//only need to know if collision is possible so check if this layer can block the other ignore and overlap will be checked inside the contact listener
+	if (block)
 		return true;
 
 	return false;
@@ -113,5 +114,21 @@ void Nutty::ObjectPairFilter::SetBroadphaseInterface(BroadPhaseInterface* _inter
 	broadPhaseInterface = _interface;
 }
 
+
+//
+
+//BroadPhaseLayerFilter
+
+
+bool Nutty::BroadphaseLayerFilter::ShouldCollide(JPH::BroadPhaseLayer _inlayer) const
+{
+	//allows testing on all layers
+	return true;
+}
+
+void Nutty::BroadphaseLayerFilter::SetBroadphaseInterface(BroadPhaseInterface* _interface)
+{
+	broadPhaseInterface = _interface;
+}
 
 //
