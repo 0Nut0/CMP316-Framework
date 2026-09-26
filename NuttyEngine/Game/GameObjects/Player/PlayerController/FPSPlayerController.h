@@ -30,6 +30,9 @@ private:
 
 	float speed;
 	float jumpForce;
+	float jumpDecayRate;
+	float groundYpos;
+	float jumpHeight;
 	
 
 	bool grounded;
@@ -39,12 +42,12 @@ private:
 	bool gravity;
 	bool jumpHeightReached;
 
+	bool calcJumpVel;
 
 	glm::vec3 moveDir;
 	glm::vec3 velocity;
 
-	float groundYpos;
-	float jumpHeight;
+	float dt = 1 / 60.f;
 
 
 

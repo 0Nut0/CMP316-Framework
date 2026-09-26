@@ -186,6 +186,8 @@ bool Nutty::NuttyCore::Run()
 		//	SwapContext();
 		//	contextChanged = false;
 		//}
+		//ensures old values arent maintained
+		nutty_Input->setKey(0);
 	}
 
 	if (!window)
@@ -331,6 +333,7 @@ void Nutty::NuttyCore::HandleWindowEvents(bool* _quit)
 
 		}
 	}
+	
 }
 
 //send any GUI elements using NuttyGui

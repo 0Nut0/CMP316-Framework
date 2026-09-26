@@ -86,8 +86,8 @@ void Player::Init()
 	{
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
-		playerController->SetJumpForce(5.f);//in newtons
-		playerController->SetSpeed(100.f);//in units per second
+		playerController->SetJumpForce(1000.f);//in newtons
+		playerController->SetSpeed(50.f);//in units per second
 
 		Nutty::NuttyEntity* cameraEntity = system->nutty_ICameraSystem->GetActiveCameraEntity();
 		playerController->SetCameraEntity(*cameraEntity);
@@ -107,7 +107,7 @@ void Player::Init()
 
 	renderInfo->visible = false;
 
-	system->nutty_IPhysics->CreateBody(entity, 0.01f, Nutty::CollisionLayers::PLAYER);
+	system->nutty_IPhysics->CreateBody(entity, 0.1f, Nutty::CollisionLayers::PLAYER);
 
 
 	//transform->position = _position;

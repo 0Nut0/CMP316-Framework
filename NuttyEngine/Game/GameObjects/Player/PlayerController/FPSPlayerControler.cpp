@@ -4,6 +4,10 @@
 #include "Components/CameraComponent.h"
 #include "Input/KeyCodes.h"
 
+#define GLM_ENABLE_EXPERIMENTAL
+#include "glm//gtx/compatibility.hpp"
+
+
 FPSPlayerController::FPSPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::INuttyECS* _ecs,Nutty::NuttyEntity* _entity) : Nutty::NuttyPlayerController(_input,_physics,_ecs, _entity)
 {
 	
@@ -23,7 +27,8 @@ void FPSPlayerController::Init()
 	jumpHeightReached = false;
 
 	jumpHeight = 1.5f;
-
+	jumpDecayRate =  3.f;
+	calcJumpVel = false;
 
 }
 
@@ -78,7 +83,9 @@ void FPSPlayerController::HandleInput()
 		{
 			isMoving = true;
 			inJump = true;
-			moveDir += glm::vec3{ 0, 1, 0 };
+			calcJumpVel = true;
+			moveDir = glm::vec3{ 0, 1, 0 };
+
 		}
 }
 
@@ -109,8 +116,8 @@ void FPSPlayerController::Update(float _dt)
 	if (isMoving)
 	{
 		//velocity = (moveDir * speed * 10.f) * _dt;
-		velocity.x = (moveDir.x * speed * 10.f) * _dt;
-		velocity.z = (moveDir.z * speed * 10.f) * _dt;
+		velocity.x = (moveDir.x * speed * 10.f) * dt;
+		velocity.z = (moveDir.z * speed * 10.f) * dt;
 		//std::cout << "Velocity : " << velocity.x << " : X " << velocity.y << " : Y " << velocity.z << " : Z " << std::endl;
 	}
 	else
@@ -126,16 +133,51 @@ void FPSPlayerController::Update(float _dt)
 		gravity = false;
 
 		//apply vertical velocity change in +ve y
-		velocity.y += (moveDir.y * jumpForce) * _dt;
-
-		//check my height from ground position
-		if (transformComponent->position.y >= jumpHeight) 
+		
+		
+		
+		
+		//set jump velocity once
+		if (calcJumpVel) 
 		{
-			//i have reached my jump height
-			jumpHeightReached = true;
-			inJump = false;
-
+			velocity.y = moveDir.y * (jumpForce * dt);
+			std::cout << "JumpVel :" << velocity.y <<std::endl;
+			calcJumpVel = false;
 		}
+
+
+
+		//as long as jump vel is > 0 apply decceleration constantly to shrink it
+		if (velocity.y > 0) 
+		{
+			velocity.y -= jumpDecayRate * dt;
+		}
+		else
+		{
+			//if velocity.y is ==0
+			inJump = false;
+			jumpHeightReached = true;
+		}
+
+		//if (velocity.y != 0) 
+		//{
+		//	velocity.y = glm::lerp(velocity, { 0,0,0 }, jumpDecayRate * _dt).y;
+		//}
+		//check my height from ground position
+		//if (transformComponent->position.y >= jumpHeight) 
+		//{
+		//	//i have reached my jump height
+		//	jumpHeightReached = true;
+		//	inJump = false;
+		//}
+
+		//if (velocity.y <=0.f) 
+		//{
+		//	//i have reached my jump height
+		//	jumpHeightReached = true;
+		//	inJump = false;
+
+		//}
 
 
 
@@ -146,6 +188,7 @@ void FPSPlayerController::Update(float _dt)
 	{
 		//apply gravity
 		gravity = true;
+		jumpHeightReached = false;
 	}
 	
 	if (grounded) 
@@ -162,7 +205,7 @@ void FPSPlayerController::Update(float _dt)
 	{
 		//float gravity = physics->GetGravity();
 		//velocity.y -= gravity;
-		velocity.y -= 0.01f;
+		velocity.y -= 1.f * dt;
 	}
 
 	physics->SetLinearVelocity(physicsComponent->id,velocity);

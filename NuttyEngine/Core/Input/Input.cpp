@@ -18,7 +18,6 @@ namespace Nutty
 	{
 		if (_key == key) 
 		{
-			key = 0;
 			return true;
 		}
 		return false;
