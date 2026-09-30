@@ -2,6 +2,7 @@
 #pragma once 
 #include "External/entt/entt.hpp"
 #include "SharedInterfaces/INuttyTimeManager.h"
+#include <DirectXMath.h>
 namespace Nutty 
 {
 	class NuttyECS;
@@ -16,7 +17,11 @@ namespace Nutty
 		void Shutdown();
 		void Update();
 		//time since application began
-		float ElapsedTime() override;
+		double ElapsedTime() override;
+
+		double GetConsumableTime();
+		void SetConsumableTime(double _time);
+
 		//Frames per second
 		float FPS() override;
 
@@ -25,16 +30,19 @@ namespace Nutty
 		//listener function for the creation of time component
 		void OnTimeComponentCreate(entt::registry& _reg, entt::entity _ent);
 
+
+
 		void SetStepTime(bool _state) override;
 
 	private:
-		float elapsedTime;
-		float fps;
-		float deltaTime;
+		double elapsedTime;
+		int fps;
+		double deltaTime;
+		double frameTime;
 
 		float prevTime;
 		float currentTime;
-
+		float consumableTime;
 		bool stepTime;
 
 		NuttyECS* ecs;

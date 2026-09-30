@@ -84,7 +84,14 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	system->nutty_ICameraSystem->Update(_dt);
 	system->nutty_ECS->Update(_dt);
 
-	system->nutty_IPhysics->Update(_dt);
+	double accTime = system->nutty_timeManager->AccumulatedTime();
+	
+	if (accTime >= _dt)
+	{
+		system->nutty_IPhysics->Update(_dt);
+		//consume the time 
+		system->nutty_timeManager->SetAccumulatedTime(accTime - _dt);
+	}
 
 	scenes[scene]->HandleGUI();
 

@@ -11,7 +11,7 @@ namespace Nutty
 		stepTime = true;
 		prevTime = 0.f;
 		currentTime = 0.f;
-		deltaTime = 0.f;
+		deltaTime = 0.01f;
 		elapsedTime = 0.f;
 	}
 
@@ -54,6 +54,8 @@ namespace Nutty
 		}
 	}
 
+
+
 	void NuttyTimeManager::SetStepTime(bool _state)
 	{
 		stepTime = _state;
@@ -62,16 +64,29 @@ namespace Nutty
 	void NuttyTimeManager::Update() 
 	{
 		fps = 1.f / deltaTime;
-	
+			
 		
 		if (stepTime) {
 		
 			prevTime = currentTime;
 			currentTime = SDL_GetPerformanceCounter();
 			
-			//calculate delta time in seconds
+//			calculate delta time in seconds
 			deltaTime = (double)((currentTime - prevTime)/ (double)SDL_GetPerformanceFrequency());
+	
+
 			elapsedTime += deltaTime;
+
+			//clamp dt if it ever runs over. good if you tab out so tabbign bac in doesnt break stuff
+			if (deltaTime >= 0.25f)
+				deltaTime = 0.25f;
+
+			//consumable time. will allow for running of multiple physics steps before rendering to synch physics up properly
+			consumableTime +=deltaTime;
+
+
+			//put a slight clamp on deltaTime 
+
 
 			//std::cout << "deltaTime :" << deltaTime << std::endl;
 			
@@ -97,9 +112,19 @@ namespace Nutty
 
 	}
 
-	float NuttyTimeManager::ElapsedTime()
+	double NuttyTimeManager::ElapsedTime()
 	{
 		return elapsedTime;
+	}
+
+	double NuttyTimeManager::GetConsumableTime()
+	{
+		return consumableTime;
+	}
+
+	void NuttyTimeManager::SetConsumableTime( double _time)
+	{
+	 consumableTime = _time;
 	}
 
 	float NuttyTimeManager::FPS()

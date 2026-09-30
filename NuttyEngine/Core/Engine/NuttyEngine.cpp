@@ -82,11 +82,13 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_system->nutty_ImGui = nutty_ImGui.get();
 	nutty_system->nutty_playerSystem = nutty_PlayerSystem.get();
 	nutty_system->nutty_gameObjectManager = nutty_gameObjectManager.get();
+	nutty_system->nutty_timeManager = nutty_TimeManager.get();
 
 	nutty_EditorSystem->ecs = nutty_ECS.get();
 	nutty_EditorSystem->sceneManager = nutty_SceneManager.get();
 	nutty_EditorSystem->renderer = nutty_Renderer.get();
 	nutty_EditorSystem->gui = nutty_ImGui.get();
+	
 	//create shaders and init any of their parameters
 	nutty_Physics->SetNumCollisionSteps(4.f);
 	nutty_Physics->Init(1024, 512, 200, 200);
