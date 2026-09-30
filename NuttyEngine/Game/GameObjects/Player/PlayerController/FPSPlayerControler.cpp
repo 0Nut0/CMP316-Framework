@@ -27,8 +27,9 @@ void FPSPlayerController::Init()
 	jumpHeightReached = false;
 
 	jumpHeight = 1.5f;
-	jumpDecayRate =  3.f;
+	jumpDecayRate =  6.f;
 	calcJumpVel = false;
+	velocity = { 0,0,0 };
 
 }
 
@@ -115,6 +116,7 @@ void FPSPlayerController::Update(float _dt)
 
 	if (isMoving)
 	{
+		moveDir = glm::normalize(moveDir);
 		//velocity = (moveDir * speed * 10.f) * _dt;
 		velocity.x = (moveDir.x * speed * 10.f) * dt;
 		velocity.z = (moveDir.z * speed * 10.f) * dt;
@@ -140,7 +142,7 @@ void FPSPlayerController::Update(float _dt)
 		//set jump velocity once
 		if (calcJumpVel) 
 		{
-			velocity.y = moveDir.y * (jumpForce * dt);
+			velocity.y = (moveDir.y * jumpForce) * dt;
 			std::cout << "JumpVel :" << velocity.y <<std::endl;
 			calcJumpVel = false;
 		}
@@ -205,7 +207,7 @@ void FPSPlayerController::Update(float _dt)
 	{
 		//float gravity = physics->GetGravity();
 		//velocity.y -= gravity;
-		velocity.y -= 1.f * dt;
+		velocity.y -= 6.f * dt;
 	}
 
 	physics->SetLinearVelocity(physicsComponent->id,velocity);

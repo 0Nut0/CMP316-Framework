@@ -47,7 +47,7 @@ private:
 	glm::vec3 moveDir;
 	glm::vec3 velocity;
 
-	float dt = 1 / 60.f;
+	float dt = 1.f / 60.f;
 
 
 

@@ -51,7 +51,7 @@ namespace Nutty
 		contactListener = new NuttyContactListener(_ecs,_gameObjectMan);
 		broadPhaseLayerFilter = new BroadphaseLayerFilter();
 
-		_dt = 1 / 60.f;
+		dt = 1.f / 60.f;
 
 	}
 	NuttyPhysics::~NuttyPhysics()
@@ -146,7 +146,7 @@ namespace Nutty
 
 		//optimisation function in case multiple bodies are added in one frame
 		//system->OptimizeBroadPhase();
-		system->Update(_dt, collisionSteps, allocator, jobSystem);
+		system->Update(dt, collisionSteps, allocator, jobSystem);
 
 	}
 

@@ -38,7 +38,7 @@ void Player::Init()
 		physicsComponent->angularDamping = 50.f;
 		physicsComponent->linearDamping = 50.f;
 		physicsComponent->friction = 0.5f;
-		physicsComponent->gravityFactor = 0.25f;
+		physicsComponent->gravityFactor = 0.50f;
 		physicsComponent->inertiaMultiplier = 0.1f;
 		physicsComponent->mass = 10.f;
 		physicsComponent->restitution = 0.0f;
@@ -65,7 +65,7 @@ void Player::Init()
 	}
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
 
-	system->nutty_playerSystem->SetPosition({0.f,500.f,0.f}, entity);
+	system->nutty_playerSystem->SetPosition({0.f,150.f,0.f}, entity);
 
 	if (transformComponent) 
 	{
@@ -86,7 +86,7 @@ void Player::Init()
 	{
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
-		playerController->SetJumpForce(1000.f);//in newtons
+		playerController->SetJumpForce(200.f);//in newtons
 		playerController->SetSpeed(50.f);//in units per second
 
 		Nutty::NuttyEntity* cameraEntity = system->nutty_ICameraSystem->GetActiveCameraEntity();
@@ -132,9 +132,16 @@ void Player::Init()
 void Player::OnUpdate(float _dt)
 {
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
+	//first apply any delayed data 
+	if (!queuedData.dataApplied)
+	{
+		//system->nutty_playerSystem->SetPosition(queuedData.newPosition + transformComponent->scale/2.f , entity);
+
+		queuedData.dataApplied = true;
+	}
 
 	//specific player code for game
-	//std::cout << "Player Position : " << transformComponent->position.x << " : X | " << transformComponent->position.y << " y : | " << transformComponent->position.z << " : z |" << std::endl;
+	std::cout << "Player Position : " << transformComponent->position.x << " : X | " << transformComponent->position.y << " y : | " << transformComponent->position.z << " : z |" << std::endl;
 
 }
 
@@ -149,10 +156,14 @@ void Player::OnCollisionEnter(entt::entity _other)
 	{
 		//make sure the player is grounded 
 		FPSPlayerController* controller = system->nutty_playerSystem->GetPlayerControllerInstance<FPSPlayerController>(entity);
+		Nutty::NuttyTransformComponent* groundTransformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(_other);
 
 		controller->SetGrounded(true);
 
-		controller->SetGroundYPos(transformComponent->position.y);
-
+		if (groundTransformComponent) 
+		{
+			queuedData.newPosition = groundTransformComponent->position;
+			queuedData.dataApplied = false;
+		}
 	}
 }

@@ -92,7 +92,7 @@ namespace Nutty
 
 		std::map<JPH::BodyID, NuttyEntity> bodyMap;
 
-		float _dt;
+		float dt;
 		int collisionSteps;
 	};
 }
