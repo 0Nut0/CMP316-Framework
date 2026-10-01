@@ -110,12 +110,6 @@ int Nutty::Logger::PushMessages(void* data)
 {
 	//function given to thread to print all messages until theres none left
 
-	//std::unique_lock<std::mutex> lock(messagesLock);
-
-	//messagesAccess.wait(lock, [&] {return aMessageIsReady; });
-
-		//messages.pop_back();
-	//cast data to the vector 
 	std::vector<LoggerMessage>* messageVec = static_cast<std::vector<LoggerMessage>*>(data);
 	LoggerMessage message;
 

@@ -372,6 +372,15 @@ void Nutty::NuttyCore::HandleEngineGUI()
 	//	
 	//	nutty_ImGui->NuttyGUIEnd();
 	//}
+
+	nutty_ImGui->NuttyGUIBegin("DEBUG:");
+
+		std::string dtString = "DeltaTime" + std::to_string(nutty_TimeManager->DeltaTime());
+		nutty_ImGui->NuttyGUICreateText(dtString.c_str());
+
+	nutty_ImGui->NuttyGUIEnd();
+
+
 }
 
 //void Nutty::EngineApp::PrepareSwapContext(EngineState _state)

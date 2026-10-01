@@ -87,13 +87,12 @@ namespace Nutty
 			elapsedTime += deltaTime;
 
 			//clamp dt if it ever runs over. good if you tab out so tabbign bac in doesnt break stuff
-			if (deltaTime >= 0.25f)
-				deltaTime = 0.25f;
+			if (deltaTime >= 1.f)
+				deltaTime = fixedDeltaTime;
 
 			//consumable time. will allow for a fixed update rate of certain systems so on different machines they update at the same time
 			consumableTime +=deltaTime;
 
-			logger->PrintMessage(deltaTime, LogMessageType::LOG_DEBUG);
 
 			//put a slight clamp on deltaTime 
 

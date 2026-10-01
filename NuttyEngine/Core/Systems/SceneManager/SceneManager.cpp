@@ -90,7 +90,7 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	{
 		system->nutty_IPhysics->Update(_dt);
 		//consume the time 
-		system->nutty_timeManager->SetConsumableTime(accTime - _dt);
+		system->nutty_timeManager->SetConsumableTime(accTime - fixedDeltaTime);
 	}
 
 	scenes[scene]->HandleGUI();
