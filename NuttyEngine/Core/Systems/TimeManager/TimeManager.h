@@ -2,10 +2,12 @@
 #pragma once 
 #include "External/entt/entt.hpp"
 #include "SharedInterfaces/INuttyTimeManager.h"
-#include <DirectXMath.h>
+
+#include "SDL3/SDL_time.h"
 namespace Nutty 
 {
 	class NuttyECS;
+	class Logger;
 	class NuttyTimeManager : public INuttyTimeManager
 	{
 	public:
@@ -13,38 +15,42 @@ namespace Nutty
 		NuttyTimeManager();
 		~NuttyTimeManager();
 
-		void Init(NuttyECS* _ecs);
+		void Init(NuttyECS* _ecs, Logger* _logger);
 		void Shutdown();
 		void Update();
 		//time since application began
-		double ElapsedTime() override;
+		float ElapsedTime() override;
 
-		double GetConsumableTime();
-		void SetConsumableTime(double _time);
+		float GetConsumableTime();
+		void SetConsumableTime(float _time);
 
 		//Frames per second
 		float FPS() override;
 
 		float DeltaTime() override;
+		float FixedDeltaTime() override;
 
 		//listener function for the creation of time component
 		void OnTimeComponentCreate(entt::registry& _reg, entt::entity _ent);
 
 
+		void GetRealTime(SDL_Time* _ticks);
+
 
 		void SetStepTime(bool _state) override;
 
 	private:
-		double elapsedTime;
+		float elapsedTime;
 		int fps;
-		double deltaTime;
-		double frameTime;
+		float deltaTime;
+		float fixedDeltaTime;
 
-		float prevTime;
-		float currentTime;
+		uint64_t prevTime;
+		uint64_t currentTime;
 		float consumableTime;
 		bool stepTime;
 
 		NuttyECS* ecs;
+		Logger* logger;
 	};
 }

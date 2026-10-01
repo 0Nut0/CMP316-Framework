@@ -87,7 +87,7 @@ void Player::Init()
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
 		playerController->SetJumpForce(200.f);//in newtons
-		playerController->SetSpeed(50.f);//in units per second
+		playerController->SetSpeed(5.f);//in units per second
 
 		Nutty::NuttyEntity* cameraEntity = system->nutty_ICameraSystem->GetActiveCameraEntity();
 		playerController->SetCameraEntity(*cameraEntity);
@@ -141,7 +141,7 @@ void Player::OnUpdate(float _dt)
 	}
 
 	//specific player code for game
-	std::cout << "Player Position : " << transformComponent->position.x << " : X | " << transformComponent->position.y << " y : | " << transformComponent->position.z << " : z |" << std::endl;
+	//std::cout << "Player Position : " << transformComponent->position.x << " : X | " << transformComponent->position.y << " y : | " << transformComponent->position.z << " : z |" << std::endl;
 
 }
 

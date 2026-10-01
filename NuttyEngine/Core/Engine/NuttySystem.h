@@ -10,6 +10,7 @@
 #include "PrivateInterfaces/INuttyGui.h"
 #include "SharedInterfaces/NuttyIECS.h"
 #include "SharedInterfaces/INuttyTimeManager.h"
+#include "SharedInterfaces/ILogger.h"
 //#include "SharedInterfaces/INuttyPlayerSystem.h"
 
 
@@ -32,7 +33,8 @@ namespace Nutty
 		INuttyGui* nutty_ImGui;
 		NuttyPlayerSystem* nutty_playerSystem;
 		NuttyGameObjectManager* nutty_gameObjectManager;
-		//NuttyGameObjectManager* objMan;
 		INuttyTimeManager* nutty_timeManager;
+		ILogger* nutty_logger;
+
 	};
 }

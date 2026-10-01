@@ -33,5 +33,7 @@ namespace Nutty
 		std::vector<NuttyScene*> scenes;
 
 		NuttySystem* system;
+
+		float fixedDeltaTime;
 	};
 }

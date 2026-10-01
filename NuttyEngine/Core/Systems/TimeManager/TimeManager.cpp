@@ -3,6 +3,7 @@
 #include "Systems/ECS/NuttyECS.h"
 #include "SDL3/SDL.h"
 #include <iostream>
+#include "Systems/Logger/Logger.h"
 
 namespace Nutty 
 {
@@ -11,8 +12,10 @@ namespace Nutty
 		stepTime = true;
 		prevTime = 0.f;
 		currentTime = 0.f;
-		deltaTime = 0.01f;
+		deltaTime = 0.f;
 		elapsedTime = 0.f;
+		fixedDeltaTime = 1.f / 60.f;
+		consumableTime = 0.f;
 	}
 
 	NuttyTimeManager::~NuttyTimeManager()
@@ -21,12 +24,13 @@ namespace Nutty
 	}
 
 
-	void NuttyTimeManager::Init(NuttyECS* _ecs) 
+	void NuttyTimeManager::Init(NuttyECS* _ecs, Logger* _logger) 
 	{
 		//add entt listener for the creation of a timeComponent
 		/*entt::delegate<TimeComponent()> del;
 		del.connect<NuttyTimeManager::OnTimeComponentCreate>();*/
 		ecs = _ecs;
+		logger = _logger;
 
 		ecs->SetCurrentRegistry(REGISTRY::MAIN); 
 		ecs->Registry()->on_construct<Nutty::TimeComponent>().connect<&NuttyTimeManager::OnTimeComponentCreate>(this);
@@ -54,6 +58,11 @@ namespace Nutty
 		}
 	}
 
+	void NuttyTimeManager::GetRealTime(SDL_Time* _ticks)
+	{
+		SDL_GetCurrentTime(_ticks);
+	}
+
 
 
 	void NuttyTimeManager::SetStepTime(bool _state)
@@ -68,22 +77,23 @@ namespace Nutty
 		
 		if (stepTime) {
 		
-			prevTime = currentTime;
 			currentTime = SDL_GetPerformanceCounter();
 			
 //			calculate delta time in seconds
-			deltaTime = (double)((currentTime - prevTime)/ (double)SDL_GetPerformanceFrequency());
-	
-
+			deltaTime = (((float)(currentTime - prevTime)) * 1000.f )/ (float)SDL_GetPerformanceFrequency();
+			prevTime = currentTime;
+			
+			//std::cout << "\r DeltaTime" << deltaTime << " || Consumable Time" << consumableTime << " || ElapsedTime :" << elapsedTime << std::flush;
 			elapsedTime += deltaTime;
 
 			//clamp dt if it ever runs over. good if you tab out so tabbign bac in doesnt break stuff
 			if (deltaTime >= 0.25f)
 				deltaTime = 0.25f;
 
-			//consumable time. will allow for running of multiple physics steps before rendering to synch physics up properly
+			//consumable time. will allow for a fixed update rate of certain systems so on different machines they update at the same time
 			consumableTime +=deltaTime;
 
+			logger->PrintMessage(deltaTime, LogMessageType::LOG_DEBUG);
 
 			//put a slight clamp on deltaTime 
 
@@ -112,19 +122,19 @@ namespace Nutty
 
 	}
 
-	double NuttyTimeManager::ElapsedTime()
+	float NuttyTimeManager::ElapsedTime()
 	{
 		return elapsedTime;
 	}
 
-	double NuttyTimeManager::GetConsumableTime()
+	float NuttyTimeManager::GetConsumableTime()
 	{
 		return consumableTime;
 	}
 
-	void NuttyTimeManager::SetConsumableTime( double _time)
+	void NuttyTimeManager::SetConsumableTime(float _time)
 	{
-	 consumableTime = _time;
+		consumableTime = _time;
 	}
 
 	float NuttyTimeManager::FPS()
@@ -135,6 +145,10 @@ namespace Nutty
 	float NuttyTimeManager::DeltaTime()
 	{
 		return deltaTime;
+	}
+	float NuttyTimeManager::FixedDeltaTime()
+	{
+		return fixedDeltaTime;
 	}
 }
 

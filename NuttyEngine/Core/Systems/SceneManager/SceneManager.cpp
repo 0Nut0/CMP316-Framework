@@ -17,7 +17,7 @@ Nutty::NuttySceneManager::~NuttySceneManager()
 
 void Nutty::NuttySceneManager::Init(/*Nutty::NuttyResourceManager* _resourceManager*/) 
 {
-	
+	fixedDeltaTime = system->nutty_timeManager->FixedDeltaTime();
 }
 
 void Nutty::NuttySceneManager::Reset()
@@ -84,13 +84,13 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	system->nutty_ICameraSystem->Update(_dt);
 	system->nutty_ECS->Update(_dt);
 
-	double accTime = system->nutty_timeManager->AccumulatedTime();
+	double accTime = system->nutty_timeManager->GetConsumableTime();
 	
-	if (accTime >= _dt)
+	if (accTime >= fixedDeltaTime)
 	{
 		system->nutty_IPhysics->Update(_dt);
 		//consume the time 
-		system->nutty_timeManager->SetAccumulatedTime(accTime - _dt);
+		system->nutty_timeManager->SetConsumableTime(accTime - _dt);
 	}
 
 	scenes[scene]->HandleGUI();

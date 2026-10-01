@@ -8,7 +8,6 @@ namespace Nutty
 	{
 		system = _system;
 
-		std::cout << "I Am GameObject : " << _name << ", Creating Entity" << std::endl;
 		entity = *system->nutty_ECS->Create(_name,true);
 
 	}
