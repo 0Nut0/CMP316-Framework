@@ -15,37 +15,51 @@ public:
 	 void HandleInput() override;
 	 void Update(float _dt) override;
 
-
+	 glm::vec3 GetVelocity();
 
 	 void SetSpeed(float _speed);
+	 void SetMaxSpeed(float _speed);
+	 void SetMaxSpeedY(float _speed);
+	 
 	 void SetJumpForce(float _jumpForce);
 	 void SetCanMove(bool _move);
 	 void SetGrounded(bool _grounded);
+	 
+	 void SetFriction(float _friction);
+	 void SetAirFriction(float _airfriction);
+
+
 	 void EnableGravity(bool _gravity);
-
+	 void SetInJump(bool _state);
 	 void SetGroundYPos(float _groundDist);
-
-
 private:
 
+
+
+
 	float speed;
+	float maxSpeed;
+	float maxSpeedY;
 	float jumpForce;
-	float jumpDecayRate;
+	float mass;
 	float groundYpos;
 	float jumpHeight;
-	
+	float friction;
+	float airFriction;
 
 	bool grounded;
 	bool inJump;
 	bool canMove;
 	bool isMoving;
 	bool gravity;
-	bool jumpHeightReached;
+	bool JumpImpulseAdded;
 
 	bool calcJumpVel;
 
 	glm::vec3 moveDir;
 	glm::vec3 velocity;
+
+
 
 	float dt = 1.f / 60.f;
 

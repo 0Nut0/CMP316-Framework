@@ -80,7 +80,7 @@ namespace Nutty
 		settings.mBaumgarte = 0.5f;//fixes bodies position error by a certain amount to preserve the real location of the body, as a percentage from 0 - 1
 		settings.mNumPositionSteps = 1.f;//number of solver iterations for the bodies position
 		settings.mNumVelocitySteps = 1.f;//number of solver iterations for the velocity
-		settings.mPenetrationSlop = 0.01f;//unit metre value representing how much a body can sink into another
+		settings.mPenetrationSlop = 0.0f;//unit metre value representing how much a body can sink into another
 		
 
 		system->SetPhysicsSettings(settings);

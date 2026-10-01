@@ -43,12 +43,13 @@ namespace Nutty
 		//inline functions do not require exporting as the compiler copies them directly into the games translation unit
 		template<typename ControllerType>
 		requires std::derived_from<ControllerType, NuttyPlayerController>
-		inline void CreatePlayerControllerInstance(NuttyEntity& _playerEntity) 
+		inline ControllerType* CreatePlayerControllerInstance(NuttyEntity& _playerEntity) 
 		{
 			//push back a player controller instance and assign its id to the player so the player can access that controllers data, controllers will be handled based on the player GameObject making a call to the system to handleInput passing id of the controller to handle
 			//called inside of the player gameobject passing its entity
 			playerControllers.emplace_back(new ControllerType(input, physics, ecs, &_playerEntity));
 			playerControllers.back()->Init();
+			return (ControllerType*)playerControllers.back();
 		};
 
 		template<typename ControllerType>

@@ -24,13 +24,16 @@ void FPSPlayerController::Init()
 	
 	moveDir = { 0,0,0 };
 	inJump = false;
-	jumpHeightReached = false;
+	JumpImpulseAdded = false;
 
-	jumpHeight = 1.5f;
-	jumpDecayRate =  1.5f;
+	jumpHeight = 500.f;
+	mass =  5.f;
 	calcJumpVel = false;
 	velocity = { 0,0,0 };
-
+	maxSpeed = 0.f;
+	friction = 0.009f;
+	airFriction = 0.0001f;
+	maxSpeedY = 200.f;
 }
 
 void FPSPlayerController::HandleInput()
@@ -52,8 +55,7 @@ void FPSPlayerController::HandleInput()
 		forward.y = 0;
 		right.y = 0;
 
-		moveDir.x = 0;
-		moveDir.z = 0;
+		moveDir = { 0,0,0 };
 		isMoving = false;
 		//calculate combined direction vector based on input
 		if (input->IsKeyDown(NUTTY_KEYCODE_A))
@@ -84,8 +86,10 @@ void FPSPlayerController::HandleInput()
 		{
 			isMoving = true;
 			inJump = true;
-			calcJumpVel = true;
-			moveDir = glm::vec3{ 0, 1, 0 };
+			grounded = false;
+			JumpImpulseAdded = false;
+			moveDir.y = 0;
+			moveDir += glm::vec3{ 0, 1, 0 };
 
 		}
 }
@@ -98,124 +102,69 @@ void FPSPlayerController::Update(float _dt)
 	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity->ent);
 
 
-	//moveDirection = camForward * moveDir.z + camRight * moveDir.x;
+	//dont want to normalise y axis. needs to be seperate from horizontal moving
+	float y = moveDir.y;
 
-	//velocity.y = moveDir.y * -0.5f;//gravity value for now
+	if (glm::length(moveDir) > 0.0001f)
+		moveDir = glm::normalize(moveDir);
 
-	//moveDir = (cameraTransformComponent->right * moveDir.x) + (cameraTransformComponent->forward * moveDir.z);
-	
+	moveDir.y = y;
 
-	//if (glm::length(moveDir) > 0.0001f)
-	//{
-	//	moveDir = glm::normalize(moveDir);
-	//}
-	//else
-	//{
-	//	moveDir = { 0,moveDir.y,0 };
-	//}
 	if (isMoving)
 	{
-		if (glm::length(moveDir) > 0.f)
-			moveDir = glm::normalize(moveDir);
-		//velocity = (moveDir * speed * 10.f) * _dt;
-		velocity.x = (moveDir.x * speed * 10.f) * dt;
-		velocity.z = (moveDir.z * speed * 10.f) * dt;
-		//std::cout << "Velocity : " << velocity.x << " : X " << velocity.y << " : Y " << velocity.z << " : Z " << std::endl;
-	}
-	else
-	{
-		//swap this for deceleration
-		velocity.x = 0.f;
-		velocity.z = 0.f;
-
-	}
-
-
-	if (inJump)
-	{
-		grounded = false;
-		gravity = false;
-
-		//apply vertical velocity change in +ve y
-		
-		
-		
-		
-		//set jump velocity once
-		if (calcJumpVel) 
-		{
-			velocity.y = (moveDir.y * jumpForce) * dt;
-			//std::cout << "JumpVel :" << velocity.y <<std::endl;
-			calcJumpVel = false;
-		}
-
-
-
-		//as long as jump vel is > 0 apply decceleration constantly to shrink it
-		if (velocity.y > 0) 
-		{
-			velocity.y -= jumpDecayRate * dt;
-		}
-		else
-		{
-			//if velocity.y is ==0
-			inJump = false;
-			jumpHeightReached = true;
-		}
-
-		//if (velocity.y != 0) 
-		//{
-		//	velocity.y = glm::lerp(velocity, { 0,0,0 }, jumpDecayRate * _dt).y;
-		//}
-		//check my height from ground position
-		//if (transformComponent->position.y >= jumpHeight) 
-		//{
-		//	//i have reached my jump height
-		//	jumpHeightReached = true;
-		//	inJump = false;
-		//}
-
-		//if (velocity.y <=0.f) 
-		//{
-		//	//i have reached my jump height
-		//	jumpHeightReached = true;
-		//	inJump = false;
-
-		//}
-
-
+		velocity.x += (moveDir.x * speed ) * dt;
+		velocity.z += (moveDir.z * speed ) * dt;
 
 	}
 	
 	
-	if(jumpHeightReached)
+	velocity.x = glm::clamp<float>(velocity.x, -maxSpeed, maxSpeed);
+	velocity.z = glm::clamp<float>(velocity.z, -maxSpeed, maxSpeed);
+	velocity.y = glm::clamp<float>(velocity.y, -maxSpeedY, maxSpeedY);
+
+	if (grounded) 
 	{
-		//apply gravity
-		gravity = true;
-		jumpHeightReached = false;
+		velocity.x -= (velocity.x * friction);
+		velocity.z -= (velocity.z * friction);
 	}
+	else //if jumping we want to use a different friction and max speed entirely
+	{
+
+		velocity.x -= (velocity.x * airFriction);
+		velocity.z -= (velocity.z * airFriction);
+	}
+	
+	if (inJump && !JumpImpulseAdded)
+	{
+		JumpImpulseAdded = true;
+		velocity.y += (moveDir.y * jumpForce) * dt;
+	}
+	
 	
 	if (grounded) 
 	{
 		velocity.y = 0.f;
 		gravity = false;
 	}
-	else if(!inJump)
+	else
 	{
 		gravity = true;
 	}
 	//apply gravity if not grounded
+	
+	
+	
 	if (gravity)
 	{
 		//float gravity = physics->GetGravity();
 		//velocity.y -= gravity;
-		velocity.y -= 0.3f * dt;
+		velocity.y -=  mass * (9.8f * dt);
 	}
 
 
 
 
-		physics->SetLinearVelocity(physicsComponent->id, velocity);
+	physics->SetLinearVelocity(physicsComponent->id, velocity);
 
 
 	//apply velocity relative to transform vectors
@@ -229,6 +178,16 @@ void FPSPlayerController::Update(float _dt)
 }
 
 void FPSPlayerController::SetSpeed(float _speed)
+{
+	speed = _speed;
+}
+
+void FPSPlayerController::SetMaxSpeed(float _speed)
+{
+	maxSpeed = _speed;
+}
+
+void FPSPlayerController::SetMaxSpeedY(float _speed)
 {
 	speed = _speed;
 }
@@ -249,12 +208,29 @@ void FPSPlayerController::SetGrounded(bool _grounded)
 	grounded = _grounded;
 }
 
+void FPSPlayerController::SetFriction(float _friction)
+{
+}
+
+void FPSPlayerController::SetAirFriction(float _airfriction)
+{
+}
+
 void FPSPlayerController::EnableGravity(bool _gravity)
 {
 	gravity = _gravity;
 }
 
+void FPSPlayerController::SetInJump(bool _state)
+{
+	inJump = _state;
+}
+
 void FPSPlayerController::SetGroundYPos(float _groundYpos)
 {
 	groundYpos = _groundYpos;
+}
+glm::vec3 FPSPlayerController::GetVelocity() 
+{
+	return velocity;
 }

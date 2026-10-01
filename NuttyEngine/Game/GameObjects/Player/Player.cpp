@@ -23,7 +23,7 @@ void Player::Init()
 {
 
 	//create the desired player controller
-	system->nutty_playerSystem->CreatePlayerControllerInstance<FPSPlayerController>(entity);
+	controller = system->nutty_playerSystem->CreatePlayerControllerInstance<FPSPlayerController>(entity);
 	
 	//player setup and component initialisations
 	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
@@ -65,6 +65,9 @@ void Player::Init()
 	}
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
 
+
+	transformComponent->scale = { 50,500,50 };
+
 	system->nutty_playerSystem->SetPosition({0.f,150.f,0.f}, entity);
 
 	if (transformComponent) 
@@ -86,8 +89,10 @@ void Player::Init()
 	{
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
-		playerController->SetJumpForce(200.f);//in newtons
-		playerController->SetSpeed(5.f);//in units per second
+		playerController->SetJumpForce(10000.f);//in newtons
+		playerController->SetSpeed(30.f);//in units per second
+		playerController->SetMaxSpeed(60.f);
+		playerController->SetMaxSpeedY(1000.f);
 
 		Nutty::NuttyEntity* cameraEntity = system->nutty_ICameraSystem->GetActiveCameraEntity();
 		playerController->SetCameraEntity(*cameraEntity);
@@ -107,7 +112,7 @@ void Player::Init()
 
 	renderInfo->visible = false;
 
-	system->nutty_IPhysics->CreateBody(entity, 0.1f, Nutty::CollisionLayers::PLAYER);
+	system->nutty_IPhysics->CreateBody(entity, 0.01f, Nutty::CollisionLayers::PLAYER);
 
 
 	//transform->position = _position;
@@ -155,10 +160,10 @@ void Player::OnCollisionEnter(entt::entity _other)
 	if (physics->collisionLayer == Nutty::CollisionLayers::GROUND) 
 	{
 		//make sure the player is grounded 
-		FPSPlayerController* controller = system->nutty_playerSystem->GetPlayerControllerInstance<FPSPlayerController>(entity);
 		Nutty::NuttyTransformComponent* groundTransformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(_other);
 
 		controller->SetGrounded(true);
+		controller->SetInJump(false);
 
 		if (groundTransformComponent) 
 		{
@@ -166,4 +171,9 @@ void Player::OnCollisionEnter(entt::entity _other)
 			queuedData.dataApplied = false;
 		}
 	}
+}
+
+glm::vec3 Player::GetVelocity()
+{
+	return controller->GetVelocity();
 }

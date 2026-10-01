@@ -78,20 +78,21 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	scenes[scene]->Update(_dt);
 	
 	//run update cycle on engine systems
-	system->nutty_Transformer->Update(_dt);
-	system->nutty_gameObjectManager->Update(_dt);
-	system->nutty_playerSystem->Update(_dt);
-	system->nutty_ICameraSystem->Update(_dt);
-	system->nutty_ECS->Update(_dt);
 
 	double accTime = system->nutty_timeManager->GetConsumableTime();
-	
 	if (accTime >= fixedDeltaTime)
 	{
+		system->nutty_gameObjectManager->Update(_dt);
+		system->nutty_playerSystem->Update(_dt);
+	
+		system->nutty_ICameraSystem->Update(_dt);
 		system->nutty_IPhysics->Update(_dt);
+		system->nutty_Transformer->Update(_dt);
 		//consume the time 
 		system->nutty_timeManager->SetConsumableTime(accTime - fixedDeltaTime);
 	}
+
+	system->nutty_ECS->Update(_dt);
 
 	scenes[scene]->HandleGUI();
 

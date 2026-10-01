@@ -94,7 +94,7 @@ namespace Nutty
 		std::unique_ptr<NuttyFileLoader>nutty_FileLoader;
 		std::unique_ptr<NuttyShaderManager> nutty_ShaderManager;
 		std::unique_ptr<NuttyTimeManager> nutty_TimeManager;
-		std::unique_ptr<Logger> nutty_Logger;
+		//std::unique_ptr<Logger> nutty_Logger;
 
 
 		//std::unique_ptr<NuttyGameObjectManager> nutty_GameObjectManager;

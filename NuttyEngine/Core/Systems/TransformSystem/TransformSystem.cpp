@@ -84,9 +84,10 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 	float yaw = glm::radians(transform->rotationAngles.y);
 
 
+
 	transform->forward.x = sin(yaw) * cos(pitch);
 	transform->forward.y = sin(pitch);
-	transform->forward.z = -cos(yaw) * cos(pitch);
+	transform->forward.z = -cos(pitch) * cos(yaw);
 
 
 	transform->forward = glm::normalize(transform->forward);
@@ -94,9 +95,6 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 	transform->right = glm::cross(transform->up, transform->forward);
 
 	transform->right = glm::normalize(transform->right);
-
-	transform->forward = glm::normalize(transform->forward);
-
 
 
 	if (!transform->isCamera) 
@@ -114,9 +112,7 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 	}
 	else 
 	{
-
-		transform->view = glm::lookAt(accumulatedTransform.position, accumulatedTransform.position + transform->forward, transform->up);
-
+		transform->view = glm::lookAtRH(accumulatedTransform.position, transform->forward + accumulatedTransform.position, transform->up);
 	}
 }
 
@@ -139,12 +135,6 @@ Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(Nutty
 
 	return current;
 }
-
-//NuttyTransformComponent* Nutty::NuttyTransformer::GetParentTransform(NuttyEntity& _parent)
-//{
-//
-//}
-
 
 void Nutty::NuttyTransformer::Update(float _dt)
 {

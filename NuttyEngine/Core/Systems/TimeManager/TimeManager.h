@@ -15,7 +15,7 @@ namespace Nutty
 		NuttyTimeManager();
 		~NuttyTimeManager();
 
-		void Init(NuttyECS* _ecs, Logger* _logger);
+		void Init(NuttyECS* _ecs);
 		void Shutdown();
 		void Update();
 		//time since application began
@@ -51,6 +51,6 @@ namespace Nutty
 		bool stepTime;
 
 		NuttyECS* ecs;
-		Logger* logger;
+		
 	};
 }

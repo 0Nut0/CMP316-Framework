@@ -14,7 +14,6 @@ int main(int argc, char* argv[])
 	SDL_Window* window; //pointer to window handle
 
 	SDL_Init(SDL_INIT_VIDEO);
-	SDL_SetHint(SDL_HINT_LOGGING, "1");
 	window = SDL_CreateWindow("Engine", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE);
 
 	HMODULE coreDLL = LoadLibraryA("NuttyCore.dll");

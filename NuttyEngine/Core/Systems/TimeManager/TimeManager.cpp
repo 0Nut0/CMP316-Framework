@@ -24,13 +24,12 @@ namespace Nutty
 	}
 
 
-	void NuttyTimeManager::Init(NuttyECS* _ecs, Logger* _logger) 
+	void NuttyTimeManager::Init(NuttyECS* _ecs) 
 	{
 		//add entt listener for the creation of a timeComponent
 		/*entt::delegate<TimeComponent()> del;
 		del.connect<NuttyTimeManager::OnTimeComponentCreate>();*/
 		ecs = _ecs;
-		logger = _logger;
 
 		ecs->SetCurrentRegistry(REGISTRY::MAIN); 
 		ecs->Registry()->on_construct<Nutty::TimeComponent>().connect<&NuttyTimeManager::OnTimeComponentCreate>(this);

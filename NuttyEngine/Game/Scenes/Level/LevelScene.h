@@ -6,6 +6,7 @@
 #include "Systems/ECS/NuttyEntity.h"
 #include "Engine/NuttySystem.h"
 
+class Player;
 
 class LevelScene : public Nutty::NuttyScene
 {
@@ -24,5 +25,8 @@ private:
 
 	Nutty::NuttySystem* nutty_System;
 	Nutty::INuttyECS* ecs;
+
+	Player* player;
+
 
 };
