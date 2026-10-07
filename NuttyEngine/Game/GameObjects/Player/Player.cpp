@@ -90,9 +90,12 @@ void Player::Init()
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
 		playerController->SetJumpForce(10000.f);//in newtons
-		playerController->SetSpeed(30.f);//in units per second
-		playerController->SetMaxSpeed(60.f);
+		playerController->SetWalkSpeed(30.f);//in units per second
+		playerController->SetMaxWalkSpeed(40.f);
 		playerController->SetMaxSpeedY(1000.f);
+
+		playerController->SetSprintSpeed(80.f);
+
 
 		Nutty::NuttyEntity* cameraEntity = system->nutty_ICameraSystem->GetActiveCameraEntity();
 		playerController->SetCameraEntity(*cameraEntity);

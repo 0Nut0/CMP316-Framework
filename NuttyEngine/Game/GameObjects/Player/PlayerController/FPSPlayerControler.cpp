@@ -34,6 +34,11 @@ void FPSPlayerController::Init()
 	friction = 0.009f;
 	airFriction = 0.0001f;
 	maxSpeedY = 200.f;
+	sprintSpeed = 0.f;
+	terminalSpeed = 0.f;
+
+	isSprinting = false;
+
 }
 
 void FPSPlayerController::HandleInput()
@@ -92,6 +97,16 @@ void FPSPlayerController::HandleInput()
 			moveDir += glm::vec3{ 0, 1, 0 };
 
 		}
+
+		if (input->IsKeyDown(NUTTY_KEYCODE_LSHIFT)) 
+		{
+			isSprinting = true;
+		}
+		else 
+		{
+			isSprinting = false;
+		}
+
 }
 
 void FPSPlayerController::Update(float _dt)
@@ -112,15 +127,38 @@ void FPSPlayerController::Update(float _dt)
 
 	if (isMoving)
 	{
-		velocity.x += (moveDir.x * speed ) * dt;
-		velocity.z += (moveDir.z * speed ) * dt;
+
+		if (isSprinting) 
+		{
+			//increase velocity to sprint speed if sprinting
+			velocity.x += (moveDir.x * sprintSpeed ) * dt;
+			velocity.z += (moveDir.z * sprintSpeed) * dt;
+
+			velocity.x = glm::clamp<float>(velocity.x, -sprintSpeed, sprintSpeed);
+			velocity.z = glm::clamp<float>(velocity.z, -sprintSpeed, sprintSpeed);
+
+
+		}
+		else 
+		{
+			//apply walk speed to velocity by default
+			velocity.x += (moveDir.x * speed) * dt;
+			velocity.z += (moveDir.z * speed) * dt;
+			
+			velocity.x = glm::clamp<float>(velocity.x, -speed, speed);
+			velocity.z = glm::clamp<float>(velocity.z, -speed, speed);
+			
+
+
+		}
 
 	}
-	
-	
-	velocity.x = glm::clamp<float>(velocity.x, -maxSpeed, maxSpeed);
-	velocity.z = glm::clamp<float>(velocity.z, -maxSpeed, maxSpeed);
-	velocity.y = glm::clamp<float>(velocity.y, -maxSpeedY, maxSpeedY);
+		
+	//for safety clamp speed to an absolute maximum
+	//velocity.x = glm::clamp<float>(velocity.x, -terminalSpeed, terminalSpeed);
+	//velocity.z = glm::clamp<float>(velocity.z, -terminalSpeed, terminalSpeed);
+	velocity.y = glm::clamp<float>(velocity.y, -terminalSpeed, terminalSpeed);
+
 
 	if (grounded) 
 	{
@@ -177,19 +215,29 @@ void FPSPlayerController::Update(float _dt)
 
 }
 
-void FPSPlayerController::SetSpeed(float _speed)
+void FPSPlayerController::SetWalkSpeed(float _speed)
 {
 	speed = _speed;
 }
 
-void FPSPlayerController::SetMaxSpeed(float _speed)
+void FPSPlayerController::SetMaxWalkSpeed(float _speed)
 {
 	maxSpeed = _speed;
 }
 
 void FPSPlayerController::SetMaxSpeedY(float _speed)
 {
-	speed = _speed;
+	maxSpeedY = _speed;
+}
+
+void FPSPlayerController::SetSprintSpeed(float _speed)
+{
+	sprintSpeed = _speed;
+}
+
+void FPSPlayerController::SetTerminalSpeed(float _speed)
+{
+	terminalSpeed = _speed;
 }
 
 void FPSPlayerController::SetJumpForce(float _jumpForce)

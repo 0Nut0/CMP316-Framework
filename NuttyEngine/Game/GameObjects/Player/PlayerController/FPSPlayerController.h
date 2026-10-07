@@ -17,10 +17,13 @@ public:
 
 	 glm::vec3 GetVelocity();
 
-	 void SetSpeed(float _speed);
-	 void SetMaxSpeed(float _speed);
-	 void SetMaxSpeedY(float _speed);
+	 void SetWalkSpeed(float _speed);
+	 void SetMaxWalkSpeed(float _speed);
 	 
+	 void SetSprintSpeed(float _speed);
+	 void SetTerminalSpeed(float _speed);
+
+	 void SetMaxSpeedY(float _speed);
 	 void SetJumpForce(float _jumpForce);
 	 void SetCanMove(bool _move);
 	 void SetGrounded(bool _grounded);
@@ -40,6 +43,9 @@ private:
 	float speed;
 	float maxSpeed;
 	float maxSpeedY;
+	float sprintSpeed;
+	float terminalSpeed;
+
 	float jumpForce;
 	float mass;
 	float groundYpos;
@@ -47,6 +53,8 @@ private:
 	float friction;
 	float airFriction;
 
+
+	bool isSprinting;
 	bool grounded;
 	bool inJump;
 	bool canMove;
