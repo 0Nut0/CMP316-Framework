@@ -35,13 +35,14 @@ void Player::Init()
 		physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
 		physicsComponent->motionType = JPH::EMotionType::Kinematic;
 		physicsComponent->allowSleeping = false;
-		physicsComponent->angularDamping = 50.f;
-		physicsComponent->linearDamping = 50.f;
+		physicsComponent->angularDamping = 0.f;
+		physicsComponent->linearDamping = 0.f;
 		physicsComponent->friction = 0.5f;
 		physicsComponent->gravityFactor = 0.50f;
-		physicsComponent->inertiaMultiplier = 0.1f;
+		physicsComponent->inertiaMultiplier = 0.f;
 		physicsComponent->mass = 10.f;
 		physicsComponent->restitution = 0.0f;
+		physicsComponent->maxLinearVelocity = 5000.f;
 
 
 
@@ -89,22 +90,22 @@ void Player::Init()
 	{
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
-		playerController->SetJumpForce(10000.f);//in newtons
-		playerController->SetSpeed(30.f);//in units per second
-		playerController->SetMaxSpeed(60.f);
+		playerController->SetJumpForce(500.f);//in newtons
+		playerController->SetSpeed(150.f);//in units per second
+		playerController->SetSprintSpeed(250.f);
 		playerController->SetMaxSpeedY(1000.f);
 
-		Nutty::NuttyEntity* cameraEntity = system->nutty_ICameraSystem->GetActiveCameraEntity();
-		playerController->SetCameraEntity(*cameraEntity);
+		
 	}
 
 
 	//create camera and attach to player
 
-	Nutty::NuttyEntity* playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 1.f, 0.5f, true,false);
+	Nutty::NuttyEntity* playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 1.f, 2.5f, true,false);
 	//system->nutty_Transformer->MakeEntityParentOf(playerCamera , &entity);
 	system->nutty_Transformer->MakeEntityParentOf(&entity,playerCamera);
 
+	playerController->SetCameraEntity(*playerCamera);
 
 	system->nutty_ResourceManager->LoadCube("PlayerMesh", entity, false);
 

@@ -118,7 +118,7 @@ namespace Nutty
 
 	}
 
-	void NuttyCameraSystem::Update(float dt)
+	void NuttyCameraSystem::Update(float _dt)
 	{
 		//using the input axis values from the mouse. update the cameras up forward and right vector. then recalculate its view matrix
 
@@ -126,6 +126,8 @@ namespace Nutty
 		NuttyTransformComponent* cameraTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
 		if (!activeCam)
 			return;
+
+		float dt = 1.f / 60.f;
 
 		if (CamRotationToggled)
 		{
@@ -135,8 +137,8 @@ namespace Nutty
 			float mouseDeltaY = nutty_Input->GetRelativeMousePositionY();
 
 			//accumulate delta rotation with sensitivity
-			cameraTransform->rotationAngles.x -= mouseDeltaY * activeCam->sensitivity;
-			cameraTransform->rotationAngles.y += mouseDeltaX * activeCam->sensitivity;
+			cameraTransform->rotationAngles.x -= glm::radians((mouseDeltaY * activeCam->sensitivity) * dt);
+			cameraTransform->rotationAngles.y += glm::radians((mouseDeltaX * activeCam->sensitivity) * dt);
 
 			//cameraTransform->rotationAngles.x = 0.f;
 			//cameraTransform->rotationAngles.y = 45.f;
@@ -144,9 +146,13 @@ namespace Nutty
 
 			
 			//clamp pitch to prevent gimbal lock
-			cameraTransform->rotationAngles.x = glm::clamp(cameraTransform->rotationAngles.x,  -88.f, 88.f);
-		
-	
+			cameraTransform->rotationAngles.x = glm::clamp(cameraTransform->rotationAngles.x,  glm::radians(- 88.f),glm::radians( 88.f));
+			
+			if (cameraTransform->rotationAngles.y > glm::radians(360.f) || cameraTransform->rotationAngles.y < glm::radians(-360.f))
+			{
+				cameraTransform->rotationAngles.y = 0.f;
+			}
+
 			//reset delta positions to prevent spinning
 			nutty_Input->SetRelativeMousePositions(0, 0);
 

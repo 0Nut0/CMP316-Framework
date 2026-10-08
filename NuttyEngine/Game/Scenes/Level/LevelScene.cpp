@@ -50,15 +50,41 @@ void LevelScene::Render()
 void LevelScene::HandleGUI() 
 {
 	nutty_System->nutty_ImGui->NuttyGUIBegin("Player Stats");
-	std::string playerVelocity;
+	std::string label;
 
-	playerVelocity = "Player Vel:" + std::to_string(player->GetVelocity().x) + " | " + std::to_string(player->GetVelocity().y) + " | " + std::to_string(player->GetVelocity().z);
+	label = "Player Vel:" + std::to_string(player->GetVelocity().x) + " | " + std::to_string(player->GetVelocity().y) + " | " + std::to_string(player->GetVelocity().z);
 
-	nutty_System->nutty_ImGui->NuttyGUICreateText(playerVelocity.c_str());
+	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+
+	Nutty::NuttyTransformComponent* p = nutty_System->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(player->GetEntity());
+
+	label = "Player Pos:" + std::to_string(p->position.x) + " | " + std::to_string(p->position.y) + " | " + std::to_string(p->position.z);
+
+	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+
+
+	Nutty::NuttyEntity* camera = nutty_System->nutty_ICameraSystem->GetActiveCameraEntity();
+	
+	auto camT = nutty_System->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(*camera);
+
+	label = "Camera Rotation: " + std::to_string(camT->rotationAngles.x) + " :x | " + std::to_string(camT->rotationAngles.y) + " :y | " + std::to_string(camT->rotationAngles.z) + " :z";
+
+	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+
+	label = "Camera Forward Vector: " + std::to_string(camT->forward.x) + " :x | " + std::to_string(camT->forward.y) + " :y | " + std::to_string(camT->forward.z) + " :z";
+
+	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+
+	label = "Camera Right Vector: " + std::to_string(camT->right.x) + " :x | " + std::to_string(camT->right.y) + " :y | " + std::to_string(camT->right.z) + " :z";
+
+	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+
+	label = "Camera Up Vector: " + std::to_string(camT->up.x) + " :x | " + std::to_string(camT->up.y) + " :y | " + std::to_string(camT->up.z) + " :z";
+
+	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+
 
 	
-	nutty_System->nutty_ImGui->NuttyGUICreateText(playerVelocity.c_str());
-
 	nutty_System->nutty_ImGui->NuttyGUIEnd();
 
 

@@ -22,7 +22,7 @@ namespace Nutty
 		float inertiaMultiplier;
 		float linearDamping;
 		float angularDamping;
-		
+		float maxLinearVelocity;
 
 		bool allowSleeping;
 

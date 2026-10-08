@@ -29,6 +29,7 @@
 #include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/BroadphaseInterface.h"
 
 
+#define JPH_ENABLE_DETERMINISM_LOG
 
 
 namespace Nutty 
@@ -78,8 +79,8 @@ namespace Nutty
 		
 		settings.mAllowSleeping = false;//object will sleep when inactive for a certain amount of time, when asleep it will not update unless interacted with
 		settings.mBaumgarte = 0.5f;//fixes bodies position error by a certain amount to preserve the real location of the body, as a percentage from 0 - 1
-		settings.mNumPositionSteps = 1.f;//number of solver iterations for the bodies position
-		settings.mNumVelocitySteps = 1.f;//number of solver iterations for the velocity
+		settings.mNumPositionSteps = 4.f;//number of solver iterations for the bodies position
+		settings.mNumVelocitySteps = 8.f;//number of solver iterations for the velocity
 		settings.mPenetrationSlop = 0.0f;//unit metre value representing how much a body can sink into another
 		
 
@@ -241,7 +242,7 @@ namespace Nutty
 		boxBody.mLinearDamping = physicsComponent->linearDamping;
 		boxBody.mAngularDamping = physicsComponent->angularDamping;
 		boxBody.mMassPropertiesOverride = massProperties;
-
+		boxBody.mMaxLinearVelocity = physicsComponent->maxLinearVelocity;
 		if(physicsComponent->motionType == JPH::EMotionType::Kinematic || physicsComponent->motionType == JPH::EMotionType::Static)
 			boxBody.mCollideKinematicVsNonDynamic = true;
 

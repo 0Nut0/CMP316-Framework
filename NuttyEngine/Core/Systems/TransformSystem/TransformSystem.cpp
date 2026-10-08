@@ -80,8 +80,11 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 	//calculate rotation and scale
 	//translate to position then subtract the origin
 		
-	float pitch = glm::radians(transform->rotationAngles.x);
-	float yaw = glm::radians(transform->rotationAngles.y);
+	//float pitch = glm::radians(transform->rotationAngles.x);
+	//float yaw = glm::radians(transform->rotationAngles.y);
+
+	float pitch = transform->rotationAngles.x;
+	float yaw = transform->rotationAngles.y;
 
 
 
