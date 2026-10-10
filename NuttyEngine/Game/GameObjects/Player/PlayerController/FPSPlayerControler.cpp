@@ -31,6 +31,7 @@ void FPSPlayerController::Init()
 	brakingFriction = 0.5f;
 	airFriction = 0.0001f;
 	maxSpeedY = 200.f;
+	sprintAngle = 45.f/1.f;
 }
 
 void FPSPlayerController::HandleInput()
@@ -80,13 +81,10 @@ void FPSPlayerController::HandleInput()
 			isMoving = true;
 		}
 
+		isSprinting = false;
 		if (input->IsKeyDown(NUTTY_KEYCODE_LSHIFT)) 
 		{
 			isSprinting = true;
-		}
-		else 
-		{
-			isSprinting = false;
 		}
 
 		if (grounded && input->IsKeyDown(NUTTY_KEYCODE_SPACE))
@@ -143,6 +141,20 @@ void FPSPlayerController::Update(float _dt)
 		glm::vec3 zVel = (cameraForward * moveDir.z);
 		glm::vec3 xVel = (cameraRight * moveDir.x);
 
+		zVel = glm::normalize(zVel);
+		xVel = glm::normalize(xVel);
+
+		if (glm::all(glm::isnan(zVel))) 
+		{
+			zVel = { 0.f,0.f,0.f };
+		}
+
+		if (glm::all(glm::isnan(xVel)))
+		{
+			xVel = { 0.f,0.f,0.f };
+		}
+
+
 		//normalise these direction
 
 		glm::vec3 horizontalVel = zVel + xVel;
@@ -156,8 +168,27 @@ void FPSPlayerController::Update(float _dt)
 		
 		//lerp old velocity to new one, accumulate small changes instead of slamming the physics engine with a massive change in velocity
 		float oldY = velocity.y;
-		velocity = glm::lerp(velocity, horizontalVel * speed, acceleration * dt);
+		
+		float currentSpeed = speed;
+		if (isSprinting ) 
+		{
+			//calculate move direction alignment with forard vector using dot product
+			float dot = 0.f;
+			float angle = cos(sprintAngle);
+
+			dot = glm::dot(moveDir, cameraForward);
+
+
+			//if the move directions aligment is within a set angle range then we can apply sprint sprint
+			if ((dot <= angle))
+			{
+				currentSpeed = sprintSpeed;
+			}
+		}
+	
+		velocity = glm::lerp(velocity, horizontalVel * currentSpeed, acceleration * dt);
 		velocity.y = oldY;
+
 
 	}
 	else 
@@ -196,6 +227,11 @@ void FPSPlayerController::Update(float _dt)
 		velocity.y -= mass * 9.8f * dt;
 	}
 
+	//ensure that we have not reached terminal velocity
+	velocity.x = glm::clamp(velocity.x, -terminalSpeed, terminalSpeed);
+	velocity.y = glm::clamp(velocity.y, -terminalSpeed, terminalSpeed);
+	velocity.z = glm::clamp(velocity.z, -terminalSpeed, terminalSpeed);
+
 	//apply velocity relative to transform vectors
 	physics->SetLinearVelocity(physicsComponent->id, velocity);
 
@@ -216,9 +252,14 @@ void FPSPlayerController::SetSprintSpeed(float _speed)
 	sprintSpeed = _speed;
 }
 
-void FPSPlayerController::SetMaxSpeedY(float _speed)
+void FPSPlayerController::SetSprintAngle(float _sprintAngle)
 {
-	maxSpeedY = _speed;
+	sprintAngle = _sprintAngle;
+}
+
+void FPSPlayerController::SetTerminalSpeed(float _speed)
+{
+	terminalSpeed = _speed;
 }
 
 void FPSPlayerController::SetJumpForce(float _jumpForce)

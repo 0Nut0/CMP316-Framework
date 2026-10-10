@@ -93,7 +93,7 @@ void Player::Init()
 		playerController->SetJumpForce(200.f);//in newtons
 		playerController->SetSpeed(150.f);//in units per second
 		playerController->SetSprintSpeed(250.f);
-		playerController->SetMaxSpeedY(1000.f);
+		playerController->SetTerminalSpeed(1000.f);
 
 		
 	}

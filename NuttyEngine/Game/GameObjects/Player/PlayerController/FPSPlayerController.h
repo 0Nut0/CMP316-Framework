@@ -21,8 +21,10 @@ public:
 	 void SetAcceleration(float _accel);
 
 	 void SetSprintSpeed(float _speed);
-	 void SetMaxSpeedY(float _speed);
-	 
+	 void SetSprintAngle(float _sprintAngle);
+
+	 void SetTerminalSpeed(float _speed);
+
 	 void SetJumpForce(float _jumpForce);
 	 void SetCanMove(bool _move);
 	 void SetGrounded(bool _grounded);
@@ -39,13 +41,15 @@ public:
 private:
 
 	float speed;
-	float acceleration;
 	float sprintSpeed;
+	float terminalSpeed;
+	float acceleration;
 	float maxSpeedY;
 	float jumpForce;
 	float mass;
 	float groundYpos;
-	
+	float sprintAngle;
+
 	float brakingFriction;
 	float airFriction;
 
@@ -59,6 +63,7 @@ private:
 
 	glm::vec3 moveDir;
 	glm::vec3 velocity;
+	
 
 
 	float dt = 1.f / 60.f;
