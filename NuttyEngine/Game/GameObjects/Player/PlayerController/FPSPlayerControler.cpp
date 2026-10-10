@@ -29,9 +29,9 @@ void FPSPlayerController::Init()
 	calcJumpVel = false;
 	velocity = { 0.f,0.f,0.f };
 	sprintSpeed = 0.f;
-	acceleration = 0.5f;
+	acceleration = 0.008f;
 	groundFriction = 0.9f;
-	brakingFriction = 1.f;
+	brakingFriction = 0.03f;
 	airFriction = 0.0001f;
 	maxSpeedY = 200.f;
 	lerpFactor = 0.f;
@@ -139,7 +139,6 @@ void FPSPlayerController::Update(float _dt)
 	cameraRight = glm::normalize(cameraRight);
 	
 	//calculate velocity. this will be describing the change in velocity for this frame as jolt accumulates the velocity for position calculation intenrally.
-	
 	//if there was movement this frame then recalculate velocity
 	//first find the velocity direction relative to the camera
 
@@ -147,30 +146,6 @@ void FPSPlayerController::Update(float _dt)
 	glm::vec3 horizontalVel = { 0.f,0.f,0.f };
 	if (isMoving) 
 	{
-		////apply jump velocity if there is any
-
-		//glm::vec3 zVel = (cameraForward * moveDir.z * groundFriction * acceleration);
-		//glm::vec3 xVel = (cameraRight * moveDir.x * groundFriction * acceleration);
-		//
-		////lerp current velocity to the new direction
-		//
-		//horizontalVel = zVel + xVel;
-
-		//horizontalVel = glm::normalize(horizontalVel);
-
-
-
-		////then apply move speed to velocity
-		////horizontalVel += acceleration;
-		//
-		//if (horizontalVel.length() > speed)
-		//{
-		//	horizontalVel = glm::clamp(horizontalVel, -speed, speed);
-		//}
-		
-
-		//calculate the new velocity. then lerp the old velocity to the new one.
-
 		//new velocity
 		glm::vec3 zVel = (cameraForward * moveDir.z);
 		glm::vec3 xVel = (cameraRight * moveDir.x);
@@ -188,7 +163,7 @@ void FPSPlayerController::Update(float _dt)
 		//lerp old velocity to new one, lerp performs the change rather than accumulating here
 		
 		float oldY = velocity.y;
-		velocity = glm::lerp(velocity, horizontalVel * speed, (5.0f * dt));	
+		velocity = glm::lerp(velocity, horizontalVel * speed, acceleration);
 		velocity.y = oldY;
 
 	
@@ -198,10 +173,10 @@ void FPSPlayerController::Update(float _dt)
 	else 
 	{
 		//decelerate if not moving
-		//velocity.z -= (velocity.z * brakingFriction);
-		//velocity.x -= (velocity.x * brakingFriction);
-		velocity.x = 0.f;
-		velocity.z = 0.f;
+		velocity.z -= (velocity.z * brakingFriction);
+		velocity.x -= (velocity.x * brakingFriction);
+		//velocity.x = 0.f;
+		//velocity.z = 0.f;
 
 	}
 	
