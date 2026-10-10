@@ -90,7 +90,7 @@ void Player::Init()
 	{
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
-		playerController->SetJumpForce(500.f);//in newtons
+		playerController->SetJumpForce(200.f);//in newtons
 		playerController->SetSpeed(150.f);//in units per second
 		playerController->SetSprintSpeed(250.f);
 		playerController->SetMaxSpeedY(1000.f);

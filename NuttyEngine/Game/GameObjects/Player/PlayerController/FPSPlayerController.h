@@ -18,6 +18,8 @@ public:
 	 glm::vec3 GetVelocity();
 
 	 void SetSpeed(float _speed);
+	 void SetAcceleration(float _accel);
+
 	 void SetSprintSpeed(float _speed);
 	 void SetMaxSpeedY(float _speed);
 	 
@@ -27,7 +29,9 @@ public:
 	 
 	 void SetBrakingFriction(float _friction);
 	 void SetAirFriction(float _airfriction);
-	 void SetGroundFriction(float _groundFriction);
+
+
+
 
 	 void EnableGravity(bool _gravity);
 	 void SetInJump(bool _state);
@@ -41,11 +45,9 @@ private:
 	float jumpForce;
 	float mass;
 	float groundYpos;
-	float jumpHeight;
 	
 	float brakingFriction;
 	float airFriction;
-	float groundFriction;
 
 	bool grounded;
 	bool inJump;
@@ -55,13 +57,8 @@ private:
 	bool JumpImpulseAdded;
 	bool isSprinting;
 
-
-
-	bool calcJumpVel;
-
 	glm::vec3 moveDir;
 	glm::vec3 velocity;
-	float lerpFactor;
 
 
 	float dt = 1.f / 60.f;

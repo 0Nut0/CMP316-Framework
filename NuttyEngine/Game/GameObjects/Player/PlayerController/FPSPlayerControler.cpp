@@ -24,17 +24,13 @@ void FPSPlayerController::Init()
 	moveDir = { 0.f,0.f,0.f };
 	inJump = false;
 	JumpImpulseAdded = false;
-	mass = 0.4f;
-	jumpHeight = 500.f;
-	calcJumpVel = false;
+	mass = 5.f;
 	velocity = { 0.f,0.f,0.f };
 	sprintSpeed = 0.f;
-	acceleration = 0.008f;
-	groundFriction = 0.9f;
-	brakingFriction = 0.03f;
+	acceleration = 0.5f;
+	brakingFriction = 0.5f;
 	airFriction = 0.0001f;
 	maxSpeedY = 200.f;
-	lerpFactor = 0.f;
 }
 
 void FPSPlayerController::HandleInput()
@@ -124,11 +120,9 @@ void FPSPlayerController::Update(float _dt)
 	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity->ent);
 	NuttyCameraComponent* camera = ecs->GetComponent<NuttyCameraComponent>(playerEntity->ent);
 
-
 	glm::vec3 cameraForward = cameraTransformComponent->forward;
 	glm::vec3 cameraRight = cameraTransformComponent->right;
 	glm::vec3 up = transformComponent->up;
-
 
 	//flatten y component of both the right vec and forward vec. we only need the horizontal components for horizontal moving. re-normalize to correct back to unit vectors
 	
@@ -141,7 +135,6 @@ void FPSPlayerController::Update(float _dt)
 	//calculate velocity. this will be describing the change in velocity for this frame as jolt accumulates the velocity for position calculation intenrally.
 	//if there was movement this frame then recalculate velocity
 	//first find the velocity direction relative to the camera
-
 
 	glm::vec3 horizontalVel = { 0.f,0.f,0.f };
 	if (isMoving) 
@@ -160,26 +153,21 @@ void FPSPlayerController::Update(float _dt)
 		{
 			horizontalVel = { 0.f,0.f,0.f };
 		}
-		//lerp old velocity to new one, lerp performs the change rather than accumulating here
 		
+		//lerp old velocity to new one, accumulate small changes instead of slamming the physics engine with a massive change in velocity
 		float oldY = velocity.y;
-		velocity = glm::lerp(velocity, horizontalVel * speed, acceleration);
+		velocity = glm::lerp(velocity, horizontalVel * speed, acceleration * dt);
 		velocity.y = oldY;
-
-	
-
 
 	}
 	else 
 	{
 		//decelerate if not moving
-		velocity.z -= (velocity.z * brakingFriction);
-		velocity.x -= (velocity.x * brakingFriction);
-		//velocity.x = 0.f;
-		//velocity.z = 0.f;
-
+		velocity.z -= (velocity.z * (brakingFriction * dt));
+		velocity.x -= (velocity.x * (brakingFriction * dt));
 	}
 	
+	//if jump input made, apply jump impulse along players up vector
 	if (inJump && !JumpImpulseAdded)
 	{
 		velocity.y = (up.y * moveDir.y);
@@ -189,6 +177,7 @@ void FPSPlayerController::Update(float _dt)
 	}
 	
 	
+	//if grounded, diable gravity
 	if (grounded) 
 	{
 		velocity.y = 0.f;
@@ -204,22 +193,8 @@ void FPSPlayerController::Update(float _dt)
 	//apply gravity
 	if (gravity) 
 	{
-		velocity.y -= mass * 9.8f;
+		velocity.y -= mass * 9.8f * dt;
 	}
-
-
-	//calculate final velocity
-	//velocity = {horizontalVel.x,velocity.y,horizontalVel.z};
-	/*velocity.x += horizontalVel.x;
-	velocity.z += horizontalVel.z;*/
-
-	//lerpFactor += dt;
-	//if (lerpFactor > 1.f)
-	//	lerpFactor = 0.f;
-	//
-	//velocity = glm::lerp(velocity, horizontalVel, lerpFactor);
-
-	
 
 	//apply velocity relative to transform vectors
 	physics->SetLinearVelocity(physicsComponent->id, velocity);
@@ -229,6 +204,11 @@ void FPSPlayerController::Update(float _dt)
 void FPSPlayerController::SetSpeed(float _speed)
 {
 	speed = _speed;
+}
+
+void FPSPlayerController::SetAcceleration(float _accel)
+{
+	acceleration = _accel;
 }
 
 void FPSPlayerController::SetSprintSpeed(float _speed)
@@ -267,10 +247,6 @@ void FPSPlayerController::SetAirFriction(float _airfriction)
 	airFriction = _airfriction;
 }
 
-void FPSPlayerController::SetGroundFriction(float _groundFriction)
-{
-	groundFriction = _groundFriction;
-}
 
 void FPSPlayerController::EnableGravity(bool _gravity)
 {
