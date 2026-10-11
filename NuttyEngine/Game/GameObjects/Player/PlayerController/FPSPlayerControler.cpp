@@ -8,13 +8,12 @@
 #include "glm//gtx/compatibility.hpp"
 #include "glm/gtx/rotate_vector.hpp"
 
-FPSPlayerController::FPSPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::INuttyECS* _ecs,Nutty::NuttyEntity* _entity) : Nutty::NuttyPlayerController(_input,_physics,_ecs, _entity)
-{
-	
-}
+//FPSPlayerController::FPSPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics,Nutty::NuttyITransformer* _transformer,  Nutty::INuttyECS* _ecs,Nutty::NuttyEntity* _entity) : Nutty::NuttyPlayerController(_input,_physics, _transformer,_ecs, _entity)
+//{
+//}
 FPSPlayerController::~FPSPlayerController() 
 {
-	
+		
 }
 
 void FPSPlayerController::Init()
@@ -24,14 +23,21 @@ void FPSPlayerController::Init()
 	moveDir = { 0.f,0.f,0.f };
 	inJump = false;
 	JumpImpulseAdded = false;
+	isSprinting = false;
+	isSliding = false;
+	slideBoostApplied = false;
 	mass = 5.f;
 	velocity = { 0.f,0.f,0.f };
 	sprintSpeed = 0.f;
+	slideSpeed = 0.f;
 	acceleration = 0.5f;
 	brakingFriction = 0.5f;
 	airFriction = 0.0001f;
 	maxSpeedY = 200.f;
-	sprintAngle = 45.f/1.f;
+	sprintAngle = 45.f;
+	slideAngle = 45.f;
+	requiredSpeedToSlide = 0.f;
+
 }
 
 void FPSPlayerController::HandleInput()
@@ -81,11 +87,25 @@ void FPSPlayerController::HandleInput()
 			isMoving = true;
 		}
 
-		isSprinting = false;
-		if (input->IsKeyDown(NUTTY_KEYCODE_LSHIFT)) 
+		if (input->IsKeyDown(NUTTY_KEYCODE_LSHIFT) || (isSprinting && isMoving)) 
 		{
 			isSprinting = true;
 		}
+		else 
+		{
+			isSprinting = false;
+		}
+
+		if (input->IsKeyDown(NUTTY_KEYCODE_LCTRL))
+		{
+			isSliding = true;
+
+		}
+		else 
+		{
+			isSliding = false;
+		}
+
 
 		if (grounded && input->IsKeyDown(NUTTY_KEYCODE_SPACE))
 		{
@@ -142,7 +162,6 @@ void FPSPlayerController::Update(float _dt)
 		glm::vec3 xVel = (cameraRight * moveDir.x);
 
 
-
 		zVel = glm::normalize(zVel);
 		xVel = glm::normalize(xVel);
 
@@ -172,21 +191,43 @@ void FPSPlayerController::Update(float _dt)
 		float oldY = velocity.y;
 		
 		float currentSpeed = speed;
-		if (isSprinting ) 
+		float currentAcceleration = acceleration;
+		if (isSprinting) 
 		{
-			//calculate move direction alignment with forard vector using dot product
-			float dot = 0.f;
-			float angle = cosf(sprintAngle);
-
-			dot = glm::dot(cameraForward, horizontalVel);
-
-
-			//if the move directions aligment is within a set angle range then we can apply sprint sprint
-			if ((dot <= angle))
+			if (IsWithinAngle(cameraForward, horizontalVel, sprintAngle)) 
 			{
 				currentSpeed = sprintSpeed;
 			}
 		}
+		
+		if (isSliding) 
+		{
+			float speedCheck = 0.f;
+			speedCheck = glm::length(velocity);
+			if (!slideBoostApplied && speedCheck >= requiredSpeedToSlide && IsWithinAngle(cameraForward, horizontalVel, slideAngle))
+			{
+				//apply slide speed
+				currentSpeed = slideSpeed;
+				slideBoostApplied = true;
+
+			}
+				//change the height of the players body 
+
+
+				//increase acceleration to create a massive drift due to large increase applied in one frame and also apply a horizontal impulse in the direction of velocity
+				currentAcceleration = slidingAcceleration;
+				//depreciate slide velocity as long as we are still sliding until we reach a really low speed and then kick the player out of the slide
+				if (speedCheck <= slidingSpeedThreshold) 
+				{
+					//stop sliding
+				}
+				else 
+				{
+					//depreciate horizontal velocity;
+				}
+				
+		}
+		
 	
 		velocity = glm::lerp(velocity, (horizontalVel * currentSpeed), acceleration * dt);
 
@@ -240,6 +281,21 @@ void FPSPlayerController::Update(float _dt)
 
 }
 
+bool FPSPlayerController::IsWithinAngle(glm::vec3& _vec1, glm::vec3& _vec2, float _angle)
+{
+	//checks if 2 vectors are within an angle of eachother
+	float dot = 0.f;
+	float angle = cosf(_angle);
+	dot = glm::dot(_vec1, _vec2);
+
+	//if the move directions aligment is within a set angle range then we can apply sprint sprint
+	if ((dot <= angle))
+	{
+		return true;
+	}
+	return false;
+}
+
 void FPSPlayerController::SetSpeed(float _speed)
 {
 	speed = _speed;
@@ -260,6 +316,31 @@ void FPSPlayerController::SetSprintAngle(float _sprintAngle)
 	sprintAngle = _sprintAngle;
 }
 
+void FPSPlayerController::SetSlideSpeed(float _speed)
+{
+	slideSpeed = _speed;
+}
+
+void FPSPlayerController::SetSlideAngle(float _slideAngle)
+{
+	slideAngle = _slideAngle;
+}
+
+void FPSPlayerController::SetSlideAcceleration(float _slidingAcceleration)
+{
+	slidingAcceleration = _slidingAcceleration;
+}
+
+void FPSPlayerController::SetRequiredSpeedToSlide(float _speed)
+{
+	requiredSpeedToSlide = _speed;
+}
+
+void FPSPlayerController::SetSlidingSpeedThreshold(float _speed)
+{
+	slidingSpeedThreshold = _speed;
+}
+
 void FPSPlayerController::SetTerminalSpeed(float _speed)
 {
 	terminalSpeed = _speed;
@@ -268,7 +349,6 @@ void FPSPlayerController::SetTerminalSpeed(float _speed)
 void FPSPlayerController::SetJumpForce(float _jumpForce)
 {
 	jumpForce = _jumpForce;
-
 }
 
 void FPSPlayerController::SetCanMove(bool _move)

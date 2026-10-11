@@ -21,11 +21,18 @@ public:
 
 	 glm::vec3 GetVelocity();
 
+	 //setter functions for Movement parameters
 	 void SetSpeed(float _speed);
 	 void SetAcceleration(float _accel);
 
 	 void SetSprintSpeed(float _speed);
 	 void SetSprintAngle(float _sprintAngle);
+
+	 void SetSlideSpeed(float _speed);
+	 void SetSlideAngle(float _sprintAngle);
+	 void SetSlideAcceleration(float _sprintAngle);
+	 void SetRequiredSpeedToSlide(float _speed);
+	 void SetSlidingSpeedThreshold(float _speed);
 
 	 void SetTerminalSpeed(float _speed);
 
@@ -36,9 +43,6 @@ public:
 	 void SetBrakingFriction(float _friction);
 	 void SetAirFriction(float _airfriction);
 
-
-
-
 	 void EnableGravity(bool _gravity);
 	 void SetInJump(bool _state);
 	 void SetGroundYPos(float _groundDist);
@@ -48,13 +52,18 @@ private:
 
 	float speed;
 	float sprintSpeed;
+	float slideSpeed;
+	float requiredSpeedToSlide;
 	float terminalSpeed;
 	float acceleration;
+	float slidingAcceleration;
 	float maxSpeedY;
 	float jumpForce;
 	float mass;
 	float groundYpos;
 	float sprintAngle;
+	float slideAngle;
+	float slidingSpeedThreshold;
 
 	float brakingFriction;
 	float airFriction;
@@ -66,6 +75,9 @@ private:
 	bool gravity;
 	bool JumpImpulseAdded;
 	bool isSprinting;
+	bool isSliding;
+	bool slideBoostApplied;
+	
 
 	glm::vec3 moveDir;
 	glm::vec3 velocity;

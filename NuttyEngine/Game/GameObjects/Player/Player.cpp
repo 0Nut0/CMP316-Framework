@@ -95,6 +95,12 @@ void Player::Init()
 		playerController->SetSpeed(100.f);
 		playerController->SetSprintSpeed(250.f);
 		playerController->SetTerminalSpeed(5000.f);
+		playerController->SetAcceleration(0.5f);
+		playerController->SetSlideAcceleration(2.5f);
+		playerController->SetSlideAngle(25.f);
+		playerController->SetSlideSpeed(500.f);
+		playerController->SetRequiredSpeedToSlide(240.f);
+		playerController->SetSlidingSpeedThreshold(10.f);
 
 		
 	}
