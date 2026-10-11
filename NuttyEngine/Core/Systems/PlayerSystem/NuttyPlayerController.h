@@ -22,11 +22,12 @@ namespace Nutty
 	class INuttyPhysics;
 	class INuttyECS;
 	class NuttyTransformComponent;
+	class NuttyITransformer;
 
 	class PLAYER_CONTROLER_API NuttyPlayerController 
 	{
 	public:
-		NuttyPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::INuttyECS* _ecs, NuttyEntity* _entity);
+		NuttyPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics,Nutty::NuttyITransformer* _transformSystem, Nutty::INuttyECS* _ecs, NuttyEntity* _entity);
 		virtual ~NuttyPlayerController() = default;
 
 		virtual void Init();
@@ -46,9 +47,9 @@ namespace Nutty
 		NuttyIInput* input;
 		INuttyPhysics* physics;
 		INuttyECS* ecs;
+		NuttyITransformer* transformer;
 		NuttyEntity* playerEntity;
 		NuttyEntity* cameraEntity;
-
 
 	};
 }

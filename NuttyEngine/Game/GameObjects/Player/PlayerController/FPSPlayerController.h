@@ -8,7 +8,11 @@
 class FPSPlayerController : public Nutty::NuttyPlayerController
 {
 public:
-	FPSPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::INuttyECS* _ecs, Nutty::NuttyEntity* _entity);
+
+	//inherits all constructors for the player controller class, meaning i dont need to write boilerPlate code 
+	using NuttyPlayerController::NuttyPlayerController;
+
+	//FPSPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics,Nutty::NuttyITransformer* _transformer, Nutty::INuttyECS* _ecs, Nutty::NuttyEntity* _entity);
 	~FPSPlayerController();
 
 	 void Init() override;
@@ -39,6 +43,8 @@ public:
 	 void SetInJump(bool _state);
 	 void SetGroundYPos(float _groundDist);
 private:
+
+	bool IsWithinAngle(glm::vec3& _vec1, glm::vec3& _vec2,float _angle);
 
 	float speed;
 	float sprintSpeed;

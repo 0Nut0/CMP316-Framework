@@ -47,7 +47,7 @@ namespace Nutty
 		{
 			//push back a player controller instance and assign its id to the player so the player can access that controllers data, controllers will be handled based on the player GameObject making a call to the system to handleInput passing id of the controller to handle
 			//called inside of the player gameobject passing its entity
-			playerControllers.emplace_back(new ControllerType(input, physics, ecs, &_playerEntity));
+			playerControllers.emplace_back(new ControllerType(input, physics, transformSystem, ecs, &_playerEntity));
 			playerControllers.back()->Init();
 			return (ControllerType*)playerControllers.back();
 		};
