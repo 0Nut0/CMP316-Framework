@@ -115,7 +115,7 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 	}
 	else 
 	{
-		transform->view = glm::lookAtRH(accumulatedTransform.position, transform->forward + accumulatedTransform.position, transform->up);
+		transform->view = glm::lookAtLH(accumulatedTransform.position, transform->forward + accumulatedTransform.position, transform->up);
 	}
 }
 

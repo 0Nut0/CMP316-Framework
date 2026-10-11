@@ -137,7 +137,7 @@ namespace Nutty
 			float mouseDeltaY = nutty_Input->GetRelativeMousePositionY();
 
 			//accumulate delta rotation with sensitivity
-			cameraTransform->rotationAngles.x -= glm::radians((mouseDeltaY * activeCam->sensitivity) * dt);
+			cameraTransform->rotationAngles.x += glm::radians((mouseDeltaY * activeCam->sensitivity) * dt);
 			cameraTransform->rotationAngles.y += glm::radians((mouseDeltaX * activeCam->sensitivity) * dt);
 
 			//cameraTransform->rotationAngles.x = 0.f;

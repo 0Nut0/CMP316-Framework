@@ -56,28 +56,28 @@ void FPSPlayerController::HandleInput()
 		if (input->IsKeyDown(NUTTY_KEYCODE_W)) 
 		{
 			//moved forward
-			moveDir += glm::vec3{ 0.f,0.f,1.f };
+			moveDir += glm::vec3{ 0.f,0.f,-1.f };
 			isMoving = true;
 
 		}
 		if (input->IsKeyDown(NUTTY_KEYCODE_A))
 		{
 			//moved left
-			moveDir += glm::vec3{ 1.f,0.f,0.f };
+			moveDir += glm::vec3{ -1.f,0.f,0.f };
 			isMoving = true;
 
 		}
 		if (input->IsKeyDown(NUTTY_KEYCODE_S))
 		{
 			//moved back
-			moveDir += glm::vec3{ 0.f,0.f,-1.f };
+			moveDir += glm::vec3{ 0.f,0.f,1.f };
 			isMoving = true;
 
 		}
 		if (input->IsKeyDown(NUTTY_KEYCODE_D))
 		{
 			//moved right
-			moveDir += glm::vec3{ -1.f,0.f,0.f };
+			moveDir += glm::vec3{ 1.f,0.f,0.f };
 			isMoving = true;
 		}
 
@@ -99,7 +99,7 @@ void FPSPlayerController::HandleInput()
 
 
 		moveDir = glm::normalize(moveDir);
-		
+
 		if (glm::all(glm::isnan(moveDir))) 
 		{
 			moveDir = { 0.f,0.f,0.f };
@@ -141,6 +141,8 @@ void FPSPlayerController::Update(float _dt)
 		glm::vec3 zVel = (cameraForward * moveDir.z);
 		glm::vec3 xVel = (cameraRight * moveDir.x);
 
+
+
 		zVel = glm::normalize(zVel);
 		xVel = glm::normalize(xVel);
 
@@ -174,9 +176,9 @@ void FPSPlayerController::Update(float _dt)
 		{
 			//calculate move direction alignment with forard vector using dot product
 			float dot = 0.f;
-			float angle = cos(sprintAngle);
+			float angle = cosf(sprintAngle);
 
-			dot = glm::dot(moveDir, cameraForward);
+			dot = glm::dot(cameraForward, horizontalVel);
 
 
 			//if the move directions aligment is within a set angle range then we can apply sprint sprint
@@ -186,7 +188,8 @@ void FPSPlayerController::Update(float _dt)
 			}
 		}
 	
-		velocity = glm::lerp(velocity, horizontalVel * currentSpeed, acceleration * dt);
+		velocity = glm::lerp(velocity, (horizontalVel * currentSpeed), acceleration * dt);
+
 		velocity.y = oldY;
 
 
