@@ -8,10 +8,7 @@
 #include "glm//gtx/compatibility.hpp"
 #include "glm/gtx/rotate_vector.hpp"
 
-FPSPlayerController::FPSPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::INuttyECS* _ecs,Nutty::NuttyEntity* _entity) : Nutty::NuttyPlayerController(_input,_physics,_ecs, _entity)
-{
-	
-}
+
 FPSPlayerController::~FPSPlayerController() 
 {
 	
@@ -238,6 +235,21 @@ void FPSPlayerController::Update(float _dt)
 	//apply velocity relative to transform vectors
 	physics->SetLinearVelocity(physicsComponent->id, velocity);
 
+}
+
+bool FPSPlayerController::IsWithinAngle(glm::vec3& _vec1, glm::vec3& _vec2, float _angle)
+{
+	//checks if 2 vectors are within an angle of eachother
+	float dot = 0.f;
+	float angle = cosf(_angle);
+	dot = glm::dot(_vec1, _vec2);
+
+	//if the move directions aligment is within a set angle range then we can apply sprint sprint
+	if ((dot <= angle))
+	{
+		return true;
+	}
+	return false;
 }
 
 void FPSPlayerController::SetSpeed(float _speed)
