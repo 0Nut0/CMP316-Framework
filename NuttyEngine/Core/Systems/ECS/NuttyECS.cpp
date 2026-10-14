@@ -91,20 +91,20 @@ namespace Nutty
 		entity->_name = _name;
 
 		//if the object is a renderable object then attach resource and render info components with default parameters
+		NuttyTransformComponent* transform = AddComponent<NuttyTransformComponent>(e);
+		transform->position = { 0,0,0 };
+		transform->rotationAngles = { 0,0,0 };
+		transform->centreOrigin = false;
+		transform->scale = { 1,1,1 };
+		transform->isValid = true;
+
 		if (isRenderable) 
 		{
 			NuttyResourceInfoComponent* resourceInfo = AddComponent<NuttyResourceInfoComponent>(e);
 			NuttyRenderInfoComponent* renderInfo = AddComponent<NuttyRenderInfoComponent>(e);
-			NuttyTransformComponent* transform = AddComponent<NuttyTransformComponent>(e);
 
 			//nfoComponent* _resourceInfo = GetComponent<NuttyResourceInfoComponent>(e);
 			//NuttyRenderInfoComponent* _renderInfo = GetComponent<NuttyRenderInfoComponent>(e);
-
-			transform->position = { 0,0,0 };
-			transform->rotationAngles = { 0,0,0 };
-			transform->centreOrigin = false;
-			transform->scale = { 1,1,1 };
-			transform->isValid = true;
 
 			resourceInfo->resourceID = _name;
 			renderInfo->visible = true;

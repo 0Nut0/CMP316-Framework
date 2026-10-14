@@ -11,6 +11,9 @@ namespace Nutty
 		glm::vec3 rotationAngles = glm::vec3{0.f,0.f,0.f};
 		glm::quat orientation = glm::identity<glm::quat>();
 		glm::vec3 scale = glm::vec3{0.f,0.f,0.f};
+		
+	
+		
 		glm::mat4 world = glm::mat4{ 0 };
 		glm::vec3 origin = glm::vec3{0.f,0.f,0.f};
 
@@ -20,8 +23,10 @@ namespace Nutty
 
 		glm::mat4 view;
 
+
 		bool isCamera = false;
 		bool centreOrigin = false;
 		bool isValid = true;
+		bool isWorldTransform = false;
 	};
 }

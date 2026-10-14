@@ -8,8 +8,8 @@ class FPSPlayerController;
 class Player : public Nutty::NuttyGameObject 
 {
 public:
-	Player(const std::string& _name, Nutty::NuttySystem* _system);
-	~Player();
+	using NuttyGameObject::NuttyGameObject;
+
 
 	void Init() override;
 	void OnUpdate(float _dt)override;

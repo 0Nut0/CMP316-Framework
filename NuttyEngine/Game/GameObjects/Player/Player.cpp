@@ -9,16 +9,6 @@
 #include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h"
 #include "Collision/CollisionLayers.h"
 
-Player::Player(const std::string& _name, Nutty::NuttySystem* _system) : NuttyGameObject(_system, _name)
-{
-	
-}
-
-Player::~Player()
-{
-
-}
-
 void Player::Init()
 {
 

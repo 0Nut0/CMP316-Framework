@@ -7,6 +7,7 @@
 #include "Systems/GameObjectManager/GameObjectManager.h"
 #include "GameObjects/Ground.h"
 #include "GameObjects/Player/Player.h"
+#include "GameObjects/Wall/Wall.h"
 
 #include <string>
 
@@ -28,7 +29,7 @@ void LevelScene::Init()
 
 	player = nutty_System->nutty_gameObjectManager->CreateGameObject<Player>("Player");
 	
-
+	Wall* wall = nutty_System->nutty_gameObjectManager->CreateGameObject<Wall>("Wall");
 
 	//nutty_System->nutty_ICameraSystem->CreateCameraEntity("Camera", 100.f, 0.5f, true);
 }

@@ -26,6 +26,8 @@ void Nutty::NuttyTransformer::Init()
 {
 }
 
+
+
 void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 {
 	//update bounding box and world matrix
@@ -77,11 +79,7 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 	glm::mat4 translation = glm::identity<glm::mat4>();
 
 	NuttyTransformComponent accumulatedTransform = GetParentTransform(&_entity);
-	//calculate rotation and scale
-	//translate to position then subtract the origin
-		
-	//float pitch = glm::radians(transform->rotationAngles.x);
-	//float yaw = glm::radians(transform->rotationAngles.y);
+
 
 	float pitch = transform->rotationAngles.x;
 	float yaw = transform->rotationAngles.y;
@@ -119,6 +117,9 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 	}
 }
 
+
+
+
 Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(NuttyEntity* _entity)
 {
 	Nutty::NuttyTransformComponent current = *ecs->GetComponent<Nutty::NuttyTransformComponent>(*_entity);
@@ -136,21 +137,18 @@ Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(Nutty
 		return current;
 	}
 
-	return current;
+	//return current;
 }
 
 void Nutty::NuttyTransformer::Update(float _dt)
 {
 	entt::registry* reg = ecs->Registry();
 
-	auto view = reg->view<Nutty::NuttyEntity>();
+	auto view = reg->view<Nutty::NuttyEntity, Nutty::NuttyTransformComponent>();
 
-	for (auto it : view)
+	for (auto [entity , nuttyEntity,transform] : view.each())
 	{
-		Nutty::NuttyEntity ent = view.get<Nutty::NuttyEntity>(it);
-
-		UpdateLocalTransform(ent);
-	
+		UpdateLocalTransform(nuttyEntity);
 	}
 }
 //if physics object. also updates the body position in simulation

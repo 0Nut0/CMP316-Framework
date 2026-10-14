@@ -29,11 +29,15 @@ namespace Nutty
 		virtual void OnUpdate(float _dt);
 		virtual void OnCollisionEnter(entt::entity _other);
 
-		 NuttyEntity GetEntity() const;
+		NuttyEntity GetEntity() const;
+		NuttyEntity GetWorldTransformEntity() const;
+
+
 
 	protected:
 		bool active;
 		NuttyEntity entity;
+		NuttyEntity worldTransformEntity;
 		NuttySystem* system;
 	};
 }

@@ -36,6 +36,10 @@ namespace Nutty
 		template<typename ComponentType>
 		inline ComponentType* AddComponent(NuttyEntity _entity)
 		{
+			if (Registry()->all_of<ComponentType>(_entity.ent)) 
+			{
+				return &Registry()->get<ComponentType>(_entity.ent);
+			}
 			return &Registry()->emplace<ComponentType>(_entity.ent);
 		}
 		template<typename ComponentType>

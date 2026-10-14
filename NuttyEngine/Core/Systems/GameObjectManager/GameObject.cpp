@@ -1,3 +1,4 @@
+#include "GameObject.h"
 #include "GameObject.h" 
 #include "SharedInterfaces/NuttyIECS.h"
 #include <iostream>
@@ -9,6 +10,15 @@ namespace Nutty
 		system = _system;
 
 		entity = *system->nutty_ECS->Create(_name,true);
+		NuttyEntity* worldTransformEnt = system->nutty_ECS->Create((_name)+"world transform", false);
+
+		worldTransformEntity = *worldTransformEnt;
+
+		
+
+		//similar to ue5, we have a transform that is the root of the object
+
+		system->nutty_Transformer->MakeEntityParentOf(worldTransformEnt, &entity);
 
 	}
 
@@ -28,6 +38,11 @@ namespace Nutty
 	NuttyEntity NuttyGameObject::GetEntity() const
 	{
 		return entity;
+	}
+
+	NuttyEntity NuttyGameObject::GetWorldTransformEntity() const
+	{
+		return worldTransformEntity;
 	}
 
 	void NuttyGameObject::OnUpdate(float _dt) 

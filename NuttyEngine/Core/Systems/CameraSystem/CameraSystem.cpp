@@ -184,7 +184,7 @@ namespace Nutty
 		//make a default camera entity
 		NuttyEntity* camera = nutty_ECS->Create(_name,false);
 		NuttyCameraComponent* cameraData = nutty_ECS->AddComponent<NuttyCameraComponent>(*camera);
-		NuttyTransformComponent* cameraTransform = nutty_ECS->AddComponent<NuttyTransformComponent>(*camera);
+		NuttyTransformComponent* cameraTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(*camera);
 		
 		cameraData->freeCamMode = _freeCamMode;
 		cameraData->isActive = _makeActive;
