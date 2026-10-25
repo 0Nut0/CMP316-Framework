@@ -179,12 +179,12 @@ namespace Nutty
 	}
 
 	//helper for quickly making a camera
-	NuttyEntity* NuttyCameraSystem::CreateCameraEntity(std::string _name, float moveSpeed, float sensitivity,bool _makeActive, bool _freeCamMode)
+	NuttyEntity NuttyCameraSystem::CreateCameraEntity(std::string _name, float moveSpeed, float sensitivity,bool _makeActive, bool _freeCamMode)
 	{
 		//make a default camera entity
-		NuttyEntity* camera = nutty_ECS->Create(_name,false);
-		NuttyCameraComponent* cameraData = nutty_ECS->AddComponent<NuttyCameraComponent>(*camera);
-		NuttyTransformComponent* cameraTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(*camera);
+		NuttyEntity camera = nutty_ECS->Create(_name,false);
+		NuttyCameraComponent* cameraData = nutty_ECS->AddComponent<NuttyCameraComponent>(camera);
+		NuttyTransformComponent* cameraTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(camera);
 		
 		cameraData->freeCamMode = _freeCamMode;
 		cameraData->isActive = _makeActive;
@@ -196,7 +196,7 @@ namespace Nutty
 		cameraTransform->isCamera = true;
 
 		if (_makeActive)
-			activeCamera = *camera;
+			activeCamera = camera;
 
 		return camera;
 	}

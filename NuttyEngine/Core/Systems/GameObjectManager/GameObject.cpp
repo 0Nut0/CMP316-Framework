@@ -9,16 +9,10 @@ namespace Nutty
 	{
 		system = _system;
 
-		entity = *system->nutty_ECS->Create(_name,true);
-		NuttyEntity* worldTransformEnt = system->nutty_ECS->Create((_name)+"world transform", false);
-
-		worldTransformEntity = *worldTransformEnt;
-
-		
+		entity = system->nutty_ECS->Create(_name,true);
 
 		//similar to ue5, we have a transform that is the root of the object
 
-		system->nutty_Transformer->MakeEntityParentOf(worldTransformEnt, &entity);
 
 	}
 
@@ -40,10 +34,7 @@ namespace Nutty
 		return entity;
 	}
 
-	NuttyEntity NuttyGameObject::GetWorldTransformEntity() const
-	{
-		return worldTransformEntity;
-	}
+
 
 	void NuttyGameObject::OnUpdate(float _dt) 
 	{

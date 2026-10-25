@@ -11,7 +11,11 @@ namespace Nutty
 {
 	NuttyECS::NuttyECS()
 	{
-
+		null.ent = entt::null;
+		null._name = "NullEntity";
+		null.isValid = false;
+		null.isDebug = false;
+		null.parent = entt::null;
 	}
 	
 	void NuttyECS::Init()
@@ -76,12 +80,12 @@ namespace Nutty
 	}
 
 
-	NuttyEntity* NuttyECS::Create(const std::string& _name, bool isRenderable)
+	NuttyEntity NuttyECS::Create(const std::string& _name, bool isRenderable)
 	{
 		//create the entity and add to the current registry
 		
 		if (!currentRegistry)
-			return new NuttyEntity();
+			return NuttyEntity();
 
 		entt::entity e = currentRegistry->create();
 
@@ -115,7 +119,7 @@ namespace Nutty
 		//add to tracking map 
 		trackingMap[_name] = *entity;
 
-		return entity;
+		return *entity;
 	}
 
 	void NuttyECS::Update(float _dt) 

@@ -27,7 +27,7 @@ namespace Nutty
 	class PLAYER_CONTROLER_API NuttyPlayerController 
 	{
 	public:
-		NuttyPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics,Nutty::NuttyITransformer* _transformSystem, Nutty::INuttyECS* _ecs, NuttyEntity* _entity);
+		NuttyPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics,Nutty::NuttyITransformer* _transformSystem, Nutty::INuttyECS* _ecs, NuttyEntity& _entity);
 		virtual ~NuttyPlayerController() = default;
 
 		virtual void Init();
@@ -36,7 +36,7 @@ namespace Nutty
 
 		virtual void SetPlayerEntity(NuttyEntity& _entity);
 		virtual void SetCameraEntity(NuttyEntity& _enitity);
-		virtual NuttyEntity* GetPlayerEntity();
+		virtual NuttyEntity GetPlayerEntity();
 		//virtual void SetPlayerState(PlayerState _state);
 
 		
@@ -48,8 +48,9 @@ namespace Nutty
 		INuttyPhysics* physics;
 		INuttyECS* ecs;
 		NuttyITransformer* transformer;
-		NuttyEntity* playerEntity;
-		NuttyEntity* cameraEntity;
+		
+		NuttyEntity playerEntity;
+		NuttyEntity cameraEntity;
 
 	};
 }

@@ -92,11 +92,11 @@ void Player::Init()
 
 	//create camera and attach to player
 
-	Nutty::NuttyEntity* playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 1.f, 2.5f, true,false);
-	//system->nutty_Transformer->MakeEntityParentOf(playerCamera , &entity);
-	system->nutty_Transformer->MakeEntityParentOf(&entity,playerCamera);
+	Nutty::NuttyEntity playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 1.f, 2.5f, true,false);
+	//system->nutty_Transformer->MakeEntityParentOf(playerCamera , entity);
+	system->nutty_Transformer->MakeEntityParentOf(entity,playerCamera);
 
-	playerController->SetCameraEntity(*playerCamera);
+	playerController->SetCameraEntity(playerCamera);
 
 	system->nutty_ResourceManager->LoadCube("PlayerMesh", entity, false);
 

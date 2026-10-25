@@ -28,7 +28,7 @@ void Nutty::NuttyTransformer::Init()
 
 
 
-void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
+void Nutty::NuttyTransformer::UpdateTransform(NuttyEntity& _entity)
 {
 	//update bounding box and world matrix
 
@@ -73,6 +73,11 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
 		mesh->boundingBox.minZ = transform->origin.z;
 	}
+
+
+
+
+
 	//calculate matrices, if there is a parent, then get their transform and add it
 	glm::mat4 rotation = glm::identity<glm::mat4>();
 	glm::mat4 scale = glm::identity<glm::mat4>();
@@ -123,7 +128,7 @@ void Nutty::NuttyTransformer::UpdateLocalTransform(NuttyEntity& _entity)
 Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(NuttyEntity* _entity)
 {
 	Nutty::NuttyTransformComponent current = *ecs->GetComponent<Nutty::NuttyTransformComponent>(*_entity);
-	NuttyEntity* parent = ecs->GetComponent<NuttyEntity>(_entity->parent);
+	NuttyEntity* parent = ecs->GetComponent<NuttyEntity>(current.parent);
 
 	if (parent) 
 	{
@@ -137,7 +142,9 @@ Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(Nutty
 		return current;
 	}
 
-	//return current;
+	//return local transform to be applied to global transform
+
+	return current;
 }
 
 void Nutty::NuttyTransformer::Update(float _dt)
@@ -148,7 +155,7 @@ void Nutty::NuttyTransformer::Update(float _dt)
 
 	for (auto [entity , nuttyEntity,transform] : view.each())
 	{
-		UpdateLocalTransform(nuttyEntity);
+		UpdateTransform(nuttyEntity);
 	}
 }
 //if physics object. also updates the body position in simulation
@@ -194,15 +201,25 @@ void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _ent
 	}
 }
 
-void Nutty::NuttyTransformer::MakeEntityParentOf(NuttyEntity* _parent, NuttyEntity* _child)
+void Nutty::NuttyTransformer::MakeEntityParentOf(const NuttyEntity& _parent, const NuttyEntity& _child)
 {
 	//if child is a camera then stop movement, only the parent should be allowed to move on input
-	NuttyCameraComponent* camera = ecs->GetComponent<NuttyCameraComponent>(*_child);
+	NuttyCameraComponent* camera = ecs->GetComponent<NuttyCameraComponent>(_child);
+
 	if (camera)
 	{
 		camera->freeCamMode = false;
 	}
-	_child->parent = _parent->ent;
+
+	if (_parent.ent !=entt::null && _child.ent != entt::null) 
+	{
+		NuttyEntity* parent = ecs->GetComponent<Nutty::NuttyEntity>(_parent);
+		NuttyTransformComponent* child = ecs->GetComponent<Nutty::NuttyTransformComponent>(_child);
+
+		child->parent = *parent;
+	}
+
+	//_child->parent = _parent->ent;
 }
 
 void Nutty::NuttyTransformer::RemoveEntityParent(NuttyEntity* _child)

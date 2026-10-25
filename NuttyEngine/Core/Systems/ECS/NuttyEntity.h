@@ -7,7 +7,7 @@ namespace Nutty
 	{
 		//wraps an entt entity for extra information
 		std::string _name;
-		entt::entity ent;
+		entt::entity ent = entt::null;
 		bool isValid = false;//will be true when entity is made in ECS
 		bool isDebug = false;
 		entt::entity parent = entt::null;

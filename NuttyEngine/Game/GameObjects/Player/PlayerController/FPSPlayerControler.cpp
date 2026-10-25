@@ -33,9 +33,9 @@ void FPSPlayerController::Init()
 
 void FPSPlayerController::HandleInput()
 {
-	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity->ent);
-	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity->ent);
-	Nutty::NuttyTransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(cameraEntity->ent);
+	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity);
+	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity);
+	Nutty::NuttyTransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(cameraEntity);
 
 	if (!physicsComponent || !transformComponent)
 			return;
@@ -110,10 +110,10 @@ void FPSPlayerController::HandleInput()
 void FPSPlayerController::Update(float _dt)
 {
 	//update provided transform based on move direction, speed and if jumping add in jumpforce
-	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity->ent);
-	Nutty::NuttyTransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(cameraEntity->ent);
-	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity->ent);
-	NuttyCameraComponent* camera = ecs->GetComponent<NuttyCameraComponent>(playerEntity->ent);
+	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity);
+	Nutty::NuttyTransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(cameraEntity);
+	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity);
+	NuttyCameraComponent* camera = ecs->GetComponent<NuttyCameraComponent>(playerEntity);
 
 	glm::vec3 cameraForward = cameraTransformComponent->forward;
 	glm::vec3 cameraRight = cameraTransformComponent->right;
