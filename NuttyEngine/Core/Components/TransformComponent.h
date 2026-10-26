@@ -15,7 +15,7 @@ namespace Nutty
 		//localTransform
 		glm::vec3 localPosition = glm::vec3{ 0.f,0.f,0.f };
 		glm::vec3 localRotationAngles = glm::vec3{ 0.f,0.f,0.f };
-		glm::vec3 localScale = glm::vec3{ 0.f,0.f,0.f };
+		glm::vec3 localScale = glm::vec3{ 1.f,1.f,1.f };
 
 	
 		

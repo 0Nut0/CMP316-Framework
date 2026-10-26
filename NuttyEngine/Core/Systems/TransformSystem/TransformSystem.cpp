@@ -135,14 +135,18 @@ Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(Nutty
 		Nutty::NuttyTransformComponent transform = GetParentTransform(parent);
 
 		//accumulate transform
-		current.position += transform.position;
-		current.rotationAngles += transform.rotationAngles;
-		current.scale *= transform.scale;
+		current.position += transform.position + current.localPosition;
+		current.rotationAngles += transform.rotationAngles + current.localRotationAngles;
+		current.scale *= transform.scale * current.localScale;
 
 		return current;
 	}
 
 	//return local transform to be applied to global transform
+
+	current.position += current.localPosition;
+	current.localRotationAngles += current.localRotationAngles;
+	current.scale *= current.localScale;
 
 	return current;
 }
