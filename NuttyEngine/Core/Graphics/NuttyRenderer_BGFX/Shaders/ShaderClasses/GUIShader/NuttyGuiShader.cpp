@@ -27,18 +27,21 @@ void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _m
 	if (dat->CmdListsCount == 0)
 		return;
 
-	bgfx::setTexture(0, u_sampler, fontAtlas);
+
 	
-
-	bgfx::TransientVertexBuffer tVBuffer;
-	bgfx::TransientIndexBuffer tIBuffer;
-
 	for(size_t i =0; i < dat->CmdListsCount; i++)
 	{
-		//copy imgui data into bgfx compatible types, using transient buffers as this will happen every frame
-		ImVector<ImDrawVert>ImVertexBuffer = dat->CmdLists[i]->VtxBuffer;
-		ImVector<ImDrawIdx>ImIndexBuffer = dat->CmdLists[i]->IdxBuffer;
+		bgfx::TransientVertexBuffer tVBuffer;
+		bgfx::TransientIndexBuffer tIBuffer;
+		uint32_t indexSize = 0;
+		uint32_t vertexSize = 0;
+
+		ImVector<ImDrawVert>ImVertexBuffer;
+		ImVector<ImDrawIdx>ImIndexBuffer;
 		std::vector<Nutty::Vertex> vertices;
+		//copy imgui data into bgfx compatible types, using transient buffers as this will happen every frame
+		ImVertexBuffer = dat->CmdLists[i]->VtxBuffer;
+		ImIndexBuffer = dat->CmdLists[i]->IdxBuffer;
 		//manually copy imgui verts into 3 component format, in order to keep using the same varying def file in the shader
 		for (size_t j = 0; j < ImVertexBuffer.Size; j++) 
 		{
@@ -59,8 +62,8 @@ void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _m
 			vertices.push_back(v);
 		}
 
-		uint32_t indexSize = sizeof(ImDrawIdx)* ImIndexBuffer.Size;
-		uint32_t vertexSize = sizeof(Nutty::Vertex) * vertices.size();
+		indexSize = sizeof(ImDrawIdx)* ImIndexBuffer.Size;
+		vertexSize = sizeof(Nutty::Vertex) * vertices.size();
 		bgfx::allocTransientVertexBuffer(&tVBuffer, ImVertexBuffer.Size, layout);
 		bgfx::allocTransientIndexBuffer(&tIBuffer, ImIndexBuffer.Size);
 
@@ -70,10 +73,13 @@ void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _m
 
 		bgfx::setVertexBuffer(0, &tVBuffer);
 		bgfx::setIndexBuffer(&tIBuffer);
+		bgfx::setState()
+		bgfx::setTexture(0, u_sampler, fontAtlas);//gui font atlas
 		bgfx::submit(1, program);
-
 	}
 	
+	
+	samplerStates = 0;
 	//set the buffers
 
 

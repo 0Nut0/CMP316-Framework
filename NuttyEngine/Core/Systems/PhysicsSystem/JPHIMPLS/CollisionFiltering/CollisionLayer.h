@@ -13,6 +13,7 @@ namespace Nutty
 		 int broadPhaseLayer = 0;
 		 int objectLayer = 0;
 		 bool isMovingObject = false;
+		 bool detectedByRayCast = false;
 
 		 //2d array. Creates grid to be able to do lookups for allowed collisions against layers
 	};

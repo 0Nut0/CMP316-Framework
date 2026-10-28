@@ -224,21 +224,25 @@ namespace Nutty
 			
 		}
 		//render Gui
+		ImGui::Render();
+
 		NuttyGUIShader* guiShader = shaderManager->GetShader<NuttyGUIShader>("ImGuiShader");
 
+		//MOVE THIS INSIDE SHADER SUBMIT CALL https://github.com/laxcat/bgfx-imgui-starter/blob/main/imgui_impl_bgfx.cpp
 		guiShader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A | BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_SRC_ALPHA, BGFX_STATE_BLEND_INV_SRC_ALPHA));
+		guiShader->SetSamplerState(BGFX_SAMPLER_MIN_ANISOTROPIC);
 
 		glm::mat4 guiWorld = glm::identity<glm::mat4>();
 		glm::mat4 guiView = glm::identity<glm::mat4>();
 
 		guiShader->SetWorldMatrix(guiWorld);
 		guiShader->SetViewTransform(guiView, orthoProjectionMat,1);
-		ImGui::Render();
 		guiShader->SubmitToRenderer(nullptr, nullptr,1);
 
 
 
 		bgfx::frame();
+
 	}
 
 	void NuttyRendererBGFX::BeginImGui()
