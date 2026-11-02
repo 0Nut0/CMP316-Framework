@@ -66,7 +66,7 @@ namespace Nutty
 
 		void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse);
 		void AddForce(JPH::BodyID& _id, glm::vec3 _force);
-		bool Raycast(glm::vec3 _direction, glm::vec3 _start, glm::vec3 _end, float _distance, JPH::ObjectLayer _target,  NuttyBodyFilter _bodyFilter,  NuttyObjectLayerFilter _objectLayerFilter);
+		bool Raycast(glm::vec3 _direction, glm::vec3 _start, float _distance, Nutty::CollisionLayers _target);
 		void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel);
 		
 		float GetGravity() override;

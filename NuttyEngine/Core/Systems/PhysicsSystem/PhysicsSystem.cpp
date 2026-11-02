@@ -28,6 +28,7 @@
 
 #include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/BroadphaseInterface.h"
 
+#include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h"
 
 #define JPH_ENABLE_DETERMINISM_LOG
 
@@ -305,36 +306,33 @@ namespace Nutty
 		bodyInterface->AddForce(_id, force);
 	}
 
-	//bool NuttyPhysics::Raycast(glm::vec3 _direction, glm::vec3 _start, glm::vec3 _end, float _distance, JPH::ObjectLayer _target, NuttyBodyFilter _bodyFilter, NuttyObjectLayerFilter _objectLayerFilter)
-	//{
-	//	//query the physics system and cast a ray
-	//	/*JPH::RayCastSettings raySettings;
+	bool NuttyPhysics::Raycast(glm::vec3 _direction, glm::vec3 _start, float _distance,Nutty::CollisionLayers _target)
+	{
+		//void NarrowPhaseQuery::CastRay(const RRayCast & inRay, const RayCastSettings & inRayCastSettings, CastRayCollector & ioCollector, const BroadPhaseLayerFilter & inBroadPhaseLayerFilter, const ObjectLayerFilter & inObjectLayerFilter, const BodyFilter & inBodyFilter, const ShapeFilter & inShapeFilter) const
+		//void BroadPhaseQuadTree::CastRay(const RayCast & inRay, RayCastBodyCollector & ioCollector, const BroadPhaseLayerFilter & inBroadPhaseLayerFilter, const ObjectLayerFilter & inObjectLayerFilter) const
 
-	//	raySettings.mBackFaceModeConvex = JPH::EBackFaceMode::IgnoreBackFaces;
-	//	raySettings.mBackFaceModeTriangles = JPH::EBackFaceMode::IgnoreBackFaces;
-	//	raySettings.mTreatConvexAsSolid = false;*/
+		//before casting a ray, check agains how this layer is allowed to behave before wasting time on raycast TO DO
+		//Nutty::CollisionLayerData& data = broadPhaseInterface->GetLayerData(_target);
 
-	//	JPH::RRayCast cast;
-	//	JPH::RayCastResult result;
+		JPH::RRayCast inRay;
+		JPH::RayCastResult result;
 
-	//	JPH::Vec3 direction = {_direction.x,_direction.y,_direction.z};
-	//	JPH::Vec3 origin = {_start.x,_start.y,_start.z};
-	//	
-	//	cast.mDirection = direction;
-	//	cast.mOrigin = origin;
-	//	
-	//	bool rayHit = system->GetNarrowPhaseQuery().CastRay(cast, result, *broadPhaseLayerFilter, _objectLayerFilter, _bodyFilter);
+		inRay.mOrigin = JPH::Vec3( _start.x,_start.y, _start.z );
+		inRay.mDirection = JPH::Vec3( _start.x , _start.y, _start.z)  * _distance;
 
-	//	if (rayHit && bodyInterface->GetObjectLayer(result.mBodyID) == _target) 
-	//	{
-	//		return true;
-	//	}
+		bool rayHit = system->GetNarrowPhaseQuery().CastRay(inRay, result);
 
+		int layer = bodyInterface->GetObjectLayer(result.mBodyID);
+		
+		
+		if (rayHit && layer == static_cast<int>(_target)) 
+		{
+			//we hit the target
+			return true;
+		}
 
-
-
-	//	return false;
-	//}
+		return false;
+	}
 
 	void NuttyPhysics::SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel)
 	{

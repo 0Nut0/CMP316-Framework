@@ -84,9 +84,17 @@ void LevelScene::HandleGUI()
 
 	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
 
+	nutty_System->nutty_ImGui->NuttyGUIEnd();
+
+
+	nutty_System->nutty_ImGui->NuttyGUIBegin("DEBUG:");
+
+	std::string dtString = "DeltaTime" + std::to_string(nutty_System->nutty_timeManager->ElapsedTime());
+	nutty_System->nutty_ImGui->NuttyGUICreateText(dtString.c_str());
+
+	nutty_System->nutty_ImGui->NuttyGUIEnd();
 
 	
-	nutty_System->nutty_ImGui->NuttyGUIEnd();
 
 
 }

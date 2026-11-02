@@ -96,8 +96,9 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 
 	system->nutty_ECS->Update(_dt);
 
-	scenes[scene]->HandleGUI();
 
+	system->nutty_IRenderer->BeginImGui();
+	scenes[scene]->HandleGUI();
 	scenes[scene]->Render();
 }
 
