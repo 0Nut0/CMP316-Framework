@@ -230,7 +230,7 @@ namespace Nutty
 
 		//MOVE THIS INSIDE SHADER SUBMIT CALL https://github.com/laxcat/bgfx-imgui-starter/blob/main/imgui_impl_bgfx.cpp
 		guiShader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A | BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_SRC_ALPHA, BGFX_STATE_BLEND_INV_SRC_ALPHA));
-		guiShader->SetSamplerState(BGFX_SAMPLER_MIN_ANISOTROPIC);
+		guiShader->SetSamplerState(BGFX_SAMPLER_NONE);
 
 		glm::mat4 guiWorld = glm::identity<glm::mat4>();
 		glm::mat4 guiView = glm::identity<glm::mat4>();

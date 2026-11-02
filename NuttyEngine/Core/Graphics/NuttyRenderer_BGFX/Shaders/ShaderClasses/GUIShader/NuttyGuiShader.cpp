@@ -73,13 +73,15 @@ void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _m
 
 		bgfx::setVertexBuffer(0, &tVBuffer);
 		bgfx::setIndexBuffer(&tIBuffer);
-		bgfx::setState()
-		bgfx::setTexture(0, u_sampler, fontAtlas);//gui font atlas
+		
+		bgfx::setState(renderStates);
+
+		bgfx::setTexture(0, u_sampler, fontAtlas, samplerStates);//gui font atlas
 		bgfx::submit(1, program);
 	}
 	
 	
-	samplerStates = 0;
+	//samplerStates = 0;
 	//set the buffers
 
 
