@@ -118,7 +118,7 @@ void Nutty::NuttyTransformer::UpdateTransform(NuttyEntity& _entity)
 
 		//update physics if a modification to transform needs to be applied
 		// 
-		if (transform->hasUpdated) 
+		if (accumulatedTransform.hasUpdated) 
 		{
 			//look into this
 		}
@@ -140,7 +140,6 @@ Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(Nutty
 	Nutty::NuttyTransformComponent current = *ecs->GetComponent<Nutty::NuttyTransformComponent>(*_entity);
 	NuttyEntity* parent = ecs->GetComponent<NuttyEntity>(current.parent);
 	NuttyTransformComponent newTransform;
-
 	if (parent) 
 	{
 		Nutty::NuttyTransformComponent transform = GetParentTransform(parent);
@@ -153,6 +152,8 @@ Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(Nutty
 		newTransform.position = transform.position + (current.position + current.localPosition);
 		newTransform.rotationAngles = transform.rotationAngles + (current.rotationAngles + current.localRotationAngles);
 		newTransform.scale *= transform.scale * (current.scale *  current.localScale);
+
+		
 
 		return newTransform;
 	}
