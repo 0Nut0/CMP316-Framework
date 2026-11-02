@@ -41,6 +41,11 @@ void Wall::Init()
 	system->nutty_IPhysics->CreateBody(entity, 0.0001f, Nutty::CollisionLayers::WALL);
 
 
+	system->nutty_Transformer->SetEntityScale({ 1000,1,1000 }, entity);
+	system->nutty_Transformer->SetEntityPosition({ 0,500,0 }, entity);
+
+
+	
 
 	
 

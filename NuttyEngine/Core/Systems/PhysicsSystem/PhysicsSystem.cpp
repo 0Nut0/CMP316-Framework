@@ -164,6 +164,39 @@ namespace Nutty
 		broadPhaseInterface->AddLayer(_layer, *_layerData, isMovingObject);
 	}
 
+	//called when changes are made to physics component. re-configures body to take new changes
+	void NuttyPhysics::UpdateAgainstComponent(NuttyEntity& _entity)
+	{
+		NuttyPhysicsComponent* physics = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+
+		if (!physics)
+			return;
+		JPH::BodyID id = physics->id;
+
+		bodyInterface->SetFriction(id,physics->friction);
+		bodyInterface->SetRestitution(id, physics->restitution);
+		bodyInterface->SetGravityFactor(id, physics->gravityFactor);
+		bodyInterface->SetMotionType(id, physics->motionType, JPH::EActivation::Activate);
+		bodyInterface->SetMotionQuality(id, physics->motionQuality);
+		bodyInterface->SetMaxLinearVelocity(id, physics->maxLinearVelocity);
+		
+		JPH::BodyLockWrite lock(system->GetBodyLockInterface(), physics->id);
+		
+		//must lock the body to make changes as the underlying physics engine is multithreaded
+		if (lock.Succeeded()) 
+		{
+			JPH::MotionProperties* motionProp = lock.GetBody().GetMotionProperties();
+			JPH::MassProperties massProperties;
+			massProperties.mMass = physics->mass;
+			massProperties.ScaleToMass(massProperties.mMass);
+
+
+			motionProp->SetAngularDamping(physics->angularDamping);
+			motionProp->SetMassProperties(JPH::EAllowedDOFs::All, massProperties);
+
+		}		
+	}
+
 	//number of collision solver iterations in a single update call, Higher number = more accurate collision check at the cost of performance
 	void NuttyPhysics::SetNumCollisionSteps(int _steps)
 	{

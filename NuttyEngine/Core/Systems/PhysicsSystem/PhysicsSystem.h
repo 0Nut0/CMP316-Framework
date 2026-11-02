@@ -54,6 +54,7 @@ namespace Nutty
 		void AddLayer(CollisionLayers _layer, Nutty::CollisionLayerData* _layerData, bool isMovingObject);
 
 
+		void UpdateAgainstComponent(NuttyEntity& _entity);
 
 		void SetNumCollisionSteps(int _steps);
 		
