@@ -4,6 +4,8 @@
 #include "Components/TransformComponent.h"
 #include "Input/Input.h"
 #include "glm/gtc/matrix_transform.hpp"
+
+
 namespace Nutty 
 {
 	NuttyCameraSystem::NuttyCameraSystem(NuttyECS* _nutty_ECS, NuttyInput* _nutty_Input)
@@ -178,6 +180,16 @@ namespace Nutty
 			activeCam->freeCamMode = _state;
 	}
 
+	void NuttyCameraSystem::SetFOV(float _fov, NuttyEntity& _camera)
+	{
+		NuttyCameraComponent* cameraComponent = nutty_ECS->GetComponent<NuttyCameraComponent>(_camera);
+
+		if (cameraComponent) 
+		{
+			cameraComponent->fov = _fov;
+		}
+	}
+
 	//helper for quickly making a camera
 	NuttyEntity NuttyCameraSystem::CreateCameraEntity(std::string _name, float moveSpeed, float sensitivity,bool _makeActive, bool _freeCamMode)
 	{
@@ -190,10 +202,13 @@ namespace Nutty
 		cameraData->isActive = _makeActive;
 		cameraData->moveSpeed = moveSpeed;
 		cameraData->sensitivity = sensitivity;
-
+	
 		cameraTransform->position = { 0,0,0 };
 		cameraTransform->scale = { 1,1,1 };
 		cameraTransform->isCamera = true;
+
+		//cameraData->perspectiveProjectionMat = glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane);
+		//cameraData->orthoProjectionMat = glm::ortho(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
 
 		if (_makeActive)
 			activeCamera = camera;

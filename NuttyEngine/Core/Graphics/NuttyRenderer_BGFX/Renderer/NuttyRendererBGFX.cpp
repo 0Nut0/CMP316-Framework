@@ -10,7 +10,7 @@
 #include "Systems/ECS/NuttyECS.h"
 #include "Graphics/ShaderManager/ShaderManager.h"
 
-#define GLM_FORCE_DEPTH_ZERO_TO_ONE
+//#define GLM_FORCE_DEPTH_ZERO_TO_ONE
 #include "glm/gtc/matrix_transform.hpp"
 #include "ResourceManager/ResourceManager.h"
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
@@ -93,7 +93,7 @@ namespace Nutty
 
 		io = &ImGui::GetIO();
 
-		perspectiveProjectionMat = (glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
+		perspectiveProjectionMat = glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane);
 		orthoProjectionMat = glm::ortho(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
 		drawBoundBoxes = true;
 	}

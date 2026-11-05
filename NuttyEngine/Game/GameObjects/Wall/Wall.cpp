@@ -47,14 +47,6 @@ void Wall::Init()
 	//applies local rotation of 90 deg
 	system->nutty_Transformer->SetEntityRotation({ 90,0,0 }, entity, true);
 	
-
-
-	
-
-	
-
-
-
 }
 
 void Wall::OnUpdate(float _dt)

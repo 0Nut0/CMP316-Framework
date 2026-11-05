@@ -13,6 +13,7 @@ public:
 
 	void Init() override;
 	void OnUpdate(float _dt)override;
+	void SetFOV(float _fov);
 	void OnCollisionEnter(entt::entity _other) override;
 	glm::vec3 GetVelocity();
 private:

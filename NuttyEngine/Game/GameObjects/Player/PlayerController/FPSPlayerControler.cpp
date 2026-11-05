@@ -132,6 +132,7 @@ void FPSPlayerController::Update(float _dt)
 	//first find the velocity direction relative to the camera
 
 	glm::vec3 horizontalVel = { 0.f,0.f,0.f };
+
 	if (isMoving) 
 	{
 		//new velocity

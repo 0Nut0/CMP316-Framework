@@ -90,8 +90,6 @@ void Nutty::NuttyTransformer::UpdateTransform(NuttyEntity& _entity)
 	float pitch = transform->rotationAngles.x;
 	float yaw = transform->rotationAngles.y;
 
-
-
 	transform->forward.x = sin(yaw) * cos(pitch);
 	transform->forward.y = sin(pitch);
 	transform->forward.z = -cos(pitch) * cos(yaw);

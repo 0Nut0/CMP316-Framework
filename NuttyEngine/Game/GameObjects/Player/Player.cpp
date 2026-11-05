@@ -142,6 +142,12 @@ void Player::OnUpdate(float _dt)
 
 }
 
+void Player::SetFOV(float _fov)
+{
+	//system->nutty_ICameraSystem.SetFOV(fov);
+
+}
+
 void Player::OnCollisionEnter(entt::entity _other)
 {
 	//get physics component of other entity
