@@ -50,9 +50,7 @@ namespace Nutty
 		//remove this
 		void SetCollisionHandler(NuttyICollisionHandler* _handler) override;
 
-
 		void AddLayer(CollisionLayers _layer, Nutty::CollisionLayerData* _layerData, bool isMovingObject);
-
 
 		void UpdateAgainstComponent(NuttyEntity& _entity);
 
@@ -60,9 +58,9 @@ namespace Nutty
 		
 		void CreateBody(NuttyEntity& _entity,float _convexRadius, Nutty::CollisionLayers _layer) override;
 
-		void SetBodyPosition(glm::vec3 _position, NuttyPhysicsComponent* _physicsComp);
-		void SetBodyRotation(glm::quat _rotation, NuttyPhysicsComponent* _physicsComp);
-		void SetBodyScale(glm::vec3 _scale, NuttyPhysicsComponent* _physicsComp);
+		void SetBodyPosition(glm::vec3 _position, NuttyEntity& _entity);
+		void SetBodyRotation(glm::quat _rotation, NuttyEntity& _entity);
+		void SetBodyScale(glm::vec3 _scale, NuttyEntity& _entity);
 
 
 		void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse);

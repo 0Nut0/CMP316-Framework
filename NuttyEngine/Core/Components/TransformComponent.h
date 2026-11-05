@@ -16,6 +16,7 @@ namespace Nutty
 		glm::vec3 localPosition = glm::vec3{ 0.f,0.f,0.f };
 		glm::vec3 localRotationAngles = glm::vec3{ 0.f,0.f,0.f };
 		glm::vec3 localScale = glm::vec3{ 1.f,1.f,1.f };
+		glm::quat localOrientation = glm::identity<glm::quat>();
 
 		glm::quat orientation = glm::identity<glm::quat>();
 		glm::mat4 world = glm::mat4{ 0 };

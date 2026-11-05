@@ -24,7 +24,7 @@ void Wall::Init()
 	physicsComponent->allowSleeping = false;
 	physicsComponent->bodyShape = JPH::EShapeSubType::Plane;
 	physicsComponent->bodyType = JPH::EBodyType::RigidBody;
-	physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
+	physicsComponent->motionQuality = JPH::EMotionQuality::LinearCast;
 	physicsComponent->motionType = JPH::EMotionType::Static;
 
 	Nutty::CollisionLayerData data;
@@ -41,8 +41,12 @@ void Wall::Init()
 	system->nutty_IPhysics->CreateBody(entity, 0.0001f, Nutty::CollisionLayers::WALL);
 
 
-	system->nutty_Transformer->SetEntityScale({ 1000,1,1000 }, entity);
-	system->nutty_Transformer->SetEntityPosition({ 0,500,0 }, entity);
+	system->nutty_Transformer->SetEntityScale({ 1000,1,1000 }, entity, false);
+	system->nutty_Transformer->SetEntityPosition({ 0,500,0 }, entity, false);
+
+	//applies local rotation of 90 deg
+	system->nutty_Transformer->SetEntityRotation({ 90,0,0 }, entity, true);
+	
 
 
 	
@@ -60,5 +64,5 @@ void Wall::OnUpdate(float _dt)
 
 void Wall::OnCollisionEnter(entt::entity _other)
 {
-
+	
 }

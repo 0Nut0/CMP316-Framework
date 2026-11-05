@@ -10,6 +10,7 @@ namespace Nutty
 		entt::entity ent = entt::null;
 		bool isValid = false;//will be true when entity is made in ECS
 		bool isDebug = false;
+		bool transformUpdated = false;
 		entt::entity parent = entt::null;
 	};
 

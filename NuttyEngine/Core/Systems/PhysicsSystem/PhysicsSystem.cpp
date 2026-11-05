@@ -288,23 +288,25 @@ namespace Nutty
 
 
 
-	void NuttyPhysics::SetBodyPosition(glm::vec3 _position, NuttyPhysicsComponent* _physicsComp)
+	void NuttyPhysics::SetBodyPosition(glm::vec3 _position, NuttyEntity& _entity )
 	{
-		JPH::BodyID id = _physicsComp->id;
+		JPH::BodyID id = ecs->GetComponent<NuttyPhysicsComponent>(_entity)->id;
 		JPH::Vec3 pos = { _position.x,_position.y,_position.z };
 		bodyInterface->SetPosition(id, pos, JPH::EActivation::Activate);
 	}
 
-	void NuttyPhysics::SetBodyRotation(glm::quat _rotation, NuttyPhysicsComponent* _physicsComp)
+	void NuttyPhysics::SetBodyRotation(glm::quat _rotation, NuttyEntity& _entity)
 	{
-		JPH::BodyID id = _physicsComp->id;
+		JPH::BodyID id = ecs->GetComponent<NuttyPhysicsComponent>(_entity)->id;
+
 		JPH::Quat rot = { _rotation.x,_rotation.y,_rotation.z,_rotation.w };
 		bodyInterface->SetRotation(id, rot, JPH::EActivation::Activate);
 	}
 
-	void NuttyPhysics::SetBodyScale(glm::vec3 _scale, NuttyPhysicsComponent* _physicsComp)
+	void NuttyPhysics::SetBodyScale(glm::vec3 _scale, NuttyEntity& _entity)
 	{
-		JPH::BodyID id = _physicsComp->id;
+		NuttyPhysicsComponent* _physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+
 		JPH::Vec3 scale = { _scale.x,_scale.y,_scale.z };
 		
 		//produce a new shape type for the body with new size
@@ -319,7 +321,7 @@ namespace Nutty
 				JPH::Shape::ShapeResult res = set.Create();
 				JPH::Ref<JPH::Shape> shapeRef = res.Get();
 
-				bodyInterface->SetShape(id, shapeRef, true, JPH::EActivation::Activate);
+				bodyInterface->SetShape(_physicsComp->id, shapeRef, true, JPH::EActivation::Activate);
 				
 			}
 			break;

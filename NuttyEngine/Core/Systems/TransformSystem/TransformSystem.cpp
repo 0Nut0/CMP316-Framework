@@ -36,6 +36,8 @@ void Nutty::NuttyTransformer::UpdateTransform(NuttyEntity& _entity)
 	NuttyResourceInfoComponent* resourceInfo = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
 	NuttyMesh* mesh = nullptr;
 
+	
+
 	if (!transform)
 		return;
 
@@ -103,26 +105,36 @@ void Nutty::NuttyTransformer::UpdateTransform(NuttyEntity& _entity)
 
 
 	NuttyTransformComponent accumulatedTransform = GetParentTransform(&_entity);
+
 	if (!transform->isCamera) 
 	{
-		rotation = glm::mat4_cast(accumulatedTransform.orientation);
+		
+		//construct new rotation quaternion on acumulated rotation
+
+		glm::quat _rotation = glm::quat(glm::radians(accumulatedTransform.rotationAngles));
+		_rotation = glm::normalize(_rotation);
+		
+
+		rotation = glm::mat4_cast(_rotation);
 		scale = glm::scale(glm::identity<glm::mat4>(), accumulatedTransform.scale);
 		translation = glm::translate(translation, accumulatedTransform.position);
 		translation = glm::translate(translation, transform->origin);
-
+		
 
 
 		//translate positive the origin to restore world position
 		transform->world = translation * rotation * scale;
 		transform->world = glm::translate(transform->world, -transform->origin);
 
-		//update physics if a modification to transform needs to be applied
-		// 
-		if (accumulatedTransform.hasUpdated) 
+		if (_entity.transformUpdated)
 		{
-			//look into this
-		}
+			_entity.transformUpdated = false;
+			//update physics with new information
+			physics->SetBodyPosition(accumulatedTransform.position,_entity);
+			physics->SetBodyRotation(accumulatedTransform.orientation, _entity);
+			physics->SetBodyScale(accumulatedTransform.scale, _entity);
 
+		}
 
 
 	}
@@ -152,7 +164,6 @@ Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(Nutty
 		newTransform.position = transform.position + (current.position + current.localPosition);
 		newTransform.rotationAngles = transform.rotationAngles + (current.rotationAngles + current.localRotationAngles);
 		newTransform.scale *= transform.scale * (current.scale *  current.localScale);
-
 		
 
 		return newTransform;
@@ -165,7 +176,7 @@ Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(Nutty
 	//current.scale *= current.localScale;
 	
 	newTransform.position = current.position + current.localPosition;
-	newTransform.rotationAngles = current.localRotationAngles + current.localRotationAngles;
+	newTransform.rotationAngles = current.rotationAngles + current.localRotationAngles;
 	newTransform.scale = current.scale * current.localScale;
 
 	return newTransform;
@@ -183,48 +194,73 @@ void Nutty::NuttyTransformer::Update(float _dt)
 	}
 }
 //if physics object. also updates the body position in simulation
-void Nutty::NuttyTransformer::SetEntityPosition(glm::vec3 _position, NuttyEntity& _entity)
+void Nutty::NuttyTransformer::SetEntityPosition(glm::vec3 _position, NuttyEntity& _entity, bool _localChange)
 {
 	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
 	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
+	NuttyEntity* entity = ecs->GetComponent<NuttyEntity>(_entity);
+
+
 	if (transform && physicsComp)
 	{
-		transform->position = _position;	
-		//physics->SetBodyPosition(_position, physicsComp);
+		if (_localChange) 
+		{
+			transform->localPosition = _position;
+		}
+		else 
+		{
+			transform->position = _position;	
+		}
 		transform->hasUpdated = true;
+		entity->transformUpdated = true;
+		//physics->SetBodyPosition(_position, physicsComp);
 	}
 }
 //if physics object. also updates the body rotation in simulation
-void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& _entity)
+void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& _entity, bool _localChange)
 {
 	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
 	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
-
+	NuttyEntity* entity = ecs->GetComponent<NuttyEntity>(_entity);
 	glm::quat _rotation = glm::quat(glm::radians(_angles));
 	_rotation = glm::normalize(_rotation);
 	
 	if (transform && physicsComp) 
 	{
-		transform->rotationAngles = _angles;
-		transform->orientation = _rotation;
-		//physics->SetBodyRotation(_rotation, physicsComp);
-		transform->hasUpdated = true;
-
-	
+		if (_localChange) 
+		{
+			transform->localRotationAngles = _angles;
+			transform->localOrientation = _rotation;
+		}
+		else 
+		{
+			transform->rotationAngles = _angles;
+			transform->orientation = _rotation;
+		}
+		entity->transformUpdated = true;
 	}
 }
 //if physics object. also updates the body scale in simulation
-void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _entity)
+void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _entity, bool _localChange)
 {
 	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
 	NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(_entity);
 
-	if (physicsComp)
-	{
-		transform->scale = _scale;
-		//physics->SetBodyScale(_scale, physicsComp);
-		transform->hasUpdated = true;
+	NuttyEntity* entity = ecs->GetComponent<NuttyEntity>(_entity);
 
+	if (transform && physicsComp)
+	{
+		if (_localChange) 
+		{
+			transform->localScale = _scale;
+		}
+		else 
+		{
+			transform->scale = _scale;
+		}
+		
+		entity->transformUpdated = true;
+		//physics->SetBodyScale(_scale, physicsComp);
 	}
 }
 
