@@ -36,6 +36,8 @@ namespace Nutty
 	struct CollisionLayerData;
 	enum class CollisionLayers;
 
+
+
 	class NuttyPhysics : public INuttyPhysics 
 	{
 	public:
@@ -65,7 +67,7 @@ namespace Nutty
 
 		void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse);
 		void AddForce(JPH::BodyID& _id, glm::vec3 _force);
-		bool Raycast(glm::vec3 _direction, glm::vec3 _start, float _distance, Nutty::CollisionLayers _target);
+		RayCastResult Raycast(const glm::vec3& _direction, const glm::vec3& _start, float _distance, Nutty::CollisionLayers _target) override;
 		void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel);
 		
 		float GetGravity() override;

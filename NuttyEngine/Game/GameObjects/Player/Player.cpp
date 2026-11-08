@@ -85,6 +85,8 @@ void Player::Init()
 		playerController->SetSpeed(100.f);
 		playerController->SetSprintSpeed(250.f);
 		playerController->SetTerminalSpeed(5000.f);
+		playerController->SetWallrunDetectRange(500.f);
+		playerController->SetWallRunSpeed(300.f);
 
 		
 	}

@@ -25,6 +25,7 @@
 //#include "Systems/PhysicsSystem/JPHIMPLS/BroadPhaseLayerFilter.h"
 //#include "JPHIMPLS/NutyBodyFilter.h"
 //#include "JPHIMPLS/BroadPhaseLayerFilter.h"
+#include "RayCastResult.h"
 
 #include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/BroadphaseInterface.h"
 
@@ -341,7 +342,7 @@ namespace Nutty
 		bodyInterface->AddForce(_id, force);
 	}
 
-	bool NuttyPhysics::Raycast(glm::vec3 _direction, glm::vec3 _start, float _distance,Nutty::CollisionLayers _target)
+	RayCastResult NuttyPhysics::Raycast(const glm::vec3& _direction, const glm::vec3& _start, float _distance,Nutty::CollisionLayers _target)
 	{
 		//void NarrowPhaseQuery::CastRay(const RRayCast & inRay, const RayCastSettings & inRayCastSettings, CastRayCollector & ioCollector, const BroadPhaseLayerFilter & inBroadPhaseLayerFilter, const ObjectLayerFilter & inObjectLayerFilter, const BodyFilter & inBodyFilter, const ShapeFilter & inShapeFilter) const
 		//void BroadPhaseQuadTree::CastRay(const RayCast & inRay, RayCastBodyCollector & ioCollector, const BroadPhaseLayerFilter & inBroadPhaseLayerFilter, const ObjectLayerFilter & inObjectLayerFilter) const
@@ -350,23 +351,33 @@ namespace Nutty
 		//Nutty::CollisionLayerData& data = broadPhaseInterface->GetLayerData(_target);
 
 		JPH::RRayCast inRay;
-		JPH::RayCastResult result;
+		JPH::RayCastResult jResult;
+		RayCastResult result;
+		
+		JPH::CastRayCollector collector;
 
 		inRay.mOrigin = JPH::Vec3( _start.x,_start.y, _start.z );
-		inRay.mDirection = JPH::Vec3( _start.x , _start.y, _start.z)  * _distance;
+		inRay.mDirection = JPH::Vec3( _direction.x , _direction.y, _direction.z)  * _distance;
 
-		bool rayHit = system->GetNarrowPhaseQuery().CastRay(inRay, result);
 
-		int layer = bodyInterface->GetObjectLayer(result.mBodyID);
+
+		bool rayHit = system->GetNarrowPhaseQuery().CastRay(inRay, jResult);
+
+		int layer = bodyInterface->GetObjectLayer(jResult.mBodyID);
 		
 		
 		if (rayHit && layer == static_cast<int>(_target)) 
 		{
 			//we hit the target
-			return true;
+			
+			result.rayhit = true;
+			result.targetEntity = static_cast<entt::entity>(bodyInterface->GetUserData(jResult.mBodyID));
+
+			return result;
 		}
 
-		return false;
+		result.rayhit = false;
+		return result;
 	}
 
 	void NuttyPhysics::SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel)
