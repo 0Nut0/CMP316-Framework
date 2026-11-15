@@ -342,7 +342,7 @@ namespace Nutty
 		bodyInterface->AddForce(_id, force);
 	}
 
-	RayCastResult NuttyPhysics::Raycast(const glm::vec3& _direction, const glm::vec3& _start, float _distance,Nutty::CollisionLayers _target)
+	RayCastResult NuttyPhysics::Raycast(const JPH::BodyID& _caster,const glm::vec3& _direction, const glm::vec3& _start, float _distance,Nutty::CollisionLayers _target)
 	{
 		//void NarrowPhaseQuery::CastRay(const RRayCast & inRay, const RayCastSettings & inRayCastSettings, CastRayCollector & ioCollector, const BroadPhaseLayerFilter & inBroadPhaseLayerFilter, const ObjectLayerFilter & inObjectLayerFilter, const BodyFilter & inBodyFilter, const ShapeFilter & inShapeFilter) const
 		//void BroadPhaseQuadTree::CastRay(const RayCast & inRay, RayCastBodyCollector & ioCollector, const BroadPhaseLayerFilter & inBroadPhaseLayerFilter, const ObjectLayerFilter & inObjectLayerFilter) const
@@ -354,14 +354,15 @@ namespace Nutty
 		JPH::RayCastResult jResult;
 		RayCastResult result;
 		
-		JPH::CastRayCollector collector;
 
 		inRay.mOrigin = JPH::Vec3( _start.x,_start.y, _start.z );
 		inRay.mDirection = JPH::Vec3( _direction.x , _direction.y, _direction.z)  * _distance;
 
-
-
-		bool rayHit = system->GetNarrowPhaseQuery().CastRay(inRay, jResult);
+		//using a body filter to ignore the caster
+		JPH::IgnoreSingleBodyFilter bodyFilter(_caster);
+		
+		//othr filters arent needed so let jolt initialise some as seen in the function
+		bool rayHit = system->GetNarrowPhaseQuery().CastRay(inRay, jResult, {}, {},bodyFilter);
 
 		int layer = bodyInterface->GetObjectLayer(jResult.mBodyID);
 		

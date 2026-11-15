@@ -36,7 +36,7 @@ namespace Nutty
 		virtual void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse) = 0;
 		virtual void AddForce(JPH::BodyID& _id, glm::vec3 _force) = 0;
 
-		virtual RayCastResult Raycast(const glm::vec3& _direction,const glm::vec3& _start, float _distance, Nutty::CollisionLayers _target) = 0;
+		virtual RayCastResult Raycast(const JPH::BodyID& _id,const glm::vec3& _direction,const glm::vec3& _start, float _distance, Nutty::CollisionLayers _target) = 0;
 
 		virtual void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel) = 0 ;
 

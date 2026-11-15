@@ -30,7 +30,7 @@ void FPSPlayerController::Init()
 	airFriction = 0.0001f;
 	maxSpeedY = 200.f;
 	sprintAngle = 45.f/1.f;
-	wallRunDetectRange = 300.f;
+	wallRunDetectRange = 500.f;
 	wallRunSpeed = 200.f;
 	checkWallRun = false;
 	isWallRunning = false;
@@ -150,8 +150,8 @@ void FPSPlayerController::Update(float _dt)
 	if (checkWallRun) //only called when jumping 
 	{
 		//query physics system with 2 raycasts. one on the left and the other on the right of the player
-		right = physics->Raycast(transformComponent->right, transformComponent->position,wallRunDetectRange, Nutty::CollisionLayers::WALL);
-		left = physics->Raycast(transformComponent->right * -1.f, transformComponent->position,wallRunDetectRange, Nutty::CollisionLayers::WALL);
+		right = physics->Raycast(physicsComponent->id,-transformComponent->right, transformComponent->position,wallRunDetectRange, Nutty::CollisionLayers::WALL);
+		left = physics->Raycast(physicsComponent->id,transformComponent->right, transformComponent->position,wallRunDetectRange, Nutty::CollisionLayers::WALL);
 		
 		if (right.rayhit || left.rayhit)
 			isWallRunning = true;
@@ -225,7 +225,7 @@ void FPSPlayerController::Update(float _dt)
 
 			castDirection = glm::normalize(castDirection);
 
-			Nutty::RayCastResult res = physics->Raycast(castDirection, transformComponent->position, wallRunDetectRange, Nutty::CollisionLayers::WALL);
+			Nutty::RayCastResult res = physics->Raycast(physicsComponent->id,castDirection, transformComponent->position, wallRunDetectRange, Nutty::CollisionLayers::WALL);
 
 			//if the ray 
 			if (!res.rayhit)
