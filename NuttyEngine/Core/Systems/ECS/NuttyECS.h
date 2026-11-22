@@ -3,7 +3,6 @@
 #include "SharedInterfaces/NuttyIECS.h"
 namespace Nutty 
 {
-	class NuttyGameObject;
 	class NuttyECS : public INuttyECS 
 	{
 	public:
@@ -18,13 +17,13 @@ namespace Nutty
 
 
 		//used by Game or Other Application
-		NuttyEntity* Create(const std::string& _name, bool isRenderable) override;
+		NuttyEntity Create(const std::string& _name, bool isRenderable) override;
 		//NuttyEntity* CreateDebugEntity(const std::string& _name);
 
 	
 
 		//NuttyGameObject* GetGameObject(entt::entity _entity);
-		std::map<entt::entity, std::unique_ptr<NuttyGameObject>>* GetGameObjects() override;
+		//std::map<entt::entity, std::unique_ptr<NuttyGameObject>>* GetGameObjects() override;
 
 
 
@@ -48,7 +47,10 @@ namespace Nutty
 		entt::registry* currentRegistry;
 		REGISTRY selectedRegistry;
 
-		std::map<entt::entity,std::unique_ptr<NuttyGameObject>> gameObjects;
+
+		NuttyEntity null;
+
+		//std::map<entt::entity,std::unique_ptr<NuttyGameObject>> gameObjects;
 
 
 	};

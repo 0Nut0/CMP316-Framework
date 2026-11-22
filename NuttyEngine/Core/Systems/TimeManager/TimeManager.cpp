@@ -2,17 +2,25 @@
 #include "Components/TimeComponent.h"
 #include "Systems/ECS/NuttyECS.h"
 #include "SDL3/SDL.h"
+#include <iostream>
+#include "Systems/Logger/Logger.h"
 
 namespace Nutty 
 {
 	NuttyTimeManager::NuttyTimeManager()
 	{
 		stepTime = true;
+		prevTime = 0.f;
+		currentTime = 0.f;
+		deltaTime = 0.f;
+		elapsedTime = 0.f;
+		fixedDeltaTime = 1.f / 60.f;
+		consumableTime = 0.f;
 	}
 
 	NuttyTimeManager::~NuttyTimeManager()
 	{
-
+		
 	}
 
 
@@ -49,6 +57,13 @@ namespace Nutty
 		}
 	}
 
+	void NuttyTimeManager::GetRealTime(SDL_Time* _ticks)
+	{
+		SDL_GetCurrentTime(_ticks);
+	}
+
+
+
 	void NuttyTimeManager::SetStepTime(bool _state)
 	{
 		stepTime = _state;
@@ -57,17 +72,31 @@ namespace Nutty
 	void NuttyTimeManager::Update() 
 	{
 		fps = 1.f / deltaTime;
-	
+			
 		
 		if (stepTime) {
 		
-			prevTime = currentTime;
 			currentTime = SDL_GetPerformanceCounter();
 			
-			//calculate delta time in seconds
-			deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
+//			calculate delta time in seconds
+			deltaTime = (((float)(currentTime - prevTime)) * 1000.f )/ (float)SDL_GetPerformanceFrequency();
+			prevTime = currentTime;
+			
+			//std::cout << "\r DeltaTime" << deltaTime << " || Consumable Time" << consumableTime << " || ElapsedTime :" << elapsedTime << std::flush;
 			elapsedTime += deltaTime;
 
+			//clamp dt if it ever runs over. good if you tab out so tabbign bac in doesnt break stuff
+			if (deltaTime >= 1.f)
+				deltaTime = fixedDeltaTime;
+
+			//consumable time. will allow for a fixed update rate of certain systems so on different machines they update at the same time
+			consumableTime +=deltaTime;
+
+
+			//put a slight clamp on deltaTime 
+
+
+			//std::cout << "deltaTime :" << deltaTime << std::endl;
 			
 			//check each time component to see if its target time has been met
 			auto mainView = ecs->Registry()->view<TimeComponent>();
@@ -96,6 +125,16 @@ namespace Nutty
 		return elapsedTime;
 	}
 
+	float NuttyTimeManager::GetConsumableTime()
+	{
+		return consumableTime;
+	}
+
+	void NuttyTimeManager::SetConsumableTime(float _time)
+	{
+		consumableTime = _time;
+	}
+
 	float NuttyTimeManager::FPS()
 	{
 		return fps;
@@ -104,6 +143,10 @@ namespace Nutty
 	float NuttyTimeManager::DeltaTime()
 	{
 		return deltaTime;
+	}
+	float NuttyTimeManager::FixedDeltaTime()
+	{
+		return fixedDeltaTime;
 	}
 }
 

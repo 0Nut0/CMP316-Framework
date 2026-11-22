@@ -6,8 +6,11 @@ project ("NuttyEngine" LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+message(STATUS "Compiler ID:      ${CMAKE_CXX_COMPILER_ID}")
+message(STATUS "Compiler Version: ${CMAKE_CXX_COMPILER_VERSION}")
 
-#JOLT CMAKE RETRIEVAL AND CONFIGURATION sourced from https://github.com/jrouwe/JoltPhysicsHelloWorld/blob/main/Build/CMakeLists.txt
+
+#JOLT CMAKE CONFIGURATION sourced from https://github.com/jrouwe/JoltPhysicsHelloWorld/blob/main/Build/CMakeLists.txt
 set(ENABLE_ALL_WARNINGS OFF)
 
 # The configurations we support

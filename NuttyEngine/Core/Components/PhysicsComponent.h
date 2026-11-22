@@ -6,7 +6,7 @@
 #include "Jolt/Physics/Collision/Shape/Shape.h"
 #include "Jolt/Physics/Collision/ObjectLayer.h"
 
-
+#include "Collision/CollisionLayers.h"
 namespace Nutty 
 {
 	struct NuttyPhysicsComponent 
@@ -22,8 +22,11 @@ namespace Nutty
 		float inertiaMultiplier;
 		float linearDamping;
 		float angularDamping;
+		float maxLinearVelocity;
+
 		bool allowSleeping;
+
 		JPH::BodyID id;
-		JPH::ObjectLayer layer;
+		Nutty::CollisionLayers collisionLayer;
 	};
 }

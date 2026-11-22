@@ -1,5 +1,5 @@
 #include "GameObjectManager.h"
-#include "GameObject.h"
+//#include "GameObject.h"
 #include "Systems/ECS/NuttyECS.h"
 #include "Components/TransformComponent.h"
 namespace Nutty 
@@ -11,7 +11,6 @@ namespace Nutty
 
 	NuttyGameObjectManager::~NuttyGameObjectManager()
 	{
-		gameObjects.clear();
 	}
 
 	void NuttyGameObjectManager::Init(NuttySystem* _system)
@@ -19,9 +18,14 @@ namespace Nutty
 		system = _system;
 	}
 
-	std::map<entt::entity, std::unique_ptr<NuttyGameObject>>* NuttyGameObjectManager::GetGameObjects()
+	void NuttyGameObjectManager::Shutdown() 
 	{
-		return &gameObjects;
+		for (auto* it : gameObjects) 
+		{
+			delete it;
+
+		}
+		gameObjects.clear();
 	}
 
 	void NuttyGameObjectManager::Update(float _dt) 
@@ -29,7 +33,7 @@ namespace Nutty
 		//update all game objects
 		for (auto& it : gameObjects) 
 		{
-			it.second->OnUpdate(_dt);
+			it->OnUpdate(_dt);
 		}
 	}
 

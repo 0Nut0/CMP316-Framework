@@ -1,28 +1,34 @@
-﻿#include "NuttyEngine.h"
-#include "SharedInterfaces/INuttyApp.h"
-#include "Engine/NuttySystem.h"
-#include "SharedInterfaces/IGame.h"
+﻿#include "Input/Input.h"
+#include "NuttyEngine.h"
 #include "Systems/ECS/NuttyECS.h"
-#include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
-#include "Systems/CameraSystem/CameraSystem.h"
-#include "Systems/PhysicsSystem/PhysicsSystem.h"
-#include "Systems/SceneManager/SceneManager.h"
-#include "Systems/TransformSystem/TransformSystem.h"
-#include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
-#include "ResourceManager/ResourceManager.h"
-#include "GUI/NuttyImGui.h"
-#include "ResourceManager/NuttyFileLoader.h"
-#include "Graphics/ShaderManager/ShaderManager.h"
-#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
-#include "imgui_impl_sdl3.h"
-#include "Input/Input.h"
-#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
+
+#include "Engine/NuttySystem.h"
 #include "SharedInterfaces/IEditor.h"
+#include "SharedInterfaces/IGame.h"
+#include "SharedInterfaces/INuttyApp.h"
 #include "SharedInterfaces/NuttyEditorSystem.h"
-#include "Components/TransformComponent.h"
-#include "Systems/PlayerSystem/PlayerSystem.h" 
-#include "Systems/TimeManager/TimeManager.h"
+
+#include "Systems/CameraSystem/CameraSystem.h"
 #include "Systems/GameObjectManager/GameObjectManager.h"
+#include "Systems/PhysicsSystem/PhysicsSystem.h"
+#include "Systems/PlayerSystem/PlayerSystem.h" 
+#include "Systems/SceneManager/SceneManager.h"
+#include "Systems/TimeManager/TimeManager.h"
+#include "Systems/TransformSystem/TransformSystem.h"
+
+#include "GUI/NuttyImGui.h"
+#include "imgui_impl_sdl3.h"
+
+#include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
+#include "ResourceManager/NuttyFileLoader.h"
+#include "ResourceManager/ResourceManager.h"
+#include "Systems/Logger/Logger.h"
+
+#include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
+#include "Graphics/ShaderManager/ShaderManager.h"
+
 
 Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 {
@@ -43,7 +49,7 @@ Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 	nutty_EditorSystem = std::make_unique<NuttyEditorSystem>(nutty_ECS.get());
 	nutty_PlayerSystem = std::make_unique<NuttyPlayerSystem>();
 	nutty_TimeManager = std::make_unique<NuttyTimeManager>();
-
+	//nutty_Logger = std::make_unique<Logger>();
 	contextSwapAllowed = false;
 	contextChanged = false;
 	currentState = Nutty::EngineState::GAME_STATE;
@@ -63,7 +69,8 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	
 	nutty_TimeManager->Init(nutty_ECS.get());
 	
-	nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(),nutty_ResourceManager.get(),nutty_CameraSystem.get());
+	//nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(),nutty_ResourceManager.get(),nutty_CameraSystem.get());
+	nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(), nutty_ResourceManager.get(), nutty_CameraSystem.get());
 	
 	nutty_system->nutty_ECS = nutty_ECS.get();
 	nutty_system->nutty_ICameraSystem = nutty_CameraSystem.get();
@@ -76,13 +83,21 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_system->nutty_ImGui = nutty_ImGui.get();
 	nutty_system->nutty_playerSystem = nutty_PlayerSystem.get();
 	nutty_system->nutty_gameObjectManager = nutty_gameObjectManager.get();
+	nutty_system->nutty_timeManager = nutty_TimeManager.get();
+	//nutty_system->nutty_logger = nutty_Logger.get();
+
 
 	nutty_EditorSystem->ecs = nutty_ECS.get();
 	nutty_EditorSystem->sceneManager = nutty_SceneManager.get();
 	nutty_EditorSystem->renderer = nutty_Renderer.get();
 	nutty_EditorSystem->gui = nutty_ImGui.get();
+	
+
+	//nutty_Logger->Init(nutty_TimeManager.get());
+
+
 	//create shaders and init any of their parameters
-	nutty_Physics->SetNumCollisionSteps(4.f);
+	nutty_Physics->SetNumCollisionSteps(8.f);
 	nutty_Physics->Init(1024, 512, 200, 200);
 
 	nutty_ImGui->SetDisaplaySize(_displayWidth, _displayHeight);
@@ -102,7 +117,7 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_gameObjectManager->Init(nutty_system.get());
 
 	nutty_SceneManager->setSystem(nutty_system.get());
-
+	nutty_SceneManager->Init();
 	//create shader types
 	nutty_ShaderManager->CreateShader<NuttyGUIShader>("ImGuiShader");
 	nutty_ShaderManager->CreateShader<BaseShader>("DefaultShader");
@@ -128,7 +143,7 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 
 void Nutty::NuttyCore::Shutdown()
 {
-
+	//nutty_Logger->SetApplicationEnded(true);
 }
 
 
@@ -168,17 +183,22 @@ bool Nutty::NuttyCore::Run()
 		////calculate delta time in seconds
 		//deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
 		HandleWindowEvents(&quit);
-
-		nutty_Renderer->BeginImGui();
-		HandleEngineGUI();
 		nutty_TimeManager->Update();
+		//make scene manager sort this all out later
+
+		HandleEngineGUI();
+		//nutty_Logger->StartMessageThread();
 		nutty_SceneManager->RunCurrentScene(nutty_TimeManager->DeltaTime());
+		//nutty_Logger->EndMessageThread();
+
 
 		//if (contextSwapAllowed && contextChanged) 
 		//{
 		//	SwapContext();
 		//	contextChanged = false;
 		//}
+		//ensures old values arent maintained
+		nutty_Input->setKey(0);
 	}
 
 	if (!window)
@@ -324,6 +344,7 @@ void Nutty::NuttyCore::HandleWindowEvents(bool* _quit)
 
 		}
 	}
+	
 }
 
 //send any GUI elements using NuttyGui
@@ -350,6 +371,15 @@ void Nutty::NuttyCore::HandleEngineGUI()
 	//	
 	//	nutty_ImGui->NuttyGUIEnd();
 	//}
+
+	//nutty_ImGui->NuttyGUIBegin("DEBUG:");
+
+	//	std::string dtString = "DeltaTime" + std::to_string(nutty_TimeManager->DeltaTime());
+	//	nutty_ImGui->NuttyGUICreateText(dtString.c_str());
+
+	//nutty_ImGui->NuttyGUIEnd();
+
+
 }
 
 //void Nutty::EngineApp::PrepareSwapContext(EngineState _state)

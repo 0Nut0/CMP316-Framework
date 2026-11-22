@@ -9,7 +9,9 @@
 #include "PrivateInterfaces/INuttyPhysics.h"
 #include "PrivateInterfaces/INuttyGui.h"
 #include "SharedInterfaces/NuttyIECS.h"
-#include "SharedInterfaces/INuttyPlayerSystem.h"
+#include "SharedInterfaces/INuttyTimeManager.h"
+//#include "SharedInterfaces/ILogger.h"
+//#include "SharedInterfaces/INuttyPlayerSystem.h"
 
 
 //#include "Systems/GameObjectManager/GameObjectManager.h"
@@ -17,7 +19,7 @@
 namespace Nutty 
 {
 	class NuttyGameObjectManager;
-	//struct INuttyGui;
+	class NuttyPlayerSystem;
 	struct NuttySystem
 	{
 		INuttyRenderer* nutty_IRenderer;
@@ -29,8 +31,10 @@ namespace Nutty
 		NuttyITransformer* nutty_Transformer;
 		INuttyResourceManager* nutty_ResourceManager;
 		INuttyGui* nutty_ImGui;
-		INuttyPlayerSystem* nutty_playerSystem;
+		NuttyPlayerSystem* nutty_playerSystem;
 		NuttyGameObjectManager* nutty_gameObjectManager;
-		//NuttyGameObjectManager* objMan;
+		INuttyTimeManager* nutty_timeManager;
+		//ILogger* nutty_logger;
+
 	};
 }

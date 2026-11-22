@@ -3,6 +3,8 @@
 //#include "ResourceManager/ResourceManager.h"
 #include "Engine/NuttySystem.h"
 #include "Systems/GameObjectManager/GameObjectManager.h"
+#include "Systems/PlayerSystem/PlayerSystem.h"
+
 Nutty::NuttySceneManager::NuttySceneManager()
 {
 	scene = -1;
@@ -15,7 +17,7 @@ Nutty::NuttySceneManager::~NuttySceneManager()
 
 void Nutty::NuttySceneManager::Init(/*Nutty::NuttyResourceManager* _resourceManager*/) 
 {
-	
+	fixedDeltaTime = system->nutty_timeManager->FixedDeltaTime();
 }
 
 void Nutty::NuttySceneManager::Reset()
@@ -68,15 +70,35 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	{
 		return;
 	}
+	system->nutty_Transformer->Update(_dt);
 
 	scenes[scene]->HandleInput(_dt);
+	system->nutty_ICameraSystem->HandleInput(_dt);
+	system->nutty_playerSystem->HandleInput();
+
+	double accTime = system->nutty_timeManager->GetConsumableTime();
+	if (accTime >= fixedDeltaTime)
+	{
+		system->nutty_IPhysics->Update(_dt);
+		system->nutty_ICameraSystem->Update(_dt);
+		system->nutty_playerSystem->Update(_dt);
+		//consume the time 
+		system->nutty_timeManager->SetConsumableTime(accTime - fixedDeltaTime);
+	}
+
+
 	
+	//run update cycle on engine systems
+
 	scenes[scene]->Update(_dt);
-	
 	system->nutty_gameObjectManager->Update(_dt);
+	
 
+	system->nutty_ECS->Update(_dt);
+
+
+	system->nutty_IRenderer->BeginImGui();
 	scenes[scene]->HandleGUI();
-
 	scenes[scene]->Render();
 }
 

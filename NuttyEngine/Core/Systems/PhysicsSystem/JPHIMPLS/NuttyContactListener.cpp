@@ -4,6 +4,9 @@
 #include "Systems/ECS/NuttyECS.h"
 #include "Systems/GameObjectManager/GameObject.h"
 #include "Systems/GameObjectManager/GameObjectManager.h"
+
+#include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/BroadphaseInterface.h"
+
 Nutty::NuttyContactListener::NuttyContactListener(NuttyECS* _ecs,NuttyGameObjectManager* _gameObjectManager)
 {
 	gameObjectManager = _gameObjectManager;
@@ -36,4 +39,9 @@ void Nutty::NuttyContactListener::SetCollisionHandler(NuttyICollisionHandler* _h
 {
 	//set handler and also pass over the ecs
 	handler = _handler;
+}
+
+void Nutty::NuttyContactListener::SetBroadPhaseInterface(BroadPhaseInterface* _interface)
+{
+	broadPhaseInterface = _interface;
 }

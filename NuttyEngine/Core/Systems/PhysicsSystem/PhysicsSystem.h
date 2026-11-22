@@ -1,6 +1,5 @@
 
 #pragma once
-
 #include "PrivateInterfaces/INuttyPhysics.h"
 #include "External/entt/entt.hpp"
 #include "glm/glm.hpp"
@@ -17,10 +16,10 @@ namespace Nutty
 {
 	class NuttyBodyActivationListener;
 	class NuttyContactListener;
-	class BroadPhaseLayerInterface;
+	class BroadPhaseInterface;
 	class ObjectVsBroadPhaseLayerFilter;
 	class ObjectPairFilter;             
-	class NuttyBroadphaseLayerFilter;
+	class BroadphaseLayerFilter;
 	
 	class NuttyGameObjectManager;
 
@@ -34,6 +33,10 @@ namespace Nutty
 	struct NuttyEntity;
 	struct NuttyPhysicsComponent;
 	struct NuttyTransformComponent;
+	struct CollisionLayerData;
+	enum class CollisionLayers;
+
+
 
 	class NuttyPhysics : public INuttyPhysics 
 	{
@@ -46,24 +49,30 @@ namespace Nutty
 		void Reset();
 		void Update(float _dt) override;
 
+		//remove this
 		void SetCollisionHandler(NuttyICollisionHandler* _handler) override;
+
+		void AddLayer(CollisionLayers _layer, Nutty::CollisionLayerData* _layerData, bool isMovingObject);
+
+		void UpdateAgainstComponent(NuttyEntity& _entity);
 
 		void SetNumCollisionSteps(int _steps);
 		
-		void CreateBody(NuttyEntity& _entity,float _convexRadius, JPH::ObjectLayer _layer) override;
+		void CreateBody(NuttyEntity& _entity,float _convexRadius, Nutty::CollisionLayers _layer) override;
 
-		void SetBodyPosition(glm::vec3 _position, NuttyPhysicsComponent* _physicsComp);
-		void SetBodyRotation(glm::quat _rotation, NuttyPhysicsComponent* _physicsComp);
-		void SetBodyScale(glm::vec3 _scale, NuttyPhysicsComponent* _physicsComp);
+		void SetBodyPosition(glm::vec3 _position, NuttyEntity& _entity);
+		void SetBodyRotation(glm::quat _rotation, NuttyEntity& _entity);
+		void SetBodyScale(glm::vec3 _scale, NuttyEntity& _entity);
 
 
 		void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse);
 		void AddForce(JPH::BodyID& _id, glm::vec3 _force);
+		RayCastResult Raycast(const JPH::BodyID& _caster,const glm::vec3& _direction, const glm::vec3& _start, float _distance, Nutty::CollisionLayers _target) override;
+		void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel);
 		
-		bool Raycast(glm::vec3 _direction, glm::vec3 _start, glm::vec3 _end, float _distance, JPH::ObjectLayer _target,  NuttyBodyFilter _bodyFilter,  NuttyObjectLayerFilter _objectLayerFilter);
+		float GetGravity() override;
 		
 
-		void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel);
 
 	private:
 		JPH::TempAllocatorImpl* allocator;
@@ -73,8 +82,8 @@ namespace Nutty
 
 		NuttyBodyActivationListener* bodyActivationListener;
 		NuttyContactListener* contactListener;
-		NuttyBroadphaseLayerFilter* broadPhaseLayerFilter;
-		BroadPhaseLayerInterface* IbroadPhaseLayer;
+		BroadphaseLayerFilter* broadPhaseLayerFilter;
+		BroadPhaseInterface* broadPhaseInterface;
 		ObjectVsBroadPhaseLayerFilter* ObjectVsBroadphaseFilter;
 		ObjectPairFilter* objectPairFilter;
 		
@@ -84,7 +93,7 @@ namespace Nutty
 
 		std::map<JPH::BodyID, NuttyEntity> bodyMap;
 
-		float _dt;
+		float dt;
 		int collisionSteps;
 	};
 }

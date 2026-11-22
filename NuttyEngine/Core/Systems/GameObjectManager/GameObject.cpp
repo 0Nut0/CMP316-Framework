@@ -1,3 +1,4 @@
+#include "GameObject.h"
 #include "GameObject.h" 
 #include "SharedInterfaces/NuttyIECS.h"
 #include <iostream>
@@ -8,8 +9,10 @@ namespace Nutty
 	{
 		system = _system;
 
-		std::cout << "I Am GameObject : " << _name << ", Creating Entity" << std::endl;
-		entity = *system->nutty_ECS->Create(_name,true);
+		entity = system->nutty_ECS->Create(_name,true);
+
+		//similar to ue5, we have a transform that is the root of the object
+
 
 	}
 
@@ -26,13 +29,20 @@ namespace Nutty
 		//called via physics on a collision
 	}
 
+	NuttyEntity NuttyGameObject::GetEntity() const
+	{
+		return entity;
+	}
+
+
+
 	void NuttyGameObject::OnUpdate(float _dt) 
 	{
 		//called each frame
 	}
 
-	NuttyEntity NuttyGameObject::GetEntity()
-	{
-		return entity;
-	}
+	//NuttyEntity NuttyGameObject::GetEntity() const
+	//{
+	//	return entity;
+	//}
 }

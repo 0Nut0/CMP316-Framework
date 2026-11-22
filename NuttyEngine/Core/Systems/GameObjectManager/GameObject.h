@@ -6,6 +6,8 @@
 #include "Components/ResourceInfoComponent.h"
 #include "Engine/NuttySystem.h" 
 #include "Systems/MeshSytem/NuttyMaterialStage.h"
+#include "Systems/PhysicsSystem/JPHIMPLS/Layers.h"
+
 #ifdef COMPILING
 	#define GAMEOBJECT_API __declspec(dllexport)
 #else
@@ -16,6 +18,7 @@
 
 namespace Nutty 
 {
+	class NuttyPlayerSystem;
 	class GAMEOBJECT_API NuttyGameObject
 	{
 	public:
@@ -26,9 +29,12 @@ namespace Nutty
 		virtual void OnUpdate(float _dt);
 		virtual void OnCollisionEnter(entt::entity _other);
 
-		NuttyEntity GetEntity();
+		NuttyEntity GetEntity() const;
+
+
 
 	protected:
+		bool active;
 		NuttyEntity entity;
 		NuttySystem* system;
 	};
