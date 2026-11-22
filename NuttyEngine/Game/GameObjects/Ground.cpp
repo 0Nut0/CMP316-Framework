@@ -29,22 +29,9 @@ void Ground::Init()
 	physicsComponent->bodyType = JPH::EBodyType::RigidBody;
 	physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
 	physicsComponent->motionType = JPH::EMotionType::Static;
-
-
-	Nutty::CollisionLayerData data;
-
-
-	//specifying collision behaviour in order of ObjectLayer : Behaviour agains other objects of that layer : Ignore or overlap or block
-	data.IgnoreOverlapBlock[static_cast<size_t>(Nutty::CollisionLayers::PLAYER)] = { false,false,true };
-
-
-	//passing the data along and specifying the layer of this object
-	system->nutty_IPhysics->AddLayer(Nutty::CollisionLayers::GROUND, &data, false);
-
-	//also pass it along to physics system so it knows what object layer the body has. will look for a way to integrate this into the above function
 	physicsComponent->collisionLayer = Nutty::CollisionLayers::GROUND;
-	
-	system->nutty_IPhysics->CreateBody(entity, 0.0001f, Nutty::CollisionLayers::GROUND);
+	physicsComponent->convexRadius = 0.01f;
+	system->nutty_IPhysics->CreateBody(entity);
 
 
 }

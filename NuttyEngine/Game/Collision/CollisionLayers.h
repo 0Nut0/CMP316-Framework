@@ -9,6 +9,8 @@ namespace Nutty
 
 		PLAYER,
 		GROUND,
+		MOVING,
+		NON_MOVING,
 		WALL,
 		_END
 	};

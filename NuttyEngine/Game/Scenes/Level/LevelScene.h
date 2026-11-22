@@ -7,7 +7,7 @@
 #include "Engine/NuttySystem.h"
 
 class Player;
-
+class Box;
 class LevelScene : public Nutty::NuttyScene
 {
 public:
@@ -26,7 +26,7 @@ private:
 	Nutty::NuttySystem* nutty_System;
 	Nutty::INuttyECS* ecs;
 	
-
+	Box* theBox;
 	Player* player;
 
 

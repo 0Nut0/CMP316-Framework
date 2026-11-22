@@ -13,6 +13,9 @@
 #include "Collision/CollisionLayers.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h"
 
+#include <Jolt/Physics/Collision/ObjectLayerPairFilterTable.h>
+#include <Jolt/Physics/Collision/BroadPhase/ObjectVsBroadPhaseLayerFilterTable.h>
+
 namespace Nutty 
 {
 	class BroadPhaseInterface : public JPH::BroadPhaseLayerInterface 
@@ -23,19 +26,16 @@ namespace Nutty
 
 		uint32_t GetNumBroadPhaseLayers() const override;
 
-		void AddLayer(CollisionLayers _layer, Nutty::CollisionLayerData& _layerData, bool isMovingObject);
+		//creates a new customisable collision filtering layer
+		void AddLayer(CollisionLayers _layer, JPH::BroadPhaseLayer _bLayer);
 		
 		JPH::BroadPhaseLayer GetBroadPhaseLayer(JPH::ObjectLayer _inLayer) const override;
-
-		CollisionLayerData& GetLayerData(CollisionLayers _layer);
 
 		const char* GetBroadPhaseLayerName(const JPH::BroadPhaseLayer _inLayer) const override;
 
 	private:
 
-		void AddMapping(JPH::ObjectLayer _inOLayer, JPH::BroadPhaseLayer _inBLayer);
-
-		std::map<CollisionLayers, CollisionLayerData> collisionLayerMappings; 
+		std::map<CollisionLayers, JPH::BroadPhaseLayer> broadPhaseLayerMappings;
 
 	};
 
@@ -43,13 +43,15 @@ namespace Nutty
 	class ObjectVsBroadPhaseLayerFilter : public JPH::ObjectVsBroadPhaseLayerFilter 
 	{
 	public:
-		ObjectVsBroadPhaseLayerFilter() = default;
+		ObjectVsBroadPhaseLayerFilter();
 
 		void SetBroadphaseInterface(BroadPhaseInterface* _interface);
-
+		void CreateFilterTable(const JPH::BroadPhaseLayerInterface& _bInterface, const JPH::ObjectLayerPairFilter& _objectPairFilter);
+	
 	protected:
 		bool ShouldCollide(JPH::ObjectLayer _inlayer1, JPH::BroadPhaseLayer _inLayer2) const override;
 	
+		std::unique_ptr<JPH::ObjectVsBroadPhaseLayerFilterTable> filterTable;
 	private:
 		BroadPhaseInterface* broadPhaseInterface;
 	};
@@ -57,14 +59,16 @@ namespace Nutty
 	class ObjectPairFilter : public JPH::ObjectLayerPairFilter
 	{
 	public:
-		ObjectPairFilter() = default;
+		ObjectPairFilter();
 		void SetBroadphaseInterface(BroadPhaseInterface* _interface);
+		void SetCollision(CollisionLayers _layer1, CollisionLayers _layer2,bool _canCollide);
 	protected:
 		bool ShouldCollide(JPH::ObjectLayer inLayer1, JPH::ObjectLayer inLayer2) const override;
 
 
 	private:
 		BroadPhaseInterface* broadPhaseInterface;
+		std::unique_ptr<JPH::ObjectLayerPairFilterTable> filterTable;
 	};
 
 	class BroadphaseLayerFilter : JPH::BroadPhaseLayerFilter 

@@ -1,0 +1,52 @@
+#include "Box.h"
+
+#include <Components/PhysicsComponent.h>
+
+#include <Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h>
+
+void Box::Init() 
+{
+
+	NuttyGameObject::Init();
+
+	system->nutty_ResourceManager->LoadCube("Box",entity,false);
+	system->nutty_ResourceManager->LoadSingleTexture("Box", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
+
+
+	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
+	renderInfo->shader = "DefaultShader";
+	renderInfo->topology = Nutty::NuttyTopology::TRI_STRIP;
+	renderInfo->visible = true;
+
+
+	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
+	physicsComponent->allowSleeping = false;
+	physicsComponent->bodyShapeType = JPH::EShapeSubType::Box;
+	physicsComponent->bodyType = JPH::EBodyType::RigidBody;
+	physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
+	physicsComponent->motionType = JPH::EMotionType::Dynamic;
+	physicsComponent->convexRadius = 0.2f;
+	physicsComponent->mass = 2.f;
+	physicsComponent->gravityFactor = 1.f;
+	physicsComponent->angularDamping = 0.1f;
+	physicsComponent->maxLinearVelocity = 1;
+	physicsComponent->allowSleeping = false;
+	physicsComponent->collisionLayer = Nutty::CollisionLayers::MOVING;
+	physicsComponent->inertiaMultiplier = 1.f;
+
+	system->nutty_Transformer->SetEntityScale({ 10,10,10 }, entity);
+	system->nutty_Transformer->SetEntityPosition({ 0,600,0 }, entity);
+	//create the physics body specifying its collision layer
+	system->nutty_IPhysics->CreateBody(entity);
+
+
+}
+
+void Box::OnUpdate(float _dt)
+{
+}
+
+void Box::OnCollisionEnter(entt::entity _other) 
+{
+	
+}

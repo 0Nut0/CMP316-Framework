@@ -29,6 +29,7 @@
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
 #include "Graphics/ShaderManager/ShaderManager.h"
 
+#include <Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h>
 
 Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 {
@@ -93,12 +94,36 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_EditorSystem->gui = nutty_ImGui.get();
 	
 
-	//nutty_Logger->Init(nutty_TimeManager.get());
+	//add collision layer mappings 
+	nutty_Physics->AddBroadPhaseLayerMapping(CollisionLayers::GROUND, Layers::NON_MOVING);
+	nutty_Physics->AddBroadPhaseLayerMapping(CollisionLayers::NON_MOVING, Layers::NON_MOVING);
+	nutty_Physics->AddBroadPhaseLayerMapping(CollisionLayers::WALL, Layers::NON_MOVING);
+	nutty_Physics->AddBroadPhaseLayerMapping(CollisionLayers::MOVING, Layers::MOVING);
+	nutty_Physics->AddBroadPhaseLayerMapping(CollisionLayers::PLAYER, Layers::MOVING);
+
+	//for moving
+	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::MOVING, CollisionLayers::GROUND, true);
+	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::MOVING, CollisionLayers::MOVING, true);
+	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::MOVING, CollisionLayers::NON_MOVING, true);
+	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::MOVING, CollisionLayers::WALL, true);
+
+	//for player
+	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::PLAYER, CollisionLayers::MOVING, true);
+	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::PLAYER, CollisionLayers::NON_MOVING, true);
+	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::PLAYER, CollisionLayers::GROUND, true);
+	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::PLAYER, CollisionLayers::WALL, true);
+	
+	//for non moving
+	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::NON_MOVING, CollisionLayers::MOVING, true);
+	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::NON_MOVING, CollisionLayers::PLAYER, true);
 
 
 	//create shaders and init any of their parameters
-	nutty_Physics->SetNumCollisionSteps(8.f);
-	nutty_Physics->Init(1024, 512, 200, 200);
+	nutty_Physics->SetGravity({ 0,-9.8,0 });
+	nutty_Physics->SetNumCollisionSteps(1);
+	nutty_Physics->Init(1024, 0, 1024, 1024);
+
+
 
 	nutty_ImGui->SetDisaplaySize(_displayWidth, _displayHeight);
 	nutty_ImGui->Init();

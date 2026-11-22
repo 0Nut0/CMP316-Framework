@@ -33,25 +33,8 @@ void Player::Init()
 		physicsComponent->mass = 10.f;
 		physicsComponent->restitution = 0.0f;
 		physicsComponent->maxLinearVelocity = 5000.f;
-
-
-
-		//define the collision layer data of this object
-
-		Nutty::CollisionLayerData data;
-
-
-		//specifying collision behaviour in order of ObjectLayer : Behaviour agains other objects of that layer : Ignore or overlap or block
-		data.IgnoreOverlapBlock[static_cast<size_t>(Nutty::CollisionLayers::PLAYER)] = { false,false,true };
-		data.IgnoreOverlapBlock[static_cast<size_t>(Nutty::CollisionLayers::GROUND)] = { false,false,true };
-
-
-		//passing the data along and specifying the layer of this object
-		system->nutty_IPhysics->AddLayer(Nutty::CollisionLayers::PLAYER, &data, true);
-
-		//also pass it along to physics system so it knows what object layer the body has
 		physicsComponent->collisionLayer = Nutty::CollisionLayers::PLAYER;
-
+		physicsComponent->convexRadius = 0.5f;
 
 	}
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
@@ -109,7 +92,7 @@ void Player::Init()
 
 	renderInfo->visible = false;
 
-	system->nutty_IPhysics->CreateBody(entity, 0.01f, Nutty::CollisionLayers::PLAYER);
+	system->nutty_IPhysics->CreateBody(entity);
 
 
 	//transform->position = _position;
