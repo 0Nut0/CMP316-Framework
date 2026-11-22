@@ -23,9 +23,9 @@ namespace Nutty
 		void Update(float _dt) override;
 
 		//these communicate with physics
-		void SetEntityPosition(glm::vec3 position, NuttyEntity& _entity,bool _localChange) override;
-		void SetEntityRotation(glm::vec3 _angles, NuttyEntity& _entity, bool _localChange)override;
-		void SetEntityScale(glm::vec3 position, NuttyEntity& _entity, bool _localChange) override;
+		void SetEntityPosition(glm::vec3 position, NuttyEntity& _entity,bool _localChange = false) override;
+		void SetEntityRotation(glm::vec3 _angles, NuttyEntity& _entity, bool _localChange = false)override;
+		void SetEntityScale(glm::vec3 _scale, NuttyEntity& _entity, bool _localChange = false) override;
 		
 
 

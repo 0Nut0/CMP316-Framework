@@ -80,10 +80,10 @@ namespace Nutty
 		JPH::PhysicsSettings settings;
 		
 		settings.mAllowSleeping = false;//object will sleep when inactive for a certain amount of time, when asleep it will not update unless interacted with
-		settings.mBaumgarte = 0.5f;//fixes bodies position error by a certain amount to preserve the real location of the body, as a percentage from 0 - 1
+		settings.mBaumgarte = 1.f;//fixes bodies position error by a certain amount to preserve the real location of the body, as a percentage from 0 - 1
 		settings.mNumPositionSteps = 4.f;//number of solver iterations for the bodies position
 		settings.mNumVelocitySteps = 8.f;//number of solver iterations for the velocity
-		settings.mPenetrationSlop = 0.0f;//unit metre value representing how much a body can sink into another
+		settings.mPenetrationSlop = 0.1f;//unit metre value representing how much a body can sink into another
 		
 
 		system->SetPhysicsSettings(settings);
@@ -235,34 +235,35 @@ namespace Nutty
 		
 
 		//create a body and add it to the simulation
-		//JPH::BodyCreationSettings boxBody(boxShape, position, rotation, physicsComponent->motionType, _layer);
 		JPH::BodyCreationSettings boxBody;
-		switch (physicsComponent->bodyShape)
+		switch (physicsComponent->bodyShapeType)
 		{
 			case JPH::EShapeSubType::Box:
 			case JPH::EShapeSubType::Plane:
 			{
-				JPH::BoxShapeSettings shape;
-				shape.mConvexRadius = 0.0f;
+				JPH::BoxShapeSettings shapeSettings;
+				shapeSettings.mConvexRadius = 0.0f;
 				//allow switch fallthrough and correct the size value based on the object type
-				if (physicsComponent->bodyShape == JPH::EShapeSubType::Plane) 
+				if (physicsComponent->bodyShapeType == JPH::EShapeSubType::Plane) 
 				{
-					shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x)/2.f, 0.1f / 2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) / 2.f);
+					shapeSettings.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x)/2.f, 3.f / 2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) / 2.f);
+					boxBody.mPosition = position;
+					boxBody.mPosition.SetY(boxBody.mPosition.GetY() - 3.f);
+
 				}
 				else 
 				{
-					shape.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x) /2.f, (mesh->boundingBox.size.y * transformComponent->scale.y)/2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) /2.f);
+					shapeSettings.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x) /2.f, (mesh->boundingBox.size.y * transformComponent->scale.y)/2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) /2.f);
 				}
 
-				JPH::Shape::ShapeResult ref = shape.Create();
+				JPH::Shape::ShapeResult shape = shapeSettings.Create();
 
-				JPH::Ref<JPH::Shape> boxShape = ref.Get();
+				physicsComponent->bodyShape = shape.Get();
 
-				boxBody.SetShape(boxShape);
+				boxBody.SetShape(physicsComponent->bodyShape);
 			}
 			break;
 		}
-		boxBody.mPosition = position;
 		boxBody.mRotation = rotation;
 		boxBody.mObjectLayer = JPH::ObjectLayer(_layer);
 		boxBody.mMotionType = physicsComponent->motionType;
@@ -281,10 +282,12 @@ namespace Nutty
 		if(physicsComponent->motionType == JPH::EMotionType::Kinematic || physicsComponent->motionType == JPH::EMotionType::Static)
 			boxBody.mCollideKinematicVsNonDynamic = true;
 
+		boxBody.mAllowedDOFs = JPH::EAllowedDOFs::All;
+
 		boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::MassAndInertiaProvided;
 		
 		boxBody.mUserData = static_cast<JPH::uint64>(_entity.ent);
-		physicsComponent->id = bodyInterface->CreateAndAddBody(boxBody, JPH::EActivation::Activate);
+		physicsComponent->id = bodyInterface->CreateAndAddBody(boxBody, JPH::EActivation::DontActivate);
 	}
 
 
@@ -293,7 +296,8 @@ namespace Nutty
 	{
 		JPH::BodyID id = ecs->GetComponent<NuttyPhysicsComponent>(_entity)->id;
 		JPH::Vec3 pos = { _position.x,_position.y,_position.z };
-		bodyInterface->SetPosition(id, pos, JPH::EActivation::Activate);
+
+		bodyInterface->SetPosition(id, pos, JPH::EActivation::DontActivate);
 	}
 
 	void NuttyPhysics::SetBodyRotation(glm::quat _rotation, NuttyEntity& _entity)
@@ -301,28 +305,47 @@ namespace Nutty
 		JPH::BodyID id = ecs->GetComponent<NuttyPhysicsComponent>(_entity)->id;
 
 		JPH::Quat rot = { _rotation.x,_rotation.y,_rotation.z,_rotation.w };
-		bodyInterface->SetRotation(id, rot, JPH::EActivation::Activate);
+
+		bodyInterface->SetRotation(id, rot, JPH::EActivation::DontActivate);
 	}
 
 	void NuttyPhysics::SetBodyScale(glm::vec3 _scale, NuttyEntity& _entity)
 	{
-		NuttyPhysicsComponent* _physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
-
+		NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		NuttyResourceInfoComponent* res = ecs->GetComponent<Nutty::NuttyResourceInfoComponent>(_entity);
+		NuttyMesh* mesh = resourceManager->GetModel(res->resourceID)->GetPtr();
+		NuttyTransformComponent* transformComp = ecs->GetComponent<Nutty::NuttyTransformComponent>(_entity);
 		JPH::Vec3 scale = { _scale.x,_scale.y,_scale.z };
 		
 		//produce a new shape type for the body with new size
 
-		switch (_physicsComp->bodyShape) 
+		switch (physicsComp->bodyShapeType) 
 		{
+			case JPH::EShapeSubType::Plane:
 			case JPH::EShapeSubType::Box:
 			{
-				JPH::BoxShapeSettings set;
-				set.mHalfExtent = scale/2.f;
-				set.mConvexRadius = 0.5f;
-				JPH::Shape::ShapeResult res = set.Create();
-				JPH::Ref<JPH::Shape> shapeRef = res.Get();
+		/*		JPH::BoxShapeSettings set;
+				if (physicsComp->bodyShapeType == JPH::EShapeSubType::Plane)
+				{
+					set.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComp->scale.x) / 2.f, 0.1f / 2.f, (mesh->boundingBox.size.z * transformComp->scale.z) / 2.f);
+					set.mConvexRadius = 0.f;
 
-				bodyInterface->SetShape(_physicsComp->id, shapeRef, true, JPH::EActivation::Activate);
+				}
+				else
+				{
+					set.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComp->scale.x) / 2.f, (mesh->boundingBox.size.y * transformComp->scale.y) / 2.f, (mesh->boundingBox.size.z * transformComp->scale.z) / 2.f);
+					set.mConvexRadius = 0.5f;
+				}
+			*/
+				//get and update the existing base shape of the body
+
+				JPH::Shape::ShapeResult shape = physicsComp->bodyShape->ScaleShape(scale);
+			
+				JPH::Ref<JPH::Shape> ref = shape.Get();
+
+				bodyInterface->SetShape(physicsComp->id, ref , false, JPH::EActivation::DontActivate);
+				//save the new shape
+				physicsComp->bodyShape = ref;
 				
 			}
 			break;

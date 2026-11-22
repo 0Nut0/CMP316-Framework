@@ -14,13 +14,13 @@ void Player::Init()
 
 	//create the desired player controller
 	controller = system->nutty_playerSystem->CreatePlayerControllerInstance<FPSPlayerController>(entity);
-	
+
 	//player setup and component initialisations
 	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
 
-	if (physicsComponent) 
+	if (physicsComponent)
 	{
-		physicsComponent->bodyShape = JPH::EShapeSubType::Box;
+		physicsComponent->bodyShapeType = JPH::EShapeSubType::Box;
 		physicsComponent->bodyType = JPH::EBodyType::RigidBody;
 		physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
 		physicsComponent->motionType = JPH::EMotionType::Kinematic;
@@ -29,7 +29,7 @@ void Player::Init()
 		physicsComponent->linearDamping = 0.f;
 		physicsComponent->friction = 0.5f;
 		physicsComponent->gravityFactor = 0.50f;
-		physicsComponent->inertiaMultiplier = 0.f;
+		physicsComponent->inertiaMultiplier = 0.1f;
 		physicsComponent->mass = 10.f;
 		physicsComponent->restitution = 0.0f;
 		physicsComponent->maxLinearVelocity = 5000.f;
@@ -40,14 +40,14 @@ void Player::Init()
 
 		Nutty::CollisionLayerData data;
 
-		
+
 		//specifying collision behaviour in order of ObjectLayer : Behaviour agains other objects of that layer : Ignore or overlap or block
 		data.IgnoreOverlapBlock[static_cast<size_t>(Nutty::CollisionLayers::PLAYER)] = { false,false,true };
 		data.IgnoreOverlapBlock[static_cast<size_t>(Nutty::CollisionLayers::GROUND)] = { false,false,true };
 
 
 		//passing the data along and specifying the layer of this object
-		system->nutty_IPhysics->AddLayer(Nutty::CollisionLayers::PLAYER,&data,true);
+		system->nutty_IPhysics->AddLayer(Nutty::CollisionLayers::PLAYER, &data, true);
 
 		//also pass it along to physics system so it knows what object layer the body has
 		physicsComponent->collisionLayer = Nutty::CollisionLayers::PLAYER;
@@ -57,7 +57,8 @@ void Player::Init()
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
 
 
-	transformComponent->scale = { 50,500,50 };
+	//transformComponent->scale = { 50,500,50 };
+	system->nutty_Transformer->SetEntityScale({ 1,10,1 }, entity);
 
 	system->nutty_playerSystem->SetPosition({0.f,150.f,0.f}, entity);
 
@@ -101,6 +102,8 @@ void Player::Init()
 	playerController->SetCameraEntity(playerCamera);
 
 	system->nutty_ResourceManager->LoadCube("PlayerMesh", entity, false);
+
+
 
 	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
 
@@ -162,14 +165,11 @@ void Player::OnCollisionEnter(entt::entity _other)
 		//make sure the player is grounded 
 		Nutty::NuttyTransformComponent* groundTransformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(_other);
 
+
 		controller->SetGrounded(true);
 		controller->SetInJump(false);
 
-		if (groundTransformComponent) 
-		{
-			queuedData.newPosition = groundTransformComponent->position;
-			queuedData.dataApplied = false;
-		}
+	
 	}
 }
 

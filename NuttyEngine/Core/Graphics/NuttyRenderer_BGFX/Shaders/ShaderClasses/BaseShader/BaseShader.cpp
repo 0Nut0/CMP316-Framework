@@ -6,7 +6,7 @@
 #include "ResourceManager/ResourceManager.h"
 #include "Components/RenderInfoComponent.h"
 #include "glm/gtc/type_ptr.hpp"
-#include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
+//#include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
 
 namespace Nutty 
 {

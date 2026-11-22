@@ -4,7 +4,6 @@
 #include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "Components/ResourceInfoComponent.h"
-#include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
 #include "Systems/MeshSytem/NuttyMaterialStage.h"
 namespace Nutty
 {

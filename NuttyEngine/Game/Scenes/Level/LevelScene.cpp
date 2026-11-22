@@ -26,12 +26,15 @@ void LevelScene::Init()
 {
 
 	Ground* ground = nutty_System->nutty_gameObjectManager->CreateGameObject<Ground>("Ground");
-
+	
+	Nutty::NuttyEntity groundEntity = ground->GetEntity();
+	nutty_System->nutty_Transformer->SetEntityScale({ 5000,1,5000 }, groundEntity);
+	
 	player = nutty_System->nutty_gameObjectManager->CreateGameObject<Player>("Player");
 	
-	Wall* wall = nutty_System->nutty_gameObjectManager->CreateGameObject<Wall>("Wall");
 
-	//nutty_System->nutty_ICameraSystem->CreateCameraEntity("Camera", 100.f, 0.5f, true);
+	
+	
 }
 
 void LevelScene::HandleInput(float _dt)

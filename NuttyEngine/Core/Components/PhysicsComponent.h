@@ -12,7 +12,7 @@ namespace Nutty
 	struct NuttyPhysicsComponent 
 	{
 		JPH::EBodyType bodyType;
-		JPH::EShapeSubType bodyShape;
+		JPH::EShapeSubType bodyShapeType;
 		JPH::EMotionQuality motionQuality;
 		JPH::EMotionType motionType;
 		float mass;
@@ -25,8 +25,9 @@ namespace Nutty
 		float maxLinearVelocity;
 
 		bool allowSleeping;
-
 		JPH::BodyID id;
 		Nutty::CollisionLayers collisionLayer;
+
+		JPH::Ref<JPH::Shape> bodyShape;
 	};
 }

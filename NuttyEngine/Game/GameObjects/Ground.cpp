@@ -14,7 +14,7 @@ void Ground::Init()
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
 
 	transformComponent->centreOrigin = true;
-	transformComponent->position = { 0.f,-10.f,0.f };
+	transformComponent->position = { 0.f,0.f,0.f };
 	transformComponent->scale = { 2000.f,1.f,2000.f };
 	
 	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
@@ -25,7 +25,7 @@ void Ground::Init()
 
 	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
 	physicsComponent->allowSleeping = false;
-	physicsComponent->bodyShape = JPH::EShapeSubType::Plane;
+	physicsComponent->bodyShapeType = JPH::EShapeSubType::Plane;
 	physicsComponent->bodyType = JPH::EBodyType::RigidBody;
 	physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
 	physicsComponent->motionType = JPH::EMotionType::Static;

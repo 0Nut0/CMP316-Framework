@@ -22,7 +22,7 @@ void Wall::Init()
 
 	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
 	physicsComponent->allowSleeping = false;
-	physicsComponent->bodyShape = JPH::EShapeSubType::Plane;
+	physicsComponent->bodyShapeType = JPH::EShapeSubType::Plane;
 	physicsComponent->bodyType = JPH::EBodyType::RigidBody;
 	physicsComponent->motionQuality = JPH::EMotionQuality::LinearCast;
 	physicsComponent->motionType = JPH::EMotionType::Static;

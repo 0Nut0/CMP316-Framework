@@ -1,9 +1,9 @@
 #pragma once
 #include "glm/glm.hpp"
 #include <limits.h>
+#include <Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h>
 namespace Nutty 
 {
-	struct Vertex;
 	//https://cppreference.com/cpp/types/numeric_limits
 	struct NuttyBoundingBox 
 	{

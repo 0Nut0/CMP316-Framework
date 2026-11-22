@@ -25,6 +25,7 @@ private:
 
 	Nutty::NuttySystem* nutty_System;
 	Nutty::INuttyECS* ecs;
+	
 
 	Player* player;
 

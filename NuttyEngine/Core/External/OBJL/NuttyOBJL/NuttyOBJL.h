@@ -7,7 +7,7 @@
 
 namespace Nutty 
 {
-	class Vertex;
+	struct Vertex;
 	class NuttyRendererBGFX;
 
 	struct NuttyMesh;

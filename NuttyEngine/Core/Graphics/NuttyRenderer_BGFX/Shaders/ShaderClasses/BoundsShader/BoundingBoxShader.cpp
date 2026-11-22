@@ -1,7 +1,6 @@
 #include "BoundingBoxShader.h"
 #include "Systems/MeshSytem/BoundingBox.h"
 #include "Systems/MeshSytem/Mesh.h"
-#include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
 namespace Nutty
 {
 

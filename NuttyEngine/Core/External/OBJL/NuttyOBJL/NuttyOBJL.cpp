@@ -3,8 +3,6 @@
 #include "Systems/MeshSytem/Mesh.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
-#include "Systems/MeshSytem/BoundingBox.h"
-#include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
 #include "glm/ext.hpp"
 namespace Nutty 
 {
