@@ -27,7 +27,7 @@ namespace Nutty
 		inline ObjectType* CreateGameObject(const std::string& _name) //calling this creates and places the gameobject into a container
 		{
 
-			NuttyGameObject* obj = new ObjectType(_name, system);
+			NuttyGameObject* obj = new ObjectType(system, _name);
 			obj->Init();
 
 			gameObjects.push_back(obj);

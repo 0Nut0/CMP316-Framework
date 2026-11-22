@@ -36,6 +36,8 @@ namespace Nutty
 	struct CollisionLayerData;
 	enum class CollisionLayers;
 
+
+
 	class NuttyPhysics : public INuttyPhysics 
 	{
 	public:
@@ -50,23 +52,22 @@ namespace Nutty
 		//remove this
 		void SetCollisionHandler(NuttyICollisionHandler* _handler) override;
 
-
 		void AddLayer(CollisionLayers _layer, Nutty::CollisionLayerData* _layerData, bool isMovingObject);
 
-
+		void UpdateAgainstComponent(NuttyEntity& _entity);
 
 		void SetNumCollisionSteps(int _steps);
 		
 		void CreateBody(NuttyEntity& _entity,float _convexRadius, Nutty::CollisionLayers _layer) override;
 
-		void SetBodyPosition(glm::vec3 _position, NuttyPhysicsComponent* _physicsComp);
-		void SetBodyRotation(glm::quat _rotation, NuttyPhysicsComponent* _physicsComp);
-		void SetBodyScale(glm::vec3 _scale, NuttyPhysicsComponent* _physicsComp);
+		void SetBodyPosition(glm::vec3 _position, NuttyEntity& _entity);
+		void SetBodyRotation(glm::quat _rotation, NuttyEntity& _entity);
+		void SetBodyScale(glm::vec3 _scale, NuttyEntity& _entity);
 
 
 		void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse);
 		void AddForce(JPH::BodyID& _id, glm::vec3 _force);
-		bool Raycast(glm::vec3 _direction, glm::vec3 _start, glm::vec3 _end, float _distance, JPH::ObjectLayer _target,  NuttyBodyFilter _bodyFilter,  NuttyObjectLayerFilter _objectLayerFilter);
+		RayCastResult Raycast(const JPH::BodyID& _caster,const glm::vec3& _direction, const glm::vec3& _start, float _distance, Nutty::CollisionLayers _target) override;
 		void SetLinearVelocity(JPH::BodyID& _id,glm::vec3 _vel);
 		
 		float GetGravity() override;

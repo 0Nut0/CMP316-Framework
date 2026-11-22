@@ -80,7 +80,7 @@ namespace Nutty
 
 	void BaseShader::SetState(uint64_t _state)
 	{
-		bgfx::setState(_state);
+		renderStates = _state;
 	}
 
 	void BaseShader::SetSamplerState(uint64_t _state) 
@@ -143,6 +143,8 @@ namespace Nutty
 					bgfx::setTexture(4, u_sampler, _meshMaterial->occlusion, samplerStates);
 
 			}
+
+			bgfx::setState(renderStates);
 			bgfx::submit(_view, program);
 
 

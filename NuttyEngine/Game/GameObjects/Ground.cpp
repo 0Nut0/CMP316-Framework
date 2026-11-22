@@ -3,16 +3,6 @@
 
 #include "Collision/CollisionLayers.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h"
-Ground::Ground(const std::string& _name, Nutty::NuttySystem* _system) : NuttyGameObject(_system,_name)
-{
-	//entity gets created 
-
-}
-
-Ground::~Ground()
-{
-
-}
 
 void Ground::Init()
 {

@@ -1,3 +1,4 @@
+#include "GameObject.h"
 #include "GameObject.h" 
 #include "SharedInterfaces/NuttyIECS.h"
 #include <iostream>
@@ -8,7 +9,10 @@ namespace Nutty
 	{
 		system = _system;
 
-		entity = *system->nutty_ECS->Create(_name,true);
+		entity = system->nutty_ECS->Create(_name,true);
+
+		//similar to ue5, we have a transform that is the root of the object
+
 
 	}
 
@@ -29,6 +33,8 @@ namespace Nutty
 	{
 		return entity;
 	}
+
+
 
 	void NuttyGameObject::OnUpdate(float _dt) 
 	{

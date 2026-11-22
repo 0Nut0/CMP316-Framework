@@ -29,7 +29,9 @@ namespace Nutty
 		virtual void OnUpdate(float _dt);
 		virtual void OnCollisionEnter(entt::entity _other);
 
-		 NuttyEntity GetEntity() const;
+		NuttyEntity GetEntity() const;
+
+
 
 	protected:
 		bool active;

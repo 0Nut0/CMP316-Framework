@@ -11,7 +11,11 @@ namespace Nutty
 {
 	NuttyECS::NuttyECS()
 	{
-
+		null.ent = entt::null;
+		null._name = "NullEntity";
+		null.isValid = false;
+		null.isDebug = false;
+		null.parent = entt::null;
 	}
 	
 	void NuttyECS::Init()
@@ -76,12 +80,12 @@ namespace Nutty
 	}
 
 
-	NuttyEntity* NuttyECS::Create(const std::string& _name, bool isRenderable)
+	NuttyEntity NuttyECS::Create(const std::string& _name, bool isRenderable)
 	{
 		//create the entity and add to the current registry
 		
 		if (!currentRegistry)
-			return new NuttyEntity();
+			return NuttyEntity();
 
 		entt::entity e = currentRegistry->create();
 
@@ -91,20 +95,20 @@ namespace Nutty
 		entity->_name = _name;
 
 		//if the object is a renderable object then attach resource and render info components with default parameters
+		NuttyTransformComponent* transform = AddComponent<NuttyTransformComponent>(e);
+		transform->position = { 0,0,0 };
+		transform->rotationAngles = { 0,0,0 };
+		transform->centreOrigin = false;
+		transform->scale = { 1,1,1 };
+		transform->isValid = true;
+
 		if (isRenderable) 
 		{
 			NuttyResourceInfoComponent* resourceInfo = AddComponent<NuttyResourceInfoComponent>(e);
 			NuttyRenderInfoComponent* renderInfo = AddComponent<NuttyRenderInfoComponent>(e);
-			NuttyTransformComponent* transform = AddComponent<NuttyTransformComponent>(e);
 
 			//nfoComponent* _resourceInfo = GetComponent<NuttyResourceInfoComponent>(e);
 			//NuttyRenderInfoComponent* _renderInfo = GetComponent<NuttyRenderInfoComponent>(e);
-
-			transform->position = { 0,0,0 };
-			transform->rotationAngles = { 0,0,0 };
-			transform->centreOrigin = false;
-			transform->scale = { 1,1,1 };
-			transform->isValid = true;
 
 			resourceInfo->resourceID = _name;
 			renderInfo->visible = true;
@@ -115,7 +119,7 @@ namespace Nutty
 		//add to tracking map 
 		trackingMap[_name] = *entity;
 
-		return entity;
+		return *entity;
 	}
 
 	void NuttyECS::Update(float _dt) 

@@ -36,6 +36,12 @@ public:
 	 void SetBrakingFriction(float _friction);
 	 void SetAirFriction(float _airfriction);
 
+	 void SetWallrunDetectRange(float _range);
+	 void SetWallRunSpeed(float _speed);
+
+	 float GetCurrentSpeed();
+	 bool IsSprinting();
+	 bool IsWallrunning();
 
 
 
@@ -55,6 +61,8 @@ private:
 	float mass;
 	float groundYpos;
 	float sprintAngle;
+	float wallRunDetectRange;
+	float wallRunSpeed;
 
 	float brakingFriction;
 	float airFriction;
@@ -66,6 +74,8 @@ private:
 	bool gravity;
 	bool JumpImpulseAdded;
 	bool isSprinting;
+	bool checkWallRun;
+	bool isWallRunning;
 
 	glm::vec3 moveDir;
 	glm::vec3 velocity;

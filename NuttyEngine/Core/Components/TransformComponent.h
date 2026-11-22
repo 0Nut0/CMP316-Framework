@@ -7,10 +7,18 @@ namespace Nutty
 {
 	struct NuttyTransformComponent 
 	{
+		//global transform
 		glm::vec3 position = glm::vec3{0.f,0.f,0.f};
 		glm::vec3 rotationAngles = glm::vec3{0.f,0.f,0.f};
-		glm::quat orientation = glm::identity<glm::quat>();
 		glm::vec3 scale = glm::vec3{0.f,0.f,0.f};
+		
+		//localTransform
+		glm::vec3 localPosition = glm::vec3{ 0.f,0.f,0.f };
+		glm::vec3 localRotationAngles = glm::vec3{ 0.f,0.f,0.f };
+		glm::vec3 localScale = glm::vec3{ 1.f,1.f,1.f };
+		glm::quat localOrientation = glm::identity<glm::quat>();
+
+		glm::quat orientation = glm::identity<glm::quat>();
 		glm::mat4 world = glm::mat4{ 0 };
 		glm::vec3 origin = glm::vec3{0.f,0.f,0.f};
 
@@ -20,8 +28,13 @@ namespace Nutty
 
 		glm::mat4 view;
 
+
+		NuttyEntity parent;
+
 		bool isCamera = false;
 		bool centreOrigin = false;
 		bool isValid = true;
+	
+		bool hasUpdated = false;
 	};
 }

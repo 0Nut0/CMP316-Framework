@@ -10,7 +10,7 @@
 #include "Systems/ECS/NuttyECS.h"
 #include "Graphics/ShaderManager/ShaderManager.h"
 
-#define GLM_FORCE_DEPTH_ZERO_TO_ONE
+//#define GLM_FORCE_DEPTH_ZERO_TO_ONE
 #include "glm/gtc/matrix_transform.hpp"
 #include "ResourceManager/ResourceManager.h"
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
@@ -93,7 +93,7 @@ namespace Nutty
 
 		io = &ImGui::GetIO();
 
-		perspectiveProjectionMat = (glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane));
+		perspectiveProjectionMat = glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane);
 		orthoProjectionMat = glm::ortho(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
 		drawBoundBoxes = true;
 	}
@@ -224,21 +224,25 @@ namespace Nutty
 			
 		}
 		//render Gui
+		ImGui::Render();
+
 		NuttyGUIShader* guiShader = shaderManager->GetShader<NuttyGUIShader>("ImGuiShader");
 
+		//MOVE THIS INSIDE SHADER SUBMIT CALL https://github.com/laxcat/bgfx-imgui-starter/blob/main/imgui_impl_bgfx.cpp
 		guiShader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A | BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_SRC_ALPHA, BGFX_STATE_BLEND_INV_SRC_ALPHA));
+		guiShader->SetSamplerState(BGFX_SAMPLER_NONE);
 
 		glm::mat4 guiWorld = glm::identity<glm::mat4>();
 		glm::mat4 guiView = glm::identity<glm::mat4>();
 
 		guiShader->SetWorldMatrix(guiWorld);
 		guiShader->SetViewTransform(guiView, orthoProjectionMat,1);
-		ImGui::Render();
 		guiShader->SubmitToRenderer(nullptr, nullptr,1);
 
 
 
 		bgfx::frame();
+
 	}
 
 	void NuttyRendererBGFX::BeginImGui()

@@ -17,7 +17,7 @@ namespace Nutty
 
 
 		//used by Game or Other Application
-		NuttyEntity* Create(const std::string& _name, bool isRenderable) override;
+		NuttyEntity Create(const std::string& _name, bool isRenderable) override;
 		//NuttyEntity* CreateDebugEntity(const std::string& _name);
 
 	
@@ -46,6 +46,9 @@ namespace Nutty
 
 		entt::registry* currentRegistry;
 		REGISTRY selectedRegistry;
+
+
+		NuttyEntity null;
 
 		//std::map<entt::entity,std::unique_ptr<NuttyGameObject>> gameObjects;
 

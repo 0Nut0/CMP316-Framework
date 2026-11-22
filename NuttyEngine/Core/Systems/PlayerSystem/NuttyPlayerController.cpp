@@ -3,7 +3,7 @@
 
 namespace Nutty
 {
-	NuttyPlayerController::NuttyPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::NuttyITransformer* _transformSystem,Nutty::INuttyECS* _ecs, NuttyEntity* _entity)
+	NuttyPlayerController::NuttyPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::NuttyITransformer* _transformSystem,Nutty::INuttyECS* _ecs, NuttyEntity& _entity)
 	{
 		input = _input;
 		physics = _physics;
@@ -28,15 +28,15 @@ namespace Nutty
 
 	void NuttyPlayerController::SetPlayerEntity(NuttyEntity& _entity)
 	{
-		playerEntity = &_entity;
+		playerEntity = _entity;
 	}
 
 	void NuttyPlayerController::SetCameraEntity(NuttyEntity& _entity)
 	{
-		cameraEntity = &_entity;
+		cameraEntity = _entity;
 	}
 
-	NuttyEntity* NuttyPlayerController::GetPlayerEntity() 
+	NuttyEntity NuttyPlayerController::GetPlayerEntity() 
 	{
 		return playerEntity;
 	};

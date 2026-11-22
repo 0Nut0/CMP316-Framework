@@ -29,6 +29,7 @@ namespace Nutty
 
 		bgfx::setVertexBuffer(0, &vertexBuffer);
 		bgfx::setIndexBuffer(&indexBuffer);
+		bgfx::setState(renderStates);
 		bgfx::submit(_view, program);
 	}
 	

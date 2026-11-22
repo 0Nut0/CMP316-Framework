@@ -9,6 +9,7 @@ namespace Nutty
 
 		PLAYER,
 		GROUND,
+		WALL,
 		_END
 	};
 }

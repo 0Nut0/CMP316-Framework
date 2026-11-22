@@ -20,7 +20,7 @@ namespace NuttySearchHelper
 		{
 			int	mid = lower + (upper - lower) / 2;
 			
-			entt::entity e = container[mid]->GetPlayerEntity()->ent;
+			entt::entity e = container[mid]->GetPlayerEntity().ent;
 
 			//this is the player controller we want
 			if (e == _entity) 

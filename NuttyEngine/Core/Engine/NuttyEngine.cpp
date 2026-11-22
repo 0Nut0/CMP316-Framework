@@ -186,7 +186,6 @@ bool Nutty::NuttyCore::Run()
 		nutty_TimeManager->Update();
 		//make scene manager sort this all out later
 
-		nutty_Renderer->BeginImGui();
 		HandleEngineGUI();
 		//nutty_Logger->StartMessageThread();
 		nutty_SceneManager->RunCurrentScene(nutty_TimeManager->DeltaTime());
@@ -373,12 +372,12 @@ void Nutty::NuttyCore::HandleEngineGUI()
 	//	nutty_ImGui->NuttyGUIEnd();
 	//}
 
-	nutty_ImGui->NuttyGUIBegin("DEBUG:");
+	//nutty_ImGui->NuttyGUIBegin("DEBUG:");
 
-		std::string dtString = "DeltaTime" + std::to_string(nutty_TimeManager->DeltaTime());
-		nutty_ImGui->NuttyGUICreateText(dtString.c_str());
+	//	std::string dtString = "DeltaTime" + std::to_string(nutty_TimeManager->DeltaTime());
+	//	nutty_ImGui->NuttyGUICreateText(dtString.c_str());
 
-	nutty_ImGui->NuttyGUIEnd();
+	//nutty_ImGui->NuttyGUIEnd();
 
 
 }

@@ -9,16 +9,6 @@
 #include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h"
 #include "Collision/CollisionLayers.h"
 
-Player::Player(const std::string& _name, Nutty::NuttySystem* _system) : NuttyGameObject(_system, _name)
-{
-	
-}
-
-Player::~Player()
-{
-
-}
-
 void Player::Init()
 {
 
@@ -95,6 +85,8 @@ void Player::Init()
 		playerController->SetSpeed(100.f);
 		playerController->SetSprintSpeed(250.f);
 		playerController->SetTerminalSpeed(5000.f);
+		playerController->SetWallrunDetectRange(500.f);
+		playerController->SetWallRunSpeed(300.f);
 
 		
 	}
@@ -102,11 +94,11 @@ void Player::Init()
 
 	//create camera and attach to player
 
-	Nutty::NuttyEntity* playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 1.f, 2.5f, true,false);
-	//system->nutty_Transformer->MakeEntityParentOf(playerCamera , &entity);
-	system->nutty_Transformer->MakeEntityParentOf(&entity,playerCamera);
+	Nutty::NuttyEntity playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 1.f, 2.5f, true,false);
+	//system->nutty_Transformer->MakeEntityParentOf(playerCamera , entity);
+	system->nutty_Transformer->MakeEntityParentOf(entity,playerCamera);
 
-	playerController->SetCameraEntity(*playerCamera);
+	playerController->SetCameraEntity(playerCamera);
 
 	system->nutty_ResourceManager->LoadCube("PlayerMesh", entity, false);
 
@@ -149,6 +141,12 @@ void Player::OnUpdate(float _dt)
 
 	//specific player code for game
 	//std::cout << "Player Position : " << transformComponent->position.x << " : X | " << transformComponent->position.y << " y : | " << transformComponent->position.z << " : z |" << std::endl;
+
+}
+
+void Player::SetFOV(float _fov)
+{
+	//system->nutty_ICameraSystem.SetFOV(fov);
 
 }
 

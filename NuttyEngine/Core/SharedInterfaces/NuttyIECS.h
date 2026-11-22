@@ -20,7 +20,7 @@ namespace Nutty
 		//virtual std::map<entt::entity, std::unique_ptr<NuttyGameObject>>* GetGameObjects() = 0;
 		virtual void Clear() = 0;
 
-		virtual NuttyEntity* Create(const std::string& name, bool isRenderable) = 0;
+		virtual NuttyEntity Create(const std::string& name, bool isRenderable) = 0;
 		virtual NuttyEntity GetEntityByName(const std::string& _name) = 0;
 		virtual bool IsValidEntity(NuttyEntity* _ent) = 0;
 		
@@ -34,8 +34,12 @@ namespace Nutty
 
 		//these need to be in interface as virtual templates are illegal in c++
 		template<typename ComponentType>
-		inline ComponentType* AddComponent(NuttyEntity _entity)
+		inline ComponentType* AddComponent(const NuttyEntity& _entity)
 		{
+			if (Registry()->all_of<ComponentType>(_entity.ent)) 
+			{
+				return &Registry()->get<ComponentType>(_entity.ent);
+			}
 			return &Registry()->emplace<ComponentType>(_entity.ent);
 		}
 		template<typename ComponentType>
@@ -45,7 +49,7 @@ namespace Nutty
 
 		}
 		template<typename ComponentType>
-		inline ComponentType* GetComponent(NuttyEntity _entity)
+		inline ComponentType* GetComponent(const NuttyEntity& _entity)
 		{
 			return Registry()->try_get<ComponentType>(_entity.ent);
 		}
