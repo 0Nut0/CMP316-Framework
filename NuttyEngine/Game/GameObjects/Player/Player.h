@@ -18,6 +18,7 @@ public:
 	glm::vec3 GetVelocity();
 private:
 	FPSPlayerController* controller;
-	Nutty::PlayerState playerState;
-	Nutty::QueuedPlayerData queuedData;
+
+
+
 };

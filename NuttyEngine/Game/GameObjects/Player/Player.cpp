@@ -8,7 +8,7 @@
 
 #include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h"
 #include "Collision/CollisionLayers.h"
-
+#include "Systems/PhysicsSystem/RayCastResult.h"
 void Player::Init()
 {
 
@@ -117,12 +117,20 @@ void Player::Init()
 void Player::OnUpdate(float _dt)
 {
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
-	//first apply any delayed data 
-	if (!queuedData.dataApplied)
-	{
-		//system->nutty_playerSystem->SetPosition(queuedData.newPosition + transformComponent->scale/2.f , entity);
+	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->GetComponent<Nutty::NuttyPhysicsComponent>(entity);
+	//raycast to check for ground
 
-		queuedData.dataApplied = true;
+	Nutty::RayCastResult res = system->nutty_IPhysics->Raycast(physicsComponent->id, -transformComponent->up, transformComponent->position, 1.f, Nutty::CollisionLayers::GROUND);
+
+	if (res.rayhit) 
+	{
+		controller->SetGrounded(true);
+
+	}
+	else 
+	{
+		controller->SetGrounded(false);
+
 	}
 
 	//specific player code for game
@@ -148,10 +156,7 @@ void Player::OnCollisionEnter(entt::entity _other)
 		//make sure the player is grounded 
 		Nutty::NuttyTransformComponent* groundTransformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(_other);
 
-
-		controller->SetGrounded(true);
 		controller->SetInJump(false);
-
 	
 	}
 }
