@@ -80,6 +80,7 @@ namespace Nutty
 		ObjectVsBroadphaseFilter->CreateFilterTable(*broadPhaseInterface, *objectPairFilter);
 		JPH::PhysicsSettings settings;
 		
+		settings.mNumVelocitySteps = 3;
 
 		system->SetPhysicsSettings(settings);
 		system->SetBodyActivationListener(bodyActivationListener);

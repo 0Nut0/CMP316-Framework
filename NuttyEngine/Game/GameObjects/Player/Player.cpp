@@ -65,7 +65,7 @@ void Player::Init()
 		//initialise controller parameters. in metres per second for jump and move velocities
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
-		playerController->SetJumpForce(10.f);
+		playerController->SetJumpForce(5.f);
 		playerController->SetSpeed(5.f);
 		playerController->SetSprintSpeed(10.f);
 		playerController->SetTerminalSpeed(100.f);

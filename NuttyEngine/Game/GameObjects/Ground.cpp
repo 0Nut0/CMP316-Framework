@@ -31,6 +31,7 @@ void Ground::Init()
 	physicsComponent->motionType = JPH::EMotionType::Static;
 	physicsComponent->collisionLayer = Nutty::CollisionLayers::GROUND;
 	physicsComponent->convexRadius = 0.01f;
+	physicsComponent->friction = 0.9f;
 	system->nutty_IPhysics->CreateBody(entity);
 
 

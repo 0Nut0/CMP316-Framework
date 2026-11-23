@@ -26,7 +26,7 @@ void Box::Init()
 	physicsComponent->allowSleeping = false;
 	physicsComponent->bodyShapeType = JPH::EShapeSubType::Box;
 	physicsComponent->bodyType = JPH::EBodyType::RigidBody;
-	physicsComponent->motionQuality = JPH::EMotionQuality::LinearCast;
+	physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
 	physicsComponent->motionType = JPH::EMotionType::Dynamic;
 	physicsComponent->convexRadius = 0.2f;
 	physicsComponent->mass = 2.f;
@@ -36,6 +36,7 @@ void Box::Init()
 	physicsComponent->allowSleeping = false;
 	physicsComponent->collisionLayer = Nutty::CollisionLayers::MOVING;
 	physicsComponent->inertiaMultiplier = 1.f;
+	physicsComponent->friction = 0.9f;
 
 	system->nutty_Transformer->SetEntityScale({ 1,1 ,1 }, entity);
 	system->nutty_Transformer->SetEntityPosition({ 0,600,0 }, entity);
