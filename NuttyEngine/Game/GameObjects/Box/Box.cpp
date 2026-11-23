@@ -12,6 +12,9 @@ void Box::Init()
 	system->nutty_ResourceManager->LoadCube("Box",entity,false);
 	system->nutty_ResourceManager->LoadSingleTexture("Box", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
 
+	Nutty::NuttyTransformComponent* Transform = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
+	Transform->centreOrigin = true;
+
 
 	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
 	renderInfo->shader = "DefaultShader";
@@ -23,7 +26,7 @@ void Box::Init()
 	physicsComponent->allowSleeping = false;
 	physicsComponent->bodyShapeType = JPH::EShapeSubType::Box;
 	physicsComponent->bodyType = JPH::EBodyType::RigidBody;
-	physicsComponent->motionQuality = JPH::EMotionQuality::Discrete;
+	physicsComponent->motionQuality = JPH::EMotionQuality::LinearCast;
 	physicsComponent->motionType = JPH::EMotionType::Dynamic;
 	physicsComponent->convexRadius = 0.2f;
 	physicsComponent->mass = 2.f;
@@ -34,7 +37,7 @@ void Box::Init()
 	physicsComponent->collisionLayer = Nutty::CollisionLayers::MOVING;
 	physicsComponent->inertiaMultiplier = 1.f;
 
-	system->nutty_Transformer->SetEntityScale({ 10,10,10 }, entity);
+	system->nutty_Transformer->SetEntityScale({ 1,1 ,1 }, entity);
 	system->nutty_Transformer->SetEntityPosition({ 0,600,0 }, entity);
 	//create the physics body specifying its collision layer
 	system->nutty_IPhysics->CreateBody(entity);

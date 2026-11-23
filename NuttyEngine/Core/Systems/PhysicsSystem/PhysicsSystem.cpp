@@ -201,6 +201,11 @@ namespace Nutty
 		}		
 	}
 
+	void NuttyPhysics::OptimiseBroadPhase()
+	{
+		system->OptimizeBroadPhase();
+	}
+
 	//number of collision solver iterations in a single update call, Higher number = more accurate collision check at the cost of performance
 	void NuttyPhysics::SetNumCollisionSteps(int _steps)
 	{
@@ -250,7 +255,7 @@ namespace Nutty
 				{
 					shapeSettings.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x)/2.f, 3.f / 2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) / 2.f);
 					boxBody.mPosition = position;
-					boxBody.mPosition.SetY(boxBody.mPosition.GetY() - 3.f);
+					boxBody.mPosition.SetY(boxBody.mPosition.GetY() + 3.f);
 
 				}
 				else 
@@ -285,7 +290,7 @@ namespace Nutty
 			boxBody.mCollideKinematicVsNonDynamic = true;
 
 		boxBody.mAllowedDOFs = JPH::EAllowedDOFs::All;
-
+		boxBody.mIsSensor = false;
 		boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::MassAndInertiaProvided;
 		
 		boxBody.mUserData = static_cast<JPH::uint64>(_entity.ent);

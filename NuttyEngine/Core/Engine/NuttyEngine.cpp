@@ -201,6 +201,9 @@ bool Nutty::NuttyCore::Run()
 
 	CreateApp();
 	
+	//after app init, optimise physics broadphase as bodies would have been added
+	nutty_Physics->OptimiseBroadPhase();
+
 	while (!quit)
 	{
 		//prevTime = currentTime;

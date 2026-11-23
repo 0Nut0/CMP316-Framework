@@ -41,9 +41,9 @@ void Player::Init()
 
 
 	//transformComponent->scale = { 50,500,50 };
-	system->nutty_Transformer->SetEntityScale({ 1,20,1 }, entity);
+	system->nutty_Transformer->SetEntityScale({ 1,1,1 }, entity);
 
-	system->nutty_playerSystem->SetPosition({0.f,150.f,0.f}, entity);
+	system->nutty_playerSystem->SetPosition({0.f,0.f,0.f}, entity);
 
 	if (transformComponent) 
 	{
@@ -65,10 +65,10 @@ void Player::Init()
 		//initialise controller parameters. in metres per second for jump and move velocities
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
-		playerController->SetJumpForce(200.f);
-		playerController->SetSpeed(100.f);
-		playerController->SetSprintSpeed(250.f);
-		playerController->SetTerminalSpeed(5000.f);
+		playerController->SetJumpForce(10.f);
+		playerController->SetSpeed(5.f);
+		playerController->SetSprintSpeed(10.f);
+		playerController->SetTerminalSpeed(100.f);
 		playerController->SetWallrunDetectRange(500.f);
 		playerController->SetWallRunSpeed(300.f);
 

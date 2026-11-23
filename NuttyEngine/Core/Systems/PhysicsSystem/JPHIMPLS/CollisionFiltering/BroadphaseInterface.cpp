@@ -50,7 +50,7 @@ const char* Nutty::BroadPhaseInterface::GetBroadPhaseLayerName(const JPH::BroadP
 bool Nutty::ObjectVsBroadPhaseLayerFilter::ShouldCollide(JPH::ObjectLayer _inLayer1, JPH::BroadPhaseLayer _inLayer2) const 
 {
 	//determines how a object layer should interact with a broadPhaseLayer
-	
+
 	return filterTable->ShouldCollide(_inLayer1, _inLayer2);
 }
 
@@ -77,6 +77,7 @@ void Nutty::ObjectVsBroadPhaseLayerFilter::CreateFilterTable(const JPH::BroadPha
 
 bool Nutty::ObjectPairFilter::ShouldCollide(JPH::ObjectLayer _inLayer1, JPH::ObjectLayer _inLayer2) const 
 {
+
 	return filterTable->ShouldCollide(_inLayer1,_inLayer2);
 }
 

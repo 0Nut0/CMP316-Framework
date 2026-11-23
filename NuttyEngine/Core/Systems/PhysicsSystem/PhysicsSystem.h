@@ -62,6 +62,8 @@ namespace Nutty
 
 		void UpdateAgainstComponent(NuttyEntity& _entity);
 
+		void OptimiseBroadPhase();
+
 		void SetNumCollisionSteps(int _steps);
 		
 		void CreateBody(NuttyEntity& _entity) override;

@@ -15,7 +15,7 @@ void Ground::Init()
 
 	transformComponent->centreOrigin = true;
 	transformComponent->position = { 0.f,0.f,0.f };
-	transformComponent->scale = { 2000.f,1.f,2000.f };
+	transformComponent->scale = { 2.f,1.f,2.f };
 	
 	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
 	renderInfo->shader = "DefaultShader";

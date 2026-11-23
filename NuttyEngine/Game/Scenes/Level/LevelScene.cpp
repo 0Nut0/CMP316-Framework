@@ -29,7 +29,7 @@ void LevelScene::Init()
 	Ground* ground = nutty_System->nutty_gameObjectManager->CreateGameObject<Ground>("Ground");
 	
 	Nutty::NuttyEntity groundEntity = ground->GetEntity();
-	nutty_System->nutty_Transformer->SetEntityScale({ 5000,1,5000 }, groundEntity);
+	nutty_System->nutty_Transformer->SetEntityScale({ 100,1,100 }, groundEntity);
 	
 	player = nutty_System->nutty_gameObjectManager->CreateGameObject<Player>("Player");
 	

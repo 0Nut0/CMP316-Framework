@@ -22,7 +22,7 @@ void FPSPlayerController::Init()
 	moveDir = { 0.f,0.f,0.f };
 	inJump = false;
 	JumpImpulseAdded = false;
-	mass = 5.f;
+	mass = 1.f;
 	velocity = { 0.f,0.f,0.f };
 	sprintSpeed = 0.f;
 	acceleration = 0.5f;
@@ -300,7 +300,7 @@ void FPSPlayerController::Update(float _dt)
 	}
 	else if(gravity)
 	{
-		velocity.y -= mass * 9.8f * dt;
+		velocity.y -= mass * 0.025f;
 	}
 
 	//ensure that we have not reached terminal velocity
