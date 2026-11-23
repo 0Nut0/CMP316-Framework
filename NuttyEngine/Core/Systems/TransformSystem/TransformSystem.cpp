@@ -109,7 +109,7 @@ void Nutty::NuttyTransformer::UpdateTransform(NuttyEntity& _entity)
 		
 		//construct new rotation quaternion on acumulated rotation
 
-		glm::quat _rotation = glm::quat(glm::radians(accumulatedTransform.rotationAngles));
+		glm::quat _rotation = glm::quat(accumulatedTransform.rotationAngles);
 		_rotation = glm::normalize(_rotation);
 		
 
@@ -174,7 +174,7 @@ Nutty::NuttyTransformComponent Nutty::NuttyTransformer::GetParentTransform(Nutty
 	//current.scale *= current.localScale;
 	
 	newTransform.position = current.position + current.localPosition;
-	newTransform.rotationAngles = current.rotationAngles + current.localRotationAngles;
+	newTransform.rotationAngles = (current.rotationAngles + current.localRotationAngles);
 	newTransform.scale = current.scale * current.localScale;
 
 	return newTransform;

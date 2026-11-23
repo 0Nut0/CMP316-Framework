@@ -66,9 +66,9 @@ void Player::Init()
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
 		playerController->SetJumpForce(5.f);
-		playerController->SetSpeed(5.f);
-		playerController->SetSprintSpeed(10.f);
-		playerController->SetTerminalSpeed(100.f);
+		playerController->SetSpeed(2.f);
+		playerController->SetSprintSpeed(3.f);
+		playerController->SetTerminalSpeed(30.f);
 		playerController->SetWallrunDetectRange(500.f);
 		playerController->SetWallRunSpeed(300.f);
 

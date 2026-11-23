@@ -34,12 +34,14 @@ void Box::Init()
 	physicsComponent->angularDamping = 0.1f;
 	physicsComponent->maxLinearVelocity = 1;
 	physicsComponent->allowSleeping = false;
+	physicsComponent->applyGyroscopicForce = true;
 	physicsComponent->collisionLayer = Nutty::CollisionLayers::MOVING;
 	physicsComponent->inertiaMultiplier = 1.f;
 	physicsComponent->friction = 0.9f;
 
 	system->nutty_Transformer->SetEntityScale({ 1,1 ,1 }, entity);
 	system->nutty_Transformer->SetEntityPosition({ 0,600,0 }, entity);
+	system->nutty_Transformer->SetEntityRotation({ 0,30,0 }, entity);
 	//create the physics body specifying its collision layer
 	system->nutty_IPhysics->CreateBody(entity);
 

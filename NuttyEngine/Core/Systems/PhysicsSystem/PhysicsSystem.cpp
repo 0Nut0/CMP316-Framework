@@ -72,7 +72,6 @@ namespace Nutty
 		delete ObjectVsBroadphaseFilter;
 		delete jobSystem;
 
-
 	}
 	void NuttyPhysics::Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints)
 	{
@@ -126,19 +125,20 @@ namespace Nutty
 			if (bodyInterface->IsAdded(physics.id)) 
 			{
 				JPH::Vec3 position = bodyInterface->GetPosition(physics.id);
+				JPH::Quat rotation = bodyInterface->GetRotation(physics.id);
 
 
 				if (entity && entity->_name == "theBox") 
 				{
-					std::cout << " Physics Position of Box : " << position.GetX() << " : x " << position.GetY() << " : y " << position.GetZ() << " : z " << std::endl;
+					std::cout << " Physics Rotation of Box : " << rotation.GetX() << " : x " << rotation.GetY() << " : y " << rotation.GetZ() << " : z " << rotation.GetW() << " : w" << std::endl;
+					//std::cout << " Physics Rotation of Box : " << rotation.GetX() << " : x " << rotation.GetY() << " : y " << rotation.GetZ() << " : z " << std::endl;
 				}
 
 
-				JPH::Quat rotation = bodyInterface->GetRotation(physics.id);
-
-				
 				transform.position = glm::vec3(position.GetX(), position.GetY(), position.GetZ());
-				transform.orientation = glm::quat(rotation.GetW(), rotation.GetX(), -rotation.GetY(), rotation.GetZ());
+
+				//transform.orientation = glm::quat(rotation.GetW(), rotation.GetX(), rotation.GetY(), rotation.GetZ());
+				transform.rotationAngles = glm::eulerAngles(glm::quat(rotation.GetW(), rotation.GetX(), rotation.GetY(), rotation.GetZ()));
 			}
 
 		}
@@ -228,18 +228,12 @@ namespace Nutty
 
 
 		glm::vec3 pos = transformComponent->position;
-		glm::quat rot = transformComponent->orientation;
+		glm::vec3 rot = transformComponent->rotationAngles;
 		
 		JPH::Vec3 position = {pos.x,pos.y,pos.z};
 		JPH::Quat rotation = JPH::Quat::sIdentity();
 		
-		if (rot != glm::identity<glm::quat>()) 
-		{
-			rotation.SetX(rot.x);
-			rotation.SetY(rot.y);
-			rotation.SetZ(rot.z);
-			rotation.SetW(rot.w);
-		}
+		rotation = JPH::Quat::sEulerAngles({ rot.x,rot.y,rot.z });
 		
 
 		//create a body and add it to the simulation
@@ -284,6 +278,7 @@ namespace Nutty
 		boxBody.mInertiaMultiplier = physicsComponent->inertiaMultiplier;
 		boxBody.mLinearDamping = physicsComponent->linearDamping;
 		boxBody.mAngularDamping = physicsComponent->angularDamping;
+		boxBody.mApplyGyroscopicForce = physicsComponent->applyGyroscopicForce;
 		boxBody.mMassPropertiesOverride = massProperties;
 		boxBody.mMaxLinearVelocity = physicsComponent->maxLinearVelocity;
 		if(physicsComponent->motionType == JPH::EMotionType::Kinematic || physicsComponent->motionType == JPH::EMotionType::Static)
@@ -291,7 +286,7 @@ namespace Nutty
 
 		boxBody.mAllowedDOFs = JPH::EAllowedDOFs::All;
 		boxBody.mIsSensor = false;
-		boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::MassAndInertiaProvided;
+		boxBody.mOverrideMassProperties = JPH::EOverrideMassProperties::CalculateInertia;
 		
 		boxBody.mUserData = static_cast<JPH::uint64>(_entity.ent);
 		physicsComponent->id = bodyInterface->CreateAndAddBody(boxBody, JPH::EActivation::Activate);
@@ -304,7 +299,7 @@ namespace Nutty
 		JPH::BodyID id = ecs->GetComponent<NuttyPhysicsComponent>(_entity)->id;
 		JPH::Vec3 pos = { _position.x,_position.y,_position.z };
 
-		bodyInterface->SetPosition(id, pos, JPH::EActivation::DontActivate);
+		bodyInterface->SetPosition(id, pos, JPH::EActivation::Activate);
 	}
 
 	void NuttyPhysics::SetBodyRotation(glm::quat _rotation, NuttyEntity& _entity)
@@ -313,7 +308,7 @@ namespace Nutty
 
 		JPH::Quat rot = { _rotation.x,_rotation.y,_rotation.z,_rotation.w };
 
-		bodyInterface->SetRotation(id, rot, JPH::EActivation::DontActivate);
+		bodyInterface->SetRotation(id, rot, JPH::EActivation::Activate);
 	}
 
 	void NuttyPhysics::SetBodyScale(glm::vec3 _scale, NuttyEntity& _entity)
@@ -354,7 +349,7 @@ namespace Nutty
 			
 				JPH::Ref<JPH::Shape> ref = shape.Get();
 
-				bodyInterface->SetShape(physicsComp->id, ref , false, JPH::EActivation::DontActivate);
+				bodyInterface->SetShape(physicsComp->id, ref , false, JPH::EActivation::Activate);
 				//save the new shape
 				physicsComp->bodyShape = ref;
 				

@@ -2,8 +2,6 @@
 #include <array>
 #include "Collision/CollisionLayers.h"
 
-#include <flat_map>
-#include <tuple>
 namespace Nutty 
 {
 	struct CollisionLayerData

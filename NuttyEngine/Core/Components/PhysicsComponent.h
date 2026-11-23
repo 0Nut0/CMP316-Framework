@@ -25,7 +25,9 @@ namespace Nutty
 		float maxLinearVelocity;
 		float convexRadius;
 
+		bool applyGyroscopicForce;
 		bool allowSleeping;
+
 		JPH::BodyID id;
 		Nutty::CollisionLayers collisionLayer;
 
