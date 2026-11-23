@@ -11,7 +11,6 @@
 #include "Systems/PhysicsSystem/RayCastResult.h"
 void Player::Init()
 {
-
 	//create the desired player controller
 	controller = system->nutty_playerSystem->CreatePlayerControllerInstance<FPSPlayerController>(entity);
 
@@ -28,7 +27,7 @@ void Player::Init()
 		physicsComponent->angularDamping = 0.f;
 		physicsComponent->linearDamping = 0.f;
 		physicsComponent->friction = 0.5f;
-		physicsComponent->gravityFactor = 0.50f;
+		physicsComponent->gravityFactor = 0.f;
 		physicsComponent->inertiaMultiplier = 0.1f;
 		physicsComponent->mass = 10.f;
 		physicsComponent->restitution = 0.0f;
@@ -38,7 +37,6 @@ void Player::Init()
 
 	}
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
-
 
 	//transformComponent->scale = { 50,500,50 };
 	system->nutty_Transformer->SetEntityScale({ 1,1,1 }, entity);
@@ -62,7 +60,7 @@ void Player::Init()
 
 	if (playerController)
 	{
-		//initialise controller parameters. in metres per second for jump and move velocities
+		//initialise controller parameters.
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
 		playerController->SetJumpForce(5.f);
@@ -70,48 +68,24 @@ void Player::Init()
 		playerController->SetSprintSpeed(3.f);
 		playerController->SetTerminalSpeed(30.f);
 		playerController->SetWallrunDetectRange(500.f);
-		playerController->SetWallRunSpeed(300.f);
-
-		
+		playerController->SetWallRunSpeed(300.f);	
 	}
 
-
 	//create camera and attach to player
-
 	Nutty::NuttyEntity playerCamera = system->nutty_ICameraSystem->CreateCameraEntity("PlayerCamera", 1.f, 2.5f, true,false);
 	//system->nutty_Transformer->MakeEntityParentOf(playerCamera , entity);
 	system->nutty_Transformer->MakeEntityParentOf(entity,playerCamera);
 
 	playerController->SetCameraEntity(playerCamera);
 
+	//player uses invisible cube mesh just for generating a bounding box and making the player resizeable in physics
 	system->nutty_ResourceManager->LoadCube("PlayerMesh", entity, false);
-
-
 
 	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
 
 	renderInfo->visible = false;
 
 	system->nutty_IPhysics->CreateBody(entity);
-
-
-	//transform->position = _position;
-	//transform->rotationAngles = _rotation;
-	//transform->scale = _scale;
-	//resourceSystem->LoadCube("Cube", playerEntity, false);
-
-	//auto camEntity = camSystem->CreateCameraEntity("Camera", 1.f, 0.005f, true);
-	//auto camT = ecs->GetComponent<Nutty::NuttyTransformComponent>(*camEntity);
-	//camT->position = { 0,20,0 };
-	//transformSystem->MakeEntityParentOf(&playerEntity, camEntity);
-
-
-	//physics->CreateBody(playerEntity, 0.1f, ObjectLayers::PLAYER);
-	//
-
-
-
-
 }
 
 void Player::OnUpdate(float _dt)
@@ -125,22 +99,16 @@ void Player::OnUpdate(float _dt)
 	if (res.rayhit) 
 	{
 		controller->SetGrounded(true);
-
 	}
 	else 
 	{
 		controller->SetGrounded(false);
-
 	}
-
-	//specific player code for game
-	//std::cout << "Player Position : " << transformComponent->position.x << " : X | " << transformComponent->position.y << " y : | " << transformComponent->position.z << " : z |" << std::endl;
 
 }
 
 void Player::SetFOV(float _fov)
 {
-	//system->nutty_ICameraSystem.SetFOV(fov);
 
 }
 
@@ -153,11 +121,7 @@ void Player::OnCollisionEnter(entt::entity _other)
 	//check its object layer
 	if (physics->collisionLayer == Nutty::CollisionLayers::GROUND) 
 	{
-		//make sure the player is grounded 
-		Nutty::NuttyTransformComponent* groundTransformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(_other);
-
 		controller->SetInJump(false);
-	
 	}
 }
 
