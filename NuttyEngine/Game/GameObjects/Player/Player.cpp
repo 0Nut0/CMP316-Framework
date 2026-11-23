@@ -34,7 +34,7 @@ void Player::Init()
 		physicsComponent->restitution = 0.0f;
 		physicsComponent->maxLinearVelocity = 5000.f;
 		physicsComponent->collisionLayer = Nutty::CollisionLayers::PLAYER;
-		physicsComponent->convexRadius = 0.5f;
+		physicsComponent->convexRadius = 0.025f;
 
 	}
 	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);

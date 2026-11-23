@@ -251,11 +251,10 @@ namespace Nutty
 				JPH::BoxShapeSettings shapeSettings;
 				shapeSettings.mConvexRadius = physicsComponent->convexRadius;
 				//allow switch fallthrough and correct the size value based on the object type
+				boxBody.mPosition = position;
 				if (physicsComponent->bodyShapeType == JPH::EShapeSubType::Plane) 
 				{
-					shapeSettings.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x)/2.f, 3.f / 2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) / 2.f);
-					boxBody.mPosition = position;
-					boxBody.mPosition.SetY(boxBody.mPosition.GetY() + 3.f);
+					shapeSettings.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComponent->scale.x)/2.f, 0.05f / 2.f, (mesh->boundingBox.size.z * transformComponent->scale.z) / 2.f);
 
 				}
 				else 
