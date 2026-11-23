@@ -28,6 +28,7 @@ private:
 	
 	Box* theBox;
 	Player* player;
+	Box* theOtherBox;
 
 
 };

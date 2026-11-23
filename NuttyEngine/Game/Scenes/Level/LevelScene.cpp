@@ -39,7 +39,14 @@ void LevelScene::Init()
 
 	nutty_System->nutty_Transformer->SetEntityPosition({ 0,100,0 }, boxEntity);
 
+	theOtherBox = nutty_System->nutty_gameObjectManager->CreateGameObject<Box>("theOtherBox");
 	
+
+	Nutty::NuttyEntity otherboxEntity = theOtherBox->GetEntity();
+
+	nutty_System->nutty_Transformer->SetEntityPosition({ 0,200,0 }, otherboxEntity);
+
+
 	
 }
 
