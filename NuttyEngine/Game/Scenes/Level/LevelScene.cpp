@@ -37,7 +37,7 @@ void LevelScene::Init()
 
 	Nutty::NuttyEntity boxEntity = theBox->GetEntity();
 
-	nutty_System->nutty_Transformer->SetEntityPosition({ 10,100,40 }, boxEntity);
+	nutty_System->nutty_Transformer->SetEntityPosition({ 0,100,0 }, boxEntity);
 
 	
 	
