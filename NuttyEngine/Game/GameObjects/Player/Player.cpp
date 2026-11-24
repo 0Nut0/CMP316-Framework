@@ -41,7 +41,7 @@ void Player::Init()
 	//transformComponent->scale = { 50,500,50 };
 	system->nutty_Transformer->SetEntityScale({ 1,1,1 }, entity);
 
-	system->nutty_playerSystem->SetPosition({0.f,0.f,0.f}, entity);
+	system->nutty_playerSystem->SetPosition({0.f,10.f,0.f}, entity);
 
 	if (transformComponent) 
 	{

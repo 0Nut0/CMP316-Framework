@@ -31,7 +31,8 @@ void Sphere::Init()
 	physicsComponent->convexRadius = 0.2f;
 	physicsComponent->mass = 2.f;
 	physicsComponent->gravityFactor = 1.f;
-	physicsComponent->angularDamping = 0.1f;
+	physicsComponent->angularDamping = 0.5f;
+	physicsComponent->linearDamping = 0.5f;
 	physicsComponent->maxLinearVelocity = 10;
 	physicsComponent->allowSleeping = false;
 	physicsComponent->applyGyroscopicForce = true;
