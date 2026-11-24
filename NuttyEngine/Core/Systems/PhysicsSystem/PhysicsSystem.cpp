@@ -264,6 +264,20 @@ namespace Nutty
 				boxBody.SetShape(physicsComponent->bodyShape);
 			}
 			break;
+
+			case JPH::EShapeSubType::Sphere:
+			{
+				JPH::SphereShapeSettings shapeSettings;
+				shapeSettings.mRadius = physicsComponent->radius;
+				
+				JPH::Shape::ShapeResult shape = shapeSettings.Create();
+
+				physicsComponent->bodyShape = shape.Get();
+
+				boxBody.SetShape(physicsComponent->bodyShape);
+
+			}
+			break;
 		}
 		boxBody.mRotation = rotation;
 		boxBody.mObjectLayer = JPH::ObjectLayer(physicsComponent->collisionLayer);
@@ -325,37 +339,16 @@ namespace Nutty
 		
 		//produce a new shape type for the body with new size
 
-		switch (physicsComp->bodyShapeType) 
-		{
-			case JPH::EShapeSubType::Plane:
-			case JPH::EShapeSubType::Box:
-			{
-		/*		JPH::BoxShapeSettings set;
-				if (physicsComp->bodyShapeType == JPH::EShapeSubType::Plane)
-				{
-					set.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComp->scale.x) / 2.f, 0.1f / 2.f, (mesh->boundingBox.size.z * transformComp->scale.z) / 2.f);
-					set.mConvexRadius = 0.f;
-
-				}
-				else
-				{
-					set.mHalfExtent = JPH::Vec3((mesh->boundingBox.size.x * transformComp->scale.x) / 2.f, (mesh->boundingBox.size.y * transformComp->scale.y) / 2.f, (mesh->boundingBox.size.z * transformComp->scale.z) / 2.f);
-					set.mConvexRadius = 0.5f;
-				}
-			*/
-				//get and update the existing base shape of the body
-
-				JPH::Shape::ShapeResult shape = physicsComp->bodyShape->ScaleShape(scale);
+		JPH::Shape::ShapeResult shape = physicsComp->bodyShape->ScaleShape(scale);
 			
-				JPH::Ref<JPH::Shape> ref = shape.Get();
+		JPH::Ref<JPH::Shape> ref = shape.Get();
 
-				bodyInterface->SetShape(physicsComp->id, ref , false, JPH::EActivation::Activate);
-				//save the new shape
-				physicsComp->bodyShape = ref;
+		bodyInterface->SetShape(physicsComp->id, ref , false, JPH::EActivation::Activate);
+		//save the new shape
+		physicsComp->bodyShape = ref;
 				
-			}
-			break;
-		}
+				
+	
 
 	}
 

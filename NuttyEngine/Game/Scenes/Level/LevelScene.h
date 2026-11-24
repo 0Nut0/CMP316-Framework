@@ -6,6 +6,7 @@
 #include "Systems/ECS/NuttyEntity.h"
 #include "Engine/NuttySystem.h"
 
+class Sphere;
 class Player;
 class Box;
 class LevelScene : public Nutty::NuttyScene
@@ -29,6 +30,6 @@ private:
 	Box* theBox;
 	Player* player;
 	Box* theOtherBox;
-
+	Sphere* sphere;
 
 };

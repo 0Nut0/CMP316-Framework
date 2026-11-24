@@ -10,6 +10,7 @@
 #include "GameObjects/Box/Box.h"
 #include "GameObjects/Wall/Wall.h"
 
+#include "GameObjects/Sphere/Sphere.h"
 #include <string>
 
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene()
@@ -46,6 +47,7 @@ void LevelScene::Init()
 
 	nutty_System->nutty_Transformer->SetEntityPosition({ 0,200,0 }, otherboxEntity);
 
+	sphere = nutty_System->nutty_gameObjectManager->CreateGameObject<Sphere>("Sphere");
 
 	
 }

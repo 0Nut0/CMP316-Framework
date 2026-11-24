@@ -32,12 +32,13 @@ void Box::Init()
 	physicsComponent->mass = 2.f;
 	physicsComponent->gravityFactor = 1.f;
 	physicsComponent->angularDamping = 0.1f;
-	physicsComponent->maxLinearVelocity = 1;
+	physicsComponent->maxLinearVelocity = 10;
 	physicsComponent->allowSleeping = false;
 	physicsComponent->applyGyroscopicForce = true;
 	physicsComponent->collisionLayer = Nutty::CollisionLayers::MOVING;
 	physicsComponent->inertiaMultiplier = 1.f;
 	physicsComponent->friction = 0.9f;
+	physicsComponent->restitution = 0.1f;
 
 	system->nutty_Transformer->SetEntityScale({ 1,1 ,1 }, entity);
 	system->nutty_Transformer->SetEntityPosition({ 0,600,0 }, entity);
