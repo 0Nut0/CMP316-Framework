@@ -13,10 +13,10 @@ namespace Nutty
 
 	struct NuttyRenderInfoComponent 
 	{
-		std::string shader;
-		bool visible;
-
-		NuttyTopology topology;
+		std::string shader = "DefaultShader";
+		bool visible = true;
+		bool depth = true;
+		NuttyTopology topology = Nutty::NuttyTopology::TRI_LIST;
 
 	};
 }

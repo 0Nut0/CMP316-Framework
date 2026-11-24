@@ -150,7 +150,7 @@ namespace Nutty
 			BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
 			NuttyBoundingBoxShader* boundsShader = shaderManager->GetShader<NuttyBoundingBoxShader>("BoundsShader");
 			glm::mat4 view = camSystem->GetViewMatrix();
-
+			glm::mat4 viewNoPosition = camSystem->GetViewMatrixNoPosition();
 
 
 			if (resourceInfo->resourceID.contains("Sky") && mesh && material && renderable->visible) 
@@ -160,13 +160,9 @@ namespace Nutty
 			
 
 				
+				glm::mat4 skyWorld = glm::translate(glm::identity<glm::mat4>(), camSystem->GetCamPosition());
+				glm::mat4 skyView = viewNoPosition;
 
-				glm::mat4 skyWorld = glm::identity<glm::mat4>();
-				glm::vec3 camPosition = camSystem->GetCamPosition();
-
-				glm::mat4 skyView = glm::translate(view, -camPosition);
-				skyWorld = glm::translate(skyWorld, camPosition);
-				//world *= camPosition;
 
 				shader->SetViewTransform(skyView, perspectiveProjectionMat, 0);
 				shader->SetWorldMatrix(skyWorld);

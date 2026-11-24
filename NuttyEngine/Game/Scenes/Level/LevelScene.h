@@ -9,6 +9,7 @@
 class Sphere;
 class Player;
 class Box;
+class Sky;
 class LevelScene : public Nutty::NuttyScene
 {
 public:
@@ -31,5 +32,6 @@ private:
 	Player* player;
 	Box* theOtherBox;
 	Sphere* sphere;
+	Sky* sky;
 
 };

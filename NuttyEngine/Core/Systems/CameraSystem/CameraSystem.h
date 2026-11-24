@@ -31,6 +31,7 @@ namespace Nutty
 
 
 		glm::mat4 GetViewMatrix();
+		glm::mat4 GetViewMatrixNoPosition();
 		glm::vec3 GetCamPosition();
 		glm::vec3 GetCamRotation();
 	private:

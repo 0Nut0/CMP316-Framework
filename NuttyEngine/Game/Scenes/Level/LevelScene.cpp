@@ -11,6 +11,7 @@
 #include "GameObjects/Wall/Wall.h"
 
 #include "GameObjects/Sphere/Sphere.h"
+#include "GameObjects/Sky/Sky.h"
 #include <string>
 
 LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene()
@@ -49,7 +50,9 @@ void LevelScene::Init()
 
 	sphere = nutty_System->nutty_gameObjectManager->CreateGameObject<Sphere>("Sphere");
 
+	Sky* sky = nutty_System->nutty_gameObjectManager->CreateGameObject<Sky>("Sky");
 	
+
 }
 
 void LevelScene::HandleInput(float _dt)

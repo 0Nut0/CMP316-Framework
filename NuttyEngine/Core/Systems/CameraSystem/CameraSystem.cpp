@@ -234,6 +234,17 @@ namespace Nutty
 
 		return glm::identity<glm::mat4>();
 	}
+	glm::mat4 NuttyCameraSystem::GetViewMatrixNoPosition()
+	{
+		NuttyTransformComponent* activeCamTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
+
+		if (activeCamTransform)
+			return activeCamTransform->viewNoPosition;
+
+
+		return glm::identity<glm::mat4>();
+
+	}
 	glm::vec3 NuttyCameraSystem::GetCamPosition()
 	{
 		NuttyTransformComponent* activeCamTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);

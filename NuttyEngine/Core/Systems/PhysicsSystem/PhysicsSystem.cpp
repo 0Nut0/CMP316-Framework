@@ -310,18 +310,25 @@ namespace Nutty
 
 	void NuttyPhysics::SetBodyPosition(glm::vec3 _position, NuttyEntity& _entity )
 	{
-		JPH::BodyID id = ecs->GetComponent<NuttyPhysicsComponent>(_entity)->id;
-		JPH::Vec3 pos = { _position.x,_position.y,_position.z };
+		NuttyPhysicsComponent* physics = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		
+		if (!physics)
+			return;
 
+		JPH::BodyID id = physics->id;
+		JPH::Vec3 pos = { _position.x,_position.y,_position.z };
 		bodyInterface->SetPosition(id, pos, JPH::EActivation::Activate);
 	}
 
 	void NuttyPhysics::SetBodyRotation(glm::quat _rotation, NuttyEntity& _entity)
 	{
-		JPH::BodyID id = ecs->GetComponent<NuttyPhysicsComponent>(_entity)->id;
+		NuttyPhysicsComponent* physics = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
 
+		if (!physics)
+			return;
+
+		JPH::BodyID id = physics->id;
 		JPH::Quat rot = { _rotation.x,_rotation.y,_rotation.z,_rotation.w };
-
 		bodyInterface->SetRotation(id, rot, JPH::EActivation::Activate);
 	}
 

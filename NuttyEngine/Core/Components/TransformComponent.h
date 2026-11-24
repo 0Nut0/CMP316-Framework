@@ -27,6 +27,7 @@ namespace Nutty
 		glm::vec3 right;
 
 		glm::mat4 view;
+		glm::mat4 viewNoPosition;
 
 
 		NuttyEntity parent;
