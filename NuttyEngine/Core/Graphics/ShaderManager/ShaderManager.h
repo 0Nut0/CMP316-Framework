@@ -25,6 +25,10 @@ namespace Nutty
 		template<typename T>
 		inline T* GetShader(std::string _name)
 		{
+			if (!shaders.contains(_name)) 
+			{
+				return nullptr;
+			}
 			return (T*)shaders.at(_name).get();
 		}
 	

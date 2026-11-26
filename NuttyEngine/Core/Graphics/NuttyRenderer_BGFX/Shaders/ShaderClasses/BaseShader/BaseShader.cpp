@@ -114,7 +114,7 @@ namespace Nutty
 	//		bgfx::submit(_view, program);
 	//}
 
-	void BaseShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _meshMaterial, int _view)
+	void BaseShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _meshMaterial, bgfx::ViewId _view)
 	{
 		//using the resource info, communicate with the resource manager to get all meshes/textures associated with the ID and use for render pass
 		//obtain any mesh, material or single texture related to this entities resource ID and submit to the shader
@@ -151,5 +151,6 @@ namespace Nutty
 
 		}
 		samplerStates = 0;
+		renderStates = 0;
 	}
 }

@@ -14,7 +14,7 @@ namespace Nutty
 		~NuttySkyShader();
 		void SetSkyTexture(bgfx::TextureHandle _handle);
 		//void RenderSky(NuttyResourceManager* _manager);
-		void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int _view) override;
+		void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, bgfx::ViewId _view) override;
 
 	private:
 	};

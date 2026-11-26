@@ -9,7 +9,7 @@ namespace Nutty
 		LineShader();
 		~LineShader();
 		
-		void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int _view) override;
+		void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, bgfx::ViewId _view) override;
 	private:
 
 	};

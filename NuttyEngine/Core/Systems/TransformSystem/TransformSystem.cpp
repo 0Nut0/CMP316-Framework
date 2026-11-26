@@ -139,7 +139,7 @@ void Nutty::NuttyTransformer::UpdateTransform(NuttyEntity& _entity)
 	else 
 	{
 		transform->view = glm::lookAtLH(accumulatedTransform.position, transform->forward + accumulatedTransform.position, transform->up);
-		transform->viewNoPosition = glm::lookAtLH(accumulatedTransform.position, transform->forward, transform->up);
+		transform->viewNoPosition = glm::lookAtLH({0,0,0}, transform->forward, transform->up);
 	}
 }
 

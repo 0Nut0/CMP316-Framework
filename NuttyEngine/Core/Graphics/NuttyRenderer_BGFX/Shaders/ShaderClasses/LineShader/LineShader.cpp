@@ -9,7 +9,7 @@ Nutty::LineShader::~LineShader()
 }
 
 
-void Nutty::LineShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int _view)
+void Nutty::LineShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, bgfx::ViewId _view)
 {
 	//submit line mesh to renderer
 

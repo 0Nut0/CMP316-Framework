@@ -32,7 +32,7 @@ namespace Nutty
 		//void DrawMeshBounds(glm::mat4 _world,int _view, NuttyMesh* _mesh);
 		void SetVertexLayout(const bgfx::VertexLayout& _vertexLayout);
 
-		virtual void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int _view);
+		virtual void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, bgfx::ViewId _view);
 		void Init();
 		void ShutDown();
 		void loadShaders(const char* _vs, const char* _ps, NuttyFileLoader* _fileLoader);

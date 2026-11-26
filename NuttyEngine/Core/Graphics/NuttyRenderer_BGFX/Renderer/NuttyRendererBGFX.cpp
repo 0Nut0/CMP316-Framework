@@ -76,9 +76,8 @@ namespace Nutty
 		
 		const bgfx::Caps* caps = bgfx::getCaps();
 		
-		//clear the viewport, depth buffer and depth stencil
-		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
-		bgfx::setViewRect(1, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
+	
+
 
 
 		const bgfx::InternalData* dat = bgfx::getInternalData();
@@ -96,6 +95,8 @@ namespace Nutty
 		perspectiveProjectionMat = glm::perspective(glm::radians(45.f), n_renderWidth / n_renderHeight, nearPlane, farPlane);
 		orthoProjectionMat = glm::ortho(0.f, io->DisplaySize.x, io->DisplaySize.y, 0.f, -1.f, 1.f);
 		drawBoundBoxes = true;
+		
+		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
 	}
 	void NuttyRendererBGFX::Shutdown() 
 	{
@@ -110,8 +111,10 @@ namespace Nutty
 
 		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
 		bgfx::setViewClear(1, BGFX_CLEAR_NONE, 0xADD8E6FF, 1.0f, 0u);
+		bgfx::setViewClear(2, BGFX_CLEAR_NONE, 0xADD8E6FF, 1.0f, 0u);
 		bgfx::touch(0);
 		bgfx::touch(1);
+		bgfx::touch(2);
 
 	}
 
@@ -121,11 +124,10 @@ namespace Nutty
 
 
 
-		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
-		bgfx::setViewClear(1, BGFX_CLEAR_NONE, 0xADD8E6FF, 1.0f, 0u);
+		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
+		bgfx::setViewRect(1, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
+		bgfx::setViewRect(2, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
 
-		bgfx::touch(0);
-		bgfx::touch(1);
 
 		if (n_debug)
 		{
@@ -155,6 +157,7 @@ namespace Nutty
 
 			if (resourceInfo->resourceID.contains("Sky") && mesh && material && renderable->visible) 
 			{
+		
 				shader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A);
 				shader->SetSamplerState(BGFX_SAMPLER_MIN_ANISOTROPIC |BGFX_SAMPLER_MAG_ANISOTROPIC);
 			
@@ -163,19 +166,16 @@ namespace Nutty
 				glm::mat4 skyWorld = glm::translate(glm::identity<glm::mat4>(), camSystem->GetCamPosition());
 				glm::mat4 skyView = viewNoPosition;
 
-
 				shader->SetViewTransform(skyView, perspectiveProjectionMat, 0);
 				shader->SetWorldMatrix(skyWorld);
 
 				shader->SubmitToRenderer(mesh, material, 0);
 
-				continue;
 			}
-
-
-			if ((renderable && resourceInfo && transform) && renderable->visible && mesh)
+			else if ((renderable && resourceInfo && transform) && renderable->visible && mesh)
 			{
 
+			
 				uint64_t renderState = BGFX_STATE_WRITE_RGB
 					| BGFX_STATE_WRITE_A
 					| BGFX_STATE_WRITE_Z
@@ -201,8 +201,8 @@ namespace Nutty
 				shader->SetSamplerState(BGFX_SAMPLER_MIN_ANISOTROPIC | BGFX_SAMPLER_MAG_ANISOTROPIC);
 
 				shader->SetWorldMatrix(transform->world);
-				shader->SetViewTransform(view, perspectiveProjectionMat, 0);
-				shader->SubmitToRenderer(mesh, material, 0);
+				shader->SetViewTransform(view, perspectiveProjectionMat, 1);
+				shader->SubmitToRenderer(mesh, material, 1);
 
 				if (drawBoundBoxes)
 				{
@@ -210,9 +210,9 @@ namespace Nutty
 
 					renderState = BGFX_STATE_PT_LINES | BGFX_STATE_WRITE_RGB | BGFX_STATE_DEPTH_TEST_LESS;
 					boundsShader->SetState(renderState);
-					boundsShader->SetViewTransform(view, perspectiveProjectionMat, 0);
+					boundsShader->SetViewTransform(view, perspectiveProjectionMat, 1);
 					boundsShader->SetWorldMatrix(transform->world);
-					boundsShader->SubmitToRenderer(mesh,nullptr,0);
+					boundsShader->SubmitToRenderer(mesh,nullptr,1);
 				}
 
 			}
@@ -232,8 +232,8 @@ namespace Nutty
 		glm::mat4 guiView = glm::identity<glm::mat4>();
 
 		guiShader->SetWorldMatrix(guiWorld);
-		guiShader->SetViewTransform(guiView, orthoProjectionMat,1);
-		guiShader->SubmitToRenderer(nullptr, nullptr,1);
+		guiShader->SetViewTransform(guiView, orthoProjectionMat,2);
+		guiShader->SubmitToRenderer(nullptr, nullptr,2);
 
 
 

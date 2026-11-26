@@ -18,7 +18,7 @@ Nutty::NuttyGUIShader::~NuttyGUIShader()
 {
 }
 
-void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int stream)
+void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, bgfx::ViewId _view)
 {
 	//GUI needs to make use of a different submit call for rendering UI, params for _resource manager and resource info are not needed, we simply just want to make use of BaseShader without mesh render calls
 
@@ -77,7 +77,7 @@ void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _m
 		bgfx::setState(renderStates);
 
 		bgfx::setTexture(0, u_sampler, fontAtlas, samplerStates);//gui font atlas
-		bgfx::submit(1, program);
+		bgfx::submit(_view, program);
 	}
 	
 	
