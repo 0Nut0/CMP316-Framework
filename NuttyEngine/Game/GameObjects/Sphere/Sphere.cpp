@@ -12,13 +12,13 @@ void Sphere::Init()
 	system->nutty_ResourceManager->LoadSphere("Sphere", entity, false);
 	system->nutty_ResourceManager->LoadSingleTexture("Sphere", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
 
-	Nutty::NuttyTransformComponent* Transform = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
+	Nutty::TransformComponent* Transform = system->nutty_ECS->GetComponent<Nutty::TransformComponent>(entity);
 	Transform->centreOrigin = true;
 
 
-	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
+	Nutty::RenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::RenderInfoComponent>(entity);
 	renderInfo->shader = "DefaultShader";
-	renderInfo->topology = Nutty::NuttyTopology::TRI_STRIP;
+	renderInfo->topology = Nutty::Topology::TRI_STRIP;
 	renderInfo->visible = true;
 
 

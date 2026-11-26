@@ -27,7 +27,7 @@ namespace Nutty
 		NuttyICameraSystem* nutty_ICameraSystem;
 		INuttyECS* nutty_ECS;
 		NuttyIInput* nutty_IInput;
-		NuttyISceneManager* nutty_SceneManager;
+		ISceneManager* nutty_SceneManager;
 		NuttyITransformer* nutty_Transformer;
 		INuttyResourceManager* nutty_ResourceManager;
 		INuttyGui* nutty_ImGui;

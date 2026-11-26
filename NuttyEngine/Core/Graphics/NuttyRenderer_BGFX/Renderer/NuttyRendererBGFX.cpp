@@ -1,24 +1,20 @@
 #include "NuttyRendererBGFX.h"
 #include "SDL3/SDL.h"
 #include "bgfx/bgfx.h"
-#include "Components/MeshComponent.h"
 #include "Windows.h"
 #include "imgui.h"
-#include "FrameBuffer.h"
-#include "d3d11.h"
-#include "Components/RenderInfoComponent.h"
-#include "Systems/ECS/NuttyECS.h"
-#include "Graphics/ShaderManager/ShaderManager.h"
-
-//#define GLM_FORCE_DEPTH_ZERO_TO_ONE
-#include "glm/gtc/matrix_transform.hpp"
-#include "ResourceManager/ResourceManager.h"
-#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
 #include "imgui_impl_sdl3.h"
-#include "Systems/CameraSystem/CameraSystem.h"
-#include "Components/TransformComponent.h"
-#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
+#include "d3d11.h"
+#include "glm/gtc/matrix_transform.hpp"
+#include "Components/RenderInfoComponent.h"
 #include "Components/ResourceInfoComponent.h"
+#include "Components/TransformComponent.h"
+#include "Systems/ECS/NuttyECS.h"
+#include "ResourceManager/ResourceManager.h"
+#include "Systems/CameraSystem/CameraSystem.h"
+#include "Graphics/ShaderManager/ShaderManager.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/GUIShader/NuttyGuiShader.h"
+#include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
 
 namespace Nutty 
 {
@@ -120,7 +116,7 @@ namespace Nutty
 
 	void NuttyRendererBGFX::Render()	
 	{
-		auto renderables = ecs->Registry()->view<NuttyRenderInfoComponent>();
+		auto renderables = ecs->Registry()->view<RenderInfoComponent>();
 
 
 
@@ -142,9 +138,9 @@ namespace Nutty
 		for (auto it : renderables)
 		{
 			NuttyEntity* entity = ecs->GetComponent<NuttyEntity>(it);
-			NuttyRenderInfoComponent* renderable = ecs->GetComponent<NuttyRenderInfoComponent>(it);
-			NuttyResourceInfoComponent* resourceInfo = ecs->GetComponent<NuttyResourceInfoComponent>(it);
-			NuttyTransformComponent* transform = ecs->GetComponent<NuttyTransformComponent>(it);
+			RenderInfoComponent* renderable = ecs->GetComponent<RenderInfoComponent>(it);
+			ResourceInfoComponent* resourceInfo = ecs->GetComponent<ResourceInfoComponent>(it);
+			TransformComponent* transform = ecs->GetComponent<TransformComponent>(it);
 			NuttyMesh* mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
 			NuttyMaterial* material = resourceManager->GetModelMaterial(resourceInfo->resourceID)->GetPtr();
 
@@ -185,13 +181,13 @@ namespace Nutty
 
 				switch (renderable->topology)
 				{
-				case NuttyTopology::TRI_STRIP:
+				case Topology::TRI_STRIP:
 					renderState |= BGFX_STATE_PT_TRISTRIP;
 					break;
-				case NuttyTopology::POINT:
+				case Topology::POINT:
 					renderState |= BGFX_STATE_PT_POINTS;
 					break;
-				case NuttyTopology::LINE:
+				case Topology::LINE:
 					renderState |= BGFX_STATE_PT_LINES;
 					break;
 				};

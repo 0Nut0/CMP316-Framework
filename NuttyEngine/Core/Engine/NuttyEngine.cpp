@@ -22,7 +22,6 @@
 #include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
 #include "ResourceManager/NuttyFileLoader.h"
 #include "ResourceManager/ResourceManager.h"
-#include "Systems/Logger/Logger.h"
 
 #include "Graphics/NuttyRenderer_BGFX/Renderer/NuttyRendererBGFX.h"
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BoundsShader/BoundingBoxShader.h"
@@ -33,6 +32,7 @@
 
 Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 {
+	//create systems
 	nutty_ECS = std::make_unique<NuttyECS>(); 
 	nutty_gameObjectManager = std::make_unique<NuttyGameObjectManager>();
 	nutty_Input = std::make_unique<NuttyInput>(wHnd);
@@ -50,7 +50,7 @@ Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 	nutty_EditorSystem = std::make_unique<NuttyEditorSystem>(nutty_ECS.get());
 	nutty_PlayerSystem = std::make_unique<NuttyPlayerSystem>();
 	nutty_TimeManager = std::make_unique<NuttyTimeManager>();
-	//nutty_Logger = std::make_unique<Logger>();
+
 	contextSwapAllowed = false;
 	contextChanged = false;
 	currentState = Nutty::EngineState::GAME_STATE;
@@ -65,14 +65,13 @@ Nutty::NuttyCore::~NuttyCore()
 
 void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _renderNearPlane, float _renderFarPlane)
 {
-	//set up the system pointer thats passed over the dll boundary
 	nutty_ECS->Init();
 	
 	nutty_TimeManager->Init(nutty_ECS.get());
 	
-	//nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(),nutty_ResourceManager.get(),nutty_CameraSystem.get());
 	nutty_PlayerSystem->Init(nutty_ECS.get(), nutty_transformer.get(), nutty_Physics.get(), nutty_Input.get(), nutty_ResourceManager.get(), nutty_CameraSystem.get());
 	
+	//set up the system pointer thats passed over the dll boundary
 	nutty_system->nutty_ECS = nutty_ECS.get();
 	nutty_system->nutty_ICameraSystem = nutty_CameraSystem.get();
 	nutty_system->nutty_IInput = nutty_Input.get();
@@ -85,16 +84,15 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_system->nutty_playerSystem = nutty_PlayerSystem.get();
 	nutty_system->nutty_gameObjectManager = nutty_gameObjectManager.get();
 	nutty_system->nutty_timeManager = nutty_TimeManager.get();
-	//nutty_system->nutty_logger = nutty_Logger.get();
 
-
+	//set up the editor system (currently not used)
 	nutty_EditorSystem->ecs = nutty_ECS.get();
 	nutty_EditorSystem->sceneManager = nutty_SceneManager.get();
 	nutty_EditorSystem->renderer = nutty_Renderer.get();
 	nutty_EditorSystem->gui = nutty_ImGui.get();
 	
 
-	//add collision layer mappings 
+	//add collision layer mappings
 	nutty_Physics->AddBroadPhaseLayerMapping(CollisionLayers::GROUND, Layers::NON_MOVING);
 	nutty_Physics->AddBroadPhaseLayerMapping(CollisionLayers::NON_MOVING, Layers::NON_MOVING);
 	nutty_Physics->AddBroadPhaseLayerMapping(CollisionLayers::WALL, Layers::NON_MOVING);
@@ -118,11 +116,9 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::NON_MOVING, CollisionLayers::PLAYER, true);
 
 
-	//create shaders and init any of their parameters
-	nutty_Physics->SetGravity({ 0,-9.8,0 });
+	nutty_Physics->SetGravity({ 0,-7,0 });
 	nutty_Physics->SetNumCollisionSteps(1);
 	nutty_Physics->Init(1024, 0, 1024, 1024);
-
 
 
 	nutty_ImGui->SetDisaplaySize(_displayWidth, _displayHeight);
@@ -143,6 +139,7 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 
 	nutty_SceneManager->setSystem(nutty_system.get());
 	nutty_SceneManager->Init();
+
 	//create shader types
 	nutty_ShaderManager->CreateShader<NuttyGUIShader>("ImGuiShader");
 	nutty_ShaderManager->CreateShader<BaseShader>("DefaultShader");
@@ -168,7 +165,6 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 
 void Nutty::NuttyCore::Shutdown()
 {
-	//nutty_Logger->SetApplicationEnded(true);
 }
 
 
@@ -181,7 +177,6 @@ bool Nutty::NuttyCore::Run()
 	double prevTime = 0.f;
 	bool quit = false;
 
-	//Init();
 
 	//load dll file
 	gameDLL = LoadLibraryA("Game.dll");
@@ -204,28 +199,15 @@ bool Nutty::NuttyCore::Run()
 	//after app init, optimise physics broadphase as bodies would have been added
 	nutty_Physics->OptimiseBroadPhase();
 
+	//main engine loop, step time, handle events, run the current scene
 	while (!quit)
 	{
-		//prevTime = currentTime;
-		//currentTime = SDL_GetPerformanceCounter();
-		////calculate delta time in seconds
-		//deltaTime = (double)((currentTime - prevTime) * 1000 / (double)SDL_GetPerformanceFrequency());
-		HandleWindowEvents(&quit);
 		nutty_TimeManager->Update();
-		//make scene manager sort this all out later
+		HandleWindowEvents(&quit);
 
 		HandleEngineGUI();
-		//nutty_Logger->StartMessageThread();
 		nutty_SceneManager->RunCurrentScene(nutty_TimeManager->DeltaTime());
-		//nutty_Logger->EndMessageThread();
 
-
-		//if (contextSwapAllowed && contextChanged) 
-		//{
-		//	SwapContext();
-		//	contextChanged = false;
-		//}
-		//ensures old values arent maintained
 		nutty_Input->setKey(0);
 	}
 
@@ -250,7 +232,6 @@ bool Nutty::NuttyCore::Run()
 void Nutty::NuttyCore::Reset() 
 {
 	//reset all systems
-	nutty_SceneManager->UnregisterScenes();
 	nutty_Physics->Reset();
 	nutty_Renderer->Reset();
 	nutty_ResourceManager->Reset();

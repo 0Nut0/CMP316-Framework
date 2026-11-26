@@ -4,6 +4,7 @@
 #include "glm/gtc/matrix_transform.hpp"
 
 
+//stores data relevant to a camera
 struct NuttyCameraComponent 
 {
 	glm::vec3 moveDir = glm::vec3(0, 0, 0);
@@ -16,7 +17,6 @@ struct NuttyCameraComponent
 	float sensitivity = 0.001f;
 	float moveSpeed = 1.f;
 	float fov = 90.f;
-	//float renderWidth = 
 
 	bool isActive;
 	bool freeCamMode = true;

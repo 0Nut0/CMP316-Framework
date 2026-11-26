@@ -39,8 +39,8 @@ void FPSPlayerController::Init()
 void FPSPlayerController::HandleInput()
 {
 	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity);
-	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity);
-	Nutty::NuttyTransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(cameraEntity);
+	Nutty::TransformComponent* transformComponent = ecs->GetComponent<Nutty::TransformComponent>(playerEntity);
+	Nutty::TransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::TransformComponent>(cameraEntity);
 
 	if (!physicsComponent || !transformComponent)
 			return;
@@ -120,8 +120,8 @@ void FPSPlayerController::Update(float _dt)
 {
 	//update provided transform based on move direction, speed and if jumping add in jumpforce
 	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity);
-	Nutty::NuttyTransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(cameraEntity);
-	Nutty::NuttyTransformComponent* transformComponent = ecs->GetComponent<Nutty::NuttyTransformComponent>(playerEntity);
+	Nutty::TransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::TransformComponent>(cameraEntity);
+	Nutty::TransformComponent* transformComponent = ecs->GetComponent<Nutty::TransformComponent>(playerEntity);
 	NuttyCameraComponent* camera = ecs->GetComponent<NuttyCameraComponent>(playerEntity);
 
 	glm::vec3 cameraForward = cameraTransformComponent->forward;
@@ -214,7 +214,7 @@ void FPSPlayerController::Update(float _dt)
 
 
 			//using target wall entity, get its transform
-			Nutty::NuttyTransformComponent* wallTransform = ecs->GetComponent<Nutty::NuttyTransformComponent>(wall->ent);
+			Nutty::TransformComponent* wallTransform = ecs->GetComponent<Nutty::TransformComponent>(wall->ent);
 
 			//our velocity will be clamped to the forward direction of the wall times a new wallrun speed. no lerping needed here as its single direction rotation will have no effect
 			

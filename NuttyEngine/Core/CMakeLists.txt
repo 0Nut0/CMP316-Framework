@@ -15,7 +15,8 @@ FetchContent_Declare(ImGui GIT_REPOSITORY "https://github.com/ocornut/imgui" GIT
 
 FetchContent_MakeAvailable(ImGui)
 
-set(BGFX_BUILD_EXAMPLES FALSE CACHE BOOL  "Disable BGFX examples" FORCE)
+set(BGFX_BUILD_EXAMPLES FALSE CACHE BOOL "Build bgfx examples." )
+set(BGFX_INSTALL FALSE CACHE BOOL "Create installation target.")
 
 FetchContent_Declare(BGFX GIT_REPOSITORY "https://github.com/bkaradzic/bgfx.cmake" GIT_TAG "v1.143.9262-545")
 
@@ -39,7 +40,6 @@ make_directory("${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/GeneratedShaderFiles")
 set(SHADER_DIR "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/GeneratedShaderFiles")
 set(ASSET_DIR "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/Assets")
 set(BGFX_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/Graphics/NuttyRenderer_BGFX/Shaders/ResourceFiles/Global")
-
 
 
 BGFX_COMPILE_SHADERS(
@@ -75,7 +75,7 @@ add_custom_command(TARGET NuttyCore POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_
 
 #adds directories to this cmake target 
 target_include_directories(NuttyCore PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
-target_include_directories(NuttyCore PRIVATE "${CMAKE_SOURCE_DIR}/Game")
+target_include_directories(NuttyCore PUBLIC "${CMAKE_SOURCE_DIR}/Game")
 target_include_directories(NuttyCore PRIVATE "${CMAKE_BINARY_DIR}/GeneratedShaders")
 
 
@@ -83,7 +83,7 @@ target_include_directories(NuttyCore PRIVATE "${CMAKE_BINARY_DIR}/GeneratedShade
 target_link_libraries(NuttyCore PRIVATE Jolt)
 target_link_libraries(NuttyCore PRIVATE bgfx)
 target_link_libraries(NuttyCore PRIVATE SDL3::SDL3)
-target_link_libraries(NuttyCore PRIVATE bx)
+#target_link_libraries(NuttyCore PRIVATE bx)
 target_link_libraries(NuttyCore PRIVATE bimg)
 target_link_libraries(NuttyCore PRIVATE glm)
 

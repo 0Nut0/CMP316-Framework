@@ -14,9 +14,9 @@ void Wall::Init()
 	system->nutty_ResourceManager->LoadSingleTexture("Wall", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
 
 
-	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
+	Nutty::RenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::RenderInfoComponent>(entity);
 	renderInfo->shader = "DefaultShader";
-	renderInfo->topology = Nutty::NuttyTopology::TRI_STRIP;
+	renderInfo->topology = Nutty::Topology::TRI_STRIP;
 	renderInfo->visible = true;
 
 

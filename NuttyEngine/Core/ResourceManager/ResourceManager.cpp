@@ -59,7 +59,7 @@ namespace Nutty
 	
 	void Nutty::NuttyResourceManager::LoadModel(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity)
 	{
-		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		ResourceInfoComponent* resourceComponent = ecs->GetComponent<ResourceInfoComponent>(_entity);
 		if (resourceComponent)
 		{
 			resourceComponent->resourceID = _resourceID;
@@ -77,7 +77,7 @@ namespace Nutty
 
 	void Nutty::NuttyResourceManager::LoadPlane(const std::string& _resourceID, int rows, int columns, NuttyEntity& _entity)
 	{
-		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		ResourceInfoComponent* resourceComponent = ecs->GetComponent<ResourceInfoComponent>(_entity);
 		if (resourceComponent) 
 		{
 			resourceComponent->resourceID = _resourceID;
@@ -91,7 +91,7 @@ namespace Nutty
 
 	void NuttyResourceManager::LoadCube(const std::string& _resourceID, const NuttyEntity& _entity, bool _flip)
 	{
-		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		ResourceInfoComponent* resourceComponent = ecs->GetComponent<ResourceInfoComponent>(_entity);
 		if (resourceComponent)
 		{
 			resourceComponent->resourceID = _resourceID;
@@ -105,7 +105,7 @@ namespace Nutty
 
 	void NuttyResourceManager::LoadSphere(const std::string& _resourceID, NuttyEntity& _entity, bool _flip)
 	{
-		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		ResourceInfoComponent* resourceComponent = ecs->GetComponent<ResourceInfoComponent>(_entity);
 		if (resourceComponent)
 		{
 			resourceComponent->resourceID = _resourceID;

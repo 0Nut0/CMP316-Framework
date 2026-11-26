@@ -95,7 +95,7 @@ namespace Nutty
 		entity->_name = _name;
 
 		//if the object is a renderable object then attach resource and render info components with default parameters
-		NuttyTransformComponent* transform = AddComponent<NuttyTransformComponent>(e);
+		TransformComponent* transform = AddComponent<TransformComponent>(e);
 		transform->position = { 0,0,0 };
 		transform->rotationAngles = { 0,0,0 };
 		transform->centreOrigin = false;
@@ -104,8 +104,8 @@ namespace Nutty
 
 		if (isRenderable) 
 		{
-			NuttyResourceInfoComponent* resourceInfo = AddComponent<NuttyResourceInfoComponent>(e);
-			NuttyRenderInfoComponent* renderInfo = AddComponent<NuttyRenderInfoComponent>(e);
+			ResourceInfoComponent* resourceInfo = AddComponent<ResourceInfoComponent>(e);
+			RenderInfoComponent* renderInfo = AddComponent<RenderInfoComponent>(e);
 
 			//nfoComponent* _resourceInfo = GetComponent<NuttyResourceInfoComponent>(e);
 			//NuttyRenderInfoComponent* _renderInfo = GetComponent<NuttyRenderInfoComponent>(e);
@@ -113,7 +113,7 @@ namespace Nutty
 			resourceInfo->resourceID = _name;
 			renderInfo->visible = true;
 			renderInfo->shader = "DefaultShader";
-			renderInfo->topology = NuttyTopology::TRI_LIST;
+			renderInfo->topology = Topology::TRI_LIST;
 		}
 		entity->isValid = true;
 		//add to tracking map 

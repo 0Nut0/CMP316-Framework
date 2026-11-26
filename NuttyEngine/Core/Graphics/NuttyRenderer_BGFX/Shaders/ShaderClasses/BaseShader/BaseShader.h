@@ -12,7 +12,7 @@ namespace Nutty
 	class NuttyResourceManager;
 	class NuttyECS;
 
-	struct NuttyResourceInfoComponent;
+	struct ResourceInfoComponent;
 	struct NuttyEntity;
 	struct NuttyMesh;
 	struct NuttyMaterial;

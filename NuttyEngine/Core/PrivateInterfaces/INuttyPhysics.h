@@ -27,11 +27,11 @@ namespace Nutty
 		virtual void Shutdown() = 0;
 		virtual void Update(float _dt) = 0;
 
+		virtual void AddObjectPairFilterTableEntry(CollisionLayers _layer1, CollisionLayers _layer2, bool _canCollide) = 0;
+		
+
 		virtual void CreateBody(NuttyEntity& _entity) = 0;
 
-		virtual void SetCollisionHandler(NuttyICollisionHandler* _handler) = 0;
-		
-		
 		virtual void AddImpulse(JPH::BodyID& _id, glm::vec3 _impulse) = 0;
 		virtual void AddForce(JPH::BodyID& _id, glm::vec3 _force) = 0;
 

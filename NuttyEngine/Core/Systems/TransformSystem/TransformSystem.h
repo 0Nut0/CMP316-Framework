@@ -13,7 +13,7 @@ namespace Nutty
 	class NuttyECS;
 	class NuttyPhysics;
 	class NuttyResourceManager;
-	struct NuttyTransformComponent;
+	struct TransformComponent;
 	class NuttyTransformer : public NuttyITransformer 
 	{
 	public: 
@@ -34,7 +34,7 @@ namespace Nutty
 		void RemoveEntityParent(NuttyEntity* _child) override;
 	private:
 		void UpdateTransform(NuttyEntity& _entity);
-		Nutty::NuttyTransformComponent GetParentTransform(NuttyEntity* _entity);
+		Nutty::TransformComponent GetParentTransform(NuttyEntity* _entity);
 
 		NuttyECS* ecs;
 		NuttyPhysics* physics;

@@ -2,7 +2,6 @@
 
 #define NOMINMAX
 
-//#include "SharedInterfaces/IEngine.h"
 #include "Windows.h"
 #include <memory>
 #include <functional>
@@ -37,7 +36,6 @@ namespace Nutty
 	class NuttyPlayerSystem;
 	class NuttyTimeManager;
 	class NuttyGameObjectManager;
-	class Logger;
 	struct IGame;
 	struct INuttyEditor;
 
@@ -83,7 +81,6 @@ namespace Nutty
 		std::unique_ptr<NuttyPhysics> nutty_Physics;
 		std::unique_ptr<NuttyCameraSystem> nutty_CameraSystem;
 		std::unique_ptr<NuttyPlayerSystem> nutty_PlayerSystem;
-		
 		std::unique_ptr<NuttyInput> nutty_Input;
 		std::unique_ptr<NuttyECS> nutty_ECS;
 		std::unique_ptr<NuttySceneManager> nutty_SceneManager;
@@ -94,24 +91,19 @@ namespace Nutty
 		std::unique_ptr<NuttyFileLoader>nutty_FileLoader;
 		std::unique_ptr<NuttyShaderManager> nutty_ShaderManager;
 		std::unique_ptr<NuttyTimeManager> nutty_TimeManager;
-		//std::unique_ptr<Logger> nutty_Logger;
-
-
-		//std::unique_ptr<NuttyGameObjectManager> nutty_GameObjectManager;
-
 		std::unique_ptr<NuttyGameObjectManager> nutty_gameObjectManager;
 
 		EngineState currentState;
 		EngineState newState;
 
+
+		//app instance members. Keeping reference to destroy or create library functions to call them later
 		Nutty::INuttyApp* currentApp = nullptr;
 		GameCreate createGameFunc;
 		GameDestroy destroyGameFunc;
-
-
 		EditorCreate createEditorFunc;
 		EditorDestroy destroyEditorFunc;
-
+		//The dll modules for both editor and game
 		HMODULE gameDLL;
 		HMODULE editorDLL;
 

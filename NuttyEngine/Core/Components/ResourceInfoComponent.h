@@ -2,8 +2,8 @@
 
 namespace Nutty 
 {
-	//info for use with any system that needs to contact the resource manager for getting a mesh or texture
-	struct NuttyResourceInfoComponent 
+	//Component containing a id string. Use with resource manager to access all resources under that id
+	struct ResourceInfoComponent 
 	{
 		std::string resourceID;
 	};

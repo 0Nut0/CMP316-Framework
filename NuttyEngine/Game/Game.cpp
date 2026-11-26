@@ -23,11 +23,7 @@ namespace Nutty
 
 	void Nutty::Game::Init(entt::meta_ctx* _meta) 
 	{
-		//register scenes with the scene manager 
-		system->nutty_SceneManager->RegisterScene(level);
-		system->nutty_SceneManager->SetScene(static_cast<int>(Scene::Level));
-
-
+		
 	}
 
 	void Nutty::Game::Shutdown() 

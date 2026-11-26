@@ -4,11 +4,15 @@
 #include <map>
 #include <vector>
 #include <memory>
+
+#include "Engine/Export.h"
+
+//#include "../Game/Scenes/Scenes.h"
+
 namespace Nutty 
 {
-	enum class Scene;
 	class NuttySystem;
-	class NuttySceneManager : public NuttyISceneManager
+	class  NuttySceneManager : public ISceneManager
 	{
 	public:
 			
@@ -17,20 +21,29 @@ namespace Nutty
 
 		void Init();
 		void Reset();
-		void SetScene(int _int) override;
-		void setSystem(NuttySystem* system);
-		void RegisterScene(NuttyScene* _scenePtr) override;
 
-		void UnregisterScenes() override;
-		void RunCurrentScene(float _dt);
+		template<typename T>
+		requires std::derived_from<T,NuttyScene>
+		void EXPORT SetScene(Scenes _int);
 		
+		void setSystem(NuttySystem* system);
 
+		void HandleInput(float _dt) override;
+
+		void Update(float _dt) override;
+		void FixedUpdate(float _dt) override;
+
+		void RunCurrentScene(float _dt);
+		void RegisterScene(Scenes _scene);
 	private:
 
-		int scene;
+		Scenes scene;
 
 		//std::map<Scene, NuttyScene*> gameScenes;
-		std::vector<NuttyScene*> scenes;
+		//std::vector<NuttyScene*> scenes;
+		std::unique_ptr<NuttyScene> currentScene;
+
+		std::map<Scenes, NuttyScene*> registeredScenes;
 
 		NuttySystem* system;
 

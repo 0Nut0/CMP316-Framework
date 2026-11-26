@@ -9,7 +9,7 @@ void Sky::Init()
 	system->nutty_ResourceManager->LoadSingleTexture("Sky", "Sky.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
 
 	//diable depth
-	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
+	Nutty::RenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::RenderInfoComponent>(entity);
 	renderInfo->depth = false;
 
 	system->nutty_Transformer->SetEntityScale({ 1,1,1 }, entity);

@@ -2,6 +2,9 @@
 
 #include "PrivateInterfaces/INuttyRenderer.h"
 #include "Graphics/NuttyRenderer_BGFX/Shaders/ShaderClasses/BaseShader/BaseShader.h"
+
+
+
 struct SDL_Window;
 
 namespace bgfx
@@ -22,7 +25,7 @@ namespace Nutty
 	class NuttyResourceManager;
 	class NuttyCameraSystem;
 
-	struct NuttyRenderInfoComponent;
+	struct RenderInfoComponent;
 
 	class NuttyRendererBGFX : public INuttyRenderer
 	{

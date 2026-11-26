@@ -5,24 +5,20 @@ namespace bgfx
 {
 	struct TextureHandle;
 }
+
 namespace Nutty
 {
+	enum class Scenes;
 	class NuttyScene;
-	class NuttyISceneManager 
+	class ISceneManager 
 	{
 	public:
-		virtual void RegisterScene(NuttyScene* _scenePtr) = 0;
-		virtual void SetScene(int _int ) = 0;
-		virtual void UnregisterScenes() = 0;
 
-		//virtual void CreateLight() = 0;
-		//virtual void RemoveLight() = 0;
-
-		//virtual void RemoveSky() = 0;
-
-
-
-		virtual ~NuttyISceneManager() = default;
+		virtual void HandleInput(float _dt) = 0;
+		virtual void Update(float _dt) = 0;
+		virtual void FixedUpdate(float _dt) = 0;
+		
+		virtual ~ISceneManager() = default;
 	};
 
 }

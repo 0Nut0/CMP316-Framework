@@ -10,7 +10,6 @@
 namespace Nutty 
 {
 	struct NuttyMeshComponent;
-	struct NuttyMaterialComponent;
 	struct NuttyEntity;
 	class NuttyTextureLoader;
 	class NuttyRendererBGFX;

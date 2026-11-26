@@ -78,7 +78,7 @@ void LevelScene::HandleGUI()
 
 	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
 
-	Nutty::NuttyTransformComponent* p = nutty_System->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(player->GetEntity());
+	Nutty::TransformComponent* p = nutty_System->nutty_ECS->GetComponent<Nutty::TransformComponent>(player->GetEntity());
 
 	label = "Player Pos:" + std::to_string(p->position.x) + " | " + std::to_string(p->position.y) + " | " + std::to_string(p->position.z);
 
@@ -87,7 +87,7 @@ void LevelScene::HandleGUI()
 
 	Nutty::NuttyEntity* camera = nutty_System->nutty_ICameraSystem->GetActiveCameraEntity();
 	
-	auto camT = nutty_System->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(*camera);
+	auto camT = nutty_System->nutty_ECS->GetComponent<Nutty::TransformComponent>(*camera);
 
 	label = "Camera Rotation: " + std::to_string(camT->rotationAngles.x) + " :x | " + std::to_string(camT->rotationAngles.y) + " :y | " + std::to_string(camT->rotationAngles.z) + " :z";
 
@@ -115,7 +115,7 @@ void LevelScene::HandleGUI()
 
 
 	Nutty::NuttyEntity boxEntity = theBox->GetEntity();
-	glm::vec3 boxPosition = ecs->GetComponent<Nutty::NuttyTransformComponent>(boxEntity)->position;
+	glm::vec3 boxPosition = ecs->GetComponent<Nutty::TransformComponent>(boxEntity)->position;
 	label = "Box Pos:" + std::to_string(boxPosition.x) + " | " + std::to_string(boxPosition.y) + " | " + std::to_string(boxPosition.z);
 	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
 

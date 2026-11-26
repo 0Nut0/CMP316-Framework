@@ -29,7 +29,7 @@ namespace Nutty
 		//handle camera mouse input and locomotion
 		//NuttyCameraComponent* activeCam = nutty_ECS->Registry()->try_get<NuttyCameraComponent>(activeCamera.ent);
 		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
-		NuttyTransformComponent* cameraTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
+		TransformComponent* cameraTransform = nutty_ECS->GetComponent<TransformComponent>(activeCamera);
 
 		//when e is hit, capture the mouse delta
 	
@@ -125,7 +125,7 @@ namespace Nutty
 		//using the input axis values from the mouse. update the cameras up forward and right vector. then recalculate its view matrix
 
 		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera);
-		NuttyTransformComponent* cameraTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
+		TransformComponent* cameraTransform = nutty_ECS->GetComponent<TransformComponent>(activeCamera);
 		if (!activeCam)
 			return;
 
@@ -196,7 +196,7 @@ namespace Nutty
 		//make a default camera entity
 		NuttyEntity camera = nutty_ECS->Create(_name,false);
 		NuttyCameraComponent* cameraData = nutty_ECS->AddComponent<NuttyCameraComponent>(camera);
-		NuttyTransformComponent* cameraTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(camera);
+		TransformComponent* cameraTransform = nutty_ECS->GetComponent<TransformComponent>(camera);
 		
 		cameraData->freeCamMode = _freeCamMode;
 		cameraData->isActive = _makeActive;
@@ -226,7 +226,7 @@ namespace Nutty
 		//get active cameras view matrix and return it
 	/*	NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);*/
 
-		NuttyTransformComponent* activeCamTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
+		TransformComponent* activeCamTransform = nutty_ECS->GetComponent<TransformComponent>(activeCamera);
 
 		if (activeCamTransform)
 			return activeCamTransform->view;
@@ -236,7 +236,7 @@ namespace Nutty
 	}
 	glm::mat4 NuttyCameraSystem::GetViewMatrixNoPosition()
 	{
-		NuttyTransformComponent* activeCamTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
+		TransformComponent* activeCamTransform = nutty_ECS->GetComponent<TransformComponent>(activeCamera);
 
 		if (activeCamTransform)
 			return activeCamTransform->viewNoPosition;
@@ -247,7 +247,7 @@ namespace Nutty
 	}
 	glm::vec3 NuttyCameraSystem::GetCamPosition()
 	{
-		NuttyTransformComponent* activeCamTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
+		TransformComponent* activeCamTransform = nutty_ECS->GetComponent<TransformComponent>(activeCamera);
 
 		if (activeCamTransform)
 			return activeCamTransform->position;
@@ -257,7 +257,7 @@ namespace Nutty
 	}
 	glm::vec3 NuttyCameraSystem:: GetCamRotation()
 	{
-		NuttyTransformComponent* activeCamTransform = nutty_ECS->GetComponent<NuttyTransformComponent>(activeCamera);
+		TransformComponent* activeCamTransform = nutty_ECS->GetComponent<TransformComponent>(activeCamera);
 
 		if(activeCamTransform)
 			return activeCamTransform->rotationAngles;

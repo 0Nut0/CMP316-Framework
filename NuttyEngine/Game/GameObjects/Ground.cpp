@@ -11,15 +11,15 @@ void Ground::Init()
 	system->nutty_ResourceManager->LoadPlane("Ground", 10, 10, entity);
 	system->nutty_ResourceManager->LoadSingleTexture("Ground", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
 
-	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
+	Nutty::TransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::TransformComponent>(entity);
 
 	transformComponent->centreOrigin = true;
 	transformComponent->position = { 0.f,0.f,0.f };
 	transformComponent->scale = { 1.f,1.f,1.f };
 	
-	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
+	Nutty::RenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::RenderInfoComponent>(entity);
 	renderInfo->shader = "DefaultShader";
-	renderInfo->topology = Nutty::NuttyTopology::TRI_STRIP;
+	renderInfo->topology = Nutty::Topology::TRI_STRIP;
 	renderInfo->visible = true;	
 
 

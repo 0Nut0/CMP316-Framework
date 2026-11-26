@@ -21,7 +21,7 @@ namespace Nutty
 	class NuttyIInput;
 	class INuttyPhysics;
 	class INuttyECS;
-	class NuttyTransformComponent;
+	class TransformComponent;
 	class NuttyITransformer;
 
 	class PLAYER_CONTROLER_API NuttyPlayerController 

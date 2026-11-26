@@ -2,7 +2,6 @@
 #pragma once
 #include "PrivateInterfaces/INuttyPhysics.h"
 #include "External/entt/entt.hpp"
-#include "glm/glm.hpp"
 namespace JPH 
 {
 	class TempAllocatorImpl;
@@ -24,17 +23,12 @@ namespace Nutty
 	class BroadphaseLayerFilter;
 	
 	class NuttyGameObjectManager;
-
-	class NuttyBodyFilter;
-	class NuttyObjectLayerFilter;
-
 	class NuttyECS;
 	class NuttyResourceManager;
-	struct NuttyICollisionHandler;
 
 	struct NuttyEntity;
 	struct NuttyPhysicsComponent;
-	struct NuttyTransformComponent;
+	struct TransformComponent;
 	struct CollisionLayerData;
 	enum class CollisionLayers;
 
@@ -51,12 +45,7 @@ namespace Nutty
 		void Reset();
 		void Update(float _dt) override;
 
-		//remove this
-		void SetCollisionHandler(NuttyICollisionHandler* _handler) override;
-
-		void AddObjectPairFilterTableEntry(CollisionLayers _layer1, CollisionLayers _layer2,bool _canCollide);
-
-		void AddObjectVsBroadPhaseLayerTableEntry(CollisionLayers _layer1, JPH::BroadPhaseLayer _layer2 ,bool _canCollide);
+		void AddObjectPairFilterTableEntry(CollisionLayers _layer1, CollisionLayers _layer2,bool _canCollide) override;
 
 		void AddBroadPhaseLayerMapping(CollisionLayers _objectLayer, JPH::BroadPhaseLayer _bLayer);
 
@@ -82,7 +71,6 @@ namespace Nutty
 		float GetGravity() override;
 		
 
-
 	private:
 		JPH::TempAllocatorImpl* allocator;
 		JPH::PhysicsSystem* system;
@@ -96,7 +84,6 @@ namespace Nutty
 		ObjectVsBroadPhaseLayerFilter* ObjectVsBroadphaseFilter;
 		ObjectPairFilter* objectPairFilter;
 		
-
 		NuttyECS* ecs;
 		NuttyResourceManager* resourceManager;
 

@@ -1,19 +1,14 @@
 #pragma once
 
-
-namespace Nutty 
+namespace Nutty
 {
-	enum class CollisionLayers : int
+	enum class CollisionLayers 
 	{
-		//define your own collision layers here. _END Must be defined at the end of the list
-
-		PLAYER,
 		GROUND,
+		PLAYER,
+		WALL,
 		MOVING,
 		NON_MOVING,
-		WALL,
 		_END
 	};
 }
-
-
