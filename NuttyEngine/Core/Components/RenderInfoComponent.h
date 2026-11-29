@@ -2,7 +2,7 @@
 #include <string>
 namespace Nutty
 {
-	enum class NuttyTopology 
+	enum class Topology 
 	{
 		TRI_LIST,
 		TRI_STRIP,
@@ -11,12 +11,12 @@ namespace Nutty
 		POINT
 	};
 
-	struct NuttyRenderInfoComponent 
+	struct RenderInfoComponent 
 	{
 		std::string shader = "DefaultShader";
 		bool visible = true;
 		bool depth = true;
-		NuttyTopology topology = Nutty::NuttyTopology::TRI_LIST;
+		Topology topology = Topology::TRI_LIST;
 
 	};
 }

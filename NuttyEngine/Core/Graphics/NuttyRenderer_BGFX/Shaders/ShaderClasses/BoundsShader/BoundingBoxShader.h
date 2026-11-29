@@ -4,12 +4,12 @@
 
 namespace Nutty 
 {
-	class NuttyBoundingBoxShader : public BaseShader
+	class BoundingBoxShader : public BaseShader
 	{
 	public:
 	
-		NuttyBoundingBoxShader();
-		~NuttyBoundingBoxShader();
+		BoundingBoxShader();
+		~BoundingBoxShader();
 		void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int _view);
 
 	private:

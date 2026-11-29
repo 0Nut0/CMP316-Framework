@@ -10,18 +10,17 @@
 namespace Nutty 
 {
 	struct NuttyMeshComponent;
-	struct NuttyMaterialComponent;
 	struct NuttyEntity;
 	class NuttyTextureLoader;
-	class NuttyRendererBGFX;
+	class RendererBGFX;
 	class NuttyECS;
 	//custom shared pointer like class to enable ref counts for some objects that need it and allow persistence for others
 
-	class NuttyResourceManager : public INuttyResourceManager
+	class ResourceManager : public IResourceManager
 	{
 	public:
-		NuttyResourceManager(NuttyECS* _ecs, NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader);
-		~NuttyResourceManager();
+		ResourceManager(NuttyECS* _ecs, RendererBGFX* _renderer, NuttyTextureLoader* _textureLoader);
+		~ResourceManager();
 
 		void Reset();
 
@@ -47,9 +46,6 @@ namespace Nutty
 
 		//used for other textures like UI textures
 		std::map<std::string, NuttyResource<bgfx::TextureHandle>*> textureMap;
-
-		//using multimap allows for multiple elements to have the same key, when accessed it will return all data associated with the key;
-		std::multimap<std::string, std::string> fileLocations;
 
 
 		Nutty::NuttyOBJLoader* nutty_OBJLoader;

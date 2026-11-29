@@ -9,13 +9,13 @@
 
 namespace Nutty 
 {
-	class NuttyInput;
+	class Input;
 	class NuttyECS;
 	//system class for managing multiple cameras based on a single active one
-	class NuttyCameraSystem : public NuttyICameraSystem
+	class NuttyCameraSystem : public ICameraSystem
 	{
 	public:
-		NuttyCameraSystem(NuttyECS* _ecs, NuttyInput* _input);
+		NuttyCameraSystem(NuttyECS* _ecs, Input* _input);
 		~NuttyCameraSystem();
 
 		void HandleInput(float _dt) override;
@@ -29,7 +29,6 @@ namespace Nutty
 
 		NuttyEntity* GetActiveCameraEntity() override;
 
-
 		glm::mat4 GetViewMatrix();
 		glm::mat4 GetViewMatrixNoPosition();
 		glm::vec3 GetCamPosition();
@@ -37,16 +36,11 @@ namespace Nutty
 	private:
 
 		NuttyECS* nutty_ECS;
-		NuttyInput* nutty_Input;
-		
+		Input* nutty_Input;
 		
 		NuttyEntity activeCamera;
 		std::map<const char*, NuttyEntity> cameras;
 
-		bool CamRotationToggled;
-
-
-
-		
+		bool CamRotationToggled;		
 	};
 }

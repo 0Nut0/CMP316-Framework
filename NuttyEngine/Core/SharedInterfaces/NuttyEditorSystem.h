@@ -8,11 +8,11 @@ namespace Nutty
 	class NuttyECS;
 	class NuttySceneManager;
 	//struct INuttyGui;
-	struct NuttyEditorSystem
+	struct EditorSystem
 	{
-		INuttyECS* ecs;
+		IECS* ecs;
 		NuttySceneManager* sceneManager;
-		INuttyRenderer* renderer;
-		INuttyGui* gui;
+		IRenderer* renderer;
+		IGui* gui;
 	};
 }

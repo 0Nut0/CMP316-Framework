@@ -6,7 +6,7 @@
 #include "glm/ext.hpp"
 namespace Nutty 
 {
-	Nutty::NuttyOBJLoader::NuttyOBJLoader(NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader)
+	Nutty::NuttyOBJLoader::NuttyOBJLoader(RendererBGFX* _renderer, NuttyTextureLoader* _textureLoader)
 	{
 		objloader = new objl::Loader();
 		textureLoader = _textureLoader;

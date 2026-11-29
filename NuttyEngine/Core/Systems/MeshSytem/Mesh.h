@@ -4,14 +4,7 @@
 #include "Systems/MeshSytem/BoundingBox.h"
 namespace Nutty 
 {
-
-	/*enum class NuttyMeshType 
-	{
-		CUBE
-	};*/
-
-
-
+	//both managed by resource manager
 	struct NuttyMaterial 
 	{
 		bgfx::TextureHandle albedo = BGFX_INVALID_HANDLE;
@@ -27,8 +20,6 @@ namespace Nutty
 		bgfx::VertexBufferHandle vertexBuffer;
 		bgfx::IndexBufferHandle indexBuffer;
 		bgfx::Topology topology;
-		NuttyBoundingBox boundingBox;
-
-		
+		NuttyBoundingBox boundingBox;		
 	};
 }

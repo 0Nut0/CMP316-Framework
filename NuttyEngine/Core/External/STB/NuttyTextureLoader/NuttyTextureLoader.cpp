@@ -5,7 +5,7 @@
 
 
 
-Nutty::NuttyTextureLoader::NuttyTextureLoader(NuttyFileLoader* _fileLoader)
+Nutty::NuttyTextureLoader::NuttyTextureLoader(FileLoader* _fileLoader)
 {
 	fileLoader = _fileLoader;
 }

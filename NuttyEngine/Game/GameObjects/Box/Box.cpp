@@ -6,23 +6,23 @@
 
 void Box::Init() 
 {
-
 	NuttyGameObject::Init();
+	//object init. setup resources and components
 
 	system->nutty_ResourceManager->LoadCube("Box",entity,false);
 	system->nutty_ResourceManager->LoadSingleTexture("Box", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
 
-	Nutty::NuttyTransformComponent* Transform = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
+	Nutty::TransformComponent* Transform = system->nutty_ECS->GetComponent<Nutty::TransformComponent>(entity);
 	Transform->centreOrigin = true;
 
 
-	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
+	Nutty::RenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::RenderInfoComponent>(entity);
 	renderInfo->shader = "DefaultShader";
-	renderInfo->topology = Nutty::NuttyTopology::TRI_STRIP;
+	renderInfo->topology = Nutty::Topology::TRI_STRIP;
 	renderInfo->visible = true;
 
 
-	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
+	Nutty::PhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::PhysicsComponent>(entity);
 	physicsComponent->allowSleeping = false;
 	physicsComponent->bodyShapeType = JPH::EShapeSubType::Box;
 	physicsComponent->bodyType = JPH::EBodyType::RigidBody;

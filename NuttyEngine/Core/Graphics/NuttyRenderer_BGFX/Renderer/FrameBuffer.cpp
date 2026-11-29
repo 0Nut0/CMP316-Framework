@@ -1,6 +1,6 @@
 #include "FrameBuffer.h"
 
-Nutty::NuttyFrameBuffer::NuttyFrameBuffer(int width, int height)
+Nutty::FrameBuffer::FrameBuffer(int width, int height)
 {
 	colourTexture = bgfx::createTexture2D(width, height, false, 1, bgfx::TextureFormat::RGBA8, BGFX_TEXTURE_RT);
 	depthTexture = bgfx::createTexture2D(width, height, false, 1, bgfx::TextureFormat::D24S8, BGFX_TEXTURE_RT);
@@ -17,21 +17,21 @@ Nutty::NuttyFrameBuffer::NuttyFrameBuffer(int width, int height)
 	frameBufferHandle = bgfx::createFrameBuffer(2, attatchments.data());
 }
 
-Nutty::NuttyFrameBuffer::~NuttyFrameBuffer()
+Nutty::FrameBuffer::~FrameBuffer()
 {
 }
 
-bgfx::FrameBufferHandle Nutty::NuttyFrameBuffer::GetFrameBufferHandle()
+bgfx::FrameBufferHandle Nutty::FrameBuffer::GetFrameBufferHandle()
 {
 	return frameBufferHandle;
 }
 
-bgfx::TextureHandle Nutty::NuttyFrameBuffer::GetColourTexture()
+bgfx::TextureHandle Nutty::FrameBuffer::GetColourTexture()
 {
 	return colourTexture;
 }
 
-bgfx::TextureHandle Nutty::NuttyFrameBuffer::GetDepthTexture()
+bgfx::TextureHandle Nutty::FrameBuffer::GetDepthTexture()
 {
 	return depthTexture;
 }

@@ -1,6 +1,9 @@
 #include "Game.h"
 #include "Engine/NuttySystem.h"
 #include "Scenes/Level/LevelScene.h"
+#include "Systems/SceneManager/SceneManager.h"
+
+#include "Scenes/Scenes.h"
 
 namespace Nutty 
 {
@@ -9,7 +12,7 @@ namespace Nutty
 		system = _nutty_System;
 		//level = new LevelScene(_nutty_System);
 		//level = new 
-		level = new LevelScene(_nutty_System);
+		//level = new LevelScene(_nutty_System);
 
 	}
 
@@ -23,10 +26,10 @@ namespace Nutty
 
 	void Nutty::Game::Init(entt::meta_ctx* _meta) 
 	{
-		//register scenes with the scene manager 
-		system->nutty_SceneManager->RegisterScene(level);
-		system->nutty_SceneManager->SetScene(static_cast<int>(Scene::Level));
+		//register scenes
+		system->nutty_SceneManager->RegisterScene<LevelScene>(Scenes::LEVEL);
 
+		system->nutty_SceneManager->SetScene(Scenes::LEVEL);
 
 	}
 

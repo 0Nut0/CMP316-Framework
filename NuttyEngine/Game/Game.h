@@ -14,7 +14,7 @@ namespace Nutty
 	//class LevelScene;
 	struct NuttySystem;
 
-	class Game : public INuttyApp  
+	class Game : public IApp  
 	{ 
 	public:
 		
@@ -29,6 +29,6 @@ namespace Nutty
 	private:
 		//game specific ONLY CHANGE THESE : 
 		//LevelScene* level;
-		LevelScene* level;
+		//LevelScene* level;
 	};
 };

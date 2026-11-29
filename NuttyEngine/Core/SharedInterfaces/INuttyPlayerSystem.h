@@ -2,21 +2,21 @@
 #include "glm/glm.hpp"
 namespace Nutty 
 {
-	class INuttyECS;
-	class NuttyITransformer;
-	class INuttyPhysics;
-	class NuttyIInput;
-	class INuttyResourceManager;
-	class NuttyICameraSystem;
+	class IECS;
+	class ITransformer;
+	class IPhysics;
+	class IInput;
+	class IResourceManager;
+	class ICameraSystem;
 	class NuttyPlayerController;
 	struct NuttyEntity;
 
-	struct INuttyPlayerSystem 
+	struct IPlayerSystem 
 	{
 	protected:
 		
 	public:
-		virtual void Init(INuttyECS* _ecs, NuttyITransformer* _transformSystem, INuttyPhysics* _physics, NuttyIInput* _input, INuttyResourceManager* _resourceSystem, NuttyICameraSystem* _cameraSystem) = 0;
+		virtual void Init(IECS* _ecs, ITransformer* _transformSystem, IPhysics* _physics, IInput* _input, IResourceManager* _resourceSystem, ICameraSystem* _cameraSystem) = 0;
 		virtual void Shutdown() = 0;
 
 		virtual void HandleInput() = 0;
@@ -26,16 +26,11 @@ namespace Nutty
 		virtual void SetRotation(glm::vec3 _rotation) = 0;
 		virtual void SetScale(glm::vec3 _scale) = 0;
 
-		//helper for quickly making a player entity and its physics body
-
-		//virtual void CreatePlayerControllerInstance(NuttyEntity& _entity) = 0;
-	
-		
-		
+			
 		virtual NuttyPlayerController* GetPlayerControllerInstance(NuttyEntity& _playerEntity) =0;
 
 		virtual NuttyEntity& GetPlayerEntity() = 0;
 
-		virtual ~INuttyPlayerSystem() = default;
+		virtual ~IPlayerSystem() = default;
 	};
 }

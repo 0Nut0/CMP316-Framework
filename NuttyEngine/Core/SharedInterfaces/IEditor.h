@@ -1,11 +1,11 @@
 namespace Nutty 
 {
-	struct INuttyEditor 
+	struct IEditor 
 	{
 		virtual void Init() = 0;
 		virtual void Shutdown() = 0;
 		
-		virtual ~INuttyEditor() = default;
+		virtual ~IEditor() = default;
 
 	};
 }

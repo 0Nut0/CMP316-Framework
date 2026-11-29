@@ -7,14 +7,14 @@ struct SDL_Window;
 namespace Nutty 
 {
 	//abstracted imgui class to tie UI to a single system instance to be passed into the dll
-	class NuttyRendererBGFX;
+	class RendererBGFX;
 	class NuttyTransformer;
 	
-	class NuttyImGui : public INuttyGui 
+	class GUI : public IGui 
 	{
 	public:
-		NuttyImGui(NuttyRendererBGFX* _renderer, NuttyTransformer* _transformer, SDL_Window* _window);
-		~NuttyImGui();
+		GUI(RendererBGFX* _renderer, NuttyTransformer* _transformer, SDL_Window* _window);
+		~GUI();
 
 		void Init();//initialises imgui context and other params
 
@@ -53,7 +53,7 @@ namespace Nutty
 		SDL_Window* window;
 		ImGuiIO* io;
 		bool isEnabled;
-		NuttyRendererBGFX* renderer;
+		RendererBGFX* renderer;
 		NuttyTransformer* transformer;
 		ImGuiContext* context;
 

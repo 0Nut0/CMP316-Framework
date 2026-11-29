@@ -6,11 +6,11 @@
 
 namespace Nutty 
 {
-	class INuttyRenderer 
+	class IRenderer 
 	{
 	public:
 		virtual void Render() = 0;
 		virtual void BeginImGui() = 0;
-		virtual ~INuttyRenderer() = default;
+		virtual ~IRenderer() = default;
 	};
 }

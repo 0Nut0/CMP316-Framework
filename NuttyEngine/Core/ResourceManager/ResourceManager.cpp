@@ -7,7 +7,7 @@
 #include "Systems/MeshSytem/NuttyMaterialStage.h"
 namespace Nutty
 {
-	Nutty::NuttyResourceManager::NuttyResourceManager(NuttyECS* _ecs, NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader)
+	Nutty::ResourceManager::ResourceManager(NuttyECS* _ecs, RendererBGFX* _renderer, NuttyTextureLoader* _textureLoader)
 	{
 		nutty_OBJLoader = new Nutty::NuttyOBJLoader(_renderer, _textureLoader);
 		nutty_TextureLoader = _textureLoader;
@@ -15,12 +15,12 @@ namespace Nutty
 
 	}
 
-	Nutty::NuttyResourceManager::~NuttyResourceManager()
+	Nutty::ResourceManager::~ResourceManager()
 	{
 		delete nutty_OBJLoader;
 	}
 
-	void NuttyResourceManager::Reset() 
+	void ResourceManager::Reset() 
 	{
 		for (auto& it : textureMap) 
 		{
@@ -41,7 +41,7 @@ namespace Nutty
 
 	}
 
-	void Nutty::NuttyResourceManager::LoadSingleTexture(const std::string& _resourceID, const std::string& _fileLocation,bool _canBeDeleted, NuttyMaterialStage _stage)
+	void Nutty::ResourceManager::LoadSingleTexture(const std::string& _resourceID, const std::string& _fileLocation,bool _canBeDeleted, NuttyMaterialStage _stage)
 	{
 		
 		if (!materialMap.contains(_resourceID))
@@ -57,9 +57,9 @@ namespace Nutty
 
 	}
 	
-	void Nutty::NuttyResourceManager::LoadModel(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity)
+	void Nutty::ResourceManager::LoadModel(const std::string& _resourceID, const std::string& _fileLocation, bool _canBeDeleted, Nutty::NuttyEntity& _entity)
 	{
-		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		ResourceInfoComponent* resourceComponent = ecs->GetComponent<ResourceInfoComponent>(_entity);
 		if (resourceComponent)
 		{
 			resourceComponent->resourceID = _resourceID;
@@ -75,9 +75,9 @@ namespace Nutty
 		}
 	}
 
-	void Nutty::NuttyResourceManager::LoadPlane(const std::string& _resourceID, int rows, int columns, NuttyEntity& _entity)
+	void Nutty::ResourceManager::LoadPlane(const std::string& _resourceID, int rows, int columns, NuttyEntity& _entity)
 	{
-		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		ResourceInfoComponent* resourceComponent = ecs->GetComponent<ResourceInfoComponent>(_entity);
 		if (resourceComponent) 
 		{
 			resourceComponent->resourceID = _resourceID;
@@ -89,9 +89,9 @@ namespace Nutty
 		}
 	}
 
-	void NuttyResourceManager::LoadCube(const std::string& _resourceID, const NuttyEntity& _entity, bool _flip)
+	void ResourceManager::LoadCube(const std::string& _resourceID, const NuttyEntity& _entity, bool _flip)
 	{
-		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		ResourceInfoComponent* resourceComponent = ecs->GetComponent<ResourceInfoComponent>(_entity);
 		if (resourceComponent)
 		{
 			resourceComponent->resourceID = _resourceID;
@@ -103,9 +103,9 @@ namespace Nutty
 		}
 	}
 
-	void NuttyResourceManager::LoadSphere(const std::string& _resourceID, NuttyEntity& _entity, bool _flip)
+	void ResourceManager::LoadSphere(const std::string& _resourceID, NuttyEntity& _entity, bool _flip)
 	{
-		NuttyResourceInfoComponent* resourceComponent = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		ResourceInfoComponent* resourceComponent = ecs->GetComponent<ResourceInfoComponent>(_entity);
 		if (resourceComponent)
 		{
 			resourceComponent->resourceID = _resourceID;
@@ -118,7 +118,7 @@ namespace Nutty
 	}
 
 
-	void NuttyResourceManager::SetMaterialStage(NuttyMaterial* _material, NuttyMaterialStage _stage , bgfx::TextureHandle _texture)
+	void ResourceManager::SetMaterialStage(NuttyMaterial* _material, NuttyMaterialStage _stage , bgfx::TextureHandle _texture)
 	{
 		switch (_stage)
 		{
@@ -141,7 +141,7 @@ namespace Nutty
 	}
 
 
-	NuttyResource<bgfx::TextureHandle>* NuttyResourceManager::GetTexture(std::string& _resourceID)
+	NuttyResource<bgfx::TextureHandle>* ResourceManager::GetTexture(std::string& _resourceID)
 	{
 		if (textureMap.contains(_resourceID)) 
 		{
@@ -150,7 +150,7 @@ namespace Nutty
 		return textureMap[_resourceID];
 	}
 
-	NuttyResource<NuttyMesh>* NuttyResourceManager::GetModel(std::string& _resourceID)
+	NuttyResource<NuttyMesh>* ResourceManager::GetModel(std::string& _resourceID)
 	{
 		if (modelMap.contains(_resourceID))
 		{
@@ -159,7 +159,7 @@ namespace Nutty
 		return modelMap[_resourceID];
 	}
 
-	NuttyResource<NuttyMaterial>* NuttyResourceManager::GetModelMaterial(std::string& _resourceID)
+	NuttyResource<NuttyMaterial>* ResourceManager::GetModelMaterial(std::string& _resourceID)
 	{
 		if (materialMap.contains(_resourceID))
 		{

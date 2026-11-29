@@ -14,13 +14,13 @@ void Wall::Init()
 	system->nutty_ResourceManager->LoadSingleTexture("Wall", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);
 
 
-	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
+	Nutty::RenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::RenderInfoComponent>(entity);
 	renderInfo->shader = "DefaultShader";
-	renderInfo->topology = Nutty::NuttyTopology::TRI_STRIP;
+	renderInfo->topology = Nutty::Topology::TRI_STRIP;
 	renderInfo->visible = true;
 
 
-	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
+	Nutty::PhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::PhysicsComponent>(entity);
 	physicsComponent->allowSleeping = false;
 	physicsComponent->bodyShapeType = JPH::EShapeSubType::Plane;
 	physicsComponent->bodyType = JPH::EBodyType::RigidBody;

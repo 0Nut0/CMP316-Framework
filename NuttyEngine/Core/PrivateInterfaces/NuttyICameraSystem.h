@@ -7,7 +7,7 @@ namespace Nutty
 {
 	struct NuttyEntity;
 	//interface class used by the game
-	class NuttyICameraSystem 
+	class ICameraSystem 
 	{
 	public:
 		virtual void HandleInput(float _dt)=0;

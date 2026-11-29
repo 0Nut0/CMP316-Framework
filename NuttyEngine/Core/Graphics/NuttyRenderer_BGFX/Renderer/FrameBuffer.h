@@ -5,11 +5,11 @@
 namespace Nutty 
 {
 	//wrapper class for a bgfx frame buffer. Needed to allow for renderign our scene to this frame buffer instead of straight to the back buffer, this allows for post processing later
-	class NuttyFrameBuffer 
+	class FrameBuffer 
 	{
 	public:
-		NuttyFrameBuffer(int width, int height);
-		~NuttyFrameBuffer();
+		FrameBuffer(int width, int height);
+		~FrameBuffer();
 
 		bgfx::FrameBufferHandle GetFrameBufferHandle();
 		bgfx::TextureHandle GetColourTexture();

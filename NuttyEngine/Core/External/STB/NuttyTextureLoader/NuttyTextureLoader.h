@@ -19,17 +19,17 @@ namespace bgfx
 namespace Nutty 
 {
 	struct NuttyMaterial;
-	class NuttyFileLoader;
+	class FileLoader;
 
 	class NuttyTextureLoader 
 	{
 	public:
-		NuttyTextureLoader(NuttyFileLoader* _fileLoader);
+		NuttyTextureLoader(FileLoader* _fileLoader);
 		~NuttyTextureLoader();
 
 		bgfx::TextureHandle LoadTexture(const std::string& _fileLocation, int textureWidth,int textureHeight);
 	
 	private:
-		NuttyFileLoader* fileLoader;
+		FileLoader* fileLoader;
 	};
 }

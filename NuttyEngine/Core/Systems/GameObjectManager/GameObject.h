@@ -8,18 +8,14 @@
 #include "Systems/MeshSytem/NuttyMaterialStage.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/Layers.h"
 
-#ifdef COMPILING
-	#define GAMEOBJECT_API __declspec(dllexport)
-#else
-	#define GAMEOBJECT_API __declspec(dllimport)
-#endif
+#include "Engine/Export.h"
 
 
 
 namespace Nutty 
 {
 	class NuttyPlayerSystem;
-	class GAMEOBJECT_API NuttyGameObject
+	class EXPORT NuttyGameObject
 	{
 	public:
 		NuttyGameObject() = default;

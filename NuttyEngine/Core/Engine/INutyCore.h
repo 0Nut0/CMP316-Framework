@@ -2,7 +2,8 @@
 
 namespace Nutty 
 {
-	struct INuttyCore 
+	//interface for use in the entry point
+	struct ICore 
 	{
 		virtual void Init(float _displayWidth, float _displayHeight, float _renderNearPlane, float _renderFarPlane) = 0;
 		virtual void Shutdown() = 0;

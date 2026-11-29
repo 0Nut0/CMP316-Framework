@@ -10,7 +10,7 @@ namespace Nutty
 	};
 
 
-	class INuttyECS 
+	class IECS 
 	{
 
 	public:
@@ -30,7 +30,7 @@ namespace Nutty
 		//used to call update for all gameObjects
 		virtual void Update(float _dt) = 0;
 
-		virtual ~INuttyECS() = default;
+		virtual ~IECS() = default;
 
 		//these need to be in interface as virtual templates are illegal in c++
 		template<typename ComponentType>

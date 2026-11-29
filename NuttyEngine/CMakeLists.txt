@@ -67,9 +67,9 @@ set(USE_STATIC_MSVC_RUNTIME_LIBRARY OFF)
 
 add_executable(NuttyEngine  "EntryPoint/main.cpp")
 
-target_link_libraries(NuttyEngine PRIVATE NuttyCore)
+target_link_libraries(NuttyEngine PUBLIC NuttyCore)
 target_link_libraries(NuttyEngine PRIVATE SDL3::SDL3)
-target_include_directories(NuttyEngine INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/Core/Engine")
+target_include_directories(NuttyEngine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Core/Engine")
 
 
 
@@ -77,4 +77,4 @@ target_include_directories(NuttyEngine INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/Co
 #add_subdirectory ("NuttyEngine")
 add_subdirectory("Core")
 add_subdirectory ("Game")
-add_subdirectory("NuttyEditor")
+#add_subdirectory("NuttyEditor")

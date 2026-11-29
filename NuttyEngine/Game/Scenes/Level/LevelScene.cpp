@@ -14,50 +14,54 @@
 #include "GameObjects/Sky/Sky.h"
 #include <string>
 
-LevelScene::LevelScene(Nutty::NuttySystem* _system) : NuttyScene()
-{
-	std::cout << "I am level" << std::endl;
-	nutty_System = _system;
-	ecs = _system->nutty_ECS;
-}
-
-LevelScene::~LevelScene()
-{
-}
+#include "Input/KeyCodes.h"
+#include "Systems/SceneManager/SceneManager.h"
+#include "Scenes/Scenes.h"
 
 void LevelScene::Init()
 {
+	std::cout << "I am level" << std::endl;
+	ecs = system->nutty_ECS;
 
-	Ground* ground = nutty_System->nutty_gameObjectManager->CreateGameObject<Ground>("Ground");
+	Ground* ground = system->nutty_gameObjectManager->CreateGameObject<Ground>("Ground");
 	
 	Nutty::NuttyEntity groundEntity = ground->GetEntity();
-	nutty_System->nutty_Transformer->SetEntityScale({ 100,1,100 }, groundEntity);
+	system->nutty_Transformer->SetEntityScale({ 100,1,100 }, groundEntity);
 	
-	player = nutty_System->nutty_gameObjectManager->CreateGameObject<Player>("Player");
+	player = system->nutty_gameObjectManager->CreateGameObject<Player>("Player");
 	
-	theBox = nutty_System->nutty_gameObjectManager->CreateGameObject<Box>("theBox");
+	theBox = system->nutty_gameObjectManager->CreateGameObject<Box>("theBox");
 
 	Nutty::NuttyEntity boxEntity = theBox->GetEntity();
 
-	nutty_System->nutty_Transformer->SetEntityPosition({ 0,100,0 }, boxEntity);
+	system->nutty_Transformer->SetEntityPosition({ 0,100,0 }, boxEntity);
 
-	theOtherBox = nutty_System->nutty_gameObjectManager->CreateGameObject<Box>("theOtherBox");
+	theOtherBox = system->nutty_gameObjectManager->CreateGameObject<Box>("theOtherBox");
 	
 
 	Nutty::NuttyEntity otherboxEntity = theOtherBox->GetEntity();
 
-	nutty_System->nutty_Transformer->SetEntityPosition({ 0,200,0 }, otherboxEntity);
+	system->nutty_Transformer->SetEntityPosition({ 0,200,0 }, otherboxEntity);
 
-	sphere = nutty_System->nutty_gameObjectManager->CreateGameObject<Sphere>("Sphere");
+	sphere = system->nutty_gameObjectManager->CreateGameObject<Sphere>("Sphere");
 
-	Sky* sky = nutty_System->nutty_gameObjectManager->CreateGameObject<Sky>("Sky");
+	Sky* sky = system->nutty_gameObjectManager->CreateGameObject<Sky>("Sky");
 	
 
 }
 
+void LevelScene::Shutdown()
+{
+	//cleanup things here
+}
+
 void LevelScene::HandleInput(float _dt)
 {
-
+	//quick scene test
+	if (system->nutty_IInput->IsKeyPressed(Nutty_KeyCode::NUTTY_KEYCODE_P)) 
+	{
+		system->nutty_SceneManager->SetScene(Nutty::Scenes::LEVEL);
+	}
 }
 
 void LevelScene::Update(float _dt)
@@ -67,60 +71,60 @@ void LevelScene::Update(float _dt)
 
 void LevelScene::Render()
 {
-	nutty_System->nutty_IRenderer->Render();
+	system->nutty_IRenderer->Render();
 }
 void LevelScene::HandleGUI() 
 {
-	nutty_System->nutty_ImGui->NuttyGUIBegin("Player Stats");
+	system->nutty_ImGui->NuttyGUIBegin("Player Stats");
 	std::string label;
 
 	label = "Player Vel:" + std::to_string(player->GetVelocity().x) + " | " + std::to_string(player->GetVelocity().y) + " | " + std::to_string(player->GetVelocity().z);
 
-	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+	system->nutty_ImGui->NuttyGUICreateText(label.c_str());
 
-	Nutty::NuttyTransformComponent* p = nutty_System->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(player->GetEntity());
+	Nutty::TransformComponent* p = system->nutty_ECS->GetComponent<Nutty::TransformComponent>(player->GetEntity());
 
 	label = "Player Pos:" + std::to_string(p->position.x) + " | " + std::to_string(p->position.y) + " | " + std::to_string(p->position.z);
 
-	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+	system->nutty_ImGui->NuttyGUICreateText(label.c_str());
 
 
-	Nutty::NuttyEntity* camera = nutty_System->nutty_ICameraSystem->GetActiveCameraEntity();
+	Nutty::NuttyEntity* camera = system->nutty_ICameraSystem->GetActiveCameraEntity();
 	
-	auto camT = nutty_System->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(*camera);
+	auto camT = system->nutty_ECS->GetComponent<Nutty::TransformComponent>(*camera);
 
 	label = "Camera Rotation: " + std::to_string(camT->rotationAngles.x) + " :x | " + std::to_string(camT->rotationAngles.y) + " :y | " + std::to_string(camT->rotationAngles.z) + " :z";
 
-	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+	system->nutty_ImGui->NuttyGUICreateText(label.c_str());
 
 	label = "Camera Forward Vector: " + std::to_string(camT->forward.x) + " :x | " + std::to_string(camT->forward.y) + " :y | " + std::to_string(camT->forward.z) + " :z";
 
-	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+	system->nutty_ImGui->NuttyGUICreateText(label.c_str());
 
 	label = "Camera Right Vector: " + std::to_string(camT->right.x) + " :x | " + std::to_string(camT->right.y) + " :y | " + std::to_string(camT->right.z) + " :z";
 
-	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+	system->nutty_ImGui->NuttyGUICreateText(label.c_str());
 
 	label = "Camera Up Vector: " + std::to_string(camT->up.x) + " :x | " + std::to_string(camT->up.y) + " :y | " + std::to_string(camT->up.z) + " :z";
 
-	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+	system->nutty_ImGui->NuttyGUICreateText(label.c_str());
 
-	nutty_System->nutty_ImGui->NuttyGUIEnd();
+	system->nutty_ImGui->NuttyGUIEnd();
 
 
-	nutty_System->nutty_ImGui->NuttyGUIBegin("DEBUG:");
+	system->nutty_ImGui->NuttyGUIBegin("DEBUG:");
 
-	std::string dtString = "DeltaTime" + std::to_string(nutty_System->nutty_timeManager->ElapsedTime());
-	nutty_System->nutty_ImGui->NuttyGUICreateText(dtString.c_str());
+	std::string dtString = "DeltaTime" + std::to_string(system->nutty_timeManager->ElapsedTime());
+	system->nutty_ImGui->NuttyGUICreateText(dtString.c_str());
 
 
 	Nutty::NuttyEntity boxEntity = theBox->GetEntity();
-	glm::vec3 boxPosition = ecs->GetComponent<Nutty::NuttyTransformComponent>(boxEntity)->position;
+	glm::vec3 boxPosition = ecs->GetComponent<Nutty::TransformComponent>(boxEntity)->position;
 	label = "Box Pos:" + std::to_string(boxPosition.x) + " | " + std::to_string(boxPosition.y) + " | " + std::to_string(boxPosition.z);
-	nutty_System->nutty_ImGui->NuttyGUICreateText(label.c_str());
+	system->nutty_ImGui->NuttyGUICreateText(label.c_str());
 
 
-	nutty_System->nutty_ImGui->NuttyGUIEnd();
+	system->nutty_ImGui->NuttyGUIEnd();
 
 	
 

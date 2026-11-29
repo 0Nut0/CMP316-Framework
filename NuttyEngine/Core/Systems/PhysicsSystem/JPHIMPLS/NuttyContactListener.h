@@ -23,9 +23,7 @@ namespace Nutty
 
 		virtual void OnContactAdded(const JPH::Body& inBody1, const JPH::Body& inBody2, const JPH::ContactManifold& inManifold, JPH::ContactSettings& ioSettings) override;
 
-		void SetCollisionHandler(NuttyICollisionHandler* _handler);
 
-		void SetBroadPhaseInterface(BroadPhaseInterface* _interface);
 	private:
 		Nutty::NuttyECS* ecs;
 		NuttyGameObjectManager* gameObjectManager;

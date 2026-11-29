@@ -6,12 +6,12 @@
 namespace Nutty 
 {
 	struct NuttyEntity;
-	class NuttyITransformer 
+	class ITransformer 
 	{
 	public:
 		virtual void Init() = 0;
 		virtual void Update(float _dt) = 0;
-		virtual ~NuttyITransformer() = default;
+		virtual ~ITransformer() = default;
 
 		virtual void SetEntityPosition(glm::vec3 position, NuttyEntity& _entity, bool _localChange = false) =0;
 		virtual void SetEntityRotation(glm::vec3 _angles ,NuttyEntity& _entity, bool _localChange = false) =0;

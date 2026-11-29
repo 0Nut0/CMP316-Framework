@@ -14,9 +14,9 @@ class LevelScene : public Nutty::NuttyScene
 {
 public:
 	
-	LevelScene(Nutty::NuttySystem* _system);
-	~LevelScene();
+	using NuttyScene::NuttyScene;
 	virtual void Init() override;
+	virtual void Shutdown() override;
 	virtual void HandleInput(float _dt) override;
 	virtual void Update(float dt) override;
 	virtual void Render() override;
@@ -25,8 +25,7 @@ public:
 private:
 	std::vector<Nutty::NuttyEntity*> world;
 
-	Nutty::NuttySystem* nutty_System;
-	Nutty::INuttyECS* ecs;
+	Nutty::IECS* ecs;
 	
 	Box* theBox;
 	Player* player;

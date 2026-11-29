@@ -5,15 +5,15 @@ namespace Nutty
 {
 
 
-	NuttyBoundingBoxShader::NuttyBoundingBoxShader() : BaseShader()
+	BoundingBoxShader::BoundingBoxShader() : BaseShader()
 	{
 	}
 
-	NuttyBoundingBoxShader::~NuttyBoundingBoxShader()
+	BoundingBoxShader::~BoundingBoxShader()
 	{
 	}
 
-	void NuttyBoundingBoxShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int _view)
+	void BoundingBoxShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, int _view)
 	{
 		NuttyBoundingBox& boundBox = _mesh->boundingBox;
 

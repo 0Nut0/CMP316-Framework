@@ -13,7 +13,6 @@ Nutty::NuttyEditorApp::~NuttyEditorApp()
 void Nutty::NuttyEditorApp::Init(entt::meta_ctx* _meta)
 {
 	mainScene = new NuttyEditorMainScene(nutty_EditorSystem);
-	nutty_EditorSystem->sceneManager->RegisterScene(mainScene);
 
 	//wont need to register types, just needs the context set here to when template parameter calls are made for instance, get component, the type will be recognised by the meta system when type info is used of the template param in the ecs
 }

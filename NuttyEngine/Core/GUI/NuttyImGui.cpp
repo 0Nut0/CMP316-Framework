@@ -6,7 +6,7 @@
 namespace Nutty
 {
 
-	NuttyImGui::NuttyImGui(NuttyRendererBGFX* _renderer,NuttyTransformer* _transformer, SDL_Window* _window)
+	GUI::GUI(RendererBGFX* _renderer,NuttyTransformer* _transformer, SDL_Window* _window)
 	{
 		renderer = _renderer;
 		window = _window;
@@ -16,11 +16,11 @@ namespace Nutty
 		buttonSize.y = 100.f;
 	}
 
-	NuttyImGui::~NuttyImGui() 
+	GUI::~GUI() 
 	{
 	
 	}
-	void NuttyImGui::Init() 
+	void GUI::Init() 
 	{
 		//https://github.com/ocornut/imgui/wiki/Getting-Started
 		IMGUI_CHECKVERSION();
@@ -37,64 +37,64 @@ namespace Nutty
 
 	}
 
-	void NuttyImGui::Shutdown() 
+	void GUI::Shutdown() 
 	{
 		ImGui_ImplSDL3_Shutdown();
 		ImGui::DestroyContext();
 	}
 
-	void NuttyImGui::NuttyGUIBegin(const char* _name)
+	void GUI::NuttyGUIBegin(const char* _name)
 	{
 		ImGui::Begin(_name);
 	}
 
-	void NuttyImGui::NuttyGUICreateText(const char* _text)
+	void GUI::NuttyGUICreateText(const char* _text)
 	{
 		ImGui::Text(_text);
 	}
 
-	bool NuttyImGui::NuttyGUICreateCheckbox(const char* _name ,bool* _bool)
+	bool GUI::NuttyGUICreateCheckbox(const char* _name ,bool* _bool)
 	{
 		return ImGui::Checkbox(_name, _bool);
 	}
 
-	void NuttyImGui::NuttyGUIShowPerformanceStats(bool _state)
+	void GUI::NuttyGUIShowPerformanceStats(bool _state)
 	{
 		renderer->SetDebug(_state);
 	}
 
-	bool NuttyImGui::NuttyGUICreateSliderFloat(const char* _name, float* _value, float _min, float _max)
+	bool GUI::NuttyGUICreateSliderFloat(const char* _name, float* _value, float _min, float _max)
 	{
 		return ImGui::SliderFloat(_name, _value, _min, _max);
 	}
 
-	bool NuttyImGui::NuttyGUICreateSliderFloat2(const char* _name, float* _value, float _min, float _max)
+	bool GUI::NuttyGUICreateSliderFloat2(const char* _name, float* _value, float _min, float _max)
 	{
 		return ImGui::SliderFloat2(_name, _value, _min, _max);
 	}
 
-	bool NuttyImGui::NuttyGUICreateSliderFloat3(const char* _name, float* _value, float _min, float _max)
+	bool GUI::NuttyGUICreateSliderFloat3(const char* _name, float* _value, float _min, float _max)
 	{
 		return ImGui::SliderFloat3(_name, _value, _min, _max);
 	}
 
-	bool NuttyImGui::NuttyGUICreateButton(const char* _name )
+	bool GUI::NuttyGUICreateButton(const char* _name )
 	{
 		return ImGui::Button(_name, {buttonSize.x,buttonSize.y});
 	}
 
-	void NuttyImGui::NuttyGUIEnd()
+	void GUI::NuttyGUIEnd()
 	{
 		ImGui::End();
 	}
 
-	void NuttyImGui::SetDisaplaySize(float _width, float _height)
+	void GUI::SetDisaplaySize(float _width, float _height)
 	{
 		windowWidth = _width;
 		windowHeight = _height;
 	}
 
-	void NuttyImGui::ResizeGui()
+	void GUI::ResizeGui()
 	{
 		io->DisplaySize.x = windowWidth;
 		io->DisplaySize.y = windowHeight;

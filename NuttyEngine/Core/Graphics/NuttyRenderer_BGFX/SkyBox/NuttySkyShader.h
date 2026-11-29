@@ -6,7 +6,7 @@ namespace bgfx
 }
 namespace Nutty 
 {
-	class NuttyResourceManager;
+	class ResourceManager;
 	class NuttySkyShader : public BaseShader
 	{
 	public:

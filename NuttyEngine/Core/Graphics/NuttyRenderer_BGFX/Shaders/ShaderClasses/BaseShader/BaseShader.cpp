@@ -31,7 +31,7 @@ namespace Nutty
 	{
 	}
 
-	void BaseShader::loadShaders(const char* _vs, const char* _ps, NuttyFileLoader* _fileLoader)
+	void BaseShader::loadShaders(const char* _vs, const char* _ps, FileLoader* _fileLoader)
 	{
 		//open the shader files and read out their data into a bgfx::Memory object
 

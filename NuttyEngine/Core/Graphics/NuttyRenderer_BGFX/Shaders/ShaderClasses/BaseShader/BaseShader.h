@@ -7,12 +7,12 @@
 
 namespace Nutty 
 {
-	class NuttyRendererBGFX;
-	class NuttyFileLoader;
-	class NuttyResourceManager;
+	class RendererBGFX;
+	class FileLoader;
+	class ResourceManager;
 	class NuttyECS;
 
-	struct NuttyResourceInfoComponent;
+	struct ResourceInfoComponent;
 	struct NuttyEntity;
 	struct NuttyMesh;
 	struct NuttyMaterial;
@@ -35,7 +35,7 @@ namespace Nutty
 		virtual void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, bgfx::ViewId _view);
 		void Init();
 		void ShutDown();
-		void loadShaders(const char* _vs, const char* _ps, NuttyFileLoader* _fileLoader);
+		void loadShaders(const char* _vs, const char* _ps, FileLoader* _fileLoader);
 	protected:
 
 		uint64_t renderStates;

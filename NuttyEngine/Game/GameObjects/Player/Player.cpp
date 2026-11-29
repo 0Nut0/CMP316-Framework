@@ -15,7 +15,7 @@ void Player::Init()
 	controller = system->nutty_playerSystem->CreatePlayerControllerInstance<FPSPlayerController>(entity);
 
 	//player setup and component initialisations
-	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
+	Nutty::PhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::PhysicsComponent>(entity);
 
 	if (physicsComponent)
 	{
@@ -36,7 +36,7 @@ void Player::Init()
 		physicsComponent->convexRadius = 0.025f;
 
 	}
-	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
+	Nutty::TransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::TransformComponent>(entity);
 
 	//transformComponent->scale = { 50,500,50 };
 	system->nutty_Transformer->SetEntityScale({ 1,1,1 }, entity);
@@ -63,7 +63,7 @@ void Player::Init()
 		//initialise controller parameters.
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
-		playerController->SetJumpForce(3.f);
+		playerController->SetJumpForce(4.f);
 		playerController->SetSpeed(2.f);
 		playerController->SetSprintSpeed(3.f);
 		playerController->SetTerminalSpeed(30.f);
@@ -81,7 +81,7 @@ void Player::Init()
 	//player uses invisible cube mesh just for generating a bounding box and making the player resizeable in physics
 	system->nutty_ResourceManager->LoadCube("PlayerMesh", entity, false);
 
-	Nutty::NuttyRenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::NuttyRenderInfoComponent>(entity);
+	Nutty::RenderInfoComponent* renderInfo = system->nutty_ECS->GetComponent<Nutty::RenderInfoComponent>(entity);
 
 	renderInfo->visible = false;
 
@@ -90,8 +90,8 @@ void Player::Init()
 
 void Player::OnUpdate(float _dt)
 {
-	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
-	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->GetComponent<Nutty::NuttyPhysicsComponent>(entity);
+	Nutty::TransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::TransformComponent>(entity);
+	Nutty::PhysicsComponent* physicsComponent = system->nutty_ECS->GetComponent<Nutty::PhysicsComponent>(entity);
 	//raycast to check for ground
 
 	Nutty::RayCastResult res = system->nutty_IPhysics->Raycast(physicsComponent->id, -transformComponent->up, transformComponent->position, 1.f, Nutty::CollisionLayers::GROUND);
@@ -115,8 +115,8 @@ void Player::SetFOV(float _fov)
 void Player::OnCollisionEnter(entt::entity _other)
 {
 	//get physics component of other entity
-	Nutty::NuttyPhysicsComponent* physics = system->nutty_ECS->GetComponent<Nutty::NuttyPhysicsComponent>(_other);
-	Nutty::NuttyTransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::NuttyTransformComponent>(entity);
+	Nutty::PhysicsComponent* physics = system->nutty_ECS->GetComponent<Nutty::PhysicsComponent>(_other);
+	Nutty::TransformComponent* transformComponent = system->nutty_ECS->GetComponent<Nutty::TransformComponent>(entity);
 
 	//check its object layer
 	if (physics->collisionLayer == Nutty::CollisionLayers::GROUND) 

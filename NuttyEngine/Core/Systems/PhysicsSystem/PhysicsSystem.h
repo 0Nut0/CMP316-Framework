@@ -2,7 +2,6 @@
 #pragma once
 #include "PrivateInterfaces/INuttyPhysics.h"
 #include "External/entt/entt.hpp"
-#include "glm/glm.hpp"
 namespace JPH 
 {
 	class TempAllocatorImpl;
@@ -24,39 +23,29 @@ namespace Nutty
 	class BroadphaseLayerFilter;
 	
 	class NuttyGameObjectManager;
-
-	class NuttyBodyFilter;
-	class NuttyObjectLayerFilter;
-
 	class NuttyECS;
-	class NuttyResourceManager;
-	struct NuttyICollisionHandler;
+	class ResourceManager;
 
 	struct NuttyEntity;
-	struct NuttyPhysicsComponent;
-	struct NuttyTransformComponent;
+	struct PhysicsComponent;
+	struct TransformComponent;
 	struct CollisionLayerData;
 	enum class CollisionLayers;
 
 
 
-	class NuttyPhysics : public INuttyPhysics 
+	class NuttyPhysics : public IPhysics 
 	{
 	public:
-		NuttyPhysics(NuttyECS* _ecs, NuttyResourceManager* _resourceManager, NuttyGameObjectManager* _gameObjectMan ,size_t _mem);
+		NuttyPhysics(NuttyECS* _ecs, ResourceManager* _resourceManager, NuttyGameObjectManager* _gameObjectMan ,size_t _mem);
 		~NuttyPhysics();
 
 		void Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints) override;
 		void Shutdown() override;
-		void Reset();
+		void Reset() override;
 		void Update(float _dt) override;
 
-		//remove this
-		void SetCollisionHandler(NuttyICollisionHandler* _handler) override;
-
-		void AddObjectPairFilterTableEntry(CollisionLayers _layer1, CollisionLayers _layer2,bool _canCollide);
-
-		void AddObjectVsBroadPhaseLayerTableEntry(CollisionLayers _layer1, JPH::BroadPhaseLayer _layer2 ,bool _canCollide);
+		void AddObjectPairFilterTableEntry(CollisionLayers _layer1, CollisionLayers _layer2,bool _canCollide) override;
 
 		void AddBroadPhaseLayerMapping(CollisionLayers _objectLayer, JPH::BroadPhaseLayer _bLayer);
 
@@ -82,7 +71,6 @@ namespace Nutty
 		float GetGravity() override;
 		
 
-
 	private:
 		JPH::TempAllocatorImpl* allocator;
 		JPH::PhysicsSystem* system;
@@ -96,9 +84,8 @@ namespace Nutty
 		ObjectVsBroadPhaseLayerFilter* ObjectVsBroadphaseFilter;
 		ObjectPairFilter* objectPairFilter;
 		
-
 		NuttyECS* ecs;
-		NuttyResourceManager* resourceManager;
+		ResourceManager* resourceManager;
 
 		std::map<JPH::BodyID, NuttyEntity> bodyMap;
 

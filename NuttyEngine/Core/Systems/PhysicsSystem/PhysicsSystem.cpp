@@ -12,31 +12,25 @@
 #include "Systems/PhysicsSystem/JPHIMPLS/NuttyBodyActivationListener.h"
 #include "Systems/PhysicsSystem/JPHIMPLS/NuttyContactListener.h"
 #include "Jolt/RegisterTypes.h"
-//#include "Systems/PhysicsSystem/JPHIMPLS/BphaseLayer.h"
 #include "Systems/ECS/NuttyECS.h"
 #include "Components/TransformComponent.h"
 #include "Components/PhysicsComponent.h"
 #include "ResourceManager/ResourceManager.h"
-#include "SharedInterfaces/ICollisionHandler.h"
 #include "Components/ResourceInfoComponent.h"
-#include "Jolt/Physics/Vehicle/TrackedVehicleController.h"
+
 #include "Jolt/Physics/Collision/RayCast.h"
 #include "Jolt/Physics/Collision/CastResult.h"
-//#include "Systems/PhysicsSystem/JPHIMPLS/BroadPhaseLayerFilter.h"
-//#include "JPHIMPLS/NutyBodyFilter.h"
-//#include "JPHIMPLS/BroadPhaseLayerFilter.h"
 #include "RayCastResult.h"
 
 #include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/BroadphaseInterface.h"
 
 #include "Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h"
 
-#define JPH_ENABLE_DETERMINISM_LOG
 
 
 namespace Nutty 
 {
-	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs,NuttyResourceManager* _resourceManager,NuttyGameObjectManager* _gameObjectMan, size_t _mem)
+	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs,ResourceManager* _resourceManager,NuttyGameObjectManager* _gameObjectMan, size_t _mem)
 	{
 		JPH::RegisterDefaultAllocator();
 		JPH::Factory::sInstance = new JPH::Factory();
@@ -99,6 +93,7 @@ namespace Nutty
 	{
 		
 	}
+
 	void NuttyPhysics::Reset() 
 	{
 		//reset physics simulation by removing all bodies from it
@@ -113,10 +108,12 @@ namespace Nutty
 		}
 
 
+
+
 	}
 	void NuttyPhysics::Update(float _dt) 
 	{
-		auto view = ecs->Registry()->view<NuttyPhysicsComponent,NuttyTransformComponent>();
+		auto view = ecs->Registry()->view<PhysicsComponent,TransformComponent>();
 
 		for (auto [enttEntity,physics,transform] : view.each())
 		{
@@ -126,14 +123,6 @@ namespace Nutty
 			{
 				JPH::Vec3 position = bodyInterface->GetPosition(physics.id);
 				JPH::Quat rotation = bodyInterface->GetRotation(physics.id);
-
-
-				if (entity && entity->_name == "theBox") 
-				{
-					std::cout << " Physics Rotation of Box : " << rotation.GetX() << " : x " << rotation.GetY() << " : y " << rotation.GetZ() << " : z " << rotation.GetW() << " : w" << std::endl;
-					//std::cout << " Physics Rotation of Box : " << rotation.GetX() << " : x " << rotation.GetY() << " : y " << rotation.GetZ() << " : z " << std::endl;
-				}
-
 
 				transform.position = glm::vec3(position.GetX(), position.GetY(), position.GetZ());
 
@@ -149,20 +138,10 @@ namespace Nutty
 	}
 
 	//Custom collision handler implementation similair to the provided Game CollisionHandler, this should outline all collision responses you need for yuor game
-	void NuttyPhysics::SetCollisionHandler(NuttyICollisionHandler* _handler)
-	{
-		contactListener->SetCollisionHandler(_handler);
-	}
-
-
 	void NuttyPhysics::AddObjectPairFilterTableEntry(CollisionLayers _layer1, CollisionLayers _layer2, bool _canCollide)
 	{
-		 
 		objectPairFilter->SetCollision(_layer1, _layer2,_canCollide);
-		
 	}
-
-	
 
 	void NuttyPhysics::AddBroadPhaseLayerMapping(CollisionLayers _objectLayer, JPH::BroadPhaseLayer _bLayer)
 	{
@@ -172,7 +151,7 @@ namespace Nutty
 	//called when changes are made to physics component. re-configures body to take new changes
 	void NuttyPhysics::UpdateAgainstComponent(NuttyEntity& _entity)
 	{
-		NuttyPhysicsComponent* physics = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		PhysicsComponent* physics = ecs->GetComponent<PhysicsComponent>(_entity);
 
 		if (!physics)
 			return;
@@ -216,9 +195,9 @@ namespace Nutty
 	//Creates a body and adds it to the simulation : Convex radius is the internal radius of the object used for maintining collision accuracy, _layer is the intedned layer you want this object to be in, is the object a Player, Enemy etc
 	void NuttyPhysics::CreateBody(NuttyEntity& _entity)
 	{
-		NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
-		NuttyTransformComponent* transformComponent = ecs->GetComponent<NuttyTransformComponent>(_entity);
-		NuttyResourceInfoComponent* resourceInfo = ecs->GetComponent<NuttyResourceInfoComponent>(_entity);
+		PhysicsComponent* physicsComponent = ecs->GetComponent<PhysicsComponent>(_entity);
+		TransformComponent* transformComponent = ecs->GetComponent<TransformComponent>(_entity);
+		ResourceInfoComponent* resourceInfo = ecs->GetComponent<ResourceInfoComponent>(_entity);
 		NuttyMesh* mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
 
 		if (!mesh || !physicsComponent || !transformComponent) 
@@ -310,7 +289,7 @@ namespace Nutty
 
 	void NuttyPhysics::SetBodyPosition(glm::vec3 _position, NuttyEntity& _entity )
 	{
-		NuttyPhysicsComponent* physics = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		PhysicsComponent* physics = ecs->GetComponent<PhysicsComponent>(_entity);
 		
 		if (!physics)
 			return;
@@ -322,7 +301,7 @@ namespace Nutty
 
 	void NuttyPhysics::SetBodyRotation(glm::quat _rotation, NuttyEntity& _entity)
 	{
-		NuttyPhysicsComponent* physics = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		PhysicsComponent* physics = ecs->GetComponent<PhysicsComponent>(_entity);
 
 		if (!physics)
 			return;
@@ -334,14 +313,14 @@ namespace Nutty
 
 	void NuttyPhysics::SetBodyScale(glm::vec3 _scale, NuttyEntity& _entity)
 	{
-		NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		PhysicsComponent* physicsComp = ecs->GetComponent<PhysicsComponent>(_entity);
 
 		if (!physicsComp)
 			return;
 
-		NuttyResourceInfoComponent* res = ecs->GetComponent<Nutty::NuttyResourceInfoComponent>(_entity);
+		ResourceInfoComponent* res = ecs->GetComponent<Nutty::ResourceInfoComponent>(_entity);
 		NuttyMesh* mesh = resourceManager->GetModel(res->resourceID)->GetPtr();
-		NuttyTransformComponent* transformComp = ecs->GetComponent<Nutty::NuttyTransformComponent>(_entity);
+		TransformComponent* transformComp = ecs->GetComponent<Nutty::TransformComponent>(_entity);
 		JPH::Vec3 scale = { _scale.x,_scale.y,_scale.z };
 		
 		//produce a new shape type for the body with new size
@@ -373,17 +352,10 @@ namespace Nutty
 
 	RayCastResult NuttyPhysics::Raycast(const JPH::BodyID& _caster,const glm::vec3& _direction, const glm::vec3& _start, float _distance,Nutty::CollisionLayers _target)
 	{
-		//void NarrowPhaseQuery::CastRay(const RRayCast & inRay, const RayCastSettings & inRayCastSettings, CastRayCollector & ioCollector, const BroadPhaseLayerFilter & inBroadPhaseLayerFilter, const ObjectLayerFilter & inObjectLayerFilter, const BodyFilter & inBodyFilter, const ShapeFilter & inShapeFilter) const
-		//void BroadPhaseQuadTree::CastRay(const RayCast & inRay, RayCastBodyCollector & ioCollector, const BroadPhaseLayerFilter & inBroadPhaseLayerFilter, const ObjectLayerFilter & inObjectLayerFilter) const
-
-		//before casting a ray, check agains how this layer is allowed to behave before wasting time on raycast TO DO
-		//Nutty::CollisionLayerData& data = broadPhaseInterface->GetLayerData(_target);
-
 		JPH::RRayCast inRay;
 		JPH::RayCastResult jResult;
 		RayCastResult result;
 		
-
 		inRay.mOrigin = JPH::Vec3( _start.x,_start.y, _start.z );
 		inRay.mDirection = JPH::Vec3( _direction.x , _direction.y, _direction.z)  * _distance;
 
@@ -423,7 +395,6 @@ namespace Nutty
 
 	float NuttyPhysics::GetGravity()
 	{
-		//just return y for now as no need for pulling objects in all directions
 		return system->GetGravity().GetY();
 	}
 

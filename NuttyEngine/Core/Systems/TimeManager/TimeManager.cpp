@@ -14,7 +14,8 @@ namespace Nutty
 		currentTime = 0.f;
 		deltaTime = 0.f;
 		elapsedTime = 0.f;
-		fixedDeltaTime = 1.f / 60.f;
+		//fixedDeltaTime = 1.f / 60.f;
+		fixedDeltaTime = 0.001f;
 		consumableTime = 0.f;
 	}
 
@@ -28,7 +29,8 @@ namespace Nutty
 	{
 		//add entt listener for the creation of a timeComponent
 		/*entt::delegate<TimeComponent()> del;
-		del.connect<NuttyTimeManager::OnTimeComponentCreate>();*/
+			del.connect<NuttyTimeManager::OnTimeComponentCreate>();
+		*/
 		ecs = _ecs;
 
 		ecs->SetCurrentRegistry(REGISTRY::MAIN); 
@@ -76,22 +78,22 @@ namespace Nutty
 		
 		if (stepTime) {
 		
-			currentTime = SDL_GetPerformanceCounter();
+			prevTime = currentTime;
+			currentTime = SDL_GetTicks();
 			
 //			calculate delta time in seconds
-			deltaTime = (((float)(currentTime - prevTime)) * 1000.f )/ (float)SDL_GetPerformanceFrequency();
-			prevTime = currentTime;
+			deltaTime = (currentTime - prevTime)/ 1000.f;
 			
-			//std::cout << "\r DeltaTime" << deltaTime << " || Consumable Time" << consumableTime << " || ElapsedTime :" << elapsedTime << std::flush;
+			std::cout << "\r DeltaTime" << deltaTime << " || Consumable Time" << consumableTime << " || ElapsedTime :" << elapsedTime << std::flush;
 			elapsedTime += deltaTime;
 
+			//consumable time. will allow for a fixed update rate of certain systems so on different machines they update at the same time
+
 			//clamp dt if it ever runs over. good if you tab out so tabbign bac in doesnt break stuff
-			if (deltaTime >= 1.f)
+			if (deltaTime >= fixedDeltaTime)
 				deltaTime = fixedDeltaTime;
 
-			//consumable time. will allow for a fixed update rate of certain systems so on different machines they update at the same time
 			consumableTime +=deltaTime;
-
 
 			//put a slight clamp on deltaTime 
 
@@ -120,9 +122,18 @@ namespace Nutty
 
 	}
 
+	void NuttyTimeManager::Reset()
+	{
+		elapsedTime = 0;
+		deltaTime = 0;
+		consumableTime = 0;
+		currentTime = 0;
+		prevTime = 0;
+	}
+
 	float NuttyTimeManager::ElapsedTime()
 	{
-		return elapsedTime;
+		return deltaTime;
 	}
 
 	float NuttyTimeManager::GetConsumableTime()
