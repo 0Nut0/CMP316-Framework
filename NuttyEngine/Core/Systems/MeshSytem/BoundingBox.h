@@ -4,6 +4,7 @@
 #include <Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h>
 namespace Nutty 
 {
+	//bounding volumes use a shrinkwrap method. starting infinitely big and shrinking until it wraps the object
 	//https://cppreference.com/cpp/types/numeric_limits
 	struct NuttyBoundingBox 
 	{
@@ -13,8 +14,6 @@ namespace Nutty
 		float minX = (std::numeric_limits<float>::max)();
 		float minY = (std::numeric_limits<float>::max)();
 		float minZ = (std::numeric_limits<float>::max)();
-
-
 
 		glm::vec3 size;
 		glm::vec3 preScaledSize;

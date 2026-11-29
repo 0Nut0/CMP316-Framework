@@ -28,7 +28,7 @@ public:
 	 void SetSprintAngle(float _sprintAngle);
 
 	 void SetTerminalSpeed(float _speed);
-
+	 void SetGravity(float _gravity);
 	 void SetJumpForce(float _jumpForce);
 	 void SetCanMove(bool _move);
 	 void SetGrounded(bool _grounded);
@@ -66,12 +66,13 @@ private:
 
 	float brakingFriction;
 	float airFriction;
+	float gravity;
 
 	bool grounded;
 	bool inJump;
 	bool canMove;
 	bool isMoving;
-	bool gravity;
+	bool gravityEnabled;
 	bool JumpImpulseAdded;
 	bool isSprinting;
 	bool checkWallRun;

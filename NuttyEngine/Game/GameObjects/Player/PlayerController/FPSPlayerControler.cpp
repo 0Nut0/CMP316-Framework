@@ -23,6 +23,7 @@ void FPSPlayerController::Init()
 	inJump = false;
 	JumpImpulseAdded = false;
 	mass = 1.f;
+	gravity = 4.f;
 	velocity = { 0.f,0.f,0.f };
 	sprintSpeed = 0.f;
 	acceleration = 0.5f;
@@ -34,6 +35,7 @@ void FPSPlayerController::Init()
 	wallRunSpeed = 200.f;
 	checkWallRun = false;
 	isWallRunning = false;
+	gravityEnabled = true;
 }
 
 void FPSPlayerController::HandleInput()
@@ -51,66 +53,66 @@ void FPSPlayerController::HandleInput()
 
 		
 	//check if moving keys are pressed. accumulate a unit move direction. we dont care about orientation here
+	moveDir = { 0.f,0.f,0.f };
 
+	isMoving = false;
+
+	if (input->IsKeyDown(NUTTY_KEYCODE_W)) 
+	{
+		//moved forward
+		moveDir += glm::vec3{ 0.f,0.f,-1.f };
+		isMoving = true;
+
+	}
+	if (input->IsKeyDown(NUTTY_KEYCODE_A))
+	{
+		//moved left
+		moveDir += glm::vec3{ -1.f,0.f,0.f };
+		isMoving = true;
+
+	}
+	if (input->IsKeyDown(NUTTY_KEYCODE_S))
+	{
+		//moved back
+		moveDir += glm::vec3{ 0.f,0.f,1.f };
+		isMoving = true;
+
+	}
+	if (input->IsKeyDown(NUTTY_KEYCODE_D))
+	{
+		//moved right
+		moveDir += glm::vec3{ 1.f,0.f,0.f };
+		isMoving = true;
+	}
+
+	isSprinting = false;
+	if (input->IsKeyDown(NUTTY_KEYCODE_LSHIFT)) 
+	{
+		isSprinting = true;
+	}
+
+	if (grounded && input->IsKeyDown(NUTTY_KEYCODE_SPACE))
+	{
+		//jump 
+		moveDir += glm::vec3{ 0.f,1.f,0.f };
+		grounded = false;
+		JumpImpulseAdded = false;
+		inJump = true;
+		//toggle wallrun check
+		checkWallRun = true;
+
+
+
+	}	
+
+
+	moveDir = glm::normalize(moveDir);
+
+	if (glm::all(glm::isnan(moveDir))) 
+	{
 		moveDir = { 0.f,0.f,0.f };
 		isMoving = false;
-
-		if (input->IsKeyDown(NUTTY_KEYCODE_W)) 
-		{
-			//moved forward
-			moveDir += glm::vec3{ 0.f,0.f,-1.f };
-			isMoving = true;
-
-		}
-		if (input->IsKeyDown(NUTTY_KEYCODE_A))
-		{
-			//moved left
-			moveDir += glm::vec3{ -1.f,0.f,0.f };
-			isMoving = true;
-
-		}
-		if (input->IsKeyDown(NUTTY_KEYCODE_S))
-		{
-			//moved back
-			moveDir += glm::vec3{ 0.f,0.f,1.f };
-			isMoving = true;
-
-		}
-		if (input->IsKeyDown(NUTTY_KEYCODE_D))
-		{
-			//moved right
-			moveDir += glm::vec3{ 1.f,0.f,0.f };
-			isMoving = true;
-		}
-
-		isSprinting = false;
-		if (input->IsKeyDown(NUTTY_KEYCODE_LSHIFT)) 
-		{
-			isSprinting = true;
-		}
-
-		if (grounded && input->IsKeyDown(NUTTY_KEYCODE_SPACE))
-		{
-			//jump 
-			moveDir += glm::vec3{ 0.f,1.f,0.f };
-			grounded = false;
-			JumpImpulseAdded = false;
-			inJump = true;
-			//toggle wallrun check
-			checkWallRun = true;
-
-
-
-		}	
-
-
-		moveDir = glm::normalize(moveDir);
-
-		if (glm::all(glm::isnan(moveDir))) 
-		{
-			moveDir = { 0.f,0.f,0.f };
-			isMoving = false;
-		}
+	}
 		
 					
 		
@@ -136,31 +138,16 @@ void FPSPlayerController::Update(float _dt)
 	cameraForward = glm::normalize(cameraForward);
 	cameraRight = glm::normalize(cameraRight);
 	
-	//calculate velocity. this will be describing the change in velocity for this frame as jolt accumulates the velocity for position calculation intenrally.
-	//if there was movement this frame then recalculate velocity
-	//first find the velocity direction relative to the camera
+
 
 
 	//perform wall running check. if wallrunning setting isWallrunning to true to be later used in movement code
 
 
-	Nutty::RayCastResult right;
-	Nutty::RayCastResult left;
 
-	if (checkWallRun) //only called when jumping 
-	{
-		//query physics system with 2 raycasts. one on the left and the other on the right of the player
-		right = physics->Raycast(physicsComponent->id,-transformComponent->right, transformComponent->position,wallRunDetectRange, Nutty::CollisionLayers::WALL);
-		left = physics->Raycast(physicsComponent->id,transformComponent->right, transformComponent->position,wallRunDetectRange, Nutty::CollisionLayers::WALL);
-		
-		if (right.rayhit || left.rayhit)
-			isWallRunning = true;
-		
-		checkWallRun = false;
-	}
-
-
-
+	//calculate velocity. this will be describing the change in velocity for this frame as jolt accumulates the velocity for position calculation internally.
+	//if there was movement this frame then recalculate velocity
+	//first find the velocity direction relative to the camera
 
 	glm::vec3 horizontalVel = { 0.f,0.f,0.f };
 	if (isMoving) 
@@ -201,41 +188,7 @@ void FPSPlayerController::Update(float _dt)
 		
 		float currentSpeed = speed;
 		
-		if (isWallRunning) 
-		{
-			//grab the forward direction of the wall, align our veloocity to it, then perform a raycast into the wall repetedly, when the ray is no longer colliding we have stoped wallrunning.
-
-			Nutty::NuttyEntity* wall;
-
-			if (left.rayhit)
-				wall = ecs->GetComponent<Nutty::NuttyEntity>(left.targetEntity);
-			else
-				wall = ecs->GetComponent<Nutty::NuttyEntity>(right.targetEntity);
-
-
-			//using target wall entity, get its transform
-			Nutty::TransformComponent* wallTransform = ecs->GetComponent<Nutty::TransformComponent>(wall->ent);
-
-			//our velocity will be clamped to the forward direction of the wall times a new wallrun speed. no lerping needed here as its single direction rotation will have no effect
-			
-			velocity = (wallTransform->forward * horizontalVel) * wallRunSpeed * dt;
-
-			//perform confirmation raycast to ensure we are still on the wall
-			glm::vec3 castDirection = transformComponent->position - wallTransform->position;
-
-			castDirection = glm::normalize(castDirection);
-
-			Nutty::RayCastResult res = physics->Raycast(physicsComponent->id,castDirection, transformComponent->position, wallRunDetectRange, Nutty::CollisionLayers::WALL);
-
-			//if the ray 
-			if (!res.rayhit)
-				isWallRunning = false;
-
-
-			
-
-		}
-		else if (isSprinting ) 
+		if (isSprinting ) 
 		{
 			//calculate move direction alignment with forard vector using dot product
 			float dot = 0.f;
@@ -251,15 +204,9 @@ void FPSPlayerController::Update(float _dt)
 			}
 		}
 		
-	
-
-
-
-		if(!isWallRunning)
-			velocity = glm::lerp(velocity, (horizontalVel * currentSpeed), acceleration * dt);
+		velocity = glm::lerp(velocity, (horizontalVel * currentSpeed), acceleration * dt);
 
 		velocity.y = oldY;
-
 
 	}
 	else 
@@ -283,24 +230,19 @@ void FPSPlayerController::Update(float _dt)
 	if (grounded) 
 	{
 		velocity.y = 0.f;
-		gravity = false;
+		gravityEnabled = false;
 	
 	}
 	else
 	{
-		gravity = true;
+		gravityEnabled = true;
 	}
 		
 
-	//apply gravity
-	if (gravity && isWallRunning) 
+
+	if(gravityEnabled)
 	{
-		//reduce gravity if wallrunning
-		velocity.y -= (mass * 9.8f * dt)/100.f;
-	}
-	else if(gravity)
-	{
-		velocity.y -= mass * 9.8f;
+		velocity.y -= mass * gravity * dt;
 	}
 	
 	//ensure that we have not reached terminal velocity
@@ -308,7 +250,6 @@ void FPSPlayerController::Update(float _dt)
 	velocity.y = glm::clamp(velocity.y, -terminalSpeed, terminalSpeed);
 	velocity.z = glm::clamp(velocity.z, -terminalSpeed, terminalSpeed);
 
-	//apply velocity relative to transform vectors
 	physics->SetLinearVelocity(physicsComponent->id, velocity);
 
 }
@@ -351,6 +292,11 @@ void FPSPlayerController::SetSprintAngle(float _sprintAngle)
 void FPSPlayerController::SetTerminalSpeed(float _speed)
 {
 	terminalSpeed = _speed;
+}
+
+void FPSPlayerController::SetGravity(float _gravity)
+{
+	gravity = _gravity;
 }
 
 void FPSPlayerController::SetJumpForce(float _jumpForce)

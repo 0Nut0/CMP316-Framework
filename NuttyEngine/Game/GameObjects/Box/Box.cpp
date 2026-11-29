@@ -6,8 +6,8 @@
 
 void Box::Init() 
 {
-
 	NuttyGameObject::Init();
+	//object init. setup resources and components
 
 	system->nutty_ResourceManager->LoadCube("Box",entity,false);
 	system->nutty_ResourceManager->LoadSingleTexture("Box", "DebugTexture.dds", false, Nutty::NuttyMaterialStage::ALBEDO);

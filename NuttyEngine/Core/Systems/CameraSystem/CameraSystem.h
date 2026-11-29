@@ -29,7 +29,6 @@ namespace Nutty
 
 		NuttyEntity* GetActiveCameraEntity() override;
 
-
 		glm::mat4 GetViewMatrix();
 		glm::mat4 GetViewMatrixNoPosition();
 		glm::vec3 GetCamPosition();
@@ -39,14 +38,9 @@ namespace Nutty
 		NuttyECS* nutty_ECS;
 		NuttyInput* nutty_Input;
 		
-		
 		NuttyEntity activeCamera;
 		std::map<const char*, NuttyEntity> cameras;
 
-		bool CamRotationToggled;
-
-
-
-		
+		bool CamRotationToggled;		
 	};
 }

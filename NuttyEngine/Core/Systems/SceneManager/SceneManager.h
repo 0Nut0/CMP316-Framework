@@ -42,7 +42,7 @@ namespace Nutty
 		void setSystem(NuttySystem* system);
 
 		void HandleInput(float _dt);
-
+		void FixedHandleInput();
 		void Update(float _dt);
 		void FixedUpdate(float _dt);
 

@@ -63,7 +63,7 @@ void Player::Init()
 		//initialise controller parameters.
 		playerController->SetCanMove(true);
 		playerController->SetGrounded(false);
-		playerController->SetJumpForce(3.f);
+		playerController->SetJumpForce(4.f);
 		playerController->SetSpeed(2.f);
 		playerController->SetSprintSpeed(3.f);
 		playerController->SetTerminalSpeed(30.f);

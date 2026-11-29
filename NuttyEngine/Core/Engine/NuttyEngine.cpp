@@ -47,7 +47,6 @@ Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
 	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
-	//nutty_EditorSystem = std::make_unique<NuttyEditorSystem>(nutty_ECS.get());
 	nutty_PlayerSystem = std::make_unique<NuttyPlayerSystem>();
 	nutty_TimeManager = std::make_unique<NuttyTimeManager>();
 
@@ -84,13 +83,6 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_system->nutty_playerSystem = nutty_PlayerSystem.get();
 	nutty_system->nutty_gameObjectManager = nutty_gameObjectManager.get();
 	nutty_system->nutty_timeManager = nutty_TimeManager.get();
-
-	////set up the editor system (currently not used)
-	//nutty_EditorSystem->ecs = nutty_ECS.get();
-	//nutty_EditorSystem->sceneManager = nutty_SceneManager.get();
-	//nutty_EditorSystem->renderer = nutty_Renderer.get();
-	//nutty_EditorSystem->gui = nutty_ImGui.get();
-	//
 
 	//add collision layer mappings
 	nutty_Physics->AddBroadPhaseLayerMapping(CollisionLayers::GROUND, Layers::NON_MOVING);
@@ -165,6 +157,7 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 
 void Nutty::NuttyCore::Shutdown()
 {
+
 }
 
 
@@ -185,15 +178,6 @@ bool Nutty::NuttyCore::Run()
 	createGameFunc = reinterpret_cast<GameCreate>(GetProcAddress(gameDLL, "createGame"));
 	destroyGameFunc = reinterpret_cast<GameDestroy>(GetProcAddress(gameDLL, "destroyGame"));
 	
-
-	//if (contextSwapAllowed) 
-	//{
-	//	editorDLL = LoadLibraryA("NuttyEditor.dll");
-	//	//createEditorFunc = reinterpret_cast<EditorCreate>(GetProcAddress(editorDLL, "createEditor"));
-	//	//destroyEditorFunc = reinterpret_cast<EditorDestroy>(GetProcAddress(editorDLL, "destroyEditor"));
-
-	//}
-
 	CreateApp();
 	
 	//after app init, optimise physics broadphase as bodies would have been added
@@ -222,9 +206,6 @@ bool Nutty::NuttyCore::Run()
 
 	if(gameDLL)
 		FreeLibrary(gameDLL);
-	//
-	//if(contextSwapAllowed && editorDLL)
-	//	FreeLibrary(editorDLL);
 
 	return true;
 }
@@ -251,7 +232,6 @@ void Nutty::NuttyCore::DestroyCurrentApp()
 			destroyGameFunc(currentApp);
 			break;
 		case Nutty::EngineState::EDITOR_STATE:
-			//destroyEditorFunc(currentApp);
 			break;
 		}
 
@@ -269,7 +249,6 @@ void Nutty::NuttyCore::CreateApp()
 			currentApp = createGameFunc(nutty_system.get());
 			break;
 		case Nutty::EngineState::EDITOR_STATE:
-			//currentApp = createEditorFunc(nutty_EditorSystem.get());
 			break;
 		}
 		currentApp->Init(nutty_ECS->GetMetaContext());
@@ -330,14 +309,11 @@ void Nutty::NuttyCore::HandleWindowEvents(bool* _quit)
 			//call functions that rely on window focus
 			nutty_Input->SetWindowFocused(true);
 
-			//SDL_SetWindowRelativeMouseMode(window, true);
-
 			break;
 
 		case::SDL_EVENT_WINDOW_FOCUS_LOST:
 			//event when window is out of focus
 			nutty_Input->SetWindowFocused(false);
-			//SDL_SetWindowRelativeMouseMode(window, false);
 
 			break;
 		case::SDL_EVENT_MOUSE_MOTION:
@@ -359,43 +335,8 @@ void Nutty::NuttyCore::HandleWindowEvents(bool* _quit)
 //send any GUI elements using NuttyGui
 void Nutty::NuttyCore::HandleEngineGUI()
 {
-	////if context swapping is enabled
-	//if (contextSwapAllowed) 
-	//{
-	//	//display the imgui UI with the button for changing engine state
-	//	nutty_ImGui->NuttyGUIBegin("EngineContextPanel");
-	//	if (nutty_ImGui->NuttyGUICreateButton("SwapContext")) 
-	//	{
-	//		switch (currentState)
-	//		{
-	//			case EngineState::GAME_STATE:
-	//				PrepareSwapContext(EngineState::EDITOR_STATE);
-	//				break;
-	//			case EngineState::EDITOR_STATE:
-	//				PrepareSwapContext(EngineState::GAME_STATE);
-	//				break;
-	//		}
-
-	//	}
-	//	
-	//	nutty_ImGui->NuttyGUIEnd();
-	//}
-
-	//nutty_ImGui->NuttyGUIBegin("DEBUG:");
-
-	//	std::string dtString = "DeltaTime" + std::to_string(nutty_TimeManager->DeltaTime());
-	//	nutty_ImGui->NuttyGUICreateText(dtString.c_str());
-
-	//nutty_ImGui->NuttyGUIEnd();
-
 
 }
-
-//void Nutty::EngineApp::PrepareSwapContext(EngineState _state)
-//{
-//	newState = _state;
-//	contextChanged = true;
-//}
 
 void Nutty::NuttyCore::SwapContext()
 {

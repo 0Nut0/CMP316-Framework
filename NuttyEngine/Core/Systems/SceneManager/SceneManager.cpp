@@ -65,10 +65,14 @@ void Nutty::NuttySceneManager::setSystem(NuttySystem* _system)
 void Nutty::NuttySceneManager::HandleInput(float _dt)
 {
 	system->nutty_ICameraSystem->HandleInput(_dt);
-	system->nutty_playerSystem->HandleInput();
 
 	currentScene->HandleInput(_dt);
 
+
+}
+
+void Nutty::NuttySceneManager::FixedHandleInput()
+{
 
 }
 
@@ -84,6 +88,8 @@ void Nutty::NuttySceneManager::FixedUpdate(float _dt)
 
 	system->nutty_IPhysics->Update(_dt);
 	system->nutty_gameObjectManager->Update(_dt);
+
+	system->nutty_playerSystem->HandleInput();
 	system->nutty_playerSystem->Update(_dt);
 	currentScene->Update(_dt);
 
@@ -100,8 +106,8 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	
 
 	HandleInput(_dt);
-	Update(_dt);
 
+	Update(_dt);
 	double accTime = system->nutty_timeManager->GetConsumableTime();
 	//uses fixed time stepping logic, dt is accumulated each frame until the fixed rate is reached
 	while(accTime >= fixedDeltaTime)

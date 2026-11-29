@@ -10,12 +10,8 @@
 #include "PrivateInterfaces/INuttyGui.h"
 #include "SharedInterfaces/NuttyIECS.h"
 #include "SharedInterfaces/INuttyTimeManager.h"
-//#include "SharedInterfaces/ILogger.h"
-//#include "SharedInterfaces/INuttyPlayerSystem.h"
 
-
-//#include "Systems/GameObjectManager/GameObjectManager.h"
-
+//context structure for all engine systems, passed over to the game on creation
 namespace Nutty 
 {
 	class NuttyGameObjectManager;
@@ -35,7 +31,6 @@ namespace Nutty
 		NuttyPlayerSystem* nutty_playerSystem;
 		NuttyGameObjectManager* nutty_gameObjectManager;
 		INuttyTimeManager* nutty_timeManager;
-		//ILogger* nutty_logger;
 
 	};
 }

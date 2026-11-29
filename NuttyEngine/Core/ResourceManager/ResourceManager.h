@@ -47,9 +47,6 @@ namespace Nutty
 		//used for other textures like UI textures
 		std::map<std::string, NuttyResource<bgfx::TextureHandle>*> textureMap;
 
-		//using multimap allows for multiple elements to have the same key, when accessed it will return all data associated with the key;
-		std::multimap<std::string, std::string> fileLocations;
-
 
 		Nutty::NuttyOBJLoader* nutty_OBJLoader;
 		Nutty::NuttyTextureLoader* nutty_TextureLoader;

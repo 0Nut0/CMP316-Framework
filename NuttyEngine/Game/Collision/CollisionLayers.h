@@ -2,7 +2,7 @@
 
 namespace Nutty
 {
-	enum class CollisionLayers 
+	enum class CollisionLayers //specifiable collision layers for objects
 	{
 		GROUND,
 		PLAYER,
