@@ -3,11 +3,11 @@
 
 namespace Nutty 
 {
-	struct INuttyApp 
+	struct IApp 
 	{
 		virtual void Init(entt::meta_ctx* _meta) = 0;
 		virtual void Shutdown() = 0;
 
-		virtual ~INuttyApp() = default;
+		virtual ~IApp() = default;
 	};
 }

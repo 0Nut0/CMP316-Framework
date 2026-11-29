@@ -20,20 +20,20 @@ namespace Nutty
 
 	//https://bkaradzic.github.io/bgfx/build.html#quick-start bgfx quick start guide
 
-	class NuttyFrameBuffer;
-	class NuttyShaderManager;
-	class NuttyResourceManager;
+	class FrameBuffer;
+	class ShaderManager;
+	class ResourceManager;
 	class NuttyCameraSystem;
 
 	struct RenderInfoComponent;
 
-	class NuttyRendererBGFX : public INuttyRenderer
+	class RendererBGFX : public IRenderer
 	{
 	public:
 
-		NuttyRendererBGFX();
-		NuttyRendererBGFX(SDL_Window* _whnd,NuttyECS* _ecs, NuttyShaderManager* _shaderManager, NuttyCameraSystem* _cameraSystem);
-		~NuttyRendererBGFX();
+		RendererBGFX();
+		RendererBGFX(SDL_Window* _whnd,NuttyECS* _ecs, ShaderManager* _shaderManager, NuttyCameraSystem* _cameraSystem);
+		~RendererBGFX();
 
 		void Init();
 		void Shutdown();
@@ -51,7 +51,7 @@ namespace Nutty
 		void SetDrawBoundingBoxes(bool _drawBounds);
 
 
-		void SetResourceManager(NuttyResourceManager* _resourceManager);
+		void SetResourceManager(ResourceManager* _resourceManager);
 
 		const glm::mat4 GetPerspectiveProjectionMatrix();
 		const glm::mat4 GetOrthoProjectionMatrix();
@@ -70,14 +70,14 @@ namespace Nutty
 		SDL_Window* window;
 		ImGuiIO* io;
 		NuttyECS* ecs;
-		NuttyFrameBuffer* frameBuffer;
+		FrameBuffer* frameBuffer;
 
 		bgfx::VertexLayout* vertexLayout;
 		bgfx::ProgramHandle* programHandle;
 
 
-		NuttyShaderManager* shaderManager;
-		NuttyResourceManager* resourceManager;
+		ShaderManager* shaderManager;
+		ResourceManager* resourceManager;
 		NuttyCameraSystem* camSystem;
 		
 		glm::mat4 perspectiveProjectionMat;

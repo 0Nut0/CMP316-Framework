@@ -8,7 +8,7 @@
 
 namespace Nutty 
 {
-	NuttyCameraSystem::NuttyCameraSystem(NuttyECS* _nutty_ECS, NuttyInput* _nutty_Input)
+	NuttyCameraSystem::NuttyCameraSystem(NuttyECS* _nutty_ECS, Input* _nutty_Input)
 	{
 		nutty_ECS = _nutty_ECS;
 		nutty_Input = _nutty_Input;
@@ -27,7 +27,7 @@ namespace Nutty
 	void NuttyCameraSystem::HandleInput(float _dt)
 	{
 		//handle camera mouse input and locomotion
-		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
+		CameraComponent* activeCam = nutty_ECS->GetComponent<CameraComponent>(activeCamera.ent);
 		TransformComponent* cameraTransform = nutty_ECS->GetComponent<TransformComponent>(activeCamera);
 
 		//when e is hit, capture the mouse delta
@@ -111,7 +111,7 @@ namespace Nutty
 	{
 		//using the input axis values from the mouse. update the cameras up forward and right vector. then recalculate its view matrix
 
-		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera);
+		CameraComponent* activeCam = nutty_ECS->GetComponent<CameraComponent>(activeCamera);
 		TransformComponent* cameraTransform = nutty_ECS->GetComponent<TransformComponent>(activeCamera);
 		if (!activeCam)
 			return;
@@ -155,7 +155,7 @@ namespace Nutty
 	{
 		//get the active camera component and set it to free cam mode
 
-		NuttyCameraComponent* activeCam = nutty_ECS->GetComponent<NuttyCameraComponent>(activeCamera.ent);
+		CameraComponent* activeCam = nutty_ECS->GetComponent<CameraComponent>(activeCamera.ent);
 
 		
 		if (activeCam)
@@ -164,7 +164,7 @@ namespace Nutty
 
 	void NuttyCameraSystem::SetFOV(float _fov, NuttyEntity& _camera)
 	{
-		NuttyCameraComponent* cameraComponent = nutty_ECS->GetComponent<NuttyCameraComponent>(_camera);
+		CameraComponent* cameraComponent = nutty_ECS->GetComponent<CameraComponent>(_camera);
 
 		if (cameraComponent) 
 		{
@@ -177,7 +177,7 @@ namespace Nutty
 	{
 		//make a default camera entity
 		NuttyEntity camera = nutty_ECS->Create(_name,false);
-		NuttyCameraComponent* cameraData = nutty_ECS->AddComponent<NuttyCameraComponent>(camera);
+		CameraComponent* cameraData = nutty_ECS->AddComponent<CameraComponent>(camera);
 		TransformComponent* cameraTransform = nutty_ECS->GetComponent<TransformComponent>(camera);
 		
 		cameraData->freeCamMode = _freeCamMode;

@@ -11,9 +11,9 @@ namespace Nutty
 	struct NuttyEntity;
 	enum class NuttyMaterialStage;
 	struct NuttyMaterial;
-	struct INuttyResourceManager 
+	struct IResourceManager 
 	{
-		virtual ~INuttyResourceManager() = default;
+		virtual ~IResourceManager() = default;
 
 		virtual void LoadSingleTexture(const std::string& _resourceID, const std::string& _fileLocation, bool _isMemoryPersistent, NuttyMaterialStage _stage) = 0;
 		virtual void LoadModel(const std::string& _resourceID, const std::string& _fileLocation, bool _isMemoryPersistent, Nutty::NuttyEntity& _entity) = 0;

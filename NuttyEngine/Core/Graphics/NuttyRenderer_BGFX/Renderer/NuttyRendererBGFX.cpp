@@ -19,13 +19,13 @@
 namespace Nutty 
 {
 
-	NuttyRendererBGFX::NuttyRendererBGFX() 
+	RendererBGFX::RendererBGFX() 
 	{
 		
 
 	}
 
-	NuttyRendererBGFX::NuttyRendererBGFX(SDL_Window* _whnd, NuttyECS* _ecs, NuttyShaderManager* _shaderManager ,NuttyCameraSystem* _cameraSystem)
+	RendererBGFX::RendererBGFX(SDL_Window* _whnd, NuttyECS* _ecs, ShaderManager* _shaderManager ,NuttyCameraSystem* _cameraSystem)
 	{
 		ecs = _ecs;
 		window = _whnd;
@@ -42,12 +42,12 @@ namespace Nutty
 
 	}
 
-	NuttyRendererBGFX::~NuttyRendererBGFX()
+	RendererBGFX::~RendererBGFX()
 	{
 	
 	}
 
-	void NuttyRendererBGFX::Init() 
+	void RendererBGFX::Init() 
 	{
 		bgfx::Init init;
 		bgfx::Resolution res;
@@ -82,9 +82,9 @@ namespace Nutty
 		device->GetImmediateContext(&context);
 
 
-		shaderManager->GetShader<NuttyGUIShader>("ImGuiShader")->SetVertexLayout(*vertexLayout);
+		shaderManager->GetShader<GUIShader>("ImGuiShader")->SetVertexLayout(*vertexLayout);
 		shaderManager->GetShader<BaseShader>("DefaultShader")->SetVertexLayout(*vertexLayout);
-		shaderManager->GetShader<NuttyBoundingBoxShader>("BoundsShader")->SetVertexLayout(*vertexLayout);
+		shaderManager->GetShader<BoundingBoxShader>("BoundsShader")->SetVertexLayout(*vertexLayout);
 
 		io = &ImGui::GetIO();
 
@@ -94,14 +94,14 @@ namespace Nutty
 		
 		bgfx::setViewClear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0xADD8E6FF, 1.0f, 0u);
 	}
-	void NuttyRendererBGFX::Shutdown() 
+	void RendererBGFX::Shutdown() 
 	{
 		bgfx::discard();
 		bgfx::shutdown();
 		delete vertexLayout;
 		delete frameBuffer;
 	}
-	void NuttyRendererBGFX::Reset() 
+	void RendererBGFX::Reset() 
 	{
 		bgfx::reset(n_renderWidth, n_renderHeight);
 
@@ -114,7 +114,7 @@ namespace Nutty
 
 	}
 
-	void NuttyRendererBGFX::Render()	
+	void RendererBGFX::Render()	
 	{
 		auto renderables = ecs->Registry()->view<RenderInfoComponent>();
 
@@ -146,7 +146,7 @@ namespace Nutty
 
 			//render sky first
 			BaseShader* shader = shaderManager->GetShader<BaseShader>(renderable->shader);
-			NuttyBoundingBoxShader* boundsShader = shaderManager->GetShader<NuttyBoundingBoxShader>("BoundsShader");
+			BoundingBoxShader* boundsShader = shaderManager->GetShader<BoundingBoxShader>("BoundsShader");
 			glm::mat4 view = camSystem->GetViewMatrix();
 			glm::mat4 viewNoPosition = camSystem->GetViewMatrixNoPosition();
 
@@ -218,7 +218,7 @@ namespace Nutty
 		//render Gui
 		ImGui::Render();
 
-		NuttyGUIShader* guiShader = shaderManager->GetShader<NuttyGUIShader>("ImGuiShader");
+		GUIShader* guiShader = shaderManager->GetShader<GUIShader>("ImGuiShader");
 
 		//MOVE THIS INSIDE SHADER SUBMIT CALL https://github.com/laxcat/bgfx-imgui-starter/blob/main/imgui_impl_bgfx.cpp
 		guiShader->SetState(BGFX_STATE_WRITE_RGB | BGFX_STATE_WRITE_A | BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_SRC_ALPHA, BGFX_STATE_BLEND_INV_SRC_ALPHA));
@@ -237,7 +237,7 @@ namespace Nutty
 
 	}
 
-	void NuttyRendererBGFX::BeginImGui()
+	void RendererBGFX::BeginImGui()
 	{
 		ImGuiIO& io = ImGui::GetIO();
 		ImGui_ImplSDL3_NewFrame();
@@ -245,7 +245,7 @@ namespace Nutty
 
 	}
 
-	void NuttyRendererBGFX::resize()
+	void RendererBGFX::resize()
 	{
 		//resize views and backbuffer
 		bgfx::setViewRect(0, 0, 0, (uint16_t)n_renderWidth, (uint16_t)n_renderHeight);
@@ -260,48 +260,48 @@ namespace Nutty
 	}
 
 
-	void NuttyRendererBGFX::SetRenderWidth(float _width)
+	void RendererBGFX::SetRenderWidth(float _width)
 	{
 		n_renderWidth = _width;
 	}
-	void NuttyRendererBGFX::SetRenderHeight(float _height)
+	void RendererBGFX::SetRenderHeight(float _height)
 	{
 		n_renderHeight = _height;
 	}
-	void NuttyRendererBGFX::SetPerspectiveNearPlane(float _near)
+	void RendererBGFX::SetPerspectiveNearPlane(float _near)
 	{
 		nearPlane = _near;
 	}
-	void NuttyRendererBGFX::SetPerspectiveFarPlane(float _far)
+	void RendererBGFX::SetPerspectiveFarPlane(float _far)
 	{
 		farPlane = _far;
 	}
 
-	void NuttyRendererBGFX::SetDebug(bool _debug)
+	void RendererBGFX::SetDebug(bool _debug)
 	{
 		n_debug = _debug;
 	}
-	void NuttyRendererBGFX::SetDrawBoundingBoxes(bool _drawBounds)
+	void RendererBGFX::SetDrawBoundingBoxes(bool _drawBounds)
 	{
 		drawBoundBoxes = _drawBounds;
 	}
-	void NuttyRendererBGFX::SetResourceManager(NuttyResourceManager* _resourceManager)
+	void RendererBGFX::SetResourceManager(ResourceManager* _resourceManager)
 	{
 		resourceManager = _resourceManager;
 	}
-	const glm::mat4 NuttyRendererBGFX::GetPerspectiveProjectionMatrix()
+	const glm::mat4 RendererBGFX::GetPerspectiveProjectionMatrix()
 	{
 		return perspectiveProjectionMat;
 	}
-	const glm::mat4 NuttyRendererBGFX::GetOrthoProjectionMatrix()
+	const glm::mat4 RendererBGFX::GetOrthoProjectionMatrix()
 	{
 		return orthoProjectionMat;
 	}
-	const bgfx::Stats* NuttyRendererBGFX::GetStats()
+	const bgfx::Stats* RendererBGFX::GetStats()
 	{
 		return bgfx::getStats();
 	}
-	const bgfx::VertexLayout* NuttyRendererBGFX::GetVertexLayout()
+	const bgfx::VertexLayout* RendererBGFX::GetVertexLayout()
 	{
 		return vertexLayout;
 	}

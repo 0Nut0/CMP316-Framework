@@ -20,7 +20,7 @@ void Wall::Init()
 	renderInfo->visible = true;
 
 
-	Nutty::NuttyPhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::NuttyPhysicsComponent>(entity);
+	Nutty::PhysicsComponent* physicsComponent = system->nutty_ECS->AddComponent<Nutty::PhysicsComponent>(entity);
 	physicsComponent->allowSleeping = false;
 	physicsComponent->bodyShapeType = JPH::EShapeSubType::Plane;
 	physicsComponent->bodyType = JPH::EBodyType::RigidBody;

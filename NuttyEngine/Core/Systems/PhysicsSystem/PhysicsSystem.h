@@ -24,20 +24,20 @@ namespace Nutty
 	
 	class NuttyGameObjectManager;
 	class NuttyECS;
-	class NuttyResourceManager;
+	class ResourceManager;
 
 	struct NuttyEntity;
-	struct NuttyPhysicsComponent;
+	struct PhysicsComponent;
 	struct TransformComponent;
 	struct CollisionLayerData;
 	enum class CollisionLayers;
 
 
 
-	class NuttyPhysics : public INuttyPhysics 
+	class NuttyPhysics : public IPhysics 
 	{
 	public:
-		NuttyPhysics(NuttyECS* _ecs, NuttyResourceManager* _resourceManager, NuttyGameObjectManager* _gameObjectMan ,size_t _mem);
+		NuttyPhysics(NuttyECS* _ecs, ResourceManager* _resourceManager, NuttyGameObjectManager* _gameObjectMan ,size_t _mem);
 		~NuttyPhysics();
 
 		void Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints) override;
@@ -85,7 +85,7 @@ namespace Nutty
 		ObjectPairFilter* objectPairFilter;
 		
 		NuttyECS* ecs;
-		NuttyResourceManager* resourceManager;
+		ResourceManager* resourceManager;
 
 		std::map<JPH::BodyID, NuttyEntity> bodyMap;
 

@@ -14,7 +14,7 @@ namespace Nutty
 	//class LevelScene;
 	struct NuttySystem;
 
-	class Game : public INuttyApp  
+	class Game : public IApp  
 	{ 
 	public:
 		

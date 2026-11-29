@@ -19,10 +19,10 @@ int main(int argc, char* argv[])
 
 	HMODULE coreDLL = LoadLibraryA("NuttyCore.dll");
 
-	auto createCoreFunc = (Nutty::INuttyCore*(*)(SDL_Window*))GetProcAddress(coreDLL,"CreateCore");
-	auto destroyCoreFunc = (void(*)(Nutty::INuttyCore*))GetProcAddress(coreDLL, "DestroyCore");
+	auto createCoreFunc = (Nutty::ICore*(*)(SDL_Window*))GetProcAddress(coreDLL,"CreateCore");
+	auto destroyCoreFunc = (void(*)(Nutty::ICore*))GetProcAddress(coreDLL, "DestroyCore");
 	
-	Nutty::INuttyCore* core = createCoreFunc(window);
+	Nutty::ICore* core = createCoreFunc(window);
 
 	core->Init(WINDOW_WIDTH, WINDOW_HEIGHT, RENDER_NEAR,RENDER_FAR);
 	bool quit = core->Run();

@@ -3,11 +3,11 @@
 
 namespace Nutty 
 {
-	class NuttyGUIShader : public BaseShader 
+	class GUIShader : public BaseShader 
 	{
 	public:
-		NuttyGUIShader();
-		~NuttyGUIShader();
+		GUIShader();
+		~GUIShader();
 
 		void SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material,bgfx::ViewId _view) override;
 		void SetVertexLayout(const bgfx::VertexLayout& _layout);

@@ -2,9 +2,9 @@
 
 namespace Nutty
 {
-	struct INuttyGui
+	struct IGui
 	{
-		virtual ~INuttyGui() = default;
+		virtual ~IGui() = default;
 		virtual void NuttyGUIBegin(const char* _windowName) = 0;
 		virtual void NuttyGUICreateText(const char* _text) = 0;
 		virtual bool NuttyGUICreateCheckbox(const char* _name,bool* _bool) = 0;

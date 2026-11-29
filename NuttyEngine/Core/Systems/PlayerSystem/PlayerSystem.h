@@ -13,14 +13,14 @@
 #include "Helpers/NuttySearchHelpers.h"
 namespace Nutty 
 {
-	class INuttyECS;
-	class NuttyITransformer;
-	class INuttyPhysics;
-	class NuttyIInput;
-	class NuttyICameraSystem;
+	class IECS;
+	class ITransformer;
+	class IPhysics;
+	class IInput;
+	class ICameraSystem;
 
 	struct NuttyEntity;
-	struct INuttyResourceManager;
+	struct IResourceManager;
 
 	class NuttyPlayerSystem
 	{
@@ -28,7 +28,7 @@ namespace Nutty
 		NuttyPlayerSystem();
 		~NuttyPlayerSystem();
 
-		void Init(INuttyECS* _ecs, NuttyITransformer* _transformSystem, INuttyPhysics* _physics, NuttyIInput* _input, INuttyResourceManager* _resourceSystem, NuttyICameraSystem* _cameraSystem);
+		void Init(IECS* _ecs, ITransformer* _transformSystem, IPhysics* _physics, IInput* _input, IResourceManager* _resourceSystem, ICameraSystem* _cameraSystem);
 		void Shutdown();
 
 		 void HandleInput();
@@ -66,12 +66,12 @@ namespace Nutty
 	private:
 		//delete later
 		NuttyEntity playerEntity;
-		INuttyECS* ecs;
-		NuttyITransformer* transformSystem;
-		INuttyPhysics* physics;
-		NuttyIInput* input;
-		INuttyResourceManager* resourceSystem;
-		NuttyICameraSystem* camSystem;
+		IECS* ecs;
+		ITransformer* transformSystem;
+		IPhysics* physics;
+		IInput* input;
+		IResourceManager* resourceSystem;
+		ICameraSystem* camSystem;
 
 
 		//would like to use flat_map but My current MSVC version does not allow it. instead a vector with combined 

@@ -3,7 +3,7 @@
 namespace Nutty 
 {
 	class TextureResource;
-	class INuttyResourceManager 
+	class IResourceManager 
 	{
 	public:
 		virtual void LoadTexture2D(const char* _rID, const char* _location)=0;

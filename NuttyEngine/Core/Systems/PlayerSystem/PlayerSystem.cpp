@@ -15,7 +15,7 @@ namespace Nutty
 	{
 
 	}
-	void NuttyPlayerSystem::Init(INuttyECS* _ecs, NuttyITransformer* _transformSystem, INuttyPhysics* _physics , NuttyIInput* _input, INuttyResourceManager* _resourceSystem, NuttyICameraSystem* _cameraSystem)
+	void NuttyPlayerSystem::Init(IECS* _ecs, ITransformer* _transformSystem, IPhysics* _physics , IInput* _input, IResourceManager* _resourceSystem, ICameraSystem* _cameraSystem)
 	{
 		ecs = _ecs;
 		transformSystem = _transformSystem;

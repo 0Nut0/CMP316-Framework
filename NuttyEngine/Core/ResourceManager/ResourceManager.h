@@ -12,15 +12,15 @@ namespace Nutty
 	struct NuttyMeshComponent;
 	struct NuttyEntity;
 	class NuttyTextureLoader;
-	class NuttyRendererBGFX;
+	class RendererBGFX;
 	class NuttyECS;
 	//custom shared pointer like class to enable ref counts for some objects that need it and allow persistence for others
 
-	class NuttyResourceManager : public INuttyResourceManager
+	class ResourceManager : public IResourceManager
 	{
 	public:
-		NuttyResourceManager(NuttyECS* _ecs, NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader);
-		~NuttyResourceManager();
+		ResourceManager(NuttyECS* _ecs, RendererBGFX* _renderer, NuttyTextureLoader* _textureLoader);
+		~ResourceManager();
 
 		void Reset();
 

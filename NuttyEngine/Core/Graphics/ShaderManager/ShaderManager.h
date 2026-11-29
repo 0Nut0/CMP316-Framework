@@ -8,12 +8,12 @@ namespace Nutty
 	//simple class to contain any shader instances used so the renderer is not responsible for them
 	//this can later allow for custom shader implementations but for the time being will be kept simple
 	
-	class NuttyShaderManager
+	class ShaderManager
 	{
 	public:
 
-		NuttyShaderManager() {};
-		~NuttyShaderManager() {};
+		ShaderManager() {};
+		~ShaderManager() {};
 
 
 		template<typename T>

@@ -11,7 +11,7 @@
 #include "glm/gtx/matrix_decompose.hpp"
 #include "Components/ResourceInfoComponent.h"
 #include "Components/CameraComponent.h"
-Nutty::NuttyTransformer::NuttyTransformer(NuttyECS* _ecs, NuttyPhysics* _physics, NuttyResourceManager*_resourceManager)
+Nutty::NuttyTransformer::NuttyTransformer(NuttyECS* _ecs, NuttyPhysics* _physics, ResourceManager*_resourceManager)
 {
 	ecs = _ecs;
 	physics = _physics;
@@ -144,7 +144,7 @@ void Nutty::NuttyTransformer::Update(float _dt)
 //if physics object. also updates the body position in simulation
 void Nutty::NuttyTransformer::SetEntityPosition(glm::vec3 _position, NuttyEntity& _entity, bool _localChange)
 {
-	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+	PhysicsComponent* physicsComp = ecs->GetComponent<PhysicsComponent>(_entity);
 	TransformComponent* transform = ecs->GetComponent<TransformComponent>(_entity);
 	NuttyEntity* entity = ecs->GetComponent<NuttyEntity>(_entity);
 
@@ -167,7 +167,7 @@ void Nutty::NuttyTransformer::SetEntityPosition(glm::vec3 _position, NuttyEntity
 //if physics object. also updates the body rotation in simulation
 void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& _entity, bool _localChange)
 {
-	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+	PhysicsComponent* physicsComp = ecs->GetComponent<PhysicsComponent>(_entity);
 	TransformComponent* transform = ecs->GetComponent<TransformComponent>(_entity);
 	NuttyEntity* entity = ecs->GetComponent<NuttyEntity>(_entity);
 	glm::quat _rotation = glm::quat(glm::radians(_angles));
@@ -191,7 +191,7 @@ void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& 
 //Updates Entty scale in transform and physics. also updates bounding box
 void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _entity, bool _localChange)
 {
-	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+	PhysicsComponent* physicsComp = ecs->GetComponent<PhysicsComponent>(_entity);
 	TransformComponent* transform = ecs->GetComponent<TransformComponent>(_entity);
 	ResourceInfoComponent* resourceInfo = ecs->GetComponent<ResourceInfoComponent>(_entity);
 	NuttyMesh* mesh = nullptr;
@@ -249,8 +249,8 @@ void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _ent
 void Nutty::NuttyTransformer::MakeEntityParentOf(const NuttyEntity& _parent, const NuttyEntity& _child)
 {
 	//if child is a camera then stop movement, only the parent should be allowed to move on input
-	NuttyCameraComponent* camera = ecs->GetComponent<NuttyCameraComponent>(_child);
-	NuttyPhysicsComponent* physics = ecs->GetComponent<NuttyPhysicsComponent>(_child);
+	CameraComponent* camera = ecs->GetComponent<CameraComponent>(_child);
+	PhysicsComponent* physics = ecs->GetComponent<PhysicsComponent>(_child);
 	if (camera)
 	{
 		camera->freeCamMode = false;

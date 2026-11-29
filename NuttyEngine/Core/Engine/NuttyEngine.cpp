@@ -30,23 +30,23 @@
 
 #include <Systems/PhysicsSystem/JPHIMPLS/CollisionFiltering/CollisionLayer.h>
 
-Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
+Nutty::Core::Core(SDL_Window* wHnd) : window(wHnd)
 {
 	//create systems
 	nutty_ECS = std::make_unique<NuttyECS>(); 
 	nutty_gameObjectManager = std::make_unique<NuttyGameObjectManager>();
-	nutty_Input = std::make_unique<NuttyInput>(wHnd);
-	nutty_FileLoader = std::make_unique<NuttyFileLoader>();
-	nutty_ShaderManager = std::make_unique<NuttyShaderManager>();
+	nutty_Input = std::make_unique<Input>(wHnd);
+	nutty_FileLoader = std::make_unique<FileLoader>();
+	nutty_ShaderManager = std::make_unique<ShaderManager>();
 	nutty_CameraSystem = std::make_unique<NuttyCameraSystem>(nutty_ECS.get(),nutty_Input.get());
-	nutty_Renderer = std::make_unique<NuttyRendererBGFX>(wHnd,nutty_ECS.get(), nutty_ShaderManager.get(), nutty_CameraSystem.get());
+	nutty_Renderer = std::make_unique<RendererBGFX>(wHnd,nutty_ECS.get(), nutty_ShaderManager.get(), nutty_CameraSystem.get());
 	nutty_TextureLoader = std::make_unique<NuttyTextureLoader>(nutty_FileLoader.get());
-	nutty_ResourceManager = std::make_unique<NuttyResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
+	nutty_ResourceManager = std::make_unique<ResourceManager>(nutty_ECS.get(), nutty_Renderer.get(), nutty_TextureLoader.get());
 	nutty_Physics = std::make_unique<NuttyPhysics>(nutty_ECS.get(),nutty_ResourceManager.get(),nutty_gameObjectManager.get(), 64 * 1024 * 1024);
 	nutty_transformer = std::make_unique<NuttyTransformer>(nutty_ECS.get(),nutty_Physics.get(),nutty_ResourceManager.get());
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
-	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
+	nutty_ImGui = std::make_unique<GUI>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
 	nutty_PlayerSystem = std::make_unique<NuttyPlayerSystem>();
 	nutty_TimeManager = std::make_unique<NuttyTimeManager>();
 
@@ -55,14 +55,14 @@ Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 	currentState = Nutty::EngineState::GAME_STATE;
 }
 
-Nutty::NuttyCore::~NuttyCore()
+Nutty::Core::~Core()
 {
 
 }
 
 
 
-void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _renderNearPlane, float _renderFarPlane)
+void Nutty::Core::Init(float _displayWidth, float _displayHeight, float _renderNearPlane, float _renderFarPlane)
 {
 	nutty_ECS->Init();
 	
@@ -133,9 +133,9 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_SceneManager->Init();
 
 	//create shader types
-	nutty_ShaderManager->CreateShader<NuttyGUIShader>("ImGuiShader");
+	nutty_ShaderManager->CreateShader<GUIShader>("ImGuiShader");
 	nutty_ShaderManager->CreateShader<BaseShader>("DefaultShader");
-	nutty_ShaderManager->CreateShader<NuttyBoundingBoxShader>("BoundsShader");
+	nutty_ShaderManager->CreateShader<BoundingBoxShader>("BoundsShader");
 
 	nutty_Renderer->Init();
 
@@ -144,18 +144,18 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	defaultShader->loadShaders("GeneratedShaderFiles/dxbc/Vertex.sc.bin", "GeneratedShaderFiles/dxbc/Pixel.sc.bin", nutty_FileLoader.get());
 	defaultShader->Init();
 
-	NuttyGUIShader* guiShader = nutty_ShaderManager->GetShader<NuttyGUIShader>("ImGuiShader");
+	GUIShader* guiShader = nutty_ShaderManager->GetShader<GUIShader>("ImGuiShader");
 	guiShader->loadShaders("GeneratedShaderFiles/dxbc/Gui_vs.sc.bin", "GeneratedShaderFiles/dxbc/Gui_ps.sc.bin", nutty_FileLoader.get());
 	guiShader->Init();
 	guiShader->CreateFontAtlasHandle();
 
-	NuttyBoundingBoxShader* boundShader = nutty_ShaderManager->GetShader<NuttyBoundingBoxShader>("BoundsShader");
+	BoundingBoxShader* boundShader = nutty_ShaderManager->GetShader<BoundingBoxShader>("BoundsShader");
 	boundShader->loadShaders("GeneratedShaderFiles/dxbc/Vertex.sc.bin", "GeneratedShaderFiles/dxbc/Bounds_ps.sc.bin", nutty_FileLoader.get());
 	boundShader->Init();
 
 }
 
-void Nutty::NuttyCore::Shutdown()
+void Nutty::Core::Shutdown()
 {
 
 }
@@ -163,7 +163,7 @@ void Nutty::NuttyCore::Shutdown()
 
 
 //runs the Engines main loop
-bool Nutty::NuttyCore::Run()
+bool Nutty::Core::Run()
 {
 	double deltaTime = 0.f;
 	double currentTime = 0.f;
@@ -210,7 +210,7 @@ bool Nutty::NuttyCore::Run()
 	return true;
 }
 
-void Nutty::NuttyCore::Reset() 
+void Nutty::Core::Reset() 
 {
 	//reset all systems
 	nutty_Physics->Reset();
@@ -218,7 +218,7 @@ void Nutty::NuttyCore::Reset()
 	nutty_ResourceManager->Reset();
 }
 
-void Nutty::NuttyCore::DestroyCurrentApp()
+void Nutty::Core::DestroyCurrentApp()
 {
 	//before destroying app, shut the app down
 
@@ -239,7 +239,7 @@ void Nutty::NuttyCore::DestroyCurrentApp()
 	}
 }
 
-void Nutty::NuttyCore::CreateApp()
+void Nutty::Core::CreateApp()
 {
 	if (!currentApp)
 	{
@@ -255,12 +255,12 @@ void Nutty::NuttyCore::CreateApp()
 	}
 }
 
-void Nutty::NuttyCore::AllowContextSwapping(bool _state)
+void Nutty::Core::AllowContextSwapping(bool _state)
 {
 	contextSwapAllowed = _state;
 }
 
-void Nutty::NuttyCore::HandleWindowEvents(bool* _quit)
+void Nutty::Core::HandleWindowEvents(bool* _quit)
 {
 	SDL_Event event;
 	int w;
@@ -333,12 +333,12 @@ void Nutty::NuttyCore::HandleWindowEvents(bool* _quit)
 }
 
 //send any GUI elements using NuttyGui
-void Nutty::NuttyCore::HandleEngineGUI()
+void Nutty::Core::HandleEngineGUI()
 {
 
 }
 
-void Nutty::NuttyCore::SwapContext()
+void Nutty::Core::SwapContext()
 {
 	Reset();
 	DestroyCurrentApp();
@@ -349,12 +349,12 @@ void Nutty::NuttyCore::SwapContext()
 
 
 //needed as linker will prevent calling of constructor outside the dll file
-extern "C" __declspec(dllexport)Nutty::NuttyCore* CreateCore(SDL_Window* _window) 
+extern "C" __declspec(dllexport)Nutty::Core* CreateCore(SDL_Window* _window) 
 {
-	return new Nutty::NuttyCore(_window);
+	return new Nutty::Core(_window);
 }
 
-extern "C" __declspec(dllexport)void DestroyCore(Nutty::INuttyCore* _core)
+extern "C" __declspec(dllexport)void DestroyCore(Nutty::ICore* _core)
 {
 	delete _core;
 }

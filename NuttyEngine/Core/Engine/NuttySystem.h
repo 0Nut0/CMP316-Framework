@@ -19,18 +19,18 @@ namespace Nutty
 	class NuttySceneManager;
 	struct NuttySystem
 	{
-		INuttyRenderer* nutty_IRenderer;
-		INuttyPhysics* nutty_IPhysics;
-		NuttyICameraSystem* nutty_ICameraSystem;
-		INuttyECS* nutty_ECS;
-		NuttyIInput* nutty_IInput;
+		IRenderer* nutty_IRenderer;
+		IPhysics* nutty_IPhysics;
+		ICameraSystem* nutty_ICameraSystem;
+		IECS* nutty_ECS;
+		IInput* nutty_IInput;
 		NuttySceneManager* nutty_SceneManager;
-		NuttyITransformer* nutty_Transformer;
-		INuttyResourceManager* nutty_ResourceManager;
-		INuttyGui* nutty_ImGui;
+		ITransformer* nutty_Transformer;
+		IResourceManager* nutty_ResourceManager;
+		IGui* nutty_ImGui;
 		NuttyPlayerSystem* nutty_playerSystem;
 		NuttyGameObjectManager* nutty_gameObjectManager;
-		INuttyTimeManager* nutty_timeManager;
+		ITimeManager* nutty_timeManager;
 
 	};
 }

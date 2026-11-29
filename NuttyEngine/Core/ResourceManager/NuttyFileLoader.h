@@ -14,11 +14,11 @@ namespace bgfx
 
 namespace Nutty 
 {
-	class NuttyFileLoader 
+	class FileLoader 
 	{
 	public:
-		NuttyFileLoader();
-		~NuttyFileLoader();
+		FileLoader();
+		~FileLoader();
 		
 		
 

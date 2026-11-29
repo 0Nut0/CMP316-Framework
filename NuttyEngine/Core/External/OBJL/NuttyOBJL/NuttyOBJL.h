@@ -8,7 +8,7 @@
 namespace Nutty 
 {
 	struct Vertex;
-	class NuttyRendererBGFX;
+	class RendererBGFX;
 
 	struct NuttyMesh;
 	struct NuttyMaterial;
@@ -17,7 +17,7 @@ namespace Nutty
 	{
 	public:
 
-		NuttyOBJLoader(NuttyRendererBGFX* _renderer, NuttyTextureLoader* _textureLoader);
+		NuttyOBJLoader(RendererBGFX* _renderer, NuttyTextureLoader* _textureLoader);
 		~NuttyOBJLoader();
 
 		void Init();
@@ -40,7 +40,7 @@ namespace Nutty
 		
 		void GenerateBoundingVolume(std::vector<Vertex>& _vertices, NuttyMesh* _mesh);
 		
-		NuttyRendererBGFX* renderer;
+		RendererBGFX* renderer;
 		NuttyTextureLoader* textureLoader;
 		objl::Loader* objloader;
 

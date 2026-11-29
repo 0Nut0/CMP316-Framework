@@ -9,7 +9,7 @@
 #include "Collision/CollisionLayers.h"
 namespace Nutty 
 {
-	struct NuttyPhysicsComponent 
+	struct PhysicsComponent 
 	{
 		JPH::EBodyType bodyType;//Physics body type. Can be rigid Body or soft body
 		JPH::EShapeSubType bodyShapeType;//The shape of the body, can be Box or Sphere for now

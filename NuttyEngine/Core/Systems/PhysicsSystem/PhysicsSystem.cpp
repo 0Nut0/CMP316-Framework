@@ -30,7 +30,7 @@
 
 namespace Nutty 
 {
-	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs,NuttyResourceManager* _resourceManager,NuttyGameObjectManager* _gameObjectMan, size_t _mem)
+	NuttyPhysics::NuttyPhysics(NuttyECS* _ecs,ResourceManager* _resourceManager,NuttyGameObjectManager* _gameObjectMan, size_t _mem)
 	{
 		JPH::RegisterDefaultAllocator();
 		JPH::Factory::sInstance = new JPH::Factory();
@@ -113,7 +113,7 @@ namespace Nutty
 	}
 	void NuttyPhysics::Update(float _dt) 
 	{
-		auto view = ecs->Registry()->view<NuttyPhysicsComponent,TransformComponent>();
+		auto view = ecs->Registry()->view<PhysicsComponent,TransformComponent>();
 
 		for (auto [enttEntity,physics,transform] : view.each())
 		{
@@ -151,7 +151,7 @@ namespace Nutty
 	//called when changes are made to physics component. re-configures body to take new changes
 	void NuttyPhysics::UpdateAgainstComponent(NuttyEntity& _entity)
 	{
-		NuttyPhysicsComponent* physics = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		PhysicsComponent* physics = ecs->GetComponent<PhysicsComponent>(_entity);
 
 		if (!physics)
 			return;
@@ -195,7 +195,7 @@ namespace Nutty
 	//Creates a body and adds it to the simulation : Convex radius is the internal radius of the object used for maintining collision accuracy, _layer is the intedned layer you want this object to be in, is the object a Player, Enemy etc
 	void NuttyPhysics::CreateBody(NuttyEntity& _entity)
 	{
-		NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		PhysicsComponent* physicsComponent = ecs->GetComponent<PhysicsComponent>(_entity);
 		TransformComponent* transformComponent = ecs->GetComponent<TransformComponent>(_entity);
 		ResourceInfoComponent* resourceInfo = ecs->GetComponent<ResourceInfoComponent>(_entity);
 		NuttyMesh* mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
@@ -289,7 +289,7 @@ namespace Nutty
 
 	void NuttyPhysics::SetBodyPosition(glm::vec3 _position, NuttyEntity& _entity )
 	{
-		NuttyPhysicsComponent* physics = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		PhysicsComponent* physics = ecs->GetComponent<PhysicsComponent>(_entity);
 		
 		if (!physics)
 			return;
@@ -301,7 +301,7 @@ namespace Nutty
 
 	void NuttyPhysics::SetBodyRotation(glm::quat _rotation, NuttyEntity& _entity)
 	{
-		NuttyPhysicsComponent* physics = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		PhysicsComponent* physics = ecs->GetComponent<PhysicsComponent>(_entity);
 
 		if (!physics)
 			return;
@@ -313,7 +313,7 @@ namespace Nutty
 
 	void NuttyPhysics::SetBodyScale(glm::vec3 _scale, NuttyEntity& _entity)
 	{
-		NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
+		PhysicsComponent* physicsComp = ecs->GetComponent<PhysicsComponent>(_entity);
 
 		if (!physicsComp)
 			return;

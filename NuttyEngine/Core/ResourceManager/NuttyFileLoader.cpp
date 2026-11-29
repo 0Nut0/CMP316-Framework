@@ -5,7 +5,7 @@
 #include "bx/file.h"
 #include "bx/allocator.h"
 
-Nutty::NuttyFileLoader::NuttyFileLoader()
+Nutty::FileLoader::FileLoader()
 {
 	fileReader = new bx::FileReader();
 	opener = fileReader;
@@ -13,13 +13,13 @@ Nutty::NuttyFileLoader::NuttyFileLoader()
 	fileData = nullptr;
 }
 
-Nutty::NuttyFileLoader::~NuttyFileLoader()
+Nutty::FileLoader::~FileLoader()
 {
 	delete alloc;
 	delete fileReader;
 }
 
-void Nutty::NuttyFileLoader::LoadFile(bx::FilePath* _filePath)
+void Nutty::FileLoader::LoadFile(bx::FilePath* _filePath)
 {
 	//using file reader interface, open the file, get the size and also populate a pointer to the image sata using bx::read()
 	
@@ -43,7 +43,7 @@ void Nutty::NuttyFileLoader::LoadFile(bx::FilePath* _filePath)
 
 }
 
-const bgfx::Memory* Nutty::NuttyFileLoader::GetLoadedFile()
+const bgfx::Memory* Nutty::FileLoader::GetLoadedFile()
 {
 	//return bgfx allocated memory of the file as a copy
 	return bgfx::copy(fileData, fileSize);

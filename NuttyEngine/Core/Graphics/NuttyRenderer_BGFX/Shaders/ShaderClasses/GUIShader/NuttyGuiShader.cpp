@@ -2,7 +2,7 @@
 #include "imgui.h"
 #include "Graphics/NuttyRenderer_BGFX/Renderer/Vertex.h"
 #include "External/STB/NuttyTextureLoader/NuttyTextureLoader.h"
-Nutty::NuttyGUIShader::NuttyGUIShader() : BaseShader()
+Nutty::GUIShader::GUIShader() : BaseShader()
 {
 	//new vertex layout as imGui uses slightly different order and packing of its vertex struct than the Engines default one
 	layout.begin()
@@ -14,11 +14,11 @@ Nutty::NuttyGUIShader::NuttyGUIShader() : BaseShader()
 
 
 }
-Nutty::NuttyGUIShader::~NuttyGUIShader()
+Nutty::GUIShader::~GUIShader()
 {
 }
 
-void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, bgfx::ViewId _view)
+void Nutty::GUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _material, bgfx::ViewId _view)
 {
 	//GUI needs to make use of a different submit call for rendering UI, params for _resource manager and resource info are not needed, we simply just want to make use of BaseShader without mesh render calls
 
@@ -87,12 +87,12 @@ void Nutty::NuttyGUIShader::SubmitToRenderer(NuttyMesh* _mesh, NuttyMaterial* _m
 
 }
 
-void Nutty::NuttyGUIShader::SetVertexLayout(const bgfx::VertexLayout& _layout)
+void Nutty::GUIShader::SetVertexLayout(const bgfx::VertexLayout& _layout)
 {
 	layout = _layout;
 }
 
-void Nutty::NuttyGUIShader::CreateFontAtlasHandle()
+void Nutty::GUIShader::CreateFontAtlasHandle()
 {
 	//next the imGui font texture needs converted into a bgfx::texture handle
 	ImGuiIO& io = ImGui::GetIO();

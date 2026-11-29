@@ -40,7 +40,7 @@ void FPSPlayerController::Init()
 
 void FPSPlayerController::HandleInput()
 {
-	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity);
+	Nutty::PhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::PhysicsComponent>(playerEntity);
 	Nutty::TransformComponent* transformComponent = ecs->GetComponent<Nutty::TransformComponent>(playerEntity);
 	Nutty::TransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::TransformComponent>(cameraEntity);
 
@@ -121,10 +121,10 @@ void FPSPlayerController::HandleInput()
 void FPSPlayerController::Update(float _dt)
 {
 	//update provided transform based on move direction, speed and if jumping add in jumpforce
-	Nutty::NuttyPhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::NuttyPhysicsComponent>(playerEntity);
+	Nutty::PhysicsComponent* physicsComponent = ecs->GetComponent<Nutty::PhysicsComponent>(playerEntity);
 	Nutty::TransformComponent* cameraTransformComponent = ecs->GetComponent<Nutty::TransformComponent>(cameraEntity);
 	Nutty::TransformComponent* transformComponent = ecs->GetComponent<Nutty::TransformComponent>(playerEntity);
-	NuttyCameraComponent* camera = ecs->GetComponent<NuttyCameraComponent>(playerEntity);
+	CameraComponent* camera = ecs->GetComponent<CameraComponent>(playerEntity);
 
 	glm::vec3 cameraForward = cameraTransformComponent->forward;
 	glm::vec3 cameraRight = cameraTransformComponent->right;

@@ -2,9 +2,9 @@
 
 namespace Nutty 
 {
-	struct INuttyTimeManager 
+	struct ITimeManager 
 	{
-		virtual ~INuttyTimeManager() = default;
+		virtual ~ITimeManager() = default;
 		virtual float ElapsedTime() = 0;
 		virtual float GetConsumableTime() = 0;
 		virtual void SetConsumableTime(float _time) = 0;

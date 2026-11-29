@@ -25,7 +25,7 @@ public:
 private:
 	std::vector<Nutty::NuttyEntity*> world;
 
-	Nutty::INuttyECS* ecs;
+	Nutty::IECS* ecs;
 	
 	Box* theBox;
 	Player* player;

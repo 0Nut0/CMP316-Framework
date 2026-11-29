@@ -3,7 +3,7 @@
 
 namespace Nutty
 {
-	NuttyPlayerController::NuttyPlayerController(Nutty::NuttyIInput* _input, Nutty::INuttyPhysics* _physics, Nutty::NuttyITransformer* _transformSystem,Nutty::INuttyECS* _ecs, NuttyEntity& _entity)
+	NuttyPlayerController::NuttyPlayerController(Nutty::IInput* _input, Nutty::IPhysics* _physics, Nutty::ITransformer* _transformSystem,Nutty::IECS* _ecs, NuttyEntity& _entity)
 	{
 		input = _input;
 		physics = _physics;

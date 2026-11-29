@@ -3,7 +3,7 @@
 #include "SharedInterfaces/NuttyIECS.h"
 namespace Nutty 
 {
-	class NuttyECS : public INuttyECS 
+	class NuttyECS : public IECS 
 	{
 	public:
 		NuttyECS();

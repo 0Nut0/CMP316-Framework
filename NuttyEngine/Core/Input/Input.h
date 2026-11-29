@@ -6,11 +6,11 @@
 namespace Nutty 
 {
 	//very basic input will make etter later
-	class NuttyInput :	public NuttyIInput
+	class Input :	public IInput
 	{
 	public:
-		NuttyInput(SDL_Window* _wHnd);
-		~NuttyInput();
+		Input(SDL_Window* _wHnd);
+		~Input();
 
 		//checks against the currently pressed key passed by the window proc function
 		bool IsKeyPressed(uint32_t key) override;

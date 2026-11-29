@@ -12,12 +12,12 @@ namespace Nutty
 
 	class NuttyECS;
 	class NuttyPhysics;
-	class NuttyResourceManager;
+	class ResourceManager;
 	struct TransformComponent;
-	class NuttyTransformer : public NuttyITransformer 
+	class NuttyTransformer : public ITransformer 
 	{
 	public: 
-		NuttyTransformer(NuttyECS* _ecs, NuttyPhysics* _physics, NuttyResourceManager* _resourceManager);
+		NuttyTransformer(NuttyECS* _ecs, NuttyPhysics* _physics, ResourceManager* _resourceManager);
 		~NuttyTransformer();
 		void Init() override;
 		void Update(float _dt) override;
@@ -38,6 +38,6 @@ namespace Nutty
 
 		NuttyECS* ecs;
 		NuttyPhysics* physics;
-		NuttyResourceManager* resourceManager;
+		ResourceManager* resourceManager;
 	};
 }

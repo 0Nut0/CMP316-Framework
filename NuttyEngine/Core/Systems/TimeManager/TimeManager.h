@@ -8,7 +8,7 @@ namespace Nutty
 {
 	class NuttyECS;
 	class Logger;
-	class NuttyTimeManager : public INuttyTimeManager
+	class NuttyTimeManager : public ITimeManager
 	{
 	public:
 

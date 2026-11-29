@@ -3,18 +3,18 @@
 #include <iostream>
 namespace Nutty 
 {
-	NuttyInput::NuttyInput(SDL_Window* _wHnd)
+	Input::Input(SDL_Window* _wHnd)
 	{
 		key = 0;
 		window = _wHnd;
 		
 	
 	}
-	NuttyInput::~NuttyInput()
+	Input::~Input()
 	{
 
 	}
-	bool NuttyInput::IsKeyPressed(uint32_t _key)
+	bool Input::IsKeyPressed(uint32_t _key)
 	{
 		if (_key == key) 
 		{
@@ -22,7 +22,7 @@ namespace Nutty
 		}
 		return false;
 	}
-	bool NuttyInput::IsKeyDown(uint32_t _key)
+	bool Input::IsKeyDown(uint32_t _key)
 	{
 
 		//Get the current state of the Keyboard
@@ -43,50 +43,50 @@ namespace Nutty
 	}
 	
 
-	void NuttyInput::setKey(uint32_t _key)
+	void Input::setKey(uint32_t _key)
 	{
 		key = _key;
 	}
 
-	bool NuttyInput::WindowFocused()
+	bool Input::WindowFocused()
 	{
 		return isFocused;
 	}
 
-	void NuttyInput::SetWindowFocused(bool _isFocused)
+	void Input::SetWindowFocused(bool _isFocused)
 	{
 		isFocused = _isFocused;
 	}
 
-	void NuttyInput::EnableRelativeMouseMode(bool _state)
+	void Input::EnableRelativeMouseMode(bool _state)
 	{
 		SDL_SetWindowRelativeMouseMode(window,_state);
 	}
 
-	void NuttyInput::SetRelativeMousePositions(float x, float y)
+	void Input::SetRelativeMousePositions(float x, float y)
 	{
 		rX = x;
 		rY = y;
 	}
 
-	float NuttyInput::GetRelativeMousePositionX()
+	float Input::GetRelativeMousePositionX()
 	{
 		return rX;
 	}
 
-	float NuttyInput::GetRelativeMousePositionY()
+	float Input::GetRelativeMousePositionY()
 	{
 		return rY;
 	}
 
-	void NuttyInput::SetWindowDimensions(int _w, int _h)
+	void Input::SetWindowDimensions(int _w, int _h)
 	{
 		windowWidth = _w;
 		windowHeight = _h;
 	}
 
 
-	void NuttyInput::LockMouseToCentre()
+	void Input::LockMouseToCentre()
 	{
 		SDL_WarpMouseInWindow(window, (float)windowWidth / 2.f, (float)windowHeight / 2.f);
 			
