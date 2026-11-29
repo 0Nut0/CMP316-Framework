@@ -12,5 +12,6 @@ namespace Nutty
 		virtual float DeltaTime() = 0;
 		virtual float FixedDeltaTime() = 0;
 		virtual void SetStepTime(bool _state) = 0;
+		virtual void Reset() = 0;
 	};
 }

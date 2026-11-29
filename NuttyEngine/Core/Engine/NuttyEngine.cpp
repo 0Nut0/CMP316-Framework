@@ -47,7 +47,7 @@ Nutty::NuttyCore::NuttyCore(SDL_Window* wHnd) : window(wHnd)
 	nutty_SceneManager = std::make_unique<NuttySceneManager>();
 	nutty_system = std::make_unique<NuttySystem>();
 	nutty_ImGui = std::make_unique<NuttyImGui>(nutty_Renderer.get(),nutty_transformer.get(), wHnd);
-	nutty_EditorSystem = std::make_unique<NuttyEditorSystem>(nutty_ECS.get());
+	//nutty_EditorSystem = std::make_unique<NuttyEditorSystem>(nutty_ECS.get());
 	nutty_PlayerSystem = std::make_unique<NuttyPlayerSystem>();
 	nutty_TimeManager = std::make_unique<NuttyTimeManager>();
 
@@ -85,12 +85,12 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_system->nutty_gameObjectManager = nutty_gameObjectManager.get();
 	nutty_system->nutty_timeManager = nutty_TimeManager.get();
 
-	//set up the editor system (currently not used)
-	nutty_EditorSystem->ecs = nutty_ECS.get();
-	nutty_EditorSystem->sceneManager = nutty_SceneManager.get();
-	nutty_EditorSystem->renderer = nutty_Renderer.get();
-	nutty_EditorSystem->gui = nutty_ImGui.get();
-	
+	////set up the editor system (currently not used)
+	//nutty_EditorSystem->ecs = nutty_ECS.get();
+	//nutty_EditorSystem->sceneManager = nutty_SceneManager.get();
+	//nutty_EditorSystem->renderer = nutty_Renderer.get();
+	//nutty_EditorSystem->gui = nutty_ImGui.get();
+	//
 
 	//add collision layer mappings
 	nutty_Physics->AddBroadPhaseLayerMapping(CollisionLayers::GROUND, Layers::NON_MOVING);
@@ -116,7 +116,7 @@ void Nutty::NuttyCore::Init(float _displayWidth, float _displayHeight, float _re
 	nutty_Physics->AddObjectPairFilterTableEntry(CollisionLayers::NON_MOVING, CollisionLayers::PLAYER, true);
 
 
-	nutty_Physics->SetGravity({ 0,-7,0 });
+	nutty_Physics->SetGravity({ 0,-9.8f,0 });
 	nutty_Physics->SetNumCollisionSteps(1);
 	nutty_Physics->Init(1024, 0, 1024, 1024);
 
@@ -186,13 +186,13 @@ bool Nutty::NuttyCore::Run()
 	destroyGameFunc = reinterpret_cast<GameDestroy>(GetProcAddress(gameDLL, "destroyGame"));
 	
 
-	if (contextSwapAllowed) 
-	{
-		editorDLL = LoadLibraryA("NuttyEditor.dll");
-		createEditorFunc = reinterpret_cast<EditorCreate>(GetProcAddress(editorDLL, "createEditor"));
-		destroyEditorFunc = reinterpret_cast<EditorDestroy>(GetProcAddress(editorDLL, "destroyEditor"));
+	//if (contextSwapAllowed) 
+	//{
+	//	editorDLL = LoadLibraryA("NuttyEditor.dll");
+	//	//createEditorFunc = reinterpret_cast<EditorCreate>(GetProcAddress(editorDLL, "createEditor"));
+	//	//destroyEditorFunc = reinterpret_cast<EditorDestroy>(GetProcAddress(editorDLL, "destroyEditor"));
 
-	}
+	//}
 
 	CreateApp();
 	
@@ -222,9 +222,9 @@ bool Nutty::NuttyCore::Run()
 
 	if(gameDLL)
 		FreeLibrary(gameDLL);
-	
-	if(contextSwapAllowed && editorDLL)
-		FreeLibrary(editorDLL);
+	//
+	//if(contextSwapAllowed && editorDLL)
+	//	FreeLibrary(editorDLL);
 
 	return true;
 }
@@ -251,7 +251,7 @@ void Nutty::NuttyCore::DestroyCurrentApp()
 			destroyGameFunc(currentApp);
 			break;
 		case Nutty::EngineState::EDITOR_STATE:
-			destroyEditorFunc(currentApp);
+			//destroyEditorFunc(currentApp);
 			break;
 		}
 
@@ -269,7 +269,7 @@ void Nutty::NuttyCore::CreateApp()
 			currentApp = createGameFunc(nutty_system.get());
 			break;
 		case Nutty::EngineState::EDITOR_STATE:
-			currentApp = createEditorFunc(nutty_EditorSystem.get());
+			//currentApp = createEditorFunc(nutty_EditorSystem.get());
 			break;
 		}
 		currentApp->Init(nutty_ECS->GetMetaContext());

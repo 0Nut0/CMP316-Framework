@@ -33,52 +33,11 @@ void Nutty::NuttyTransformer::UpdateTransform(NuttyEntity& _entity)
 	//update bounding box and world matrix
 
 	TransformComponent* transform = ecs->GetComponent<TransformComponent>(_entity);
-	ResourceInfoComponent* resourceInfo = ecs->GetComponent<ResourceInfoComponent>(_entity);
-	NuttyMesh* mesh = nullptr;
 
 	
 
 	if (!transform)
 		return;
-
-	//needed if player or camera
-
-
-	
-	if (resourceInfo)
-		mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
-
-	if (mesh ) 
-	{
-		//update size vector with scale, then update bounding box values
-		mesh->boundingBox.size *= transform->scale;
-
-		if (transform->centreOrigin)
-			transform->origin = mesh->boundingBox.centre;
-
-		mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
-		mesh->boundingBox.minX = transform->origin.x;
-
-		mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
-		mesh->boundingBox.minY = transform->origin.y;
-
-		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
-		mesh->boundingBox.minZ = transform->origin.z;
-
-		
-		mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
-		mesh->boundingBox.minX = transform->origin.x;
-
-		mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
-		mesh->boundingBox.minY = transform->origin.y;
-
-		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
-		mesh->boundingBox.minZ = transform->origin.z;
-	}
-
-
-
-
 
 	//calculate matrices, if there is a parent, then get their transform and add it
 	glm::mat4 rotation = glm::identity<glm::mat4>();
@@ -229,13 +188,18 @@ void Nutty::NuttyTransformer::SetEntityRotation(glm::vec3 _angles, NuttyEntity& 
 		entity->transformUpdated = true;
 	}
 }
-//if physics object. also updates the body scale in simulation
+//Updates Entty scale in transform and physics. also updates bounding box
 void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _entity, bool _localChange)
 {
 	NuttyPhysicsComponent* physicsComp = ecs->GetComponent<NuttyPhysicsComponent>(_entity);
 	TransformComponent* transform = ecs->GetComponent<TransformComponent>(_entity);
-
+	ResourceInfoComponent* resourceInfo = ecs->GetComponent<ResourceInfoComponent>(_entity);
+	NuttyMesh* mesh = nullptr;
 	NuttyEntity* entity = ecs->GetComponent<NuttyEntity>(_entity);
+
+	if (resourceInfo)
+		mesh = resourceManager->GetModel(resourceInfo->resourceID)->GetPtr();
+
 
 	if (transform && physicsComp)
 	{
@@ -251,6 +215,35 @@ void Nutty::NuttyTransformer::SetEntityScale(glm::vec3 _scale, NuttyEntity& _ent
 		entity->transformUpdated = true;
 		//physics->SetBodyScale(_scale, physicsComp);
 	}
+
+	//update size vector with scale, then update bounding box values
+	if (mesh && transform)
+	{
+		mesh->boundingBox.size *= transform->scale;
+
+		if (transform->centreOrigin)
+			transform->origin = mesh->boundingBox.centre;
+
+		mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
+		mesh->boundingBox.minX = transform->origin.x;
+
+		mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
+		mesh->boundingBox.minY = transform->origin.y;
+
+		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
+		mesh->boundingBox.minZ = transform->origin.z;
+
+
+		mesh->boundingBox.maxX = transform->origin.x + (mesh->boundingBox.size.x / 2.f);
+		mesh->boundingBox.minX = transform->origin.x;
+
+		mesh->boundingBox.maxY = transform->origin.y + (mesh->boundingBox.size.y / 2.f);
+		mesh->boundingBox.minY = transform->origin.y;
+
+		mesh->boundingBox.maxZ = transform->origin.z + (mesh->boundingBox.size.z / 2.f);
+		mesh->boundingBox.minZ = transform->origin.z;
+	}
+
 }
 
 void Nutty::NuttyTransformer::MakeEntityParentOf(const NuttyEntity& _parent, const NuttyEntity& _child)

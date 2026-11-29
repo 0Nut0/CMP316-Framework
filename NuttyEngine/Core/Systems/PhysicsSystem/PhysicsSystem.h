@@ -42,7 +42,7 @@ namespace Nutty
 
 		void Init(int _maxBodies, int _maxBodyMutexes, int _maxBodyPairs, int _maxContactConstraints) override;
 		void Shutdown() override;
-		void Reset();
+		void Reset() override;
 		void Update(float _dt) override;
 
 		void AddObjectPairFilterTableEntry(CollisionLayers _layer1, CollisionLayers _layer2,bool _canCollide) override;

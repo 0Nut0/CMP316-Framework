@@ -24,17 +24,35 @@ void Nutty::NuttySceneManager::Init(/*Nutty::NuttyResourceManager* _resourceMana
 
 void Nutty::NuttySceneManager::Reset()
 {
-	
+	registeredScenes.clear();
 }
 
-template<typename T>
-requires std::derived_from<T, Nutty::NuttyScene>
 void Nutty::NuttySceneManager::SetScene(Scenes _scene)
 {
-	
+	//shutdown the current scene
+	//call the constructor object for that new scene
+	//use the map of constructors to call scene constructor 
+	if (currentScene)
+	{
+		currentScene->Shutdown();
+		ResetSystems();
+	}
 
+
+		
+	if (registeredScenes.contains(_scene)) 
+	{
+		currentScene.reset(registeredScenes[_scene]());
+		//reset engine systems
+		currentScene->Init();
+	}
+	else 
+	{
+		_ASSERT("SCENE NOT REGISTERED");
+	}
 
 }
+
 
 void Nutty::NuttySceneManager::setSystem(NuttySystem* _system)
 {
@@ -56,43 +74,56 @@ void Nutty::NuttySceneManager::HandleInput(float _dt)
 
 void Nutty::NuttySceneManager::Update(float _dt)
 {
-
+	system->nutty_ECS->Update(_dt);
+	system->nutty_Transformer->Update(_dt);
+	system->nutty_ICameraSystem->Update(_dt);
 }
 
 void Nutty::NuttySceneManager::FixedUpdate(float _dt)
 {
-	system->nutty_ECS->Update(_dt);
-	system->nutty_Transformer->Update(_dt);
+
 	system->nutty_IPhysics->Update(_dt);
-	system->nutty_ICameraSystem->Update(_dt);
-	system->nutty_playerSystem->Update(_dt);
 	system->nutty_gameObjectManager->Update(_dt);
+	system->nutty_playerSystem->Update(_dt);
+	currentScene->Update(_dt);
+
 
 }
 void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 {
 
 	//looks at the currently selected scene and calls loop functions of the scene
-	if (currentScene)
+	if (!currentScene)
 	{
 		return;
 	}
-	double accTime = system->nutty_timeManager->GetConsumableTime();
 	
+
 	HandleInput(_dt);
 	Update(_dt);
 
+	double accTime = system->nutty_timeManager->GetConsumableTime();
 	//uses fixed time stepping logic, dt is accumulated each frame until the fixed rate is reached
-	if (accTime >= fixedDeltaTime)
+	while(accTime >= fixedDeltaTime)
 	{
+		accTime = system->nutty_timeManager->GetConsumableTime();
 		FixedUpdate(system->nutty_timeManager->FixedDeltaTime());
-		system->nutty_timeManager->SetConsumableTime(accTime - fixedDeltaTime);
+		system->nutty_timeManager->SetConsumableTime(accTime - system->nutty_timeManager->FixedDeltaTime());
 	}
 
-	currentScene->Update(_dt);
 	system->nutty_IRenderer->BeginImGui();
 	currentScene->HandleGUI();
 	currentScene->Render();
+}
+
+void Nutty::NuttySceneManager::ResetSystems()
+{
+	//reset ecs , physics and gameobjects
+	system->nutty_ECS->Clear();
+	system->nutty_gameObjectManager->Shutdown();
+	system->nutty_IPhysics->Reset();
+	system->nutty_timeManager->Reset();
+	system->nutty_playerSystem->Shutdown();
 }
 
 

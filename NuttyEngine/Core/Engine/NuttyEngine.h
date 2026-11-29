@@ -45,8 +45,8 @@ namespace Nutty
 	using GameCreate = Nutty::INuttyApp* (__stdcall*)(Nutty::NuttySystem* _system);
 	using GameDestroy = void (__stdcall*)(Nutty::INuttyApp* _game);
 
-	using EditorCreate = Nutty::INuttyApp*(__stdcall*) (Nutty::NuttyEditorSystem* _system);
-	using EditorDestroy = void (__stdcall*)(Nutty::INuttyApp* _editor);
+	//using EditorCreate = Nutty::INuttyApp*(__stdcall*) (Nutty::NuttyEditorSystem* _system);
+	//using EditorDestroy = void (__stdcall*)(Nutty::INuttyApp* _editor);
 
 	class NuttyCore : public INuttyCore
 	{
@@ -101,8 +101,8 @@ namespace Nutty
 		Nutty::INuttyApp* currentApp = nullptr;
 		GameCreate createGameFunc;
 		GameDestroy destroyGameFunc;
-		EditorCreate createEditorFunc;
-		EditorDestroy destroyEditorFunc;
+		//EditorCreate createEditorFunc;
+		//EditorDestroy destroyEditorFunc;
 		//The dll modules for both editor and game
 		HMODULE gameDLL;
 		HMODULE editorDLL;

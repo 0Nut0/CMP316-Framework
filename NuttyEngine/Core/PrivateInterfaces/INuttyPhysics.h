@@ -27,6 +27,8 @@ namespace Nutty
 		virtual void Shutdown() = 0;
 		virtual void Update(float _dt) = 0;
 
+		virtual void Reset() = 0;
+
 		virtual void AddObjectPairFilterTableEntry(CollisionLayers _layer1, CollisionLayers _layer2, bool _canCollide) = 0;
 		
 

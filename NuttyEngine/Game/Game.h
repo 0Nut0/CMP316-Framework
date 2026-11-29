@@ -29,6 +29,6 @@ namespace Nutty
 	private:
 		//game specific ONLY CHANGE THESE : 
 		//LevelScene* level;
-		LevelScene* level;
+		//LevelScene* level;
 	};
 };

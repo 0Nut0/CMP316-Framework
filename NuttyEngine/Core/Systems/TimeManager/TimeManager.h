@@ -18,6 +18,7 @@ namespace Nutty
 		void Init(NuttyECS* _ecs);
 		void Shutdown();
 		void Update();
+		void Reset() override;
 		//time since application began
 		float ElapsedTime() override;
 

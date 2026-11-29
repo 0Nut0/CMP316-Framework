@@ -20,6 +20,7 @@ namespace Nutty
 {
 	class NuttyGameObjectManager;
 	class NuttyPlayerSystem;
+	class NuttySceneManager;
 	struct NuttySystem
 	{
 		INuttyRenderer* nutty_IRenderer;
@@ -27,7 +28,7 @@ namespace Nutty
 		NuttyICameraSystem* nutty_ICameraSystem;
 		INuttyECS* nutty_ECS;
 		NuttyIInput* nutty_IInput;
-		ISceneManager* nutty_SceneManager;
+		NuttySceneManager* nutty_SceneManager;
 		NuttyITransformer* nutty_Transformer;
 		INuttyResourceManager* nutty_ResourceManager;
 		INuttyGui* nutty_ImGui;

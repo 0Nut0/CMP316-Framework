@@ -77,4 +77,4 @@ target_include_directories(NuttyEngine PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Core/
 #add_subdirectory ("NuttyEngine")
 add_subdirectory("Core")
 add_subdirectory ("Game")
-add_subdirectory("NuttyEditor")
+#add_subdirectory("NuttyEditor")

@@ -300,9 +300,9 @@ void FPSPlayerController::Update(float _dt)
 	}
 	else if(gravity)
 	{
-		velocity.y -= mass * 0.025f;
+		velocity.y -= mass * 9.8f;
 	}
-
+	
 	//ensure that we have not reached terminal velocity
 	velocity.x = glm::clamp(velocity.x, -terminalSpeed, terminalSpeed);
 	velocity.y = glm::clamp(velocity.y, -terminalSpeed, terminalSpeed);
