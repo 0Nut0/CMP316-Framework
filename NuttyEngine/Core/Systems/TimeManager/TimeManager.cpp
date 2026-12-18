@@ -15,7 +15,7 @@ namespace Nutty
 		deltaTime = 0.f;
 		elapsedTime = 0.f;
 		//fixedDeltaTime = 1.f / 60.f;
-		fixedDeltaTime = 0.001f;
+		fixedDeltaTime = 0.0025f;
 		consumableTime = 0.f;
 	}
 
@@ -84,7 +84,6 @@ namespace Nutty
 //			calculate delta time in seconds
 			deltaTime = (currentTime - prevTime)/ 1000.f;
 			
-			std::cout << "\r DeltaTime" << deltaTime << " || Consumable Time" << consumableTime << " || ElapsedTime :" << elapsedTime << std::flush;
 			elapsedTime += deltaTime;
 
 			//consumable time. will allow for a fixed update rate of certain systems so on different machines they update at the same time

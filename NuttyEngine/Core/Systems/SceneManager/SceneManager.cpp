@@ -114,7 +114,8 @@ void Nutty::NuttySceneManager::RunCurrentScene(float _dt)
 	{
 		accTime = system->nutty_timeManager->GetConsumableTime();
 		FixedUpdate(system->nutty_timeManager->FixedDeltaTime());
-		system->nutty_timeManager->SetConsumableTime(accTime - system->nutty_timeManager->FixedDeltaTime());
+		//system->nutty_timeManager->SetConsumableTime(accTime - system->nutty_timeManager->FixedDeltaTime());
+		system->nutty_timeManager->SetConsumableTime(0.f);
 	}
 
 	system->nutty_IRenderer->BeginImGui();
